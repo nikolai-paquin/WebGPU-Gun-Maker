@@ -13,7 +13,7 @@ npm run dev        # http://localhost:5173
 | Route | What it is |
 |---|---|
 | `#/gunsmith` | Customiser. Click a part or a `+` socket marker to swap or remove it. Hovering an option previews the stat change. `X` exploded view, `Del` remove, `Enter` test fire. Finishes, saved builds. |
-| `#/range` | First-person firing range using the current build. LMB fire, RMB aim, `R` reload, `V` fire mode, `L` laser, `F` light, `N` night, `I` inspect, `E` melee, `J` force a malfunction (then `R` clears it), `H` hide hands, `G` holster and go back. Animations are keyframed clips in `src/range/anim.ts`; gloves and arms are in `src/range/hands.ts`. |
+| `#/range` | First-person firing range using the current build. LMB fire, `Q` toggles aim (or hold Option / RMB), `R` reload, `V` fire mode, `L` laser, `F` light, `N` night, `I` inspect, `E` melee, `J` force a malfunction (then `R` clears it), `H` hide hands, `G` holster and go back. Animations are keyframed clips in `src/range/anim.ts`; gloves and arms are in `src/range/hands.ts`. |
 | `#/hands` | Hands harness. Both rigged hands gripping reference bars, with an open/close slider. `?a=0.024&b=0.024` sets the grip size, `?trigger` straightens the index finger. |
 | `#/parts` | 3D-model harness. Every part in isolation with its sockets and fx markers, manifest data, and contract checks. Arrow keys step through parts; `#/parts?<id>` deep-links. |
 

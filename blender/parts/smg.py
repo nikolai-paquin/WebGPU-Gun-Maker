@@ -736,6 +736,7 @@ def smg_mag_drum_50(b):
     _slots(b, 'neck_ribs', [(0.016, 0.0034, W + 0.0034, (0, y, -0.048), 'Z', 'X') for y in (0.0128, -0.0128)],
            mat='secondary', bevel=0.0005, segs=4)
     cy, cz, R = 0.004, -0.099, 0.056
+    n_drum = len(b.objs)
     # drum shell with rolled rims
     b.lathe('shell', [(-0.0215, R - 0.010), (-0.0220, R - 0.004), (-0.0200, R - 0.0005), (-0.0170, R),
                       (0.0170, R), (0.0200, R - 0.0005), (0.0220, R - 0.004), (0.0215, R - 0.010)],
@@ -766,6 +767,12 @@ def smg_mag_drum_50(b):
     b.loft('latch_tab', [S(cy - 0.003, 0.0045, 0.018, 0.0018, cz + 0.004, x=0.0305),
                          S(cy + 0.003, 0.0045, 0.018, 0.0018, cz + 0.004, x=0.0305)], mat='accent', bevel=0.0004,
            segs=3, interp=0)
+    # The drum is modelled with its axis across the gun, then turned 90 degrees about the vertical so its round
+    # faces point forward and back (seen edge-on from the side), winding key on the front face.
+    from mathutils import Matrix, Vector
+    turn = Matrix.Translation(Vector((0, cy, cz))) @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ Matrix.Translation(Vector((0, -cy, -cz)))
+    for ob in b.objs[n_drum:]:
+        ob.matrix_basis = turn @ ob.matrix_basis
     # neck-to-drum saddle
     _vloft(b, 'collar', [(-0.062, W + 0.016, D + 0.020, 0.008), (-0.052, W + 0.010, D + 0.012, 0.006),
                          (-0.046, W + 0.004, D + 0.006, 0.0045)], mat='secondary', bevel=0.0006, segs=4, interp=1)

@@ -6,6 +6,7 @@ import { Weapon } from '../core/weapon';
 import { Animator, makeClips } from '../range/anim';
 import { Sfx } from '../range/audio';
 import { createHands } from '../range/hands';
+import { Smoke, Spring } from '../range/smoke';
 import { createWorld, type Target } from '../range/world';
 import { go, h } from '../ui';
 
@@ -226,14 +227,14 @@ export function mountRange(el: HTMLElement): () => void {
   const readout = h('div', { class: 'readout' });
   const toast = h('div', { class: 'toast' });
   const K = (k: string, t: string) => h('span', {}, h('kbd', {}, k), ' ', t);
-  const keys = h('div', { class: 'keys' }, K('LMB', 'fire'), K('RMB', 'aim'), K('R', 'reload'), stats.modes.length > 1 ? K('V', 'fire mode') : null,
+  const keys = h('div', { class: 'keys' }, K('LMB', 'fire'), K('Q', 'aim'), K('R', 'reload'), stats.modes.length > 1 ? K('V', 'fire mode') : null,
     lasers.length ? K('L', 'laser') : null, lights.length ? K('F', 'light') : null, K('I', 'inspect'), K('E', 'melee'), K('J', 'jam'), K('N', 'night'), K('G', 'gunsmith'));
   const hud = h('div', { class: 'hud' }, scope, cross, reticle, hitmark, keys, readout, toast, h('div', { class: 'ammo' }, ammoN, ammoSub));
   const gate = h('div', { class: 'gate' }, h('div', { class: 'card' },
     h('div', { class: 'label' }, 'Firing range'), h('h2', {}, recv.name), h('p', {}, `${stats.partCount} parts · ${stats.magSize} rds · ${stats.fireRate} rpm${stats.suppressed ? ' · suppressed' : ''}`),
     h('div', { class: 'grid' },
       h('span', {}, h('kbd', {}, 'W A S D'), ' move'), h('span', {}, h('kbd', {}, 'Shift'), ' sprint'),
-      h('span', {}, h('kbd', {}, 'LMB'), ' fire'), h('span', {}, h('kbd', {}, 'RMB'), ' aim'),
+      h('span', {}, h('kbd', {}, 'LMB'), ' fire'), h('span', {}, h('kbd', {}, 'Q'), ' aim (toggle) · ', h('kbd', {}, '⌥'), ' or ', h('kbd', {}, 'RMB'), ' hold'),
       h('span', {}, h('kbd', {}, 'R'), ' reload'), h('span', {}, h('kbd', {}, 'V'), ' fire mode'),
       h('span', {}, h('kbd', {}, 'L'), ' laser · ', h('kbd', {}, 'F'), ' light'), h('span', {}, h('kbd', {}, 'N'), ' night · ', h('kbd', {}, 'Esc'), ' pause'),
       h('span', {}, h('kbd', {}, 'I'), ' inspect · ', h('kbd', {}, 'E'), ' melee'), h('span', {}, h('kbd', {}, 'J'), ' force a jam · ', h('kbd', {}, 'H'), ' hands')),
@@ -260,9 +261,16 @@ export function mountRange(el: HTMLElement): () => void {
   const pos = new THREE.Vector3(0, 0, -1);
   let vy = 0;
   let trigger = false, triggerFresh = false, aiming = false;
+  // aim sources: right mouse (hold), Option/Alt (hold), Q (toggle), and the automation hook
+  let aimMouse = false, aimHold = false, aimToggle = false, aimHook = false;
   let ads = 0, cooldown = 0, bolt = 0, bloom = 0;
   let recoilP = 0, recoilY = 0, recoilTP = 0, recoilTY = 0;
-  let kickZ = 0, kickR = 0, swayX = 0, swayY = 0, bobT = 0, moveAmt = 0;
+  let kickZ = 0, kickR = 0, bobT = 0, moveAmt = 0;
+  // spring-driven weapon and camera motion: everything overshoots and settles instead of easing linearly
+  const sGunZ = new Spring(190, 15), sGunPitch = new Spring(165, 12.5), sGunRoll = new Spring(150, 10), sGunYaw = new Spring(150, 12), sGunY = new Spring(170, 13);
+  const sCamPunch = new Spring(130, 15), sCamRoll = new Spring(210, 13), sFov = new Spring(260, 22);
+  const sLookX = new Spring(95, 11), sLookY = new Spring(95, 11), sHop = new Spring(120, 10.5), sCamDip = new Spring(140, 14);
+  let strafeT = 0, fwdT = 0, sinceShot = 9, burst = 0, heat = 0, wispAcc = 0, wasAiming = false;
   const anim = new Animator();
   const clips = makeClips(isPistol);
   let forceJam = false, holdOpen = false;
@@ -274,7 +282,7 @@ export function mountRange(el: HTMLElement): () => void {
     active = on;
     gate.style.display = on ? 'none' : '';
     document.body.classList.toggle('immersed', on);
-    if (!on) { trigger = false; aiming = false; keysDown.clear(); }
+    if (!on) { trigger = false; aiming = aimMouse = aimHold = aimToggle = false; keysDown.clear(); }
   }
   function start(): void {
     sfx.unlock();
@@ -304,8 +312,9 @@ export function mountRange(el: HTMLElement): () => void {
     const dx = THREE.MathUtils.clamp(e.movementX, -80, 80), dy = THREE.MathUtils.clamp(e.movementY, -80, 80);   // ignore cursor jumps
     yaw -= dx * sens;
     pitch = THREE.MathUtils.clamp(pitch - dy * sens, -1.5, 1.5);
-    swayX = THREE.MathUtils.clamp(swayX - e.movementX * 0.00004, -0.02, 0.02);
-    swayY = THREE.MathUtils.clamp(swayY + e.movementY * 0.00004, -0.02, 0.02);
+    // the weapon trails the view when you turn, then swings back
+    sLookX.x = THREE.MathUtils.clamp(sLookX.x - dx * 0.00042, -0.085, 0.085);
+    sLookY.x = THREE.MathUtils.clamp(sLookY.x - dy * 0.00042, -0.07, 0.07);
   };
   const onMouseDown = (e: MouseEvent) => {
     if (!active) return;
@@ -313,11 +322,11 @@ export function mountRange(el: HTMLElement): () => void {
       try { const p = canvas.requestPointerLock() as unknown as Promise<void> | undefined; p?.catch?.(() => {}); } catch { /* not available */ }
     }
     if (e.button === 0) { trigger = true; triggerFresh = true; }
-    if (e.button === 2) aiming = true;
+    if (e.button === 2) aimMouse = true;
   };
   const onMouseUp = (e: MouseEvent) => {
     if (e.button === 0) trigger = false;
-    if (e.button === 2) aiming = false;
+    if (e.button === 2) aimMouse = false;
   };
   const onCtx = (e: Event) => e.preventDefault();
   const onKeyDown = (e: KeyboardEvent) => {
@@ -325,6 +334,9 @@ export function mountRange(el: HTMLElement): () => void {
     if (!active) { if (e.code === 'Enter') start(); return; }
     if (e.code === 'Escape') { pause(); return; }
     keysDown.add(e.code);
+    if (e.code === 'KeyQ') { aimToggle = !aimToggle; return; }
+    if (e.code === 'AltLeft' || e.code === 'AltRight') { aimHold = true; e.preventDefault(); return; }
+    if (e.code === 'ShiftLeft') aimToggle = false;   // sprinting drops the sights
     if (e.code === 'KeyR') reload();
     else if (e.code === 'KeyV' && stats.modes.length > 1 && !blocked()) { mode = stats.modes[(stats.modes.indexOf(mode) + 1) % stats.modes.length]; anim.play(clips.modeSwitch); say(mode); drawHud(); }
     else if (e.code === 'KeyI' && !anim.busy) anim.play(clips.inspect);
@@ -335,10 +347,10 @@ export function mountRange(el: HTMLElement): () => void {
     else if (e.code === 'KeyL' && lasers.length) { laserOn = !laserOn; sfx.click(); drawHud(); }
     else if (e.code === 'KeyF' && lights.length) { lightOn = !lightOn; sfx.click(); drawHud(); }
     else if (e.code === 'KeyN') { night = !night; world.setNight(night); vmScene.environmentIntensity = night ? 0.1 : 1.0; scene.environmentIntensity = night ? 0.02 : 0.3; vmKey.intensity = night ? 0.15 : 2.6; vmFill.intensity = night ? 0.08 : 0.5; }
-    else if (e.code === 'Space' && pos.y <= 0.001) vy = 5.2;
+    else if (e.code === 'Space' && pos.y <= 0.001) { vy = 5.2; sHop.kick(-0.55); }
     if (e.code === 'Tab' || e.code === 'Space') e.preventDefault();
   };
-  const onKeyUp = (e: KeyboardEvent) => keysDown.delete(e.code);
+  const onKeyUp = (e: KeyboardEvent) => { keysDown.delete(e.code); if (e.code === 'AltLeft' || e.code === 'AltRight') aimHold = false; };
   document.addEventListener('pointerlockchange', onLock);
   document.addEventListener('mousemove', onMouseMove);
   document.addEventListener('mousedown', onMouseDown);
@@ -346,6 +358,36 @@ export function mountRange(el: HTMLElement): () => void {
   canvas.addEventListener('contextmenu', onCtx);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+
+  // ------------------------------------------------------------------ smoke and gas
+  const smoke = new Smoke(scene);
+  const muzzleId = weapon.partsBySlot('muzzle')[0]?.def.id ?? '';
+  const hasBrake = /brake|comp/.test(muzzleId);
+  const gasUp = new THREE.Vector3(), gasRight = new THREE.Vector3(), gasV = new THREE.Vector3(), gasP = new THREE.Vector3();
+  const jitter = (v: THREE.Vector3, a: number) => v.set(v.x + (Math.random() - 0.5) * a, v.y + (Math.random() - 0.5) * a, v.z + (Math.random() - 0.5) * a);
+  /** Everything that leaves the gun besides the bullet: blast, lingering smoke, brake jets, port venting. */
+  function emitShotGas(mw: THREE.Vector3, dir: THREE.Vector3): void {
+    gasUp.set(0, 1, 0).applyQuaternion(camera.quaternion); gasRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    const big = kind === 'rifle' ? 1.35 : kind === 'smg' ? 0.95 : 1.0, sup = stats.suppressed;
+    // pressure wave: a fast, faint cone that is gone in a tenth of a second
+    if (!sup) for (let i = 0; i < 3; i++) smoke.emit(mw, jitter(gasV.copy(dir).multiplyScalar(7 + i * 4), 1.6), { size: 0.05 * big, grow: 2.6 * big, life: 0.13 + i * 0.03, alpha: 0.24, drag: 9, rise: 0 });
+    // smoke that hangs and drifts; a suppressor turns the blast into a slower, denser cloud of gas
+    const n = sup ? 5 : 4;
+    for (let i = 0; i < n; i++) {
+      const sp = sup ? 0.8 + Math.random() * 1.6 : 1.4 + Math.random() * 3.8;
+      smoke.emit(gasP.copy(mw).addScaledVector(dir, 0.02 + Math.random() * 0.05), jitter(gasV.copy(dir).multiplyScalar(sp), sup ? 0.5 : 0.9),
+        { size: (0.035 + Math.random() * 0.03) * big, grow: (0.45 + Math.random() * 0.5) * big, life: (sup ? 1.6 : 1.0) + Math.random() * 0.9, alpha: sup ? 0.3 : 0.24, drag: sup ? 3.5 : 4.5, rise: 0.3, shade: 0.9 + Math.random() * 0.1 });
+    }
+    // brakes and compensators throw gas out sideways and up
+    if (hasBrake) for (const side of [-1, 1]) for (let i = 0; i < 2; i++)
+      smoke.emit(mw, jitter(gasV.copy(gasRight).multiplyScalar(side * (5 + i * 3)).addScaledVector(gasUp, /comp/.test(muzzleId) ? 4 : 1.2).addScaledVector(dir, 0.8), 0.8),
+        { size: 0.04, grow: 1.9, life: 0.2 + i * 0.06, alpha: 0.26, drag: 8, rise: 0 });
+    // gas leaking from the ejection port
+    const ej = weapon.eject();
+    if (ej) smoke.emit(vmToWorld(ej.getWorldPosition(tmpV2), gasP), jitter(gasV.copy(gasRight).multiplyScalar(0.9).addScaledVector(gasUp, 0.5), 0.3),
+      { size: 0.022, grow: 0.38, life: 0.45 + Math.random() * 0.25, alpha: sup ? 0.16 : 0.1, drag: 4, rise: 0.5 });
+    heat = Math.min(40, heat + (kind === 'rifle' ? 1.3 : 1));
+  }
 
   // ------------------------------------------------------------------ actions
   function reload(): void {
@@ -496,10 +538,22 @@ export function mountRange(el: HTMLElement): () => void {
 
     // recoil
     const k = stats.recoil * lerp(1, 0.75, adsE);
-    recoilTP += rad(k);
-    recoilTY += rad(k * (Math.random() - 0.5) * 0.7);
-    kickZ += 0.012 + stats.recoil * 0.012;
-    kickR += rad(0.8 + stats.recoil * 1.1);
+    const rc = stats.recoil, af = lerp(1, 0.62, adsE), snap = isPistol ? 1.7 : kind === 'rifle' ? 1.1 : 0.85;
+    burst = sinceShot < 0.25 ? burst + 1 : 0;
+    sinceShot = 0;
+    // aim climb: builds through a burst, wanders sideways in a loose pattern
+    recoilTP += rad(k * 1.45);
+    recoilTY += rad(k * (Math.sin(burst * 0.85 + 0.6) * 0.5 + (Math.random() - 0.5) * 0.7));
+    // visual kick: the weapon drives back and flips up, twists, then springs home past its rest pose
+    sGunZ.kick((0.5 + 0.42 * rc) * af * (isPistol ? 0.8 : 1));
+    sGunPitch.kick((0.75 + 0.7 * rc) * af * snap);
+    sGunRoll.kick((Math.random() - 0.5) * (0.9 + 0.5 * rc) * af);
+    sGunYaw.kick((Math.random() - 0.5) * (0.5 + 0.3 * rc) * af);
+    sGunY.kick((0.1 + 0.06 * rc) * af);
+    sCamPunch.kick((0.1 + 0.11 * rc) * af);
+    sCamRoll.kick((Math.random() - 0.5) * (0.16 + 0.08 * rc));
+    sFov.kick(34 * af * (kind === 'rifle' ? 1.2 : 1));
+    emitShotGas(mw, dir);
     bloom = Math.min(stats.spread * 1.5, bloom + stats.spread * 0.18);
     fFace.rotation.z = Math.random() * 6.28;
     flash.rotation.z = Math.random() * 6.28;
@@ -511,7 +565,7 @@ export function mountRange(el: HTMLElement): () => void {
   (window as any).__range = {
     start() { forced = true; sfx.unlock(); setActive(true); }, pause,
     fire(n = 1) { for (let i = 0; i < n; i++) fire(); },
-    ads(on: boolean) { aiming = on; },
+    ads(on: boolean) { aimHook = on; },
     hold(on: boolean) { trigger = on; triggerFresh = on; },
     look(y: number, p: number) { yaw = y; pitch = p; },
     move(x: number, z: number) { pos.x = x; pos.z = z; },
@@ -550,6 +604,7 @@ export function mountRange(el: HTMLElement): () => void {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now; time += dt;
+    aiming = aimMouse || aimHold || aimToggle || aimHook;
 
     // --- movement
     let mx = 0, mz = 0;
@@ -590,35 +645,44 @@ export function mountRange(el: HTMLElement): () => void {
     weapon.setBolt(anim.has('bolt') ? anim.get('bolt') : jam ? (jam === 'stovepipe' ? 0.45 : 0.6) : holdOpen ? 1 : Math.sin(Math.PI * bolt));
     sprintT = lerp(sprintT, sprint && !blocked() ? 1 : 0, Math.min(1, dt * 9));
     const air = pos.y > 0.001;
-    if (wasAir && !air) landKick = 0.035;
+    if (wasAir && !air) { landKick = 0.02; sHop.kick(-1.1); sCamDip.kick(-0.55); }
+    if (aiming !== wasAiming) { wasAiming = aiming; sGunRoll.kick(aiming ? 0.35 : -0.3); sGunY.kick(-0.12); }
     wasAir = air;
     landKick = lerp(landKick, 0, Math.min(1, dt * 9));
 
     // --- camera
     recoilP = lerp(recoilP, recoilTP, Math.min(1, dt * 28)); recoilY = lerp(recoilY, recoilTY, Math.min(1, dt * 28));
-    recoilTP = lerp(recoilTP, 0, Math.min(1, dt * 5)); recoilTY = lerp(recoilTY, 0, Math.min(1, dt * 5));
-    camera.position.set(pos.x, pos.y + 1.65 + Math.sin(bobT * 2) * 0.012 * moveAmt, pos.z);
-    camera.rotation.set(pitch + recoilP, yaw + recoilY, 0);
-    const fov = lerp(BASE_FOV, BASE_FOV / zoomEff, adsE);
+    sinceShot += dt;
+    const settle = sinceShot > 0.14 ? 3.4 : 0.6;   // hold the climb during a burst, recover after it
+    recoilTP = lerp(recoilTP, 0, Math.min(1, dt * settle)); recoilTY = lerp(recoilTY, 0, Math.min(1, dt * settle));
+    for (const sp_ of [sGunZ, sGunPitch, sGunRoll, sGunYaw, sGunY, sCamPunch, sCamRoll, sFov, sLookX, sLookY, sHop, sCamDip]) sp_.step(dt);
+    strafeT = lerp(strafeT, active ? mx : 0, Math.min(1, dt * 7)); fwdT = lerp(fwdT, active ? -mz : 0, Math.min(1, dt * 7));
+    camera.position.set(pos.x, pos.y + 1.65 + Math.sin(bobT * 2) * 0.014 * moveAmt + sCamDip.x, pos.z);
+    camera.rotation.set(pitch + recoilP + sCamPunch.x, yaw + recoilY, sCamRoll.x - strafeT * 0.008 + Math.sin(bobT) * 0.0025 * moveAmt);
+    const fov = lerp(BASE_FOV, BASE_FOV / zoomEff, adsE) + sFov.x * (camera.fov / BASE_FOV);
     if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
     world.update(dt, time);
 
     // --- viewmodel pose
     kickZ = lerp(kickZ, 0, Math.min(1, dt * 13)); kickR = lerp(kickR, 0, Math.min(1, dt * 11));
-    swayX = lerp(swayX, 0, Math.min(1, dt * 7)); swayY = lerp(swayY, 0, Math.min(1, dt * 7));
-    const bobA = moveAmt * lerp(1, 0.15, adsE);
-    const calm = 1 - adsE * 0.7;
+    const bobA = moveAmt * lerp(1, 0.18, adsE);
+    const calm = 1 - adsE * 0.72;
+    const lookK = lerp(1, 0.3, adsE);
     // carry pose while sprinting: long guns swing across the body, pistols drop muzzle-down
     const sp = isPistol ? { px: -0.03, py: -0.11, rx: -0.75, ry: 0.15, rz: 0.1 } : { px: -0.1, py: -0.06, rx: -0.2, ry: 0.6, rz: 0.28 };
+    // idle life: slow breathing plus a little irregular drift
+    const idleY = (Math.sin(time * 1.7) * 0.0016 + Math.sin(time * 0.63 + 1.3) * 0.0009) * calm;
+    const idleRx = (Math.sin(time * 1.15) * 0.0042 + Math.sin(time * 2.3 + 0.7) * 0.0012) * calm;
+    const idleRy = Math.sin(time * 0.83 + 2.1) * 0.0034 * calm;
     vmRoot.position.lerpVectors(hipPos, adsPos, adsE);
-    vmRoot.position.x += swayX + Math.sin(bobT) * 0.006 * bobA + anim.get('px') + sp.px * sprintT;
-    vmRoot.position.y += swayY - Math.abs(Math.cos(bobT)) * 0.006 * bobA + anim.get('py') + sp.py * sprintT - landKick + Math.sin(time * 1.7) * 0.0014 * calm;
-    vmRoot.position.z += kickZ + anim.get('pz');
+    vmRoot.position.x += sLookX.x * 0.13 * lookK + Math.sin(bobT) * 0.0075 * bobA - strafeT * 0.009 * calm + anim.get('px') + sp.px * sprintT;
+    vmRoot.position.y += -sLookY.x * 0.1 * lookK + Math.sin(bobT * 2) * 0.0052 * bobA + sGunY.x + sHop.x * 0.05 + anim.get('py') + sp.py * sprintT - landKick + idleY;
+    vmRoot.position.z += kickZ + sGunZ.x + fwdT * 0.007 * calm + anim.get('pz');
     vmRoot.rotation.set(
-      kickR + anim.get('rx') + sp.rx * sprintT + Math.sin(time * 1.15) * 0.0035 * calm - landKick * 1.5,
-      (1 - adsE) * 0.035 + swayX * 2 + anim.get('ry') + sp.ry * sprintT,
-      swayX * 3 + anim.get('rz') + sp.rz * sprintT + Math.sin(bobT) * 0.012 * bobA);
+      kickR + sGunPitch.x + sLookY.x * lookK + sHop.x * 0.13 + Math.cos(bobT * 2) * 0.006 * bobA + anim.get('rx') + sp.rx * sprintT + idleRx - landKick * 1.5,
+      (1 - adsE) * 0.035 + sGunYaw.x + sLookX.x * lookK + idleRy + anim.get('ry') + sp.ry * sprintT,
+      sGunRoll.x + sLookX.x * 0.75 * lookK - strafeT * 0.055 * calm + Math.sin(bobT) * 0.016 * bobA + anim.get('rz') + sp.rz * sprintT);
     vmRoot.updateMatrixWorld(true);
 
     // --- hands
@@ -636,6 +700,20 @@ export function mountRange(el: HTMLElement): () => void {
       hands.left.quaternion.copy(lqA);
       hands.updateArms();
     }
+
+    // --- smoke: a hot barrel keeps smoking for a few seconds after a string of fire
+    heat = Math.max(0, heat - dt * 1.6);
+    if (heat > 4 && sinceShot > 0.18) {
+      wispAcc += dt * Math.min(16, heat * 1.3);
+      vmToWorld(vmRoot.localToWorld(tmpV2.copy(M)), tmpV);
+      while (wispAcc > 1) {
+        wispAcc -= 1;
+        smoke.emit(tmpV, gasV.set((Math.random() - 0.5) * 0.08, 0.18 + Math.random() * 0.14, (Math.random() - 0.5) * 0.08), { size: 0.012, grow: 0.11, life: 1.5 + Math.random(), alpha: 0.17, drag: 1.2, rise: 0.22 });
+        const ej = Math.random() < 0.3 ? weapon.eject() : null;
+        if (ej) smoke.emit(vmToWorld(ej.getWorldPosition(tmpV2), gasP), gasV.set(0, 0.15, 0), { size: 0.01, grow: 0.09, life: 1.2, alpha: 0.08, drag: 1.2, rise: 0.22 });
+      }
+    }
+    smoke.update(dt, renderer.domElement.height / (2 * Math.tan(rad(camera.fov / 2))), night ? 0.16 : 0.82);
 
     // --- flash, lasers, lights
     flashT -= dt;
@@ -734,6 +812,7 @@ export function mountRange(el: HTMLElement): () => void {
     window.removeEventListener('resize', resize);
     delete (window as any).__range;
     weapon.dispose();
+    smoke.dispose();
     composer.dispose();
     env.dispose();
     renderer.dispose();
