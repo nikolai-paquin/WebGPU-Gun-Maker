@@ -168,7 +168,11 @@ def build_group(group, only=None, render=True, bake=False):
         try:
             lib.QUALITY = 'low' if bake else 'mid'
             b = lib.build_part(pid)
-            if bake:
+            scan = meta.get('scan')
+            if scan:    # imported textured part: ships its own texture set (made by harness/scan-textures.mjs), nothing to bake
+                maps = dict(color='parts/maps/%s_color.webp' % scan, orm='parts/maps/%s_orm.webp' % scan,
+                            relief='parts/maps/%s_normal.webp' % scan, size=4096)   # relief = normal map without tangents
+            elif bake:
                 maps = bake_maps(pid, b)
         except Exception as ex:
             traceback.print_exc()
@@ -197,10 +201,11 @@ def build_group(group, only=None, render=True, bake=False):
                                   use_selection=False, export_cameras=False, export_lights=False,
                                   export_animations=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False,
                                   export_tangents=bool(maps and maps.get("normal")), export_texcoords=True,
+                                  export_image_format='NONE',   # textures ship as separate WebP files, never inside a GLB
                                   # Draco: ~10x smaller geometry; decoded back to plain floats in the browser
                                   export_draco_mesh_compression_enable=DRACO, export_draco_mesh_compression_level=6,
                                   export_draco_position_quantization=14, export_draco_normal_quantization=10,
-                                  export_draco_texcoord_quantization=12, export_draco_color_quantization=8)
+                                  export_draco_texcoord_quantization=14 if meta.get('scan') else 12, export_draco_color_quantization=8)
         entries.append(dict(
             id=pid, name=meta['name'], slot=meta['slot'], group=group, fits=meta['fits'], mods=meta['mods'],
             props=meta['props'], base=meta['base'], desc=meta['desc'],

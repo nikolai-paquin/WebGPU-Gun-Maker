@@ -49,5 +49,5 @@ export function mountHandsView(el: HTMLElement): () => void {
     renderer.render(scene, camera);
   };
   tick();
-  return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); controls.dispose(); renderer.dispose(); };
+  return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); };
 }

@@ -175,3 +175,21 @@ screws, a few text markings with fictional names, real bevels. 5-20k triangles p
   handguards on designs that are wooden by nature. (`secondary` on those slots still follows the furniture finish.)
 - Slot `underbarrel`: a module slung under a shroud (launcher tube, canister, rail adaptor). Origin = top centre, against the shroud's underside.
 - The shipped build is `--bake` (light mesh + baked AO + Draco). Model and review WITHOUT `--bake`; the main session bakes afterwards.
+- Organic tools: `b.organic(name, elements, wrinkle=...)` fuses balls and capsules into one smooth skin (flesh, gums,
+  muscle, bulging casings); `b.fang(name, base, tip, r, bend=...)` makes curved teeth, horns and claws.
+- Materials `flesh` (wet glossy red), `bone` (ivory teeth and horns) and `lacquer` (glossy red painted metal that stays red
+  in the app and chips to steel with wear).
+
+### Imported parts (scanned / AI-generated models)
+
+A whole textured gun (one GLB, e.g. from Tripo) can be split into normal contract parts instead of being modelled:
+
+1. Put the GLB in `blender/imports/` with a recipe `blender/imports/<name>.py`: `SOURCE`, `TO_GUN` (source space to gun
+   space, including scale) and `classify(piece)`, which names the part each loose piece of the mesh belongs to.
+2. `blender -b --factory-startup -P blender/scan_prep.py -- <name> --preview` writes `<name>.parts.blend` and colour-coded
+   previews (`blender/previews/scan_<name>_*.png`) to check the split. `node harness/scan-textures.mjs` writes the web textures.
+3. A parts file places the pieces with `b.scan(name, '<name>', '<piece>', origin=..., node=...)` and adds sockets / fx as usual.
+
+Such parts keep the model's own UVs and use material `scan`. They are not bevelled or baked; the manifest lists their
+shared textures as `maps.color` and `maps.orm` (roughness / metalness ESTIMATED from the colour map). Finish, furniture and
+wear settings do not affect them. Only pieces that are already separate in the source can become separate parts.

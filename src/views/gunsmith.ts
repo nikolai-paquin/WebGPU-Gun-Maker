@@ -366,6 +366,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     weapon?.dispose();
     composer.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();   // release the GPU context now instead of whenever the browser collects it
     scene.environment?.dispose();
   };
 }

@@ -31,7 +31,8 @@ export interface PartDef {
   bbox: { min: Vec3; max: Vec3 };
   tris: number;
   /** Baked maps for the part's main body (see blender/build.py --bake). Paths are relative to the site root. */
-  maps?: { normal?: string; ao?: string; size: number } | null;
+  /** Imported (scanned / AI-generated) parts instead carry their own texture set: `color` and `orm` (G roughness, B metalness). */
+  maps?: { normal?: string; ao?: string; color?: string; orm?: string; relief?: string; size: number } | null;
 }
 
 /** A weapon build is a tree: each node is a part with children keyed by socket name. null = deliberately empty. */

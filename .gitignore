@@ -14,3 +14,7 @@ public/parts/thumbs/zt_*.png
 research_notes/
 # JPG sources of the WebP surface textures (re-download from the links in THIRD_PARTY_ASSETS.md)
 public/textures/*.jpg
+# derived from blender/imports/*.glb by blender/scan_prep.py
+blender/imports/*.parts.blend
+blender/imports/*.blend1
+blender/imports/*_color.jpg

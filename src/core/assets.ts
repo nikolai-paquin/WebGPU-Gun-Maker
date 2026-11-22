@@ -33,6 +33,9 @@ export const MATERIALS: Record<string, THREE.MeshStandardMaterial> = {
   emit: std({ color: 0x111111, emissive: 0xff3322, emissiveIntensity: 1.6, roughness: 0.3 }),
   mark: std({ color: 0xc9c9c2, metalness: 0.0, roughness: 0.62 }),
   wood: std({ color: 0x5a3018, metalness: 0.0, roughness: 0.5 }),
+  flesh: std({ color: 0x7a0c10, metalness: 0.0, roughness: 0.2 }),       // wet creature flesh
+  bone: std({ color: 0xd9ccb0, metalness: 0.0, roughness: 0.4 }),        // teeth, horns
+  lacquer: std({ color: 0xa30f14, metalness: 0.35, roughness: 0.28 }),   // glossy red painted metal
 };
 for (const [k, m] of Object.entries(MATERIALS)) m.name = k;
 
@@ -59,6 +62,10 @@ assignScan('polymer', 'Plastic012A', 7);
 assignScan('rubber', 'Rubber001', 9);
 assignScan('furniture', 'Plastic012A', 7);
 assignScan('wood', 'walnut', 3.2);
+// organic and painted materials for creature-styled weapons: no finish wear on flesh or bone, chips on the lacquer
+applyDetail(MATERIALS.flesh, { grain: 55, bump: 0.00012, wearable: 0, wearColor: 0x7a0c10, wearMetal: 0, wearRough: 0.2, variation: 2.2, grime: 0.2 });
+applyDetail(MATERIALS.bone, { grain: 90, bump: 0.00004, wearable: 0, wearColor: 0xd9ccb0, wearMetal: 0, wearRough: 0.4, variation: 2.0, grime: 0.5 });
+applyDetail(MATERIALS.lacquer, { grain: 85, bump: 0.000012, wearable: 0.9, wearColor: 0x8e9095, wearMetal: 1, wearRough: 0.3, variation: 1.0, scan: 'primary', scanK: [0.25, 0.4], grime: 1 });
 applyDetail(MATERIALS.wood, { grain: 60, bump: 0.00003, wearable: 0.35, wearColor: 0x8a6a4a, wearMetal: 0, wearRough: 0.7, variation: 1.2, wood: true, scan: 'wood', scanK: [0.8, 0.7], grime: 0.6 });
 export const FURNITURE_SLOTS = new Set(['stock', 'grip', 'handguard']);
 export const FURNITURES: { id: string; name: string; color: number; rough: number; wood?: boolean }[] = [
@@ -154,6 +161,26 @@ function partMaterial(role: string, def: PartDef): THREE.MeshStandardMaterial {
   }
   return e.mat;
 }
+// ---- imported (scanned / AI-generated) parts: fully textured, one material per texture set, not affected by finish or wear
+const scanMats = new Map<string, THREE.MeshStandardMaterial>();
+function scanMaterial(maps: NonNullable<PartDef['maps']>): THREE.MeshStandardMaterial {
+  let m = scanMats.get(maps.color!);
+  if (!m) {
+    const color = bakedMap(maps.color! + '?v=6');
+    color.colorSpace = THREE.SRGBColorSpace;
+    color.anisotropy = 8;
+    m = new THREE.MeshStandardMaterial({ map: color, metalness: 0.5, roughness: 0.55 });
+    m.envMapIntensity = 0.75;
+    if (maps.orm) { const orm = bakedMap(maps.orm + '?v=6'); m.roughnessMap = orm; m.metalnessMap = orm; m.metalness = 1; m.roughness = 1; }
+    if (maps.relief && USE_NORMAL) { m.normalMap = bakedMap(maps.relief + '?v=6'); m.normalMap.anisotropy = 8; m.normalScale.set(0.9, 0.9); }
+    // same micro-surface as the built parts (grain, tone drift, burnished edges, scuffs, fingerprints): the imported
+    // texture is soft up close, this keeps the surface crisp. Wear only scuffs lightly, it cannot tell wood from steel.
+    applyDetail(m, { grain: 100, bump: 0.00002, wearable: 0.3, wearColor: 0x8e9095, wearMetal: 1, wearRough: 0.3, variation: 1.2, streak: 0.15, grime: 0.9 });
+    m.name = 'scan';
+    scanMats.set(maps.color!, m);
+  }
+  return m;
+}
 function syncPartMaterials(): void {
   for (const { role, mat } of partMats.values()) { mat.metalness = MATERIALS[role].metalness; mat.roughness = MATERIALS[role].roughness; }
 }
@@ -163,6 +190,15 @@ function prepare(scene: THREE.Object3D, def: PartDef): void {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const name = (mesh.material as THREE.Material)?.name?.replace(/\.\d+$/, '') ?? 'primary';
+    if (name === 'scan' && def.maps?.color) {
+      mesh.material = scanMaterial(def.maps);
+      mesh.userData.mat = 'scan';
+      mesh.userData.mapped = true;      // weapon.ts keeps this material instead of looking the role up
+      adoptWearAttribute(mesh.geometry);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return;
+    }
     let role = MATERIALS[name] ? name : 'primary';
     if (role === 'secondary' && FURNITURE_SLOTS.has(def.slot)) role = 'furniture';
     // baked maps cover the part's main body only (other nodes have no UVs)

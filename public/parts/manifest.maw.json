@@ -1,0 +1,581 @@
+{
+ "group": "maw",
+ "parts": [
+  {
+   "id": "maw_receiver",
+   "name": "Maw-8 Gnasher Receiver",
+   "slot": "receiver",
+   "group": "maw",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "MAW",
+    "boltTravel": 0.035
+   },
+   "base": {
+    "damage": 16,
+    "pellets": 10,
+    "fireRate": 110,
+    "recoil": 4.2,
+    "spread": 4.5,
+    "adsSpread": 0.75,
+    "adsTime": 0.2,
+    "mobility": 1.0,
+    "range": 10,
+    "velocity": 360,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "8 GA MAW",
+    "class": "shotgun",
+    "action": "auto",
+    "feed": "tube"
+   },
+   "desc": "Red-lacquered hand-cannon upper with a heat-rib rail and a red-lens rear sight. Feeds 8 gauge from the lower tube; a living jaw rides along both flanks.",
+   "file": "parts/maw_receiver.glb",
+   "thumb": "parts/thumbs/maw_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "maw"
+     ],
+     "default": "maw_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "jaw",
+     "slot": "jaw",
+     "tags": [
+      "maw"
+     ],
+     "default": "maw_jaw_beast",
+     "label": "Jaw",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "maw"
+     ],
+     "default": "maw_mag_5",
+     "label": "Lower body",
+     "pos": [
+      0.0,
+      -0.078,
+      0.12
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "maw"
+     ],
+     "default": "maw_grip_skeletal",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.078,
+      0.305
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.05,
+      0.12
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.028,
+      0.016,
+      0.18
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.064,
+      0.3
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.039,
+     -0.118,
+     -0.0
+    ],
+    "max": [
+     0.039,
+     0.0675,
+     0.358
+    ]
+   },
+   "tris": 19036,
+   "maps": {
+    "ao": "parts/maps/maw_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_jaw_beast",
+   "name": "Beast Maw",
+   "slot": "jaw",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {},
+   "props": {
+    "creature": true
+   },
+   "base": null,
+   "desc": "The full creature: brow and deep-set eyes, a long snout, peeled lips over a dozen ivory fangs a side and two horns sweeping back past the grip.",
+   "file": "parts/maw_jaw_beast.glb",
+   "thumb": "parts/thumbs/maw_jaw_beast.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "maw_jaw_beast_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0533,
+     -0.0881,
+     0.0468
+    ],
+    "max": [
+     0.0533,
+     0.0348,
+     0.4323
+    ]
+   },
+   "tris": 23996,
+   "maps": {
+    "ao": "parts/maps/maw_jaw_beast_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_jaw_skull",
+   "name": "Bone Maw",
+   "slot": "jaw",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {
+    "mobility": 0.02,
+    "loudness": -0.03
+   },
+   "props": {
+    "creature": true
+   },
+   "base": null,
+   "desc": "The same jaw picked clean: a bare ivory skull with empty orbits, open fenestrae and the full set of fangs.",
+   "file": "parts/maw_jaw_skull.glb",
+   "thumb": "parts/thumbs/maw_jaw_skull.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "maw_jaw_skull_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0508,
+     -0.0842,
+     0.0474
+    ],
+    "max": [
+     0.0508,
+     0.0314,
+     0.4125
+    ]
+   },
+   "tris": 17552,
+   "maps": {
+    "ao": "parts/maps/maw_jaw_skull_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_jaw_plain",
+   "name": "Plain Flank Armour",
+   "slot": "jaw",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "loudness": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "No creature: bolted red armour plates close the flanks over the mechanism for a clean hand-cannon look.",
+   "file": "parts/maw_jaw_plain.glb",
+   "thumb": "parts/thumbs/maw_jaw_plain.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "maw_jaw_plain_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0282,
+     -0.074,
+     0.058
+    ],
+    "max": [
+     0.0282,
+     0.032,
+     0.352
+    ]
+   },
+   "tris": 4216,
+   "maps": {
+    "ao": "parts/maps/maw_jaw_plain_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_barrel_std",
+   "name": "Gnasher Muzzle Ring",
+   "slot": "barrel",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Short, thick blackened muzzle ring with the stacked front-face bosses and the chrome sling hook.",
+   "file": "parts/maw_barrel_std.glb",
+   "thumb": "parts/thumbs/maw_barrel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0345
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0244,
+     -0.096,
+     -0.0345
+    ],
+    "max": [
+     0.0244,
+     0.0244,
+     0.028
+    ]
+   },
+   "tris": 6444,
+   "maps": {
+    "ao": "parts/maps/maw_barrel_std_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "maw_barrel_flared",
+   "name": "Blunderbuss Flare",
+   "slot": "barrel",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {
+    "spread": 0.2,
+    "range": -0.2,
+    "damage": 0.06,
+    "adsTime": 0.04,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Wide flared bell mouth: a fatter close-range pattern that hits harder up close but falls off sooner.",
+   "file": "parts/maw_barrel_flared.glb",
+   "thumb": "parts/thumbs/maw_barrel_flared.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_barrel_flared_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0362,
+     -0.096,
+     -0.064
+    ],
+    "max": [
+     0.0362,
+     0.0362,
+     0.029
+    ]
+   },
+   "tris": 8928,
+   "maps": {
+    "ao": "parts/maps/maw_barrel_flared_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_mag_5",
+   "name": "5-Shell Lower",
+   "slot": "magazine",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.6,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Chrome-black ribbed lower body over a single 5-shell tube, shells visible through the side windows.",
+   "file": "parts/maw_mag_5.glb",
+   "thumb": "parts/thumbs/maw_mag_5.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.066,
+      -0.03
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0252,
+     -0.086,
+     -0.1266
+    ],
+    "max": [
+     0.0252,
+     0.0,
+     0.1919
+    ]
+   },
+   "tris": 10331,
+   "maps": {
+    "ao": "parts/maps/maw_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_mag_8",
+   "name": "8-Shell Deep Lower",
+   "slot": "magazine",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 0.6,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Deeper, longer lower with twin 4-shell tubes. More shells between reloads, more weight up front.",
+   "file": "parts/maw_mag_8.glb",
+   "thumb": "parts/thumbs/maw_mag_8.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.09,
+      -0.03
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_mag_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0252,
+     -0.11,
+     -0.1386
+    ],
+    "max": [
+     0.0252,
+     0.0,
+     0.1919
+    ]
+   },
+   "tris": 14955,
+   "maps": {
+    "ao": "parts/maps/maw_mag_8_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_grip_skeletal",
+   "name": "Skeletal Grip",
+   "slot": "grip",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Black skeletal grip with deep horizontal rubber ribs, a red inlay line and a flared angular heel.",
+   "file": "parts/maw_grip_skeletal.glb",
+   "thumb": "parts/thumbs/maw_grip_skeletal.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05413,
+      0.03988
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_grip_skeletal_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0166,
+     -0.1171,
+     -0.0087
+    ],
+    "max": [
+     0.0166,
+     0.0069,
+     0.0986
+    ]
+   },
+   "tris": 2104,
+   "maps": {
+    "ao": "parts/maps/maw_grip_skeletal_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "maw_grip_bone",
+   "name": "Ossuary Grip",
+   "slot": "grip",
+   "group": "maw",
+   "fits": [
+    "maw"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "The same frame wrapped in overlapping bone plates, with a hooked claw spur under the little finger.",
+   "file": "parts/maw_grip_bone.glb",
+   "thumb": "parts/thumbs/maw_grip_bone.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05413,
+      0.03988
+     ]
+    }
+   ],
+   "nodes": [
+    "maw_grip_bone_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0191,
+     -0.1278,
+     -0.0179
+    ],
+    "max": [
+     0.0191,
+     0.0068,
+     0.1099
+    ]
+   },
+   "tris": 3440,
+   "maps": {
+    "ao": "parts/maps/maw_grip_bone_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

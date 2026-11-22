@@ -10,7 +10,7 @@ and creates geometry, sockets (attach points for child parts) and fx markers.
 The part's ORIGIN (0,0,0) is the point that snaps onto the parent's socket.
 """
 import bpy, bmesh, math, os, random
-from mathutils import Matrix, Vector, Euler
+from mathutils import Matrix, Vector, Euler, noise
 
 # name: (base colour, metallic, roughness, alpha)
 MATS = {
@@ -26,7 +26,10 @@ MATS = {
     'window':    ((0.150, 0.130, 0.110), 0.0, 0.25, 0.45),  # translucent smoke polymer (mag windows)
     'emit':      ((1.000, 0.150, 0.080), 0.0, 0.30, 1.0),   # LED / emitter faces
     'mark':      ((0.780, 0.780, 0.760), 0.0, 0.60, 1.0),   # paint-filled markings and lettering
-    'wood':      ((0.230, 0.110, 0.055), 0.0, 0.50, 1.0),   # oiled walnut; always wood in the app, whatever the furniture finish
+    'wood':      ((0.230, 0.110, 0.055), 0.0, 0.50, 1.0),
+    'flesh':     ((0.420, 0.030, 0.035), 0.0, 0.22, 1.0),   # wet, glossy creature flesh
+    'bone':      ((0.780, 0.720, 0.600), 0.0, 0.42, 1.0),   # teeth, horns, claws
+    'lacquer':   ((0.560, 0.035, 0.040), 0.3, 0.30, 1.0),   # glossy red painted metal; stays red in the app   # oiled walnut; always wood in the app, whatever the furniture finish
 }
 
 REGISTRY = {}   # id -> dict(meta..., fn=callable)
@@ -255,6 +258,74 @@ class Builder:
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
         return self._add(name, bm, loc, rot, mat, bevel, node)
 
+    def organic(self, name, elements, loc=(0, 0, 0), rot=(0, 0, 0), mat='flesh', res=0.003, smooth=2,
+                wrinkle=0.0, wrinkle_scale=70.0, node=None):
+        """Organic, sculpt-like form: overlapping blobs fuse into one smooth skin (flesh, muscle, gums, tentacles,
+        bulging casings). `elements` is a list of
+            ('ball', (x, y, z), radius)   or   ('capsule', (x, y, z), (x, y, z), radius)
+        Radii are the visible surface radii in metres; where elements overlap they blend and swell slightly.
+        res      voxel size of the skin (0.003 is fine for forms 0.1-0.4 m; smaller = more triangles)
+        wrinkle  depth in metres of procedural folds/veins pushed into the surface (0.0005-0.0015 reads as flesh)
+        Do cuts (eye sockets, a mouth gap) with b.cut afterwards. Returns the object."""
+        mb = bpy.data.metaballs.new(name)
+        mb.resolution = res
+        mb.render_resolution = res
+        mb.threshold = 0.6
+        K = 0.56
+        for e in elements:
+            if e[0] == 'ball':
+                el = mb.elements.new(type='BALL')
+                el.co = Vector(e[1]); el.radius = e[2] / K
+            else:
+                a, c = Vector(e[1]), Vector(e[2])
+                el = mb.elements.new(type='CAPSULE')
+                el.co = (a + c) / 2
+                el.size_x = max(1e-4, (c - a).length / 2)
+                el.radius = e[3] / K
+                el.rotation = Vector((1, 0, 0)).rotation_difference((c - a).normalized())
+        tmp = bpy.data.objects.new(name + '_mb', mb)
+        self.col.objects.link(tmp)
+        dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+        me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+        bpy.data.objects.remove(tmp); bpy.data.metaballs.remove(mb)
+        bm = bmesh.new(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=res * 0.1)
+        for _ in range(smooth):
+            bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        if wrinkle > 0:
+            bm.normal_update()
+            for v in bm.verts:
+                p = v.co * wrinkle_scale
+                n = noise.noise(p) * 0.6 + abs(noise.noise(p * 2.3)) * 0.8 - 0.3      # soft bulges plus creases
+                v.co += v.normal * (n * wrinkle)
+        return self._add(name, bm, loc, rot, mat, 0.0, node)
+
+    def fang(self, name, base, tip, r, bend=(0, 0, 0), mat='bone', segs=10, rings=7, node=None):
+        """Curved, pointed tooth / horn / claw from `base` (centre of its root) to `tip`, root radius r.
+        `bend` offsets the middle of its length (metres), giving the hook."""
+        a, c = Vector(base), Vector(tip)
+        m = (a + c) / 2 + Vector(bend)
+        bm = bmesh.new()
+        prev = None
+        up = Vector((0.31, 0.52, 0.8)).normalized()
+        for i in range(rings + 1):
+            t = i / rings
+            p = (1 - t) ** 2 * a + 2 * (1 - t) * t * m + t ** 2 * c
+            d = (2 * (1 - t) * (m - a) + 2 * t * (c - m)).normalized()
+            x = d.cross(up).normalized(); y = d.cross(x).normalized()
+            rad = max(r * (1 - t) ** 0.8, r * 0.02)
+            ring = [bm.verts.new(p + x * (rad * math.cos(2 * math.pi * k / segs)) + y * (rad * math.sin(2 * math.pi * k / segs))) for k in range(segs)]
+            if prev:
+                for k in range(segs):
+                    j = (k + 1) % segs
+                    bm.faces.new((prev[k], prev[j], ring[j], ring[k]))
+            else:
+                bm.faces.new(list(reversed(ring)))
+            prev = ring
+        bm.faces.new(prev)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        return self._add(name, bm, (0, 0, 0), (0, 0, 0), mat, 0.0, node)
+
     def stadium(self, name, length, width, depth, loc=(0, 0, 0), long='Y', deep='X', mat='metal', bevel=0.0, node=None, segs=8):
         """Rounded-end slot shape (a box with semicircular ends). loc = CENTRE. `long` = axis of its length,
         `deep` = axis it is extruded along. Mostly used as a cutter: M-LOK slots, vents, lightening cuts,
@@ -423,6 +494,35 @@ class Builder:
         ob.matrix_basis = M
         return ob
 
+    # ------------------------------------------------------------------ imported (scanned / AI-generated) geometry
+    def scan(self, name, source, piece, origin=(0, 0, 0), node=None):
+        """A textured piece of an imported gun, prepared by blender/scan_prep.py (blender/imports/<source>.parts.blend).
+        The mesh is used as it is: no bevels, no bake, its own UVs. `origin` is the gun-space point that becomes this
+        part's origin. All pieces of one source share one texture set, listed in the manifest as maps.color / maps.orm."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imports', source + '.parts.blend')
+        with bpy.data.libraries.load(path) as (src, dst):
+            if piece not in src.meshes:
+                raise KeyError('%s has no piece %r (has %s)' % (source, piece, list(src.meshes)))
+            dst.meshes = [piece]
+        me = dst.meshes[0]
+        me.name = name
+        me.transform(Matrix.Translation(-Vector(origin)))
+        mat = bpy.data.materials.get('scan')
+        if mat is None:
+            mat = me.materials[0]
+            mat.name = 'scan'
+        me.materials.clear()
+        me.materials.append(mat)
+        ob = bpy.data.objects.new(name, me)
+        self.col.objects.link(ob)
+        ob.parent = self.root
+        ob['bevel'] = 0.0
+        ob['node'] = node or 'body'
+        ob['raw'] = True
+        self.objs.append(ob)
+        self.meta['scan'] = source
+        return ob
+
     # ------------------------------------------------------------------ markers
     def socket(self, name, loc, slot, rot=(0, 0, 0), tags=None, default=None, label=None):
         """Attach point for a child part. Child origin lands on `loc` with the socket's orientation.
@@ -459,6 +559,37 @@ class Builder:
         lo = Vector((1e9, 1e9, 1e9))
         hi = Vector((-1e9, -1e9, -1e9))
         for node, obs in groups.items():
+            raws = [o for o in obs if o.get('raw')]
+            obs = [o for o in obs if not o.get('raw')]
+            if raws:        # imported geometry: joined and smoothed, otherwise untouched (keeps its UVs)
+                out = bmesh.new()
+                for ob in raws:
+                    out.from_mesh(ob.data)
+                mat0 = raws[0].data.materials[0]
+                for ob in raws:
+                    me = ob.data
+                    bpy.data.objects.remove(ob)
+                    bpy.data.meshes.remove(me)
+                for f in out.faces:
+                    f.smooth = True
+                    tris += len(f.verts) - 2
+                for e in out.edges:
+                    e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(38))
+                for v in out.verts:
+                    for i in range(3):
+                        lo[i] = min(lo[i], v.co[i])
+                        hi[i] = max(hi[i], v.co[i])
+                name = ((self.id + '_body') if node == 'body' else node) + ('_scan' if obs else '')
+                me = bpy.data.meshes.new(name)
+                out.to_mesh(me)
+                out.free()
+                me.materials.append(mat0)
+                ob = bpy.data.objects.new(name, me)
+                self.col.objects.link(ob)
+                ob.parent = self.root
+                self.final.append(ob)
+            if not obs:
+                continue
             lvl = _level(node)
             out = bmesh.new()
             mats = []
@@ -573,7 +704,7 @@ def _setup_render(w, h, transparent, clay):
     sc.render.image_settings.color_mode = 'RGBA' if transparent else 'RGB'
     sh = sc.display.shading
     sh.light = 'STUDIO'
-    sh.color_type = 'SINGLE' if clay else 'MATERIAL'
+    sh.color_type = 'SINGLE' if clay else ('TEXTURE' if bpy.data.materials.get('scan') else 'MATERIAL')
     sh.single_color = (0.78, 0.79, 0.80)
     sh.show_cavity = True
     sh.cavity_type = 'BOTH'

@@ -483,7 +483,8 @@ export function mountRange(el: HTMLElement): () => void {
     else if (c.name === 'cycle') needCycle = false;
     else if (c.name === 'loadStart') anim.play(clips.loadShell, Math.max(0.3, stats.reloadTime));
     else if (c.name === 'loadShell') { if (ammo < stats.magSize && !stopLoad) anim.play(clips.loadShell, Math.max(0.3, stats.reloadTime)); else anim.play(clips.loadEnd); }
-    else if (c.name === 'loadEnd') { loading = false; if (loadFromEmpty) { loadFromEmpty = false; needCycle = true; cycleDelay = 0.05; } }
+    else if (c.name === 'loadEnd') { loading = false; if (holdOpen) { holdOpen = false; sfx.rack(); }   // self-loaders close the action after topping up
+      if (loadFromEmpty) { loadFromEmpty = false; needCycle = true; cycleDelay = 0.05; } }
     else if (c.name === 'holster') go('gunsmith');
   };
 
@@ -628,6 +629,16 @@ export function mountRange(el: HTMLElement): () => void {
       gl.finish();
       const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
       return (performance.now() - t0) / n;
+    },
+    /** Show / hide the first-person weapon and hands, to measure what they cost. */
+    vm(on: boolean) { vmScene.traverse(o => { if ((o as THREE.Mesh).isMesh) o.visible = on; }); },
+    /** Draw calls, triangles and GPU resources for one full frame (deterministic, unlike timings in a hidden tab). */
+    info() {
+      renderer.info.autoReset = false; renderer.info.reset();
+      composer.render();
+      const r = { ...renderer.info.render, ...renderer.info.memory, programs: renderer.info.programs?.length ?? 0 };
+      renderer.info.autoReset = true;
+      return r;
     },
     reload, night() { onKeyDown(new KeyboardEvent('keydown', { code: 'KeyN' })); },
     state: () => ({ ammo, shots, hits, lastHit, ads, mode, active, stats, jam, clip: anim.clip?.name ?? null, u: anim.u, holdOpen }),
@@ -887,5 +898,6 @@ export function mountRange(el: HTMLElement): () => void {
     composer.dispose();
     env.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();   // release the GPU context now instead of whenever the browser collects it
   };
 }

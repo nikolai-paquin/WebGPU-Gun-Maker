@@ -200,6 +200,7 @@ export function mountParts(el: HTMLElement): () => void {
     window.removeEventListener('resize', resize);
     controls.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();   // release the GPU context now instead of whenever the browser collects it
     scene.environment?.dispose();
   };
 }

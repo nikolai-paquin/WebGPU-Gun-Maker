@@ -3,7 +3,7 @@ import type { BuildNode, PartDef, SocketDef, Stats } from './types';
 export const SLOT_LABEL: Record<string, string> = {
   receiver: 'Receiver', slide: 'Slide', barrel: 'Barrel', muzzle: 'Muzzle', handguard: 'Handguard',
   stock: 'Stock', grip: 'Grip', magazine: 'Magazine', optic: 'Optic', rail: 'Rail', accessory: 'Accessory',
-  choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel',
+  choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel', jaw: 'Jaw', carrier: 'Shell carrier',
 };
 
 export const PARTS = new Map<string, PartDef>();
