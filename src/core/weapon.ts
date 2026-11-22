@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { PARTS, computeStats, walk } from './manifest';
-import { emitMaterial, highlightMaterial, instantiate, MATERIALS } from './assets';
+import { emitMaterial, FURNITURE_SLOTS, highlightMaterial, instantiate, MATERIALS } from './assets';
 import type { BuildNode, PartDef, SocketDef, Stats } from './types';
 
 export interface MountedPart {
@@ -58,7 +58,11 @@ export class Weapon {
         else if (o.name.startsWith('anim_bolt')) mp.bolts.push(o);
         else if (/^round_\d+/.test(o.name)) mp.rounds.push(o);
         const m = o as THREE.Mesh;
-        if (m.isMesh) { mp.meshes.push(m); m.userData.partKey = v.key; }
+        if (m.isMesh) {
+          mp.meshes.push(m); m.userData.partKey = v.key;
+          // polymer on stocks, grips and handguards follows the furniture finish
+          if (m.userData.mat === 'secondary' && FURNITURE_SLOTS.has(v.def!.slot)) { m.userData.mat = 'furniture'; m.material = MATERIALS.furniture; }
+        }
       });
       mp.rounds.sort((a, b) => parseInt(a.name.slice(6)) - parseInt(b.name.slice(6)));
       // per-part emitter colours

@@ -1,11 +1,11 @@
 import { defaultNode, PARTS, receivers, sanitize } from './manifest';
-import { getFinish, getWear, setFinish, setWear } from './assets';
+import { getFinish, getFurniture, getWear, setFinish, setFurniture, setWear } from './assets';
 import type { BuildNode } from './types';
 
 const KEY = 'gunsmith.v1';
 
 interface Saved { name: string; build: BuildNode; finish: string }
-interface Persist { current: Record<string, BuildNode>; active: string; finish: string; wear?: number; saved: Saved[] }
+interface Persist { current: Record<string, BuildNode>; active: string; finish: string; wear?: number; furniture?: string; saved: Saved[] }
 
 let data: Persist = { current: {}, active: '', finish: 'black', saved: [] };
 const listeners = new Set<() => void>();
@@ -23,11 +23,13 @@ export function initStore(): void {
   if (!PARTS.has(data.active)) data.active = receivers()[0]?.id ?? '';
   setFinish(data.finish);
   setWear(data.wear ?? 0.35);
+  setFurniture(data.furniture ?? 'black');
 }
 
 function persist(): void {
   data.finish = getFinish();
   data.wear = getWear();
+  data.furniture = getFurniture();
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* ignore */ }
   listeners.forEach(l => l());
 }
@@ -51,6 +53,7 @@ export function setBuild(build: BuildNode): void {
 export function selectReceiver(id: string): void { data.active = id; persist(); }
 export function resetBuild(): void { data.current[data.active] = defaultNode(data.active); persist(); }
 export function applyFinish(id: string): void { setFinish(id); persist(); }
+export function applyFurniture(id: string): void { setFurniture(id); persist(); }
 /** Persists the condition without notifying listeners (the shader already updated live). */
 export function applyWear(v: number): void { setWear(v); data.wear = getWear(); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* ignore */ } }
 

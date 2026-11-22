@@ -126,7 +126,7 @@
      0.14
     ]
    },
-   "tris": 16400
+   "tris": 21072
   },
   {
    "id": "revolver_frame_tac",
@@ -254,7 +254,7 @@
      0.14
     ]
    },
-   "tris": 15042
+   "tris": 19644
   },
   {
    "id": "revolver_barrel_3",
@@ -304,7 +304,7 @@
      0.0
     ]
    },
-   "tris": 3428
+   "tris": 3960
   },
   {
    "id": "revolver_barrel_5",
@@ -346,7 +346,7 @@
      0.0
     ]
    },
-   "tris": 4996
+   "tris": 5520
   },
   {
    "id": "revolver_barrel_7",
@@ -439,7 +439,7 @@
      -0.0
     ]
    },
-   "tris": 8310
+   "tris": 11400
   },
   {
    "id": "revolver_cyl_6",
@@ -483,7 +483,7 @@
      0.022
     ]
    },
-   "tris": 8146
+   "tris": 11526
   },
   {
    "id": "revolver_cyl_6_heavy",
@@ -531,7 +531,7 @@
      0.022
     ]
    },
-   "tris": 9332
+   "tris": 11764
   },
   {
    "id": "revolver_cyl_8",
@@ -582,7 +582,7 @@
      0.022
     ]
    },
-   "tris": 9712
+   "tris": 12652
   },
   {
    "id": "revolver_grip_target",
@@ -629,7 +629,7 @@
      0.0837
     ]
    },
-   "tris": 16596
+   "tris": 19012
   },
   {
    "id": "revolver_grip_boot",
@@ -676,7 +676,7 @@
      0.0648
     ]
    },
-   "tris": 10588
+   "tris": 11468
   },
   {
    "id": "revolver_grip_panel",
@@ -723,7 +723,7 @@
      0.0855
     ]
    },
-   "tris": 12432
+   "tris": 13312
   }
  ]
 }

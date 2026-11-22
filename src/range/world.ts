@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { skyBackground } from '../core/environment';
 
 export interface HitResult { label: string; steel: boolean; size: number; damageDealt: number; critical: boolean; down: boolean }
 
@@ -267,15 +268,34 @@ export function createWorld(scene: THREE.Scene): World {
   ];
   for (const t of targets) hittables.push(...t.meshes);
 
+  // real sky: use the HDRI as the visible background and line the sun (and its shadows) up with the sun in it
+  const real = skyBackground();
+  if (real) {
+    sky.visible = false;
+    scene.background = real.background;
+    scene.backgroundIntensity = 1;
+    const hc = real.horizon.clone().multiplyScalar(0.8);
+    (scene.fog as THREE.Fog).color.copy(hc);
+    (scene.fog as THREE.Fog).near = 120; (scene.fog as THREE.Fog).far = 520;
+    sun.position.copy(real.sunDir).multiplyScalar(90).add(new THREE.Vector3(0, 0, -40));
+    sun.target.position.set(0, 0, -40);
+    const c = sun.shadow.camera;
+    c.left = -70; c.right = 70; c.top = 70; c.bottom = -70; c.near = 1; c.far = 260;
+    c.updateProjectionMatrix();
+    sun.intensity = 2.0;
+    hemi.intensity = 0.35;
+  }
+  const dayFog = (scene.fog as THREE.Fog).color.clone();
+
   return {
     hittables, targets,
     update(dt, t) { for (const tg of targets) tg.update(dt, t); },
     setNight(on) {
-      (scene.background as THREE.Color).copy(on ? night : day);
-      (scene.fog as THREE.Fog).color.copy(on ? night : day);
+      if (real) scene.backgroundIntensity = on ? 0.02 : 1; else (scene.background as THREE.Color).copy(on ? night : day);
+      (scene.fog as THREE.Fog).color.copy(on ? night : dayFog);
       skyMat.color.setScalar(on ? 0.05 : 1);
-      hemi.intensity = on ? 0.07 : 1.3;
-      sun.intensity = on ? 0.05 : 2.4;
+      hemi.intensity = on ? 0.07 : real ? 0.35 : 1.3;
+      sun.intensity = on ? 0.05 : real ? 2.0 : 2.4;
     },
   };
 }

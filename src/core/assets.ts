@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ALL } from './manifest';
 import { makeStudioEnvironment } from './environment';
-import { adoptWearAttribute, applyDetail, cloneDetailed, WEAR } from './surface';
+import { adoptWearAttribute, applyDetail, assignScan, cloneDetailed, FURNITURE_WOOD, WEAR } from './surface';
 
 // ----------------------------------------------------------------------------- materials (shared, by role name)
 
@@ -34,15 +34,45 @@ export const MATERIALS: Record<string, THREE.MeshStandardMaterial> = {
 for (const [k, m] of Object.entries(MATERIALS)) m.name = k;
 
 // surface detail per material type: grain size/height, and what shows through when the finish wears
-applyDetail(MATERIALS.primary, { grain: 85, bump: 0.000028, wearable: 1, wearColor: 0xb4b6bb, wearMetal: 1, wearRough: 0.3, variation: 1 });      // anodised / cerakote over aluminium
-applyDetail(MATERIALS.secondary, { grain: 42, bump: 0.00007, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2 }); // moulded polymer, scuffs shiny
-applyDetail(MATERIALS.metal, { grain: 110, bump: 0.000022, wearable: 0.9, wearColor: 0x8e9095, wearMetal: 1, wearRough: 0.26, variation: 1.3 });   // phosphated steel
-applyDetail(MATERIALS.bare, { grain: 140, bump: 0.000012, wearable: 0, wearColor: 0x9a9da3, wearMetal: 1, wearRough: 0.3, variation: 1.6 });
-applyDetail(MATERIALS.rubber, { grain: 35, bump: 0.00008, wearable: 0.3, wearColor: 0x1c1c1e, wearMetal: 0, wearRough: 0.6, variation: 1 });
+applyDetail(MATERIALS.primary, { grain: 85, bump: 0.000028, wearable: 1, wearColor: 0xb4b6bb, wearMetal: 1, wearRough: 0.3, variation: 1, streak: 0.12, scan: 'primary', scanK: [0.55, 0.7], grime: 1 });      // anodised / cerakote over aluminium
+applyDetail(MATERIALS.secondary, { grain: 42, bump: 0.00004, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2, scan: 'polymer', scanK: [0.8, 0.7], grime: 0.8 }); // moulded polymer, scuffs shiny
+applyDetail(MATERIALS.metal, { grain: 110, bump: 0.000022, wearable: 0.9, wearColor: 0x8e9095, wearMetal: 1, wearRough: 0.26, variation: 1.3, streak: 0.2, scan: 'steel', scanK: [0.5, 0.65], grime: 1 });   // phosphated steel
+applyDetail(MATERIALS.bare, { grain: 140, bump: 0.000012, wearable: 0, wearColor: 0x9a9da3, wearMetal: 1, wearRough: 0.3, variation: 1.6, streak: 0.4, scan: 'bare', scanK: [0.45, 0.6], grime: 0.9 });
+applyDetail(MATERIALS.rubber, { grain: 35, bump: 0.00005, wearable: 0.3, wearColor: 0x1c1c1e, wearMetal: 0, wearRough: 0.6, variation: 1, scan: 'rubber', scanK: [1.0, 0.6], grime: 0.3 });
 applyDetail(MATERIALS.brass, { grain: 150, bump: 0.000008, wearable: 0, wearColor: 0xc79a3a, wearMetal: 1, wearRough: 0.3, variation: 1.4 });
 applyDetail(MATERIALS.accent, { grain: 85, bump: 0.00002, wearable: 0.8, wearColor: 0xb4b6bb, wearMetal: 1, wearRough: 0.3, variation: 0.8 });
 
 applyDetail(MATERIALS.mark, { grain: 85, bump: 0.00001, wearable: 1, wearColor: 0x3a3b3e, wearMetal: 0.4, wearRough: 0.45, variation: 0.8 });   // paint rubs off
+
+// furniture = the polymer of stocks, grips and handguards; it has its own finish so guns can be two-tone or wood
+MATERIALS.furniture = MATERIALS.secondary.clone();
+MATERIALS.furniture.name = 'furniture';
+applyDetail(MATERIALS.furniture, { grain: 42, bump: 0.00007, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2, furniture: true, scan: 'furniture', scanK: [0.8, 0.7], grime: 0.7 });
+// scanned CC0 surfaces behind each material role (tiles per metre)
+assignScan('primary', 'Metal027', 6);
+assignScan('steel', 'Metal009', 5);
+assignScan('bare', 'Metal050A', 5);
+assignScan('polymer', 'Plastic012A', 7);
+assignScan('rubber', 'Rubber001', 9);
+assignScan('furniture', 'Plastic012A', 7);
+export const FURNITURE_SLOTS = new Set(['stock', 'grip', 'handguard']);
+export const FURNITURES: { id: string; name: string; color: number; rough: number; wood?: boolean }[] = [
+  { id: 'black', name: 'Black polymer', color: 0x101113, rough: 0.72 },
+  { id: 'fde', name: 'Desert polymer', color: 0x7a664a, rough: 0.74 },
+  { id: 'od', name: 'Olive polymer', color: 0x363d2c, rough: 0.74 },
+  { id: 'grey', name: 'Grey polymer', color: 0x45484c, rough: 0.7 },
+  { id: 'wood', name: 'Walnut', color: 0x5a3018, rough: 0.5, wood: true },
+];
+let currentFurniture = 'black';
+export function setFurniture(id: string): void {
+  const f = FURNITURES.find(x => x.id === id) ?? FURNITURES[0];
+  currentFurniture = f.id;
+  MATERIALS.furniture.color.setHex(f.color);
+  MATERIALS.furniture.roughness = f.rough;
+  FURNITURE_WOOD.value = f.wood ? 1 : 0;
+  if (f.wood) assignScan('furniture', 'walnut', 3.2); else assignScan('furniture', 'Plastic012A', 7);
+}
+export const getFurniture = () => currentFurniture;
 
 /** Weapon condition: 0 = factory new, 1 = battle worn. Updates every material live. */
 export function setWear(v: number): void { WEAR.value = Math.min(1, Math.max(0, v)); }

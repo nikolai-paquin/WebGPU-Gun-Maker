@@ -1,6 +1,8 @@
 import './style.css';
 import { loadManifest, ALL } from './core/manifest';
 import { preloadParts } from './core/assets';
+import { loadHDRIs } from './core/environment';
+import { loadSurfaceTextures } from './core/surface';
 import { loadHands } from './range/hands';
 import { initStore } from './core/store';
 import { mountGunsmith } from './views/gunsmith';
@@ -45,6 +47,8 @@ async function boot(): Promise<void> {
     await loadManifest();
     await preloadParts((d, t) => { fill.style.width = (100 * d / t) + '%'; });
     await loadHands().catch(e => console.warn('hands failed to load', e));
+    await loadHDRIs();
+    void loadSurfaceTextures();   // surfaces sharpen in when they arrive; the shader has flat fallbacks
   } catch (e) {
     loading.textContent = 'No parts found. Run: npm run parts';
     console.error(e);

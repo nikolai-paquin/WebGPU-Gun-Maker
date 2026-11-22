@@ -34,7 +34,7 @@ for pid, o in old.items():
         elif dist(f['pos'], t['pos']) > 0.003: bad.append('%s: fx %s moved %.1f mm' % (pid, f['name'], dist(f['pos'], t['pos']) * 1000))
     special = lambda p: sorted(x for x in p['nodes'] if x.startswith(('anim_', 'round_')))
     if special(o) != special(n): bad.append('%s: special nodes changed (%s -> %s)' % (pid, special(o), special(n)))
-    if n['tris'] > 40000: bad.append('%s: %d triangles, over the 40k cap' % (pid, n['tris']))
+    if n["tris"] > 60000: bad.append("%s: %d triangles, over the 60k cap" % (pid, n["tris"]))
 for pid in new:
     if pid not in old: print('note: new part %s' % pid)
 print('\n'.join('!! ' + b for b in bad) if bad else 'compat OK: %d parts match the v1 interface' % len(old))

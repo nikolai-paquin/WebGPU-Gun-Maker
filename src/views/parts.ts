@@ -16,7 +16,7 @@ export function validateParts(): Map<string, string[]> {
     const sock = new Set(p.sockets.map(s => s.name));
     const need = (cond: boolean, msg: string) => { if (!cond) issues.push(msg); };
     need(hasPart(p.id), 'GLB failed to load');
-    need(p.tris <= 40000, `over triangle budget (${p.tris})`);
+    need(p.tris <= 60000, `over triangle budget (${p.tris})`);
     const size = p.bbox.max.map((v, i) => v - p.bbox.min[i]);
     need(Math.max(...size) < 1.3 && Math.max(...size) > 0.008, `suspicious size ${size.map(v => (v * 1000).toFixed(0)).join('×')} mm`);
     for (const s of p.sockets) {

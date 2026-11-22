@@ -1,4 +1,52 @@
 import * as THREE from 'three';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+
+// CC0 HDRIs from Poly Haven. Loaded once at start-up; the generated environments below are the fallback.
+const HDRI_FILES = { studio: '/hdri/studio_small_09_1k.hdr', sky: '/hdri/kloofendal_43d_clear_puresky_2k.hdr' };
+const hdri: Partial<Record<keyof typeof HDRI_FILES, THREE.DataTexture>> = {};
+
+export async function loadHDRIs(): Promise<void> {
+  const loader = new RGBELoader();
+  await Promise.all((Object.keys(HDRI_FILES) as (keyof typeof HDRI_FILES)[]).map(async k => {
+    try {
+      const t = await loader.loadAsync(HDRI_FILES[k]);
+      t.mapping = THREE.EquirectangularReflectionMapping;
+      hdri[k] = t;
+    } catch (e) { console.warn('HDRI failed to load, using generated lighting', k, e); }
+  }));
+}
+
+function fromHDRI(renderer: THREE.WebGLRenderer, t: THREE.DataTexture): THREE.Texture {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const tex = pmrem.fromEquirectangular(t).texture;
+  pmrem.dispose();
+  return tex;
+}
+
+export interface SkyInfo { background: THREE.DataTexture; sunDir: THREE.Vector3; horizon: THREE.Color }
+let skyInfo: SkyInfo | null | undefined;
+/** The sky HDRI as a visible background, with the sun's direction and the horizon colour read from its pixels. */
+export function skyBackground(): SkyInfo | null {
+  if (skyInfo !== undefined) return skyInfo;
+  const t = hdri.sky;
+  if (!t) return (skyInfo = null);
+  const { width: w, height: h, data } = t.image as unknown as { width: number; height: number; data: Uint16Array | Float32Array };
+  const half = data instanceof Uint16Array;
+  const px = (i: number) => (half ? THREE.DataUtils.fromHalfFloat(data[i]) : data[i]);
+  let best = -1, bu = 0.5, bv = 0.75;
+  const hz = new THREE.Color(0, 0, 0); let hn = 0;
+  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
+    const i = (y * w + x) * 4;
+    const r = px(i), g = px(i + 1), b = px(i + 2), l = r + g + b;
+    const v = t.flipY ? 1 - (y + 0.5) / h : (y + 0.5) / h;
+    if (l > best) { best = l; bu = (x + 0.5) / w; bv = v; }
+    if (v > 0.5 && v < 0.54) { hz.r += Math.min(r, 4); hz.g += Math.min(g, 4); hz.b += Math.min(b, 4); hn++; }
+  }
+  const lat = (bv - 0.5) * Math.PI, lon = (bu - 0.5) * Math.PI * 2;
+  const sunDir = new THREE.Vector3(Math.cos(lon) * Math.cos(lat), Math.sin(lat), Math.sin(lon) * Math.cos(lat)).normalize();
+  if (hn) hz.multiplyScalar(1 / hn);
+  return (skyInfo = { background: t, sunDir, horizon: hz });
+}
 
 const lit = (hex: number, intensity: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(intensity), side: THREE.DoubleSide });
 
@@ -22,6 +70,7 @@ function bake(renderer: THREE.WebGLRenderer, scene: THREE.Scene, blur: number): 
  * long strip lights either side (the streaks you see along barrels and rails) and a cool rim panel behind.
  */
 export function makeStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  if (hdri.studio) return fromHDRI(renderer, hdri.studio);
   const s = new THREE.Scene();
   const room = new THREE.Mesh(new THREE.BoxGeometry(14, 8, 14), new THREE.MeshBasicMaterial({ color: 0x090a0c, side: THREE.BackSide }));
   room.position.y = 2;
@@ -39,6 +88,7 @@ export function makeStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Text
 
 /** Outdoor sky for the range and the first-person weapon: bright horizon, blue zenith, sun, grey ground. */
 export function makeSkyEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  if (hdri.sky) return fromHDRI(renderer, hdri.sky);
   const s = new THREE.Scene();
   const geo = new THREE.SphereGeometry(50, 32, 16);
   const col: number[] = [];

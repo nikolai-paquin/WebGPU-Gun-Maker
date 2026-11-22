@@ -42,7 +42,15 @@ bolt cycling, round-by-round loading, cylinder rotation, sound and recoil scale.
 - **Surface detail** (`src/core/surface.ts`): parts carry a wear mask in their vertex colours, baked by `blender/lib.py`.
   A triplanar shader adds grain, roughness variation, edge wear and scuffs with no UVs or texture files. The Wear
   slider in the gunsmith runs from factory new to battle worn.
-- **Lighting** (`src/core/environment.ts`): a generated studio softbox environment for the gunsmith, a sky for the range.
+- **Furniture finish**: stocks, grips and handguards take their own finish (polymer colours or walnut), separate from the
+  metal finish, so builds can be two-tone. Square swatches in the gunsmith.
+- **Smoothness**: `BEVEL_SCALE`, `BEVEL_SEGS` and `MIN_ROUND_SEGS` at the top of `blender/lib.py` set how round every edge
+  and curved part is across the whole catalogue; rebuild parts after changing them.
+- **Scanned surfaces**: tiling CC0 normal and roughness maps (ambientCG, Poly Haven) are projected onto every part with
+  no UVs, plus scratch, fingerprint and smear overlays that grow with wear. Sources are listed in
+  [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md).
+- **Lighting** (`src/core/environment.ts`): Poly Haven HDRIs light the gunsmith (studio) and the range (real sky, with the
+  sun and shadows aligned to it). Generated environments remain as the fallback if an HDRI fails to load.
 - **Post-processing** (`src/core/post.ts`): ambient occlusion, bloom, tone mapping, vignette and grain. `P` toggles it on the range.
 
 ## Layout

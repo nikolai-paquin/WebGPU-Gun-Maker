@@ -142,7 +142,7 @@
      0.215
     ]
    },
-   "tris": 16074
+   "tris": 24630
   },
   {
    "id": "shotgun_barrel_14",
@@ -207,7 +207,7 @@
      0.03
     ]
    },
-   "tris": 15764
+   "tris": 24584
   },
   {
    "id": "shotgun_barrel_185",
@@ -264,7 +264,7 @@
      0.03
     ]
    },
-   "tris": 2848
+   "tris": 3752
   },
   {
    "id": "shotgun_barrel_24_rib",
@@ -328,7 +328,7 @@
      0.03
     ]
    },
-   "tris": 4376
+   "tris": 6452
   },
   {
    "id": "shotgun_choke_cyl",
@@ -373,7 +373,7 @@
      0.03
     ]
    },
-   "tris": 984
+   "tris": 1104
   },
   {
    "id": "shotgun_choke_breacher",
@@ -423,7 +423,7 @@
      0.03
     ]
    },
-   "tris": 1586
+   "tris": 1710
   },
   {
    "id": "shotgun_choke_ported",
@@ -474,7 +474,7 @@
      0.03
     ]
    },
-   "tris": 2336
+   "tris": 2712
   },
   {
    "id": "shotgun_mag_4",
@@ -518,7 +518,7 @@
      0.0287
     ]
    },
-   "tris": 4092
+   "tris": 6364
   },
   {
    "id": "shotgun_mag_6",
@@ -561,7 +561,7 @@
      0.0287
     ]
    },
-   "tris": 7872
+   "tris": 12256
   },
   {
    "id": "shotgun_mag_8",
@@ -610,7 +610,7 @@
      0.0287
     ]
    },
-   "tris": 9320
+   "tris": 14232
   },
   {
    "id": "shotgun_fe_classic",
@@ -655,7 +655,7 @@
      0.102
     ]
    },
-   "tris": 18316
+   "tris": 29992
   },
   {
    "id": "shotgun_fe_mlok",
@@ -751,7 +751,7 @@
      0.102
     ]
    },
-   "tris": 12128
+   "tris": 18760
   },
   {
    "id": "shotgun_fe_vfg",
@@ -802,7 +802,7 @@
      0.102
     ]
    },
-   "tris": 8154
+   "tris": 12548
   },
   {
    "id": "shotgun_stock_pg",
@@ -844,7 +844,7 @@
      0.335
     ]
    },
-   "tris": 18374
+   "tris": 20870
   },
   {
    "id": "shotgun_stock_straight",
@@ -892,7 +892,7 @@
      0.35
     ]
    },
-   "tris": 18224
+   "tris": 19248
   },
   {
    "id": "shotgun_stock_folding",
@@ -939,7 +939,7 @@
      0.2969
     ]
    },
-   "tris": 17424
+   "tris": 20784
   },
   {
    "id": "shotgun_stock_pgo",
@@ -987,7 +987,7 @@
      0.08
     ]
    },
-   "tris": 15184
+   "tris": 17608
   }
  ]
 }

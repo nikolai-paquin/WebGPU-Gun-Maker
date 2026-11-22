@@ -619,6 +619,16 @@ export function mountRange(el: HTMLElement): () => void {
     look(y: number, p: number) { yaw = y; pitch = p; },
     move(x: number, z: number) { pos.x = x; pos.z = z; },
     key(code: string) { onKeyDown(new KeyboardEvent('keydown', { code })); },
+    /** Renders n frames back to back and returns milliseconds per frame (works even when the tab is throttled). */
+    bench(n = 30) {
+      const gl = renderer.getContext();
+      composer.render(); gl.finish();
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) composer.render();
+      gl.finish();
+      const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      return (performance.now() - t0) / n;
+    },
     reload, night() { onKeyDown(new KeyboardEvent('keydown', { code: 'KeyN' })); },
     state: () => ({ ammo, shots, hits, lastHit, ads, mode, active, stats, jam, clip: anim.clip?.name ?? null, u: anim.u, holdOpen }),
   };

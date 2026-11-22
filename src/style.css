@@ -46,7 +46,7 @@ body.immersed .topbar { display: none; }
 kbd { font: 10px var(--mono); color: var(--dim); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 4px; }
 
 /* ---------- gunsmith ---------- */
-.gs-actions { position: absolute; z-index: 21; top: 11px; right: 20px; display: flex; gap: 8px; align-items: center; }
+.gs-actions { position: absolute; z-index: 21; top: 11px; right: 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; max-width: calc(100% - 440px); }
 .swatches { display: flex; gap: 6px; margin-right: 8px; }
 .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-strong); }
 .swatch.on { outline: 1.5px solid var(--accent); outline-offset: 2px; }
@@ -173,3 +173,5 @@ kbd { font: 10px var(--mono); color: var(--dim); border: 1px solid var(--line-st
 .cond input { -webkit-appearance: none; appearance: none; width: 90px; height: 2px; background: var(--line-strong); border-radius: 1px; outline: none; }
 .cond input::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--text); cursor: pointer; }
 .cond input::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--text); cursor: pointer; }
+
+.swatch.sq { border-radius: 4px; }

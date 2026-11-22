@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { FINISHES, getFinish, getWear, makeEnvironment } from '../core/assets';
+import { FINISHES, FURNITURES, getFinish, getFurniture, getWear, makeEnvironment } from '../core/assets';
 import { addFinish, aoPass, bloomPass, makeComposer, RenderPass } from '../core/post';
 import { compatible, computeStats, PARTS, receivers, setPart, SLOT_LABEL, STAT_ROWS, walk, type Visit } from '../core/manifest';
 import {
-  activeReceiver, applyFinish, applyWear, currentBuild, deleteSaved, loadSaved, onChange, resetBuild, saveBuild, savedBuilds,
+  activeReceiver, applyFinish, applyFurniture, applyWear, currentBuild, deleteSaved, loadSaved, onChange, resetBuild, saveBuild, savedBuilds,
   selectReceiver, setBuild,
 } from '../core/store';
 import { Weapon } from '../core/weapon';
@@ -28,14 +28,14 @@ export function mountGunsmith(el: HTMLElement): () => void {
   const renderer = new THREE.WebGLRenderer({ antialias: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   stage.append(renderer.domElement);
 
   const scene = new THREE.Scene();
   scene.environment = makeEnvironment(renderer);
-  scene.environmentIntensity = 1.5;
+  scene.environmentIntensity = 0.62;
   scene.background = new THREE.Color(0x101113);
   scene.fog = new THREE.Fog(0x101113, 1.8, 5.5);
   const camera = new THREE.PerspectiveCamera(28, 1, 0.02, 50);
@@ -229,6 +229,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
   function renderActions(): void {
     actions.replaceChildren(
       h('div', { class: 'swatches' }, FINISHES.map(f => h('button', { class: 'swatch' + (getFinish() === f.id ? ' on' : ''), title: f.name, style: { background: '#' + f.color.toString(16).padStart(6, '0') }, onclick: () => applyFinish(f.id) }))),
+      h('div', { class: 'swatches', title: 'Furniture: stock, grip and handguard' }, FURNITURES.map(f => h('button', { class: 'swatch sq' + (getFurniture() === f.id ? ' on' : ''), title: f.name, style: { background: '#' + f.color.toString(16).padStart(6, '0') }, onclick: () => applyFurniture(f.id) }))),
       h('label', { class: 'cond', title: 'Condition: factory new to battle worn' }, h('span', { class: 'label' }, 'Wear'),
         h('input', { type: 'range', min: '0', max: '1', step: '0.01', value: String(getWear()), oninput: (e: Event) => applyWear(parseFloat((e.target as HTMLInputElement).value)) })),
       h('button', { class: 'btn' + (explodeTarget ? ' on' : ''), onclick: toggleExplode }, 'Exploded'),

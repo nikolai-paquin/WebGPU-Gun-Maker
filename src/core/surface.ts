@@ -12,6 +12,77 @@ import * as THREE from 'three';
  * `WEAR.value` (0 = factory new .. 1 = battle worn) is shared by all materials and can change live.
  */
 export const WEAR = { value: 0.35 };
+/** 1 = furniture (stocks, grips, handguards) is oiled wood instead of polymer. Shared, live. */
+export const FURNITURE_WOOD = { value: 0 };
+
+// ---- scanned CC0 surfaces (ambientCG, Poly Haven): tiling normal + roughness maps, projected triplanar.
+// Uniform objects are shared per scan key, so swapping `.value` (texture loaded, furniture changed) updates every material.
+function pixel(r: number, g: number, b: number): THREE.DataTexture {
+  const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1, THREE.RGBAFormat);
+  t.needsUpdate = true;
+  return t;
+}
+const FLAT_N = pixel(128, 128, 255), MID = pixel(128, 128, 128), BLACK = pixel(0, 0, 0);
+interface ScanUniforms { n: { value: THREE.Texture }; r: { value: THREE.Texture }; c: { value: THREE.Texture }; scale: { value: number } }
+const SCANS: Record<string, ScanUniforms> = {};
+function scan(key: string): ScanUniforms {
+  return SCANS[key] ??= { n: { value: FLAT_N }, r: { value: MID }, c: { value: MID }, scale: { value: 5 } };
+}
+const OVERLAY = { value: BLACK as THREE.Texture };   // R scratches, G fingerprints, B smears
+
+const texLoader = new THREE.TextureLoader();
+function tile(url: string, srgb = false): Promise<THREE.Texture> {
+  return texLoader.loadAsync(url).then(t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    return t;
+  });
+}
+const loaded = new Map<string, { n: THREE.Texture; r: THREE.Texture; c?: THREE.Texture }>();
+async function loadScan(name: string, files: { n: string; r: string; c?: string }): Promise<void> {
+  const [n, r, c] = await Promise.all([tile(files.n), tile(files.r), files.c ? tile(files.c, true) : Promise.resolve(undefined)]);
+  loaded.set(name, { n, r, c });
+}
+/** Point a scan key at a loaded texture set (no-op until that set has loaded). */
+export function assignScan(key: string, name: string, scale: number): void {
+  const u = scan(key), t = loaded.get(name);
+  u.scale.value = scale;
+  if (!t) { pendingAssign.set(key, { name, scale }); return; }
+  u.n.value = t.n; u.r.value = t.r; u.c.value = t.c ?? MID;
+}
+const pendingAssign = new Map<string, { name: string; scale: number }>();
+
+/** Loads the scanned surface maps and grime overlays. The shader falls back to flat maps until they arrive. */
+export async function loadSurfaceTextures(): Promise<void> {
+  const T = '/textures/';
+  const amb = (id: string) => loadScan(id, { n: `${T}${id}_normal.jpg`, r: `${T}${id}_rough.jpg` });
+  await Promise.all([
+    amb('Metal027'), amb('Metal009'), amb('Metal050A'), amb('Plastic012A'), amb('Rubber001'),
+    loadScan('walnut', { n: `${T}walnut_veneer_nor_gl.jpg`, r: `${T}walnut_veneer_rough.jpg`, c: `${T}walnut_veneer_diff.jpg` }),
+  ].map(p => p.catch(e => console.warn('surface texture failed', e))));
+  for (const [key, a] of [...pendingAssign]) { pendingAssign.delete(key); assignScan(key, a.name, a.scale); }
+  // pack the three greyscale overlays into one texture
+  try {
+    const imgs = await Promise.all(['overlay_scratches', 'overlay_fingerprints', 'overlay_smear'].map(n => new Promise<HTMLImageElement>((res, rej) => {
+      const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = `${T}${n}.jpg`;
+    })));
+    const N = 1024, chan: Uint8ClampedArray[] = [];
+    for (const im of imgs) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = N;
+      const c = cv.getContext('2d', { willReadFrequently: true })!;
+      c.drawImage(im, 0, 0, N, N);
+      chan.push(c.getImageData(0, 0, N, N).data);
+    }
+    const data = new Uint8Array(N * N * 4);
+    for (let i = 0; i < N * N; i++) { data[i * 4] = chan[0][i * 4]; data[i * 4 + 1] = chan[1][i * 4]; data[i * 4 + 2] = chan[2][i * 4]; data[i * 4 + 3] = 255; }
+    const t = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8;
+    t.needsUpdate = true;
+    OVERLAY.value = t;
+  } catch (e) { console.warn('overlay textures failed', e); }
+}
 
 export interface DetailParams {
   grain: number;       // triplanar scale of the fine grain, tiles per metre
@@ -21,6 +92,11 @@ export interface DetailParams {
   wearMetal: number;
   wearRough: number;
   variation: number;   // roughness / tone variation strength
+  streak?: number;     // machining / brushing streaks along the bore (metals)
+  furniture?: boolean; // follows the furniture finish (can turn to wood)
+  scan?: string;       // scan key (see assignScan) supplying tiling normal + roughness
+  scanK?: [number, number];   // strength of the scanned normal and roughness
+  grime?: number;      // fingerprints, scratches and smears (0 = none)
 }
 
 // ---- tiling noise: R fine grain, G medium blotches, B scratches + scuffs, A large-scale variation
@@ -73,16 +149,20 @@ function detailTexture(): THREE.DataTexture {
 
 const VERT_DECL = /* glsl */`
 attribute vec4 wear;
-varying vec3 vObjPos; varying vec3 vObjN; varying vec4 vWear;
+varying vec3 vObjPos; varying vec3 vObjN; varying vec4 vWear; varying mat3 vObjToView;
 `;
 const VERT_MAIN = /* glsl */`
-vObjPos = position; vObjN = normal; vWear = wear;
+vObjPos = position; vObjN = normal; vWear = wear; vObjToView = mat3(modelViewMatrix);
 `;
 const FRAG_DECL = /* glsl */`
-uniform sampler2D uDetail;
-uniform float uWear, uGrain, uBump, uWearable, uWearMetal, uWearRough, uVar;
+uniform sampler2D uDetail, uScanN, uScanR, uScanC, uOverlay;
+uniform float uScanScale, uGrime; uniform vec2 uScanK; varying mat3 vObjToView;
+uniform float uWear, uGrain, uBump, uWearable, uWearMetal, uWearRough, uVar, uStreak, uWood;
 uniform vec3 uWearColor;
 varying vec3 vObjPos; varying vec3 vObjN; varying vec4 vWear;
+vec4 triD2(sampler2D t, vec3 p, vec3 w, float s) {
+  return texture2D(t, p.yz * s) * w.x + texture2D(t, p.xz * s) * w.y + texture2D(t, p.xy * s) * w.z;
+}
 vec4 triD(vec3 p, vec3 w, float s) {
   return texture2D(uDetail, p.yz * s) * w.x + texture2D(uDetail, p.xz * s) * w.y + texture2D(uDetail, p.xy * s) * w.z;
 }
@@ -93,6 +173,36 @@ const FRAG_MAIN = /* glsl */`
   vec4 dFine = triD(vObjPos, tw, uGrain);
   vec4 dMid = triD(vObjPos + vWear.b * 0.37, tw, 7.0);
   vec4 dBig = triD(vObjPos + vWear.b * 0.61, tw, 2.3);
+
+  // scanned surface. u runs along the bore on side and top faces, so brushing and wood grain follow the part
+  vec3 N0 = normalize(vObjN);
+  vec3 sp3 = vObjPos * uScanScale + vWear.b * 3.1;
+  vec2 uvX = sp3.zy, uvY = sp3.zx, uvZ = sp3.xy;
+  float scanR = texture2D(uScanR, uvX).g * tw.x + texture2D(uScanR, uvY).g * tw.y + texture2D(uScanR, uvZ).g * tw.z;
+  vec3 tX = texture2D(uScanN, uvX).xyz * 2.0 - 1.0, tY = texture2D(uScanN, uvY).xyz * 2.0 - 1.0, tZ = texture2D(uScanN, uvZ).xyz * 2.0 - 1.0;
+  tX.xy *= uScanK.x; tY.xy *= uScanK.x; tZ.xy *= uScanK.x;
+  vec3 nX = vec3(tX.xy + N0.zy, abs(tX.z) * N0.x), nY = vec3(tY.xy + N0.zx, abs(tY.z) * N0.y), nZ = vec3(tZ.xy + N0.xy, abs(tZ.z) * N0.z);
+  vec3 scanN = normalize(nX.zyx * tw.x + vec3(nY.y, nY.z, nY.x) * tw.y + nZ * tw.z);
+  normal = normalize(normal + vObjToView * (scanN - N0));
+  roughnessFactor *= mix(1.0, 0.5 + 1.0 * scanR, uScanK.y);
+
+  // oiled walnut from a scanned veneer when the furniture finish is wood
+  if (uWood > 0.5) {
+    vec3 wc = texture2D(uScanC, uvX).rgb * tw.x + texture2D(uScanC, uvY).rgb * tw.y + texture2D(uScanC, uvZ).rgb * tw.z;
+    diffuseColor.rgb = wc * vec3(0.4, 0.33, 0.28);
+    roughnessFactor = mix(0.32, 0.7, scanR);
+    metalnessFactor = 0.0;
+  }
+  if (false) {
+    vec3 q = vObjPos + vWear.b * 0.3;
+    float g1 = texture2D(uDetail, vec2(q.z * 2.4, q.y * 24.0 + q.x * 9.0)).g;
+    float g2 = texture2D(uDetail, vec2(q.z * 8.0, q.y * 95.0 + q.x * 41.0)).r;
+    float figure = texture2D(uDetail, vec2(q.z * 0.9, q.y * 3.0 + q.x * 2.0)).a;
+    float grain = clamp(g1 * 0.7 + g2 * 0.3 + (figure - 0.5) * 0.35, 0.0, 1.0);
+    diffuseColor.rgb = mix(vec3(0.045, 0.02, 0.011), vec3(0.2, 0.092, 0.038), smoothstep(0.25, 0.85, grain));
+    roughnessFactor = 0.36 + 0.3 * g2;
+    metalnessFactor = 0.0;
+  }
 
   // finish worn through on edges first, then scuffs and scratches across flats
   float edge = smoothstep(1.02 - uWear * 1.1, 1.3 - uWear * 1.1, vWear.r * (0.5 + 0.75 * dMid.g + 0.35 * dFine.r));
@@ -105,6 +215,30 @@ const FRAG_MAIN = /* glsl */`
   metalnessFactor = mix(metalnessFactor, uWearMetal, w);
   float handled = smoothstep(0.45, 0.8, dBig.g) * (0.25 + 0.75 * uWear);
   roughnessFactor = mix(roughnessFactor * (1.0 + (dMid.g - 0.5) * 0.5 * uVar - handled * 0.22 * uVar), uWearRough * (0.8 + 0.5 * dMid.g), w);
+  // machined / brushed metal: fine streaks running along the bore break up the highlight
+  float streak = texture2D(uDetail, vec2(vObjPos.z * 3.0 + vWear.b, (vObjPos.x + vObjPos.y) * 150.0)).g
+               + texture2D(uDetail, vec2(vObjPos.z * 9.0, (vObjPos.x - vObjPos.y) * 420.0)).r - 1.0;
+  roughnessFactor *= 1.0 + streak * uStreak;
+  // edges and tight curves are burnished by handling: they catch the light before the flats do.
+  // curvature = change of normal per metre, so it is the same at any distance.
+  float curv = length(fwidth(normalize(vObjN))) / max(1e-5, length(fwidth(vObjPos)));
+  float edgeK = smoothstep(90.0, 520.0, curv);
+  roughnessFactor *= 1.0 - edgeK * (0.22 + 0.25 * uWear);
+  diffuseColor.rgb *= 1.0 + edgeK * 0.22 * (1.0 - w);
+  // grime from scanned overlays: fine scratches, fingerprints where the weapon is handled, wiped smears
+  if (uGrime > 0.0) {
+    vec4 ovA = triD2(uOverlay, vObjPos + vWear.b * 0.7, tw, 5.0);
+    vec4 ovB = triD2(uOverlay, vObjPos + vWear.b * 1.3, tw, 2.6);
+    float used = 0.25 + 0.75 * uWear;
+    float prints = smoothstep(0.42, 0.9, ovA.g) * smoothstep(0.4, 0.75, dBig.g) * used * uGrime * (1.0 - w);
+    float scr = ovA.r * smoothstep(0.05, 0.7, uWear) * uGrime;
+    float smear = (ovB.b - 0.25) * used * uGrime;
+    roughnessFactor = mix(roughnessFactor, 0.2, prints * 0.6);
+    diffuseColor.rgb *= 1.0 - prints * 0.14;
+    roughnessFactor *= 1.0 - scr * 0.5;
+    diffuseColor.rgb += scr * 0.035;
+    roughnessFactor *= 1.0 + smear * 0.55;
+  }
   roughnessFactor = clamp(roughnessFactor, 0.05, 1.0);
 
   // micro-surface bump from the fine grain (3 taps, like a height map)
@@ -129,7 +263,9 @@ export function applyDetail<T extends THREE.MeshStandardMaterial>(mat: T, p: Det
       uDetail: { value: detailTexture() }, uWear: WEAR,
       uGrain: { value: p.grain }, uBump: { value: p.bump }, uWearable: { value: p.wearable },
       uWearColor: { value: new THREE.Color(p.wearColor) }, uWearMetal: { value: p.wearMetal }, uWearRough: { value: p.wearRough },
-      uVar: { value: p.variation },
+      uScanN: scan(p.scan ?? 'none').n, uScanR: scan(p.scan ?? 'none').r, uScanC: scan(p.scan ?? 'none').c, uScanScale: scan(p.scan ?? 'none').scale,
+      uScanK: { value: new THREE.Vector2(...(p.scan ? p.scanK ?? [0.6, 0.6] : [0, 0])) }, uOverlay: OVERLAY, uGrime: { value: p.grime ?? 0 },
+      uVar: { value: p.variation }, uStreak: { value: p.streak ?? 0 }, uWood: p.furniture ? FURNITURE_WOOD : { value: 0 },
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n' + VERT_DECL)
@@ -138,7 +274,7 @@ export function applyDetail<T extends THREE.MeshStandardMaterial>(mat: T, p: Det
       .replace('#include <common>', '#include <common>\n' + FRAG_DECL)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_MAIN);
   };
-  mat.customProgramCacheKey = () => 'weapon-detail-v1';
+  mat.customProgramCacheKey = () => 'weapon-detail-v5';
   mat.needsUpdate = true;
   return mat;
 }
