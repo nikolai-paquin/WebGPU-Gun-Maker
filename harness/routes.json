@@ -1,0 +1,12 @@
+{
+  "_comment": "AI model router. Each task kind maps to a model + effort. Tasks in harness/tasks/<name>.md pick a route by filename prefix (model-*, app-*, check-*, ...) or by front-matter `route:`. Change a model here and re-run a task to compare models on the same brief.",
+  "command": "claude",
+  "default": "build",
+  "routes": {
+    "model":  { "model": "claude-opus-5-5",   "effort": "high",   "why": "Blender part modelling: long, visual, self-reviewing work" },
+    "build":  { "model": "claude-fable-5-2",  "effort": "high",   "why": "App architecture, gameplay code, integration" },
+    "ui":     { "model": "claude-sonnet-5-5", "effort": "medium", "why": "UI polish and CSS" },
+    "check":  { "model": "claude-haiku-5-5",  "effort": "low",    "why": "Cheap validation: manifest checks, lint, part audits" }
+  },
+  "prefixes": { "model-": "model", "app-": "build", "ui-": "ui", "check-": "check" }
+}

@@ -1,0 +1,86 @@
+# Gunsmith — modular weapon proof of concept
+
+Build a weapon from swappable parts, then fire it on a range. Three.js + TypeScript + Vite; every part is generated
+from a Blender Python script.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+## Screens (hash routes)
+
+| Route | What it is |
+|---|---|
+| `#/gunsmith` | Customiser. Click a part or a `+` socket marker to swap or remove it. Hovering an option previews the stat change. `X` exploded view, `Del` remove, `Enter` test fire. Finishes, saved builds. |
+| `#/range` | First-person firing range using the current build. LMB fire, RMB aim, `R` reload, `V` fire mode, `L` laser, `F` light, `N` night, `I` inspect, `E` melee, `J` force a malfunction (then `R` clears it), `H` hide hands, `G` holster and go back. Animations are keyframed clips in `src/range/anim.ts`; gloves and arms are in `src/range/hands.ts`. |
+| `#/hands` | Hands harness. Both rigged hands gripping reference bars, with an open/close slider. `?a=0.024&b=0.024` sets the grip size, `?trigger` straightens the index finger. |
+| `#/parts` | 3D-model harness. Every part in isolation with its sockets and fx markers, manifest data, and contract checks. Arrow keys step through parts; `#/parts?<id>` deep-links. |
+
+## How weapons are put together
+
+- A **part** is a GLB with named empties: `socket_<name>` (where a child part attaches) and `fx_<name>`
+  (muzzle, eject, sight, emit). Its origin is the point that snaps onto the parent's socket.
+- `public/parts/manifest.json` describes each part: slot, compatibility tags, stat modifiers, sockets.
+- A **build** is a tree `{ part, children: { socketName: build | null } }` rooted at a receiver (`src/core/manifest.ts`).
+- A part fits a socket when the slots match and the part's `fits` tags overlap the socket's tags.
+  Rails pass their mounting position on, so a foregrip only fits a rail on the bottom.
+- Stats = receiver base × every part's modifiers, with penalties for empty sockets (`computeStats`).
+
+The full rules are in [harness/CONTRACT.md](harness/CONTRACT.md).
+
+## Look
+
+- **Surface detail** (`src/core/surface.ts`): parts carry a wear mask in their vertex colours, baked by `blender/lib.py`.
+  A triplanar shader adds grain, roughness variation, edge wear and scuffs with no UVs or texture files. The Wear
+  slider in the gunsmith runs from factory new to battle worn.
+- **Lighting** (`src/core/environment.ts`): a generated studio softbox environment for the gunsmith, a sky for the range.
+- **Post-processing** (`src/core/post.ts`): ambient occlusion, bloom, tone mapping, vignette and grain. `P` toggles it on the range.
+
+## Layout
+
+```
+blender/lib.py          part-authoring API (box, cyl, tube, profile, lathe, cut, rail, socket, fx)
+blender/build.py        builds GLBs + manifest, renders previews, assembles whole guns for review
+blender/parts/*.py      one file per group: smg, rifle, pistol, attachments
+public/parts/           generated GLBs, thumbnails, manifest
+src/core/               manifest + build tree + stats, asset cache + materials, Weapon assembly, store
+src/views/              gunsmith, range, parts harness
+src/range/              range world + targets, procedural audio
+harness/                AI task router: routes.json, run.mjs, tasks/*.md, CONTRACT.md
+```
+
+## Hands
+
+`blender/hands.py` builds one organic gloved hand mesh, an armature (hand, wrist stub, three joints per finger and thumb)
+and skin weights, and writes `public/hands/hand.glb`. `src/range/hands.ts` mirrors it for the left hand, poses the
+fingers to the size of what is gripped, and bends the wrist toward the elbow.
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender/hands.py
+```
+
+## Rebuilding parts
+
+```bash
+bash blender/run.sh --group all                      # or: npm run parts
+bash blender/run.sh --group smg --only smg_mag_32    # one part
+bash blender/run.sh --assemble rifle_receiver --set optic=opt_lpvo --out test   # preview render of a whole gun
+```
+
+Previews land in `blender/previews/`. Set `BLENDER=/path/to/Blender` if it is not in `/Applications`.
+
+## AI model router
+
+`harness/routes.json` maps kinds of work to a model (modelling → Opus, app code → Fable, UI → Sonnet, checks → Haiku).
+Each task is a brief in `harness/tasks/`; its filename prefix picks the route.
+
+```bash
+node harness/run.mjs list                                   # tasks and the model each would use
+node harness/run.mjs model-smg                              # run a brief on its routed model
+node harness/run.mjs model-smg --model claude-sonnet-5-5    # same brief, different model
+node harness/run.mjs model-smg model-rifle --parallel
+```
+
+It shells out to the `claude` CLI (`CLAUDE_BIN` overrides the path). To add a platform: write a brief
+`harness/tasks/model-<group>.md`, run it, and the new receiver appears as a tab in the gunsmith.

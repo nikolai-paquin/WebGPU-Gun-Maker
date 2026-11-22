@@ -1,0 +1,13 @@
+node_modules
+dist
+harness/logs
+blender/previews
+.DS_Store
+__pycache__/
+# leftover pipeline test files
+blender/parts/ztest.py
+public/parts/ex_*.glb
+public/parts/zt_*.glb
+public/parts/manifest.ztest.json
+public/parts/thumbs/ex_*.png
+public/parts/thumbs/zt_*.png

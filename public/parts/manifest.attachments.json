@@ -1,0 +1,1197 @@
+{
+ "group": "attachments",
+ "parts": [
+  {
+   "id": "opt_irons",
+   "name": "Fold-Up Iron Sights",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": -0.06,
+    "spread": 0.0
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "irons",
+    "eyeRelief": 0.07
+   },
+   "base": null,
+   "desc": "Flip-up aperture rear and protected post front. Fastest sight picture, no magnification.",
+   "file": "parts/opt_irons.glb",
+   "thumb": "parts/thumbs/opt_irons.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.033,
+      0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_irons_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0615
+    ],
+    "max": [
+     0.02,
+     0.0395,
+     0.0615
+    ]
+   },
+   "tris": 16022
+  },
+  {
+   "id": "opt_micro_dot",
+   "name": "Micro Dot",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "micro",
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.02,
+    "spread": -0.02
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "dot",
+    "eyeRelief": 0.3
+   },
+   "base": null,
+   "desc": "Tiny open-emitter dot for slide cuts; sits low enough to co-witness.",
+   "file": "parts/opt_micro_dot.glb",
+   "thumb": "parts/thumbs/opt_micro_dot.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0125,
+      -0.0095
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_micro_dot_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     0.0,
+     -0.0145
+    ],
+    "max": [
+     0.012,
+     0.0219,
+     0.0145
+    ]
+   },
+   "tris": 5158
+  },
+  {
+   "id": "opt_reflex",
+   "name": "Open Reflex",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.03
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "dot",
+    "eyeRelief": 0.25
+   },
+   "base": null,
+   "desc": "Open-window reflex on a low mount. Wide view, quick pickup.",
+   "file": "parts/opt_reflex.glb",
+   "thumb": "parts/thumbs/opt_reflex.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0315,
+      -0.0145
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_reflex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0255
+    ],
+    "max": [
+     0.02,
+     0.048,
+     0.026
+    ]
+   },
+   "tris": 9716
+  },
+  {
+   "id": "opt_holo",
+   "name": "Holo Sight",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.05,
+    "mobility": -0.01
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "circle",
+    "eyeRelief": 0.22
+   },
+   "base": null,
+   "desc": "Boxy holographic sight with a full hood. Circle-dot reticle for fast close work.",
+   "file": "parts/opt_holo.glb",
+   "thumb": "parts/thumbs/opt_holo.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0365,
+      -0.011
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_holo_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0197,
+     -0.0078,
+     -0.046
+    ],
+    "max": [
+     0.0264,
+     0.055,
+     0.0511
+    ]
+   },
+   "tris": 16428
+  },
+  {
+   "id": "opt_tube_dot",
+   "name": "Tube Red Dot",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.05
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "dot",
+    "eyeRelief": 0.22
+   },
+   "base": null,
+   "desc": "30 mm tube red dot on a co-witness riser.",
+   "file": "parts/opt_tube_dot.glb",
+   "thumb": "parts/thumbs/opt_tube_dot.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.0345
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_tube_dot_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0234,
+     -0.0066,
+     -0.0432
+    ],
+    "max": [
+     0.0228,
+     0.0606,
+     0.0375
+    ]
+   },
+   "tris": 26900
+  },
+  {
+   "id": "opt_prism_3x",
+   "name": "Prism 3x",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.1,
+    "mobility": -0.02
+   },
+   "props": {
+    "zoom": 3,
+    "reticle": "chevron",
+    "eyeRelief": 0.07
+   },
+   "base": null,
+   "desc": "Compact fixed 3x prism with an etched chevron. Works without battery.",
+   "file": "parts/opt_prism_3x.glb",
+   "thumb": "parts/thumbs/opt_prism_3x.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.036,
+      0.0525
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_prism_3x_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0249,
+     -0.0078,
+     -0.06
+    ],
+    "max": [
+     0.0254,
+     0.0614,
+     0.0548
+    ]
+   },
+   "tris": 20046
+  },
+  {
+   "id": "opt_lpvo",
+   "name": "LPVO 1-6x",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.16,
+    "mobility": -0.04
+   },
+   "props": {
+    "zoom": 4,
+    "reticle": "cross",
+    "eyeRelief": 0.09
+   },
+   "base": null,
+   "desc": "Low-power variable scope (1-6x) in a one-piece cantilever mount.",
+   "file": "parts/opt_lpvo.glb",
+   "thumb": "parts/thumbs/opt_lpvo.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.04,
+      0.0985
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_lpvo_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0278,
+     -0.0066,
+     -0.163
+    ],
+    "max": [
+     0.0293,
+     0.0691,
+     0.1055
+    ]
+   },
+   "tris": 31276
+  },
+  {
+   "id": "opt_scope_8x",
+   "name": "Marksman 8x",
+   "slot": "optic",
+   "group": "attachments",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.28,
+    "mobility": -0.07,
+    "spread": 0.05
+   },
+   "props": {
+    "zoom": 8,
+    "reticle": "mildot",
+    "eyeRelief": 0.09
+   },
+   "base": null,
+   "desc": "Long-range scope with exposed target turrets, parallax wheel and sunshade.",
+   "file": "parts/opt_scope_8x.glb",
+   "thumb": "parts/thumbs/opt_scope_8x.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.04,
+      0.166
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_scope_8x_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0328,
+     -0.0066,
+     -0.2145
+    ],
+    "max": [
+     0.0351,
+     0.0776,
+     0.1735
+    ]
+   },
+   "tris": 38166
+  },
+  {
+   "id": "mz_flash_hider",
+   "name": "Three-Prong Flash Hider",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "recoil": -0.03,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.35
+   },
+   "base": null,
+   "desc": "Open three-prong hider. Kills most of the muzzle flash.",
+   "file": "parts/mz_flash_hider.glb",
+   "thumb": "parts/thumbs/mz_flash_hider.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.06
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_flash_hider_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0128,
+     -0.0128,
+     -0.06
+    ],
+    "max": [
+     0.0128,
+     0.0128,
+     0.0
+    ]
+   },
+   "tris": 5552
+  },
+  {
+   "id": "mz_compensator",
+   "name": "Port Compensator",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.03,
+    "loudness": 0.1,
+    "mobility": -0.015
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.8
+   },
+   "base": null,
+   "desc": "Top-ported compensator that pushes the muzzle down. Louder for the shooter.",
+   "file": "parts/mz_compensator.glb",
+   "thumb": "parts/thumbs/mz_compensator.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_compensator_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.0131,
+     -0.0564
+    ],
+    "max": [
+     0.0131,
+     0.0131,
+     0.0
+    ]
+   },
+   "tris": 9136
+  },
+  {
+   "id": "mz_brake",
+   "name": "Tactical Brake",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "recoil": -0.18,
+    "loudness": 0.25,
+    "adsTime": 0.02,
+    "mobility": -0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.1
+   },
+   "base": null,
+   "desc": "Blocky multi-port brake. Big recoil reduction, very loud and flashy.",
+   "file": "parts/mz_brake.glb",
+   "thumb": "parts/thumbs/mz_brake.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.072
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_brake_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0149,
+     -0.013,
+     -0.072
+    ],
+    "max": [
+     0.0149,
+     0.013,
+     0.0
+    ]
+   },
+   "tris": 8012
+  },
+  {
+   "id": "mz_supp_compact",
+   "name": "Compact Suppressor",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "loudness": -0.55,
+    "recoil": -0.06,
+    "range": 0.03,
+    "adsTime": 0.06,
+    "mobility": -0.04
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.05
+   },
+   "base": null,
+   "desc": "Short 120 mm can. Quiet enough, light enough.",
+   "file": "parts/mz_supp_compact.glb",
+   "thumb": "parts/thumbs/mz_supp_compact.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.121
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_supp_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0188,
+     -0.0187,
+     -0.12
+    ],
+    "max": [
+     0.0188,
+     0.0187,
+     0.0
+    ]
+   },
+   "tris": 6098
+  },
+  {
+   "id": "mz_supp_long",
+   "name": "Long Suppressor",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "loudness": -0.7,
+    "recoil": -0.1,
+    "range": 0.06,
+    "velocity": 0.03,
+    "adsTime": 0.11,
+    "mobility": -0.08
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.02
+   },
+   "base": null,
+   "desc": "200 mm full-size can with a knurled mounting collar. Very quiet, front heavy.",
+   "file": "parts/mz_supp_long.glb",
+   "thumb": "parts/thumbs/mz_supp_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.201
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_supp_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0198,
+     -0.0198,
+     -0.2
+    ],
+    "max": [
+     0.0198,
+     0.0198,
+     0.0
+    ]
+   },
+   "tris": 9071
+  },
+  {
+   "id": "mz_supp_box",
+   "name": "Box Suppressor",
+   "slot": "muzzle",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "loudness": -0.65,
+    "recoil": -0.12,
+    "range": 0.04,
+    "adsTime": 0.1,
+    "mobility": -0.07
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.04
+   },
+   "base": null,
+   "desc": "Rectangular-section can that hangs below the bore. Quiet and stubby, but bulky.",
+   "file": "parts/mz_supp_box.glb",
+   "thumb": "parts/thumbs/mz_supp_box.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.152
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_supp_box_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0198,
+     -0.0435,
+     -0.152
+    ],
+    "max": [
+     0.0198,
+     0.0149,
+     0.0
+    ]
+   },
+   "tris": 9906
+  },
+  {
+   "id": "rail_short",
+   "name": "M-LOK Rail 50 mm",
+   "slot": "rail",
+   "group": "attachments",
+   "fits": [
+    "mlok"
+   ],
+   "mods": {
+    "mobility": -0.003
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short Picatinny section for an M-LOK slot.",
+   "file": "parts/rail_short.glb",
+   "thumb": "parts/thumbs/rail_short.png",
+   "sockets": [
+    {
+     "name": "mount",
+     "slot": "accessory",
+     "tags": [],
+     "default": null,
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      0.0095,
+      -0.0
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "rail_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0106,
+     -0.0025,
+     -0.025
+    ],
+    "max": [
+     0.0106,
+     0.0095,
+     0.025
+    ]
+   },
+   "tris": 2136
+  },
+  {
+   "id": "rail_long",
+   "name": "M-LOK Rail 100 mm",
+   "slot": "rail",
+   "group": "attachments",
+   "fits": [
+    "mlok"
+   ],
+   "mods": {
+    "mobility": -0.006
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long Picatinny section for an M-LOK slot.",
+   "file": "parts/rail_long.glb",
+   "thumb": "parts/thumbs/rail_long.png",
+   "sockets": [
+    {
+     "name": "mount",
+     "slot": "accessory",
+     "tags": [],
+     "default": null,
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      0.0095,
+      -0.0
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "rail_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0106,
+     -0.0025,
+     -0.05
+    ],
+    "max": [
+     0.0106,
+     0.0095,
+     0.05
+    ]
+   },
+   "tris": 3420
+  },
+  {
+   "id": "acc_laser_red",
+   "name": "Red Laser Module",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "spread": -0.12,
+    "adsTime": 0.01,
+    "mobility": -0.005
+   },
+   "props": {
+    "laserColor": "#ff2020"
+   },
+   "base": null,
+   "desc": "Compact visible red laser. Tightens hip fire.",
+   "file": "parts/acc_laser_red.glb",
+   "thumb": "parts/thumbs/acc_laser_red.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.019,
+      -0.027
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_laser_red_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0272
+    ],
+    "max": [
+     0.02,
+     0.0355,
+     0.0298
+    ]
+   },
+   "tris": 8908
+  },
+  {
+   "id": "acc_laser_green",
+   "name": "Green Laser Module",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "spread": -0.14,
+    "adsTime": 0.01,
+    "mobility": -0.008
+   },
+   "props": {
+    "laserColor": "#20ff40"
+   },
+   "base": null,
+   "desc": "Compact green laser with a finned heat sink. Brighter dot in daylight.",
+   "file": "parts/acc_laser_green.glb",
+   "thumb": "parts/thumbs/acc_laser_green.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.019,
+      -0.027
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_laser_green_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0272
+    ],
+    "max": [
+     0.02,
+     0.0359,
+     0.0298
+    ]
+   },
+   "tris": 9104
+  },
+  {
+   "id": "acc_laser_box",
+   "name": "Laser/Illuminator Box",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "spread": -0.16,
+    "adsTime": 0.03,
+    "mobility": -0.02
+   },
+   "props": {
+    "laserColor": "#20ff40",
+    "lumens": 200
+   },
+   "base": null,
+   "desc": "Full-size box unit with a green laser and a flood illuminator.",
+   "file": "parts/acc_laser_box.glb",
+   "thumb": "parts/thumbs/acc_laser_box.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      -0.0105,
+      0.024,
+      -0.0378
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_laser_box_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0238,
+     -0.0078,
+     -0.0392
+    ],
+    "max": [
+     0.0216,
+     0.0401,
+     0.0471
+    ]
+   },
+   "tris": 14996
+  },
+  {
+   "id": "acc_light",
+   "name": "Weapon Light",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "mobility": -0.02,
+    "adsTime": 0.02
+   },
+   "props": {
+    "lumens": 1000
+   },
+   "base": null,
+   "desc": "Long-gun weapon light with a large crenellated bezel. 1000 lm.",
+   "file": "parts/acc_light.glb",
+   "thumb": "parts/thumbs/acc_light.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.0265,
+      -0.0665
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_light_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0203,
+     -0.0066,
+     -0.0665
+    ],
+    "max": [
+     0.0203,
+     0.0465,
+     0.0745
+    ]
+   },
+   "tris": 18708
+  },
+  {
+   "id": "acc_light_compact",
+   "name": "Compact Light",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [],
+   "mods": {
+    "mobility": -0.01,
+    "adsTime": 0.01
+   },
+   "props": {
+    "lumens": 500
+   },
+   "base": null,
+   "desc": "Pistol-style rail light with ambidextrous paddles. Fits long guns too.",
+   "file": "parts/acc_light_compact.glb",
+   "thumb": "parts/thumbs/acc_light_compact.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.0185,
+      -0.031
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_light_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.0066,
+     -0.0308
+    ],
+    "max": [
+     0.02,
+     0.0339,
+     0.036
+    ]
+   },
+   "tris": 8572
+  },
+  {
+   "id": "acc_foregrip_vertical",
+   "name": "Vertical Foregrip",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "adsTime": 0.03,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length vertical grip with finger ridges. Best recoil control.",
+   "file": "parts/acc_foregrip_vertical.glb",
+   "thumb": "parts/thumbs/acc_foregrip_vertical.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_foregrip_vertical_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0205
+    ],
+    "max": [
+     0.02,
+     0.1072,
+     0.0205
+    ]
+   },
+   "tris": 9808
+  },
+  {
+   "id": "acc_foregrip_stubby",
+   "name": "Stubby Grip",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.03,
+    "adsTime": 0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short flared hand stop / grip. Light and quick.",
+   "file": "parts/acc_foregrip_stubby.glb",
+   "thumb": "parts/thumbs/acc_foregrip_stubby.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_foregrip_stubby_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0184,
+     -0.0066,
+     -0.0186
+    ],
+    "max": [
+     0.02,
+     0.0552,
+     0.0186
+    ]
+   },
+   "tris": 5800
+  },
+  {
+   "id": "acc_foregrip_angled",
+   "name": "Angled Foregrip",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "recoil": -0.02,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Low-profile angled grip. Faster to shoulder, less leverage than a vertical grip.",
+   "file": "parts/acc_foregrip_angled.glb",
+   "thumb": "parts/thumbs/acc_foregrip_angled.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_foregrip_angled_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.048
+    ],
+    "max": [
+     0.02,
+     0.048,
+     0.046
+    ]
+   },
+   "tris": 7004
+  },
+  {
+   "id": "acc_handstop",
+   "name": "Hand Stop",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "mobility": -0.005
+   },
+   "props": {},
+   "base": null,
+   "desc": "Small ramped hand stop for a consistent support-hand index.",
+   "file": "parts/acc_handstop.glb",
+   "thumb": "parts/thumbs/acc_handstop.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_handstop_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0066,
+     -0.0219
+    ],
+    "max": [
+     0.02,
+     0.0298,
+     0.024
+    ]
+   },
+   "tris": 4152
+  },
+  {
+   "id": "acc_bipod",
+   "name": "Folding Bipod",
+   "slot": "accessory",
+   "group": "attachments",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.05,
+    "mobility": -0.08,
+    "adsTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Rail-mount bipod shown folded forward. Steadier, heavy to swing.",
+   "file": "parts/acc_bipod.glb",
+   "thumb": "parts/thumbs/acc_bipod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_bipod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0248,
+     -0.0078,
+     -0.189
+    ],
+    "max": [
+     0.0248,
+     0.034,
+     0.0259
+    ]
+   },
+   "tris": 13624
+  }
+ ]
+}

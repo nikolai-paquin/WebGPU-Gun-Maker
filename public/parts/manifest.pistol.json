@@ -1,0 +1,768 @@
+{
+ "group": "pistol",
+ "parts": [
+  {
+   "id": "pistol_frame",
+   "name": "Warden P9 Frame",
+   "slot": "receiver",
+   "group": "pistol",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 28,
+    "fireRate": 420,
+    "recoil": 1.4,
+    "spread": 1.8,
+    "adsTime": 0.14,
+    "mobility": 1.1,
+    "range": 20,
+    "velocity": 360,
+    "loudness": 1.0,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "9mm"
+   },
+   "desc": "Striker-fired polymer duty frame with stippled grip and dust-cover rail.",
+   "file": "parts/pistol_frame.glb",
+   "thumb": "parts/thumbs/pistol_frame.png",
+   "sockets": [
+    {
+     "name": "slide",
+     "slot": "slide",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_slide_std",
+     "label": "Slide",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      0.102
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_mag_15",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.12
+     ]
+    },
+    {
+     "name": "accessory",
+     "slot": "accessory",
+     "tags": [
+      "pistol_rail"
+     ],
+     "default": "acc_light_compact",
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      -0.039,
+      0.012
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.0135,
+      0.009,
+      0.082
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08875
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_frame_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0168,
+     -0.1237,
+     -0.0
+    ],
+    "max": [
+     0.0168,
+     -0.0065,
+     0.1895
+    ]
+   },
+   "tris": 25056
+  },
+  {
+   "id": "pistol_frame_tac",
+   "name": "Warden P9 Tactical Frame",
+   "slot": "receiver",
+   "group": "pistol",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 28,
+    "fireRate": 420,
+    "recoil": 1.35,
+    "spread": 1.8,
+    "adsTime": 0.145,
+    "mobility": 1.06,
+    "range": 20,
+    "velocity": 360,
+    "loudness": 1.0,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "9mm"
+   },
+   "desc": "Competition-tuned frame: flared magwell, extended slide stop and ambidextrous mag release.",
+   "file": "parts/pistol_frame_tac.glb",
+   "thumb": "parts/thumbs/pistol_frame_tac.png",
+   "sockets": [
+    {
+     "name": "slide",
+     "slot": "slide",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_slide_std",
+     "label": "Slide",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      0.102
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "pistol"
+     ],
+     "default": "pistol_mag_15",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.12
+     ]
+    },
+    {
+     "name": "accessory",
+     "slot": "accessory",
+     "tags": [
+      "pistol_rail"
+     ],
+     "default": "acc_light_compact",
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      -0.039,
+      0.012
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.0135,
+      0.009,
+      0.082
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08875
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_frame_tac_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.133,
+     -0.0
+    ],
+    "max": [
+     0.0175,
+     -0.0065,
+     0.1895
+    ]
+   },
+   "tris": 26992
+  },
+  {
+   "id": "pistol_slide_std",
+   "name": "Duty Slide",
+   "slot": "slide",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {},
+   "props": {
+    "reciprocates": true,
+    "travel": 0.035
+   },
+   "base": null,
+   "desc": "Optic-cut duty slide with front and rear serrations and steel night-sight style irons.",
+   "file": "parts/pistol_slide_std.glb",
+   "thumb": "parts/thumbs/pistol_slide_std.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": "opt_micro_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.011,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08875
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_slide_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.015,
+     -0.0
+    ],
+    "max": [
+     0.0141,
+     0.0198,
+     0.1856
+    ]
+   },
+   "tris": 18114
+  },
+  {
+   "id": "pistol_slide_ported",
+   "name": "Ported Slide",
+   "slot": "slide",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "adsTime": -0.04,
+    "spread": 0.05
+   },
+   "props": {
+    "reciprocates": true,
+    "travel": 0.035
+   },
+   "base": null,
+   "desc": "Lightened slide with windows over the barrel: faster cycling, slightly less stable.",
+   "file": "parts/pistol_slide_ported.glb",
+   "thumb": "parts/thumbs/pistol_slide_ported.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.011,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08875
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_slide_ported_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.015,
+     -0.0
+    ],
+    "max": [
+     0.0141,
+     0.0198,
+     0.1856
+    ]
+   },
+   "tris": 20394
+  },
+  {
+   "id": "pistol_slide_long",
+   "name": "Longslide",
+   "slot": "slide",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "range": 0.12,
+    "spread": -0.1,
+    "recoil": -0.04,
+    "adsTime": 0.08,
+    "mobility": -0.04
+   },
+   "props": {
+    "reciprocates": true,
+    "travel": 0.035
+   },
+   "base": null,
+   "desc": "+30 mm longslide: longer sight radius and more forward weight.",
+   "file": "parts/pistol_slide_long.glb",
+   "thumb": "parts/thumbs/pistol_slide_long.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.011,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.07375
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_slide_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.015,
+     -0.03
+    ],
+    "max": [
+     0.0141,
+     0.0198,
+     0.1856
+    ]
+   },
+   "tris": 18212
+  },
+  {
+   "id": "pistol_barrel_std",
+   "name": "Duty Barrel",
+   "slot": "barrel",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Flush 4-inch duty barrel.",
+   "file": "parts/pistol_barrel_std.glb",
+   "thumb": "parts/thumbs/pistol_barrel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.102
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0079,
+     -0.016,
+     -0.102
+    ],
+    "max": [
+     0.0079,
+     0.0085,
+     -0.0
+    ]
+   },
+   "tris": 1382
+  },
+  {
+   "id": "pistol_barrel_threaded",
+   "name": "Threaded Barrel",
+   "slot": "barrel",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "range": 0.04,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Extended barrel threaded for muzzle devices, shipped with a knurled thread protector.",
+   "file": "parts/pistol_barrel_threaded.glb",
+   "thumb": "parts/thumbs/pistol_barrel_threaded.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.117
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.117
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_barrel_threaded_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0079,
+     -0.016,
+     -0.117
+    ],
+    "max": [
+     0.0079,
+     0.0085,
+     -0.0
+    ]
+   },
+   "tris": 2650
+  },
+  {
+   "id": "pistol_barrel_comp",
+   "name": "Compensated Barrel",
+   "slot": "barrel",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "spread": -0.04,
+    "loudness": 0.12,
+    "adsTime": 0.05,
+    "mobility": -0.03,
+    "range": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long barrel with an integral three-port compensator; threaded tip.",
+   "file": "parts/pistol_barrel_comp.glb",
+   "thumb": "parts/thumbs/pistol_barrel_comp.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.166
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.166
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_barrel_comp_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0079,
+     -0.016,
+     -0.166
+    ],
+    "max": [
+     0.0079,
+     0.0085,
+     -0.0
+    ]
+   },
+   "tris": 2606
+  },
+  {
+   "id": "pistol_mag_15",
+   "name": "15rd Magazine",
+   "slot": "magazine",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 15,
+    "reloadTime": 1.5,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Flush-fit 15-round steel magazine.",
+   "file": "parts/pistol_mag_15.glb",
+   "thumb": "parts/thumbs/pistol_mag_15.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pistol_mag_15_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0123,
+     -0.1129,
+     -0.0207
+    ],
+    "max": [
+     0.0123,
+     0.0006,
+     0.0185
+    ]
+   },
+   "tris": 3524
+  },
+  {
+   "id": "pistol_mag_21",
+   "name": "21rd Extended Magazine",
+   "slot": "magazine",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "adsTime": 0.03,
+    "mobility": -0.02
+   },
+   "props": {
+    "magSize": 21,
+    "reloadTime": 1.65,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Extended magazine with a grip-matching sleeve for a full four-finger hold.",
+   "file": "parts/pistol_mag_21.glb",
+   "thumb": "parts/thumbs/pistol_mag_21.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pistol_mag_21_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0148,
+     -0.1409,
+     -0.0234
+    ],
+    "max": [
+     0.0148,
+     0.0006,
+     0.0284
+    ]
+   },
+   "tris": 4912
+  },
+  {
+   "id": "pistol_mag_33",
+   "name": "33rd Stick Magazine",
+   "slot": "magazine",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "adsTime": 0.1,
+    "mobility": -0.06,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 33,
+    "reloadTime": 1.95,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Long stick magazine: deep capacity, slow to handle.",
+   "file": "parts/pistol_mag_33.glb",
+   "thumb": "parts/thumbs/pistol_mag_33.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pistol_mag_33_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0123,
+     -0.2189,
+     -0.0207
+    ],
+    "max": [
+     0.0123,
+     0.0006,
+     0.0185
+    ]
+   },
+   "tris": 4568
+  },
+  {
+   "id": "pistol_mag_drum_50",
+   "name": "50rd Drum",
+   "slot": "magazine",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "adsTime": 0.2,
+    "mobility": -0.12,
+    "recoil": -0.04
+   },
+   "props": {
+    "magSize": 50,
+    "reloadTime": 2.8,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Compact 50-round drum with a winding key and round-count window.",
+   "file": "parts/pistol_mag_drum_50.glb",
+   "thumb": "parts/thumbs/pistol_mag_drum_50.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pistol_mag_drum_50_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0338,
+     -0.2005,
+     -0.042
+    ],
+    "max": [
+     0.027,
+     0.0006,
+     0.038
+    ]
+   },
+   "tris": 11176
+  }
+ ]
+}

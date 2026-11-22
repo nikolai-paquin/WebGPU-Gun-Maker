@@ -1,0 +1,969 @@
+{
+ "group": "smg",
+ "parts": [
+  {
+   "id": "smg_receiver",
+   "name": "Strix 9 Receiver",
+   "slot": "receiver",
+   "group": "smg",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 24,
+    "fireRate": 900,
+    "recoil": 0.8,
+    "spread": 1.6,
+    "adsTime": 0.2,
+    "mobility": 1.0,
+    "range": 30,
+    "velocity": 380,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "9mm"
+   },
+   "desc": "Compact 9 mm blowback receiver: full-length top rail, flared magwell ahead of the guard, ambidextrous controls, left-side non-reciprocating charger.",
+   "file": "parts/smg_receiver.glb",
+   "thumb": "parts/thumbs/smg_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_hg_mlok",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.034,
+      0.15
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_mag_32",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.026,
+      0.056
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.019,
+      0.004,
+      0.062
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.17
+     ]
+    }
+   ],
+   "nodes": [
+    "smg_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.0655,
+     -0.0
+    ],
+    "max": [
+     0.0214,
+     0.036,
+     0.25
+    ]
+   },
+   "tris": 32512
+  },
+  {
+   "id": "smg_barrel_short",
+   "name": "Strix 115 mm Barrel",
+   "slot": "barrel",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "range": -0.15,
+    "velocity": -0.08,
+    "mobility": 0.04,
+    "adsTime": -0.04,
+    "loudness": 0.08,
+    "recoil": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "4.5 in stub barrel for the shortest builds. Handy, loud, loses reach.",
+   "file": "parts/smg_barrel_short.glb",
+   "thumb": "parts/thumbs/smg_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "nodes": [
+    "smg_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0135,
+     -0.0135,
+     -0.115
+    ],
+    "max": [
+     0.0135,
+     0.0135,
+     0.0
+    ]
+   },
+   "tris": 3262
+  },
+  {
+   "id": "smg_barrel_std",
+   "name": "Strix 200 mm Barrel",
+   "slot": "barrel",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Fluted 8 in standard barrel with a threaded 15 mm tip.",
+   "file": "parts/smg_barrel_std.glb",
+   "thumb": "parts/thumbs/smg_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.2
+     ]
+    }
+   ],
+   "nodes": [
+    "smg_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0135,
+     -0.0135,
+     -0.2
+    ],
+    "max": [
+     0.0135,
+     0.0135,
+     0.0
+    ]
+   },
+   "tris": 3638
+  },
+  {
+   "id": "smg_barrel_long",
+   "name": "Strix 260 mm Barrel",
+   "slot": "barrel",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.07,
+    "recoil": -0.04,
+    "mobility": -0.04,
+    "adsTime": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "10 in carbine-length fluted barrel for more velocity and reach.",
+   "file": "parts/smg_barrel_long.glb",
+   "thumb": "parts/thumbs/smg_barrel_long.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.26
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.26
+     ]
+    }
+   ],
+   "nodes": [
+    "smg_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0135,
+     -0.0135,
+     -0.26
+    ],
+    "max": [
+     0.0135,
+     0.0135,
+     0.0
+    ]
+   },
+   "tris": 3638
+  },
+  {
+   "id": "smg_hg_short",
+   "name": "Strix Short M-LOK Handguard",
+   "slot": "handguard",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02,
+    "recoil": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "105 mm slotted handguard for stub-barrel builds.",
+   "file": "parts/smg_hg_short.glb",
+   "thumb": "parts/thumbs/smg_hg_short.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.0525
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      0.0,
+      -0.0525
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      0.0,
+      -0.0525
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.05775
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "smg_hg_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0235,
+     -0.0282,
+     -0.105
+    ],
+    "max": [
+     0.0235,
+     0.036,
+     -0.0
+    ]
+   },
+   "tris": 12702
+  },
+  {
+   "id": "smg_hg_mlok",
+   "name": "Strix M-LOK Handguard",
+   "slot": "handguard",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "190 mm free-float octagonal handguard, M-LOK slots at 3, 6 and 9 o'clock, continuous top rail.",
+   "file": "parts/smg_hg_mlok.glb",
+   "thumb": "parts/thumbs/smg_hg_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_short",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      0.0,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      0.0,
+      -0.095
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.1045
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "smg_hg_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.0282,
+     -0.19
+    ],
+    "max": [
+     0.0235,
+     0.036,
+     -0.0
+    ]
+   },
+   "tris": 19106
+  },
+  {
+   "id": "smg_hg_quad",
+   "name": "Strix Quad-Rail Handguard",
+   "slot": "handguard",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.03,
+    "recoil": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "170 mm handguard with four picatinny rails machined in. Heavy, but everything clamps on.",
+   "file": "parts/smg_hg_quad.glb",
+   "thumb": "parts/thumbs/smg_hg_quad.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0315,
+      -0.091
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0295,
+      0.0,
+      -0.091
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0295,
+      0.0,
+      -0.091
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.0935
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "smg_hg_quad_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0295,
+     -0.0315,
+     -0.17
+    ],
+    "max": [
+     0.0295,
+     0.036,
+     -0.0
+    ]
+   },
+   "tris": 20670
+  },
+  {
+   "id": "smg_stock_fold",
+   "name": "Strix Folding Skeleton Stock",
+   "slot": "stock",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "spread": -0.06,
+    "adsTime": 0.04,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Side-folding skeleton stock on a steel hinge. Folds right, clear of the ejection port.",
+   "file": "parts/smg_stock_fold.glb",
+   "thumb": "parts/thumbs/smg_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.0915,
+     -0.0
+    ],
+    "max": [
+     0.0197,
+     0.0335,
+     0.234
+    ]
+   },
+   "tris": 11910
+  },
+  {
+   "id": "smg_stock_pdw",
+   "name": "Strix PDW Twin-Rod Stock",
+   "slot": "stock",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.04,
+    "adsTime": 0.02,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Collapsing twin-rod PDW stock, shown extended. Short and light, a little less stable.",
+   "file": "parts/smg_stock_pdw.glb",
+   "thumb": "parts/thumbs/smg_stock_pdw.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_stock_pdw_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0725,
+     -0.0
+    ],
+    "max": [
+     0.0258,
+     0.0245,
+     0.193
+    ]
+   },
+   "tris": 11030
+  },
+  {
+   "id": "smg_stock_fixed",
+   "name": "Strix Fixed Polymer Stock",
+   "slot": "stock",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": -0.2,
+    "spread": -0.08,
+    "adsTime": 0.07,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Solid polymer fixed stock with a raised comb and storage compartment. Most stable, heaviest.",
+   "file": "parts/smg_stock_fixed.glb",
+   "thumb": "parts/thumbs/smg_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0197,
+     -0.0925,
+     -0.0
+    ],
+    "max": [
+     0.0197,
+     0.0369,
+     0.234
+    ]
+   },
+   "tris": 11468
+  },
+  {
+   "id": "smg_stock_cap",
+   "name": "Strix Receiver End Cap",
+   "slot": "stock",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": 0.2,
+    "spread": 0.15,
+    "adsTime": -0.12,
+    "mobility": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless end cap with a sling loop for the most compact pistol-style build.",
+   "file": "parts/smg_stock_cap.glb",
+   "thumb": "parts/thumbs/smg_stock_cap.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_stock_cap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0186,
+     -0.0303,
+     -0.0
+    ],
+    "max": [
+     0.0186,
+     0.0244,
+     0.044
+    ]
+   },
+   "tris": 3824
+  },
+  {
+   "id": "smg_mag_20",
+   "name": "Strix 20-Round Magazine",
+   "slot": "magazine",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 1.6,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Short 20-round double-stack polymer magazine. Quick to stow and swap.",
+   "file": "parts/smg_mag_20.glb",
+   "thumb": "parts/thumbs/smg_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.1523,
+     -0.027
+    ],
+    "max": [
+     0.0144,
+     0.0005,
+     0.0215
+    ]
+   },
+   "tris": 7392
+  },
+  {
+   "id": "smg_mag_32",
+   "name": "Strix 32-Round Magazine",
+   "slot": "magazine",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 32,
+    "reloadTime": 1.9,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Standard 32-round double-stack polymer magazine with witness holes.",
+   "file": "parts/smg_mag_32.glb",
+   "thumb": "parts/thumbs/smg_mag_32.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_mag_32_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.2173,
+     -0.027
+    ],
+    "max": [
+     0.0144,
+     0.0005,
+     0.0215
+    ]
+   },
+   "tris": 8733
+  },
+  {
+   "id": "smg_mag_32_window",
+   "name": "Strix 32-Round Window Magazine",
+   "slot": "magazine",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "reloadTime": -0.03
+   },
+   "props": {
+    "magSize": 32,
+    "reloadTime": 1.85,
+    "visibleRounds": 26
+   },
+   "base": null,
+   "desc": "32-round magazine with smoked side windows showing the cartridge stack.",
+   "file": "parts/smg_mag_32_window.glb",
+   "thumb": "parts/thumbs/smg_mag_32_window.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_mag_32_window_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11",
+    "round_12",
+    "round_13",
+    "round_14",
+    "round_15",
+    "round_16",
+    "round_17",
+    "round_18",
+    "round_19",
+    "round_20",
+    "round_21",
+    "round_22",
+    "round_23",
+    "round_24",
+    "round_25"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.2173,
+     -0.027
+    ],
+    "max": [
+     0.0144,
+     0.0005,
+     0.0215
+    ]
+   },
+   "tris": 12692
+  },
+  {
+   "id": "smg_mag_drum_50",
+   "name": "Strix 50-Round Drum",
+   "slot": "magazine",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "mobility": -0.08,
+    "adsTime": 0.08,
+    "spread": 0.04
+   },
+   "props": {
+    "magSize": 50,
+    "reloadTime": 2.8,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "50-round drum on a stick neck. Long sustained fire, slow and heavy.",
+   "file": "parts/smg_mag_drum_50.glb",
+   "thumb": "parts/thumbs/smg_mag_drum_50.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "smg_mag_drum_50_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0345,
+     -0.155,
+     -0.06
+    ],
+    "max": [
+     0.0327,
+     0.0005,
+     0.052
+    ]
+   },
+   "tris": 16066
+  }
+ ]
+}

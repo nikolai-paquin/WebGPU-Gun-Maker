@@ -1,0 +1,15 @@
+{
+  "name": "gunsmith-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "parts": "bash blender/run.sh --group all",
+    "task": "node harness/run.mjs"
+  },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "@types/three": "^0.170.0", "typescript": "^5.6.3", "vite": "^5.4.11" }
+}

@@ -1,0 +1,115 @@
+# Part contract
+
+Single source of truth for how weapon parts are authored and how they plug together.
+Read `blender/lib.py` (the API, ~350 lines) and `blender/parts/_example.py` before writing parts.
+
+## Pipeline
+
+- Parts are Python functions in `blender/parts/<group>.py`, registered with `@part(...)`.
+- `bash blender/run.sh --group <group>` builds every part in that file to `public/parts/<id>.glb`,
+  writes `public/parts/manifest.<group>.json`, merges `public/parts/manifest.json`, and renders
+  `blender/previews/<id>.png` (side, muzzle to the right) and `<id>_q.png` (3/4 view).
+- `bash blender/run.sh --group <group> --only <id>` rebuilds one part (repeat `--only` for several).
+- `bash blender/run.sh --assemble <receiver_id> [--set <slot-or-socket>=<part_id|NONE>] --out <name>`
+  assembles a whole gun from socket defaults and renders `blender/previews/asm_<name>.png`, `_q.png`, `_l.png`.
+  Parts from other groups that do not exist yet are skipped with a message.
+
+## Space and units
+
+Metres, real-world scale. `+Y` = muzzle direction, `+Z` = up, `+X` = shooter's right.
+The origin of every part is the point that lands on the parent's socket.
+
+## Slots, origins and required markers
+
+| slot | origin of the part | must provide |
+|---|---|---|
+| `receiver` | bore axis at the FRONT face of the receiver; body extends to -Y | sockets for every child slot, `fx eject` (ejection port, right side), `fx sight` (fallback aim point on top of the rail), mesh node `anim_bolt` (visible bolt/charging handle that slides back when firing) |
+| `barrel` | bore axis at the breech (rear end); extends +Y | socket `muzzle` (slot `muzzle`, tags `["thread"]`) and `fx muzzle`, both at the tip |
+| `handguard` | bore axis at its rear face; extends +Y; hollow, must clear the barrel | sockets `rail_bottom` (slot `rail`, tags `["mlok","bottom"]`, `rot=(0,180,0)`), `rail_left` (tags `["mlok","side"]`, `rot=(0,-90,0)`), `rail_right` (tags `["mlok","side"]`, `rot=(0,90,0)`), each ON the outer flat face, roughly mid-length. Optional `optic_front` (slot `optic`, tags `["pic"]`) if it has a top rail |
+| `muzzle` | bore axis at its rear face; extends +Y | `fx muzzle` at the front tip |
+| `stock` | centre of the interface on the receiver's rear face; extends -Y | — |
+| `grip` | top-front corner where the grip meets the receiver underside; grip goes down and back | — |
+| `magazine` | top centre (feed lips); body extends straight down -Z (the socket supplies any cant). Top 35 mm sits inside the magwell | mesh nodes `round_0`, `round_1`, ... (top first) for visible cartridges; `props.visibleRounds` |
+| `optic` | bottom centre of the mount, resting on the rail's top surface, centred lengthwise | `fx sight` at the optical centre (middle of the window / rear lens; for irons the rear aperture) |
+| `rail` | bottom centre, at its lengthwise middle; rail runs along Y, teeth facing +Z | socket `mount` (slot `accessory`, no tags) on the top surface (z = 0.0095) |
+| `accessory` | centre of the clamp underside, resting on a rail's top surface. MODEL IT AS IF ON A TOP RAIL (body rising in +Z, pointing +Y); bottom/side rails rotate it | lasers and lights: `fx emit` at the front lens |
+| `slide` (pistol) | defined by the pistol group | socket `optic` (slot `optic`, tags `["micro"]`) |
+
+Animated / special mesh nodes are created by passing `node="anim_bolt"` or `node="round_3"` to a primitive.
+A part with `props.reciprocates = true` moves as a whole when firing (pistol slide).
+
+## Compatibility
+
+A part fits a socket when `part.slot == socket.slot` and (`part.fits` is empty OR shares a tag with the socket).
+Accessories mounted on a `rail` part also see the tags of the socket that rail sits in.
+
+Tags in use: `smg`, `rifle`, `pistol` (platform-specific interfaces), `pic` (full-size top rail), `micro`
+(pistol slide optic cut), `thread` (muzzle), `mlok`, `bottom`, `side`, `ar_grip`.
+
+## Fixed interface dimensions
+
+- Picatinny rail (`b.rail`): 21.2 mm wide, top surface 9.5 mm above its base.
+- Receiver top rail: optic socket sits ON the rail top surface. Rail top is 30 mm (rifle) / 36 mm (SMG) above the bore axis.
+- Optic sight line: 30-40 mm above the optic's origin (micro dot on a pistol slide: 10-14 mm).
+- Muzzle devices: rear bore/collar must swallow a barrel tip up to 18 mm OD (rear collar OD >= 24 mm).
+  Barrel tips: SMG 15 mm OD, rifle 18 mm OD, pistol threaded barrel 13.5 mm OD.
+- Handguards: inner radius >= 16 mm; outer width 40-50 mm; handguard top rail must be level with the receiver rail.
+- `ar_grip` interface: grip origin on the flat receiver underside just behind the trigger guard. The grip's top face
+  spans y in [-0.045, 0] and is 30 mm wide; grip is ~95 mm tall, raked back 15-20 degrees. The receiver underside
+  must be flat for y in [-0.05, +0.005] around the socket.
+
+## Shared part ids (so groups can reference each other in socket `default=`)
+
+- optics (group `attachments`): `opt_irons`, `opt_micro_dot` (fits `micro`,`pic`), `opt_reflex`, `opt_holo`,
+  `opt_tube_dot`, `opt_prism_3x`, `opt_lpvo`, `opt_scope_8x` (all others fit `pic`)
+- muzzle: `mz_flash_hider`, `mz_compensator`, `mz_brake`, `mz_supp_compact`, `mz_supp_long`, `mz_supp_box`
+- rails: `rail_short` (~50 mm), `rail_long` (~100 mm)
+- accessories: `acc_laser_red`, `acc_laser_green`, `acc_laser_box`, `acc_light`, `acc_light_compact`,
+  `acc_foregrip_vertical`, `acc_foregrip_stubby`, `acc_foregrip_angled`, `acc_handstop`, `acc_bipod`
+  (foregrips, handstop and bipod fit `["bottom"]`)
+- grips (group `rifle`, fit `["ar_grip"]`): `grip_std`, `grip_ergo`, `grip_skeleton`
+- receivers: `smg_receiver`, `rifle_receiver`, `pistol_frame` (all slot `receiver`)
+
+## Stats
+
+Receiver `base`: `damage`, `fireRate` (rpm), `recoil` (degrees of muzzle climb per shot), `spread` (hip-fire cone
+half-angle, degrees), `adsTime` (s), `mobility` (1.0 = normal), `range` (m before damage falloff),
+`velocity` (m/s), `loudness` (1.0), `modes` (`["auto","semi"]`), `caliber`.
+
+Reference values: SMG 24 dmg / 900 rpm / recoil 0.8 / spread 1.6 / ads 0.20 / range 30 / 380 m/s.
+Rifle 34 / 720 / 1.2 / 1.0 / 0.27 / 70 / 880. Pistol 28 / 420 semi only / 1.4 / 1.8 / 0.14 / 20 / 360.
+
+Part `mods` are fractional changes on the same keys (`{"recoil": -0.12, "adsTime": 0.06}` = -12 % recoil, +6 % ADS time).
+Keep them believable: every benefit should cost something.
+
+`props` by slot: magazine `magSize`, `reloadTime` (s), `visibleRounds`; optic `zoom` (1 = none), `reticle`
+(`dot`, `circle`, `chevron`, `cross`, `mildot`, `irons`), `eyeRelief` (m, eye distance behind `fx sight`);
+muzzle `suppressed` (bool), `flash` (0-1 flash size multiplier); laser `laserColor` (`"#ff2020"`);
+light `lumens`; bipod/foregrip nothing special.
+
+## Materials
+
+Use only the names in `lib.MATS`: `primary` (main finish, recoloured by the app's finish presets), `secondary`
+(black polymer), `metal`, `bare`, `accent`, `brass`, `copper`, `rubber`, `lens`, `window`, `emit`.
+
+## Quality bar (tactical realism)
+
+- Believable modern firearm proportions with light sci-fi touches. Fictional names only: no real brands, logos or model names.
+- Build silhouettes with `b.profile`, then layer detail: panel breaks, pins, screws, selector, mag release, bolt catch,
+  trigger + guard, serrations (loops of thin boxes), vents/slots (`b.cut`), sling points, raised ribs.
+- Every part must read clearly on its own AND line up when assembled (no gaps, no floating pieces, no z-fighting slabs).
+- Budget: typically 2-10k triangles per part, hard cap 25k.
+- Look at your renders (`Read` the PNGs). Iterate until the assembly looks like a product shot, not a blockout.
+
+## Modelling tools added for the v2 remodel (see docstrings in `blender/lib.py`)
+
+- `b.loft(name, sections, ...)`: body skinned through rounded-rectangle sections along Y. The main tool for shaped,
+  non-slab forms (receivers that taper and round over, stocks, grips with palm swell, handguards, housings).
+- `b.profile(..., round=0.006)`: side-silhouette extrusion with pillowed side faces instead of flat ones.
+- `b.stadium(...)`: rounded-end slot, mostly a cutter (M-LOK slots, vents, lightening cuts).
+- `b.screw(...)`: fastener head with a recessed hex / torx / slot drive.
+- `b.text(name, "SAFE", size, loc, side='right')`: raised markings in the off-white `mark` material.
+- `b.subd(obj, levels)`: Catmull-Clark subdivision of one primitive for soft, organic forms.
+- Triangle budget for v2: typically 5-20k per part, hard cap 40k.
+- Edge wear, grain and scuffs are added by the app's shader from a mask the library bakes automatically: bevelled
+  edges and small raised details wear first, so real bevels and layered detail directly improve the final look.

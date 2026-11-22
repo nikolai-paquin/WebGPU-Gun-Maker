@@ -1,0 +1,1066 @@
+{
+ "group": "rifle",
+ "parts": [
+  {
+   "id": "rifle_receiver",
+   "name": "Kestrel MR-5 Receiver",
+   "slot": "receiver",
+   "group": "rifle",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 34,
+    "fireRate": 720,
+    "recoil": 1.2,
+    "spread": 1.0,
+    "adsTime": 0.27,
+    "mobility": 1.0,
+    "range": 70,
+    "velocity": 880,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.56x45"
+   },
+   "desc": "Flat-top modular carbine upper on a forged-style lower. Rail top 30 mm over the bore.",
+   "file": "parts/rifle_receiver.glb",
+   "thumb": "parts/thumbs/rifle_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_barrel_145",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_hg_13",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_stock_collapsible",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.2
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03,
+      0.16
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.066
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.016,
+      0.002,
+      0.078
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "rifle_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0303,
+     -0.0585,
+     -0.0
+    ],
+    "max": [
+     0.0225,
+     0.03,
+     0.212
+    ]
+   },
+   "tris": 30178
+  },
+  {
+   "id": "rifle_barrel_105",
+   "name": "10.5\" Carbine Barrel",
+   "slot": "barrel",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "range": -0.15,
+    "velocity": -0.07,
+    "recoil": 0.06,
+    "loudness": 0.08,
+    "mobility": 0.05,
+    "adsTime": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short-barrelled 267 mm profile with carbine gas. Handy, loud, loses velocity.",
+   "file": "parts/rifle_barrel_105.glb",
+   "thumb": "parts/thumbs/rifle_barrel_105.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.267
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.267
+     ]
+    }
+   ],
+   "nodes": [
+    "rifle_barrel_105_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.0152,
+     -0.267
+    ],
+    "max": [
+     0.0152,
+     0.017,
+     0.002
+    ]
+   },
+   "tris": 5584
+  },
+  {
+   "id": "rifle_barrel_145",
+   "name": "14.5\" Mid-Length Barrel",
+   "slot": "barrel",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "368 mm mid-length gas barrel. The balanced default.",
+   "file": "parts/rifle_barrel_145.glb",
+   "thumb": "parts/thumbs/rifle_barrel_145.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.368
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.368
+     ]
+    }
+   ],
+   "nodes": [
+    "rifle_barrel_145_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.0152,
+     -0.368
+    ],
+    "max": [
+     0.0152,
+     0.017,
+     0.002
+    ]
+   },
+   "tris": 5584
+  },
+  {
+   "id": "rifle_barrel_18_heavy",
+   "name": "18\" Fluted Heavy Barrel",
+   "slot": "barrel",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "range": 0.18,
+    "velocity": 0.06,
+    "spread": -0.12,
+    "recoil": -0.05,
+    "mobility": -0.07,
+    "adsTime": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "457 mm fluted heavy profile, rifle-length gas. Accurate and steady, but front-heavy.",
+   "file": "parts/rifle_barrel_18_heavy.glb",
+   "thumb": "parts/thumbs/rifle_barrel_18_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    }
+   ],
+   "nodes": [
+    "rifle_barrel_18_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0163,
+     -0.017,
+     -0.457
+    ],
+    "max": [
+     0.0163,
+     0.017,
+     0.002
+    ]
+   },
+   "tris": 6352
+  },
+  {
+   "id": "rifle_hg_9",
+   "name": "9\" Slim Handguard",
+   "slot": "handguard",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03,
+    "recoil": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "230 mm slotted free-float tube. Light and quick, less to hold onto.",
+   "file": "parts/rifle_hg_9.glb",
+   "thumb": "parts/thumbs/rifle_hg_9.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.024,
+      -0.125
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.022,
+      -0.0015,
+      -0.125
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.022,
+      -0.0015,
+      -0.125
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.18
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "rifle_hg_9_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0258,
+     -0.23
+    ],
+    "max": [
+     0.0244,
+     0.03,
+     0.007
+    ]
+   },
+   "tris": 15926
+  },
+  {
+   "id": "rifle_hg_13",
+   "name": "13\" Slim Handguard",
+   "slot": "handguard",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "330 mm slim slotted free-float handguard with a full-length top rail.",
+   "file": "parts/rifle_hg_13.glb",
+   "thumb": "parts/thumbs/rifle_hg_13.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.024,
+      -0.165
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.022,
+      -0.0015,
+      -0.165
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.022,
+      -0.0015,
+      -0.165
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.28
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "rifle_hg_13_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0258,
+     -0.33
+    ],
+    "max": [
+     0.0244,
+     0.03,
+     0.007
+    ]
+   },
+   "tris": 24368
+  },
+  {
+   "id": "rifle_hg_15_quad",
+   "name": "15\" Quad Rail",
+   "slot": "handguard",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "380 mm free-float quad rail. Stable and heavy; accessory rails stack on the moulded ones.",
+   "file": "parts/rifle_hg_15_quad.glb",
+   "thumb": "parts/thumbs/rifle_hg_15_quad.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0295,
+      -0.19
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0295,
+      0.0,
+      -0.19
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0295,
+      0.0,
+      -0.19
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.32
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "rifle_hg_15_quad_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0295,
+     -0.0295,
+     -0.38
+    ],
+    "max": [
+     0.0295,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 28428
+  },
+  {
+   "id": "rifle_stock_collapsible",
+   "name": "Six-Position Carbine Stock",
+   "slot": "stock",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Collapsible polymer stock on a carbine buffer tube. Shown two clicks out.",
+   "file": "parts/rifle_stock_collapsible.glb",
+   "thumb": "parts/thumbs/rifle_stock_collapsible.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_stock_collapsible_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.1037,
+     -0.0
+    ],
+    "max": [
+     0.0218,
+     0.0291,
+     0.2378
+    ]
+   },
+   "tris": 10532
+  },
+  {
+   "id": "rifle_stock_precision",
+   "name": "Fixed Precision Stock",
+   "slot": "stock",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "spread": -0.1,
+    "adsTime": 0.08,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed rifle-length stock with an adjustable cheek riser and rear bag hook.",
+   "file": "parts/rifle_stock_precision.glb",
+   "thumb": "parts/thumbs/rifle_stock_precision.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_stock_precision_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.1198,
+     -0.0
+    ],
+    "max": [
+     0.0315,
+     0.0478,
+     0.2829
+    ]
+   },
+   "tris": 6934
+  },
+  {
+   "id": "rifle_stock_pdw",
+   "name": "Twin-Rod PDW Stock",
+   "slot": "stock",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "adsTime": -0.08,
+    "mobility": 0.06,
+    "recoil": 0.1,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Minimal twin-rod stock over a compact buffer housing.",
+   "file": "parts/rifle_stock_pdw.glb",
+   "thumb": "parts/thumbs/rifle_stock_pdw.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_stock_pdw_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.0735,
+     -0.0
+    ],
+    "max": [
+     0.023,
+     0.026,
+     0.2
+    ]
+   },
+   "tris": 6552
+  },
+  {
+   "id": "rifle_stock_tube",
+   "name": "Bare Buffer Tube",
+   "slot": "stock",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "adsTime": -0.12,
+    "mobility": 0.1,
+    "recoil": 0.25,
+    "spread": 0.25
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless build: carbine buffer tube with a rubber end cap.",
+   "file": "parts/rifle_stock_tube.glb",
+   "thumb": "parts/thumbs/rifle_stock_tube.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_stock_tube_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.02,
+     -0.0
+    ],
+    "max": [
+     0.02,
+     0.02,
+     0.1995
+    ]
+   },
+   "tris": 6344
+  },
+  {
+   "id": "grip_std",
+   "name": "Standard Grip",
+   "slot": "grip",
+   "group": "rifle",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Classic polymer pistol grip with a single finger rest.",
+   "file": "parts/grip_std.glb",
+   "thumb": "parts/thumbs/grip_std.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.0965,
+     -0.0
+    ],
+    "max": [
+     0.016,
+     0.0,
+     0.0775
+    ]
+   },
+   "tris": 11888
+  },
+  {
+   "id": "grip_ergo",
+   "name": "Ergo Grip",
+   "slot": "grip",
+   "group": "rifle",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Palm-swell grip with finger grooves and rubber side inserts.",
+   "file": "parts/grip_ergo.glb",
+   "thumb": "parts/thumbs/grip_ergo.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_ergo_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.102,
+     -0.0
+    ],
+    "max": [
+     0.018,
+     0.0,
+     0.0807
+    ]
+   },
+   "tris": 7416
+  },
+  {
+   "id": "grip_skeleton",
+   "name": "Skeleton Grip",
+   "slot": "grip",
+   "group": "rifle",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "adsTime": -0.03,
+    "recoil": 0.03,
+    "mobility": 0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Lightened open-frame grip. Fast handling, a little less control.",
+   "file": "parts/grip_skeleton.glb",
+   "thumb": "parts/thumbs/grip_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.0946,
+     -0.0
+    ],
+    "max": [
+     0.015,
+     0.0,
+     0.0779
+    ]
+   },
+   "tris": 4404
+  },
+  {
+   "id": "rifle_mag_20",
+   "name": "20-Round Magazine",
+   "slot": "magazine",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "adsTime": -0.02,
+    "mobility": 0.02
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 2.0,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Short ribbed polymer magazine. Low profile for prone.",
+   "file": "parts/rifle_mag_20.glb",
+   "thumb": "parts/thumbs/rifle_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_mag_20_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.1295,
+     -0.0402
+    ],
+    "max": [
+     0.0132,
+     0.003,
+     0.0314
+    ]
+   },
+   "tris": 11318
+  },
+  {
+   "id": "rifle_mag_30",
+   "name": "30-Round Magazine",
+   "slot": "magazine",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 30,
+    "reloadTime": 2.3,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Curved ribbed polymer 30-rounder.",
+   "file": "parts/rifle_mag_30.glb",
+   "thumb": "parts/thumbs/rifle_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_mag_30_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0133,
+     -0.1948,
+     -0.0588
+    ],
+    "max": [
+     0.0133,
+     0.003,
+     0.0313
+    ]
+   },
+   "tris": 16056
+  },
+  {
+   "id": "rifle_mag_30_window",
+   "name": "30-Round Window Magazine",
+   "slot": "magazine",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {
+    "magSize": 30,
+    "reloadTime": 2.3,
+    "visibleRounds": 24
+   },
+   "base": null,
+   "desc": "30-rounder with a smoked window strip showing the cartridge stack.",
+   "file": "parts/rifle_mag_30_window.glb",
+   "thumb": "parts/thumbs/rifle_mag_30_window.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_mag_30_window_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11",
+    "round_12",
+    "round_13",
+    "round_14",
+    "round_15",
+    "round_16",
+    "round_17",
+    "round_18",
+    "round_19",
+    "round_20",
+    "round_21",
+    "round_22",
+    "round_23"
+   ],
+   "bbox": {
+    "min": [
+     -0.0133,
+     -0.1948,
+     -0.0588
+    ],
+    "max": [
+     0.0133,
+     0.003,
+     0.0313
+    ]
+   },
+   "tris": 23892
+  },
+  {
+   "id": "rifle_mag_drum_60",
+   "name": "60-Round Twin Drum",
+   "slot": "magazine",
+   "group": "rifle",
+   "fits": [
+    "rifle"
+   ],
+   "mods": {
+    "mobility": -0.1,
+    "adsTime": 0.1
+   },
+   "props": {
+    "magSize": 60,
+    "reloadTime": 3.4,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Twin-drum 60-round magazine. Heavy and slow to reload.",
+   "file": "parts/rifle_mag_drum_60.glb",
+   "thumb": "parts/thumbs/rifle_mag_drum_60.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rifle_mag_drum_60_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0563,
+     -0.166,
+     -0.0482
+    ],
+    "max": [
+     0.0563,
+     0.003,
+     0.0542
+    ]
+   },
+   "tris": 11424
+  }
+ ]
+}

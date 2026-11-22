@@ -1,0 +1,47 @@
+export type Vec3 = [number, number, number];
+
+export interface SocketDef {
+  name: string;
+  slot: string;
+  tags: string[];
+  default: string | null;
+  label: string;
+  pos: Vec3;
+}
+
+export interface BaseStats {
+  damage: number; fireRate: number; recoil: number; spread: number; adsTime: number;
+  mobility: number; range: number; velocity: number; loudness: number;
+  modes: string[]; caliber?: string;
+}
+
+export interface PartDef {
+  id: string; name: string; slot: string; group: string;
+  fits: string[];
+  mods: Record<string, number>;
+  props: Record<string, any>;
+  base: BaseStats | null;
+  desc: string;
+  file: string; thumb: string;
+  sockets: SocketDef[];
+  fx: { name: string; pos: Vec3 }[];
+  nodes: string[];
+  bbox: { min: Vec3; max: Vec3 };
+  tris: number;
+}
+
+/** A weapon build is a tree: each node is a part with children keyed by socket name. null = deliberately empty. */
+export interface BuildNode {
+  part: string;
+  children: Record<string, BuildNode | null>;
+}
+
+export interface Stats {
+  damage: number; fireRate: number; recoil: number; spread: number; adsTime: number;
+  mobility: number; range: number; velocity: number; loudness: number;
+  magSize: number; reloadTime: number; modes: string[];
+  zoom: number; reticle: string; eyeRelief: number;
+  suppressed: boolean; flash: number;
+  canFire: boolean; notes: string[];
+  partCount: number;
+}
