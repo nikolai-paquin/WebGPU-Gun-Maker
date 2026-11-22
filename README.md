@@ -79,10 +79,18 @@ fingers to the size of what is gripped, and bends the wrist toward the elbow.
 ## Rebuilding parts
 
 ```bash
-bash blender/run.sh --group all                      # or: npm run parts
-bash blender/run.sh --group smg --only smg_mag_32    # one part
+npm run parts                                             # every group, light meshes + baked AO + Draco
+bash blender/run.sh --group smg --bake                    # one group
+bash blender/run.sh --group smg --bake --only smg_mag_32  # one part
+bash blender/run.sh --group smg                           # modelling mode: full-detail mesh, preview renders, no bake
 bash blender/run.sh --assemble rifle_receiver --set optic=opt_lpvo --out test   # preview render of a whole gun
 ```
+
+`--bake` is what ships: each part is built as a light mesh (single chamfers, shaded smooth), its main body is UV-unwrapped
+and a Cycles ambient-occlusion map is baked to `public/parts/maps/<id>_ao.webp`. `--bake-normals` also bakes a
+tangent-space normal map from a high-detail build; on the current parts it adds little, so it is off by default.
+Geometry is Draco-compressed (`--no-draco` to disable). Build groups one at a time: a single `--group all --bake` run
+has been seen to stop early without an error.
 
 Previews land in `blender/previews/`. Set `BLENDER=/path/to/Blender` if it is not in `/Applications`.
 

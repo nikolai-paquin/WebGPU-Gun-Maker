@@ -142,7 +142,11 @@
      0.215
     ]
    },
-   "tris": 24630
+   "tris": 12126,
+   "maps": {
+    "ao": "parts/maps/shotgun_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_14",
@@ -207,7 +211,11 @@
      0.03
     ]
    },
-   "tris": 24584
+   "tris": 8860,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_14_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_185",
@@ -264,7 +272,11 @@
      0.03
     ]
    },
-   "tris": 3752
+   "tris": 2324,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_185_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_24_rib",
@@ -328,7 +340,11 @@
      0.03
     ]
    },
-   "tris": 6452
+   "tris": 2936,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_24_rib_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_choke_cyl",
@@ -373,7 +389,11 @@
      0.03
     ]
    },
-   "tris": 1104
+   "tris": 984,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_cyl_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_choke_breacher",
@@ -423,7 +443,11 @@
      0.03
     ]
    },
-   "tris": 1710
+   "tris": 1586,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_breacher_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_choke_ported",
@@ -474,7 +498,11 @@
      0.03
     ]
    },
-   "tris": 2712
+   "tris": 2336,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_ported_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_mag_4",
@@ -518,7 +546,11 @@
      0.0287
     ]
    },
-   "tris": 6364
+   "tris": 3916,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_4_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_mag_6",
@@ -561,7 +593,11 @@
      0.0287
     ]
    },
-   "tris": 12256
+   "tris": 6480,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_6_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_mag_8",
@@ -610,7 +646,11 @@
      0.0287
     ]
    },
-   "tris": 14232
+   "tris": 7544,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_8_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_classic",
@@ -655,7 +695,11 @@
      0.102
     ]
    },
-   "tris": 29992
+   "tris": 12128,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_classic_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_mlok",
@@ -751,7 +795,11 @@
      0.102
     ]
    },
-   "tris": 18760
+   "tris": 6896,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_vfg",
@@ -802,7 +850,11 @@
      0.102
     ]
    },
-   "tris": 12548
+   "tris": 5056,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_vfg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_pg",
@@ -835,7 +887,7 @@
    "bbox": {
     "min": [
      -0.02,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -844,7 +896,11 @@
      0.335
     ]
    },
-   "tris": 20870
+   "tris": 16742,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_pg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_straight",
@@ -892,7 +948,11 @@
      0.35
     ]
    },
-   "tris": 19248
+   "tris": 17760,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_straight_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_folding",
@@ -930,7 +990,7 @@
    "bbox": {
     "min": [
      -0.0215,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -939,7 +999,11 @@
      0.2969
     ]
    },
-   "tris": 20784
+   "tris": 15184,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_folding_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_pgo",
@@ -978,7 +1042,7 @@
    "bbox": {
     "min": [
      -0.0185,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -987,7 +1051,11 @@
      0.08
     ]
    },
-   "tris": 17608
+   "tris": 13920,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_pgo_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

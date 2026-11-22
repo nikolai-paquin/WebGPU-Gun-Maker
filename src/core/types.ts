@@ -30,6 +30,8 @@ export interface PartDef {
   nodes: string[];
   bbox: { min: Vec3; max: Vec3 };
   tris: number;
+  /** Baked maps for the part's main body (see blender/build.py --bake). Paths are relative to the site root. */
+  maps?: { normal?: string; ao?: string; size: number } | null;
 }
 
 /** A weapon build is a tree: each node is a part with children keyed by socket name. null = deliberately empty. */

@@ -30,7 +30,7 @@ const EXPLODE: Record<string, [number, number, number]> = {
   barrel: [0, 0, -0.10], handguard: [0, -0.075, -0.05], muzzle: [0, 0, -0.07], stock: [0, 0, 0.09],
   grip: [0, -0.06, 0.01], magazine: [0, -0.10, 0], optic: [0, 0.07, 0], rail: [0, 0.035, 0],
   accessory: [0, 0.045, 0], slide: [0, 0.055, 0],
-  choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09],
+  choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09], underbarrel: [0, -0.08, -0.02],
 };
 
 export class Weapon {
@@ -62,6 +62,7 @@ export class Weapon {
           mp.meshes.push(m); m.userData.partKey = v.key;
           // polymer on stocks, grips and handguards follows the furniture finish
           if (m.userData.mat === 'secondary' && FURNITURE_SLOTS.has(v.def!.slot)) { m.userData.mat = 'furniture'; m.material = MATERIALS.furniture; }
+          if (m.userData.mapped) m.userData.matOverride = m.material;   // per-part material carrying the baked maps
         }
       });
       mp.rounds.sort((a, b) => parseInt(a.name.slice(6)) - parseInt(b.name.slice(6)));

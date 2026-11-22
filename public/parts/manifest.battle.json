@@ -1,0 +1,954 @@
+{
+ "group": "battle",
+ "parts": [
+  {
+   "id": "battle_receiver",
+   "name": "Vane BR-48 Ironwood",
+   "slot": "receiver",
+   "group": "battle",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BATTLE",
+    "boltTravel": 0.075
+   },
+   "base": {
+    "damage": 48,
+    "fireRate": 600,
+    "recoil": 1.9,
+    "spread": 1.1,
+    "adsTime": 0.3,
+    "mobility": 0.88,
+    "range": 110,
+    "velocity": 850,
+    "loudness": 1.2,
+    "modes": [
+     "semi",
+     "auto"
+    ],
+    "caliber": "7.7 LR",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag",
+    "pellets": 1,
+    "adsSpread": 0.1
+   },
+   "desc": "Long, low forged-steel action with an exposed operating rod, aperture rear sight and a stripper-clip guide, bedded in a one-piece wooden stock.",
+   "file": "parts/battle_receiver.glb",
+   "thumb": "parts/thumbs/battle_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_fe_wood",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.008,
+      0.105
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0335,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.01,
+      0.016,
+      0.095
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.222
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0255,
+     -0.0755,
+     -0.028
+    ],
+    "max": [
+     0.0483,
+     0.044,
+     0.25
+    ]
+   },
+   "tris": 22650,
+   "maps": {
+    "ao": "parts/maps/battle_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_std",
+   "name": "22\" Service Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "580 mm stepped service barrel with a hooded front post and a slotted muzzle. The balanced default.",
+   "file": "parts/battle_barrel_std.glb",
+   "thumb": "parts/thumbs/battle_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.58
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.58
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     -0.012,
+     -0.58
+    ],
+    "max": [
+     0.012,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_short",
+   "name": "18\" Scout Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.07,
+    "mobility": 0.06,
+    "adsTime": -0.06,
+    "recoil": 0.08,
+    "loudness": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "460 mm scout barrel. Quicker on target, but louder, snappier and shorter-ranged.",
+   "file": "parts/battle_barrel_short.glb",
+   "thumb": "parts/thumbs/battle_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     -0.012,
+     -0.46
+    ],
+    "max": [
+     0.012,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_heavy",
+   "name": "26\" Heavy Match Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "range": 0.18,
+    "velocity": 0.05,
+    "spread": -0.12,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "660 mm heavy-contour match barrel. Tighter groups and more reach; noticeably muzzle-heavy.",
+   "file": "parts/battle_barrel_heavy.glb",
+   "thumb": "parts/thumbs/battle_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0134,
+     -0.0134,
+     -0.66
+    ],
+    "max": [
+     0.0134,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_heavy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_wood",
+   "name": "Service Wood Forend",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Long walnut forend and upper handguard with deep finger grooves, a mid barrel band and a steel nose cap.",
+   "file": "parts/battle_fe_wood.glb",
+   "thumb": "parts/thumbs/battle_fe_wood.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.367
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.033,
+      -0.1512
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0245,
+     -0.052,
+     -0.4105
+    ],
+    "max": [
+     0.0245,
+     0.0205,
+     -0.0
+    ]
+   },
+   "tris": 6570,
+   "maps": {
+    "ao": "parts/maps/battle_fe_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_carbine",
+   "name": "Carbine Wood Forend",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": 0.06,
+    "adsTime": -0.05,
+    "recoil": 0.06,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Cut-down walnut forend. Lighter and quicker to swing, less to hold onto under recoil.",
+   "file": "parts/battle_fe_carbine.glb",
+   "thumb": "parts/thumbs/battle_fe_carbine.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.277
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.033,
+      -0.1134
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_carbine_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0245,
+     -0.052,
+     -0.3205
+    ],
+    "max": [
+     0.0245,
+     0.0205,
+     -0.0
+    ]
+   },
+   "tris": 6572,
+   "maps": {
+    "ao": "parts/maps/battle_fe_carbine_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_vent",
+   "name": "Ventilated Steel Handguard",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.02,
+    "mobility": -0.04,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Pressed-steel cooling shroud with vent rows and M-LOK side and bottom slots. Steadier, heavier.",
+   "file": "parts/battle_fe_vent.glb",
+   "thumb": "parts/thumbs/battle_fe_vent.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.347
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0305,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0225,
+      -0.005,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0225,
+      -0.005,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0305,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_vent_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0236,
+     -0.0316,
+     -0.3905
+    ],
+    "max": [
+     0.0236,
+     0.0217,
+     -0.0
+    ]
+   },
+   "tris": 8828,
+   "maps": {
+    "ao": "parts/maps/battle_fe_vent_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_ub_spike",
+   "name": "Folding Spike Bayonet",
+   "slot": "underbarrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.02,
+    "adsTime": 0.02,
+    "recoil": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed steel spike bayonet that folds back under the forend. A little front weight steadies the muzzle.",
+   "file": "parts/battle_ub_spike.glb",
+   "thumb": "parts/thumbs/battle_ub_spike.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_ub_spike_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0095,
+     -0.0143,
+     -0.014
+    ],
+    "max": [
+     0.0103,
+     0.0015,
+     0.249
+    ]
+   },
+   "tris": 3604,
+   "maps": {
+    "ao": "parts/maps/battle_ub_spike_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_ub_rod",
+   "name": "Cleaning Rod",
+   "slot": "underbarrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Plain steel cleaning rod stowed under the forend. Almost weightless, no bayonet.",
+   "file": "parts/battle_ub_rod.glb",
+   "thumb": "parts/thumbs/battle_ub_rod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_ub_rod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0095,
+     -0.0138,
+     -0.014
+    ],
+    "max": [
+     0.0103,
+     0.0015,
+     0.249
+    ]
+   },
+   "tris": 1436,
+   "maps": {
+    "ao": "parts/maps/battle_ub_rod_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_wood",
+   "name": "Service Walnut Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "One-piece oiled walnut stock with a semi-pistol-grip wrist, steel butt plate with trap door and a sling stud.",
+   "file": "parts/battle_stock_wood.glb",
+   "thumb": "parts/thumbs/battle_stock_wood.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.042,
+      0.035
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0225,
+     -0.1305,
+     -0.25
+    ],
+    "max": [
+     0.0225,
+     0.011,
+     0.2785
+    ]
+   },
+   "tris": 6526,
+   "maps": {
+    "ao": "parts/maps/battle_stock_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_cheek",
+   "name": "Match Cheek-Piece Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": -0.04,
+    "adsTime": 0.04,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Walnut match stock with a raised Monte-Carlo comb, a left cheek piece and a rubber recoil pad.",
+   "file": "parts/battle_stock_cheek.glb",
+   "thumb": "parts/thumbs/battle_stock_cheek.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.042,
+      0.035
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_cheek_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.1305,
+     -0.25
+    ],
+    "max": [
+     0.0225,
+     0.021,
+     0.286
+    ]
+   },
+   "tris": 7180,
+   "maps": {
+    "ao": "parts/maps/battle_stock_cheek_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_chassis",
+   "name": "Polymer Chassis Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.09,
+    "adsTime": -0.04,
+    "mobility": -0.06,
+    "loudness": 0.0,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Modern polymer chassis with a vertical pistol grip and a skeleton butt. Controls recoil and points fast, but it is bulkier and the grip rakes the hold off the bore line.",
+   "file": "parts/battle_stock_chassis.glb",
+   "thumb": "parts/thumbs/battle_stock_chassis.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08955,
+      0.00045
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_chassis_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.022,
+     -0.1454,
+     -0.25
+    ],
+    "max": [
+     0.022,
+     0.0151,
+     0.26
+    ]
+   },
+   "tris": 5748,
+   "maps": {
+    "ao": "parts/maps/battle_stock_chassis_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_mag_10",
+   "name": "10-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.2,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Short steel 10-rounder that sits almost flush with the stock.",
+   "file": "parts/battle_mag_10.glb",
+   "thumb": "parts/thumbs/battle_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.069,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 9704,
+   "maps": {
+    "ao": "parts/maps/battle_mag_10_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "battle_mag_20",
+   "name": "20-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 20,
+    "reloadTime": 2.6,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Standard pressed-steel 20-round box magazine.",
+   "file": "parts/battle_mag_20.glb",
+   "thumb": "parts/thumbs/battle_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.103,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 10920,
+   "maps": {
+    "ao": "parts/maps/battle_mag_20_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "battle_mag_30",
+   "name": "30-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 30,
+    "reloadTime": 3.0,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Long steel 30-rounder. More to shoot, heavier and slower to change.",
+   "file": "parts/battle_mag_30.glb",
+   "thumb": "parts/thumbs/battle_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_30_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.143,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 10964,
+   "maps": {
+    "ao": "parts/maps/battle_mag_30_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

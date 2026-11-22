@@ -7,9 +7,17 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "parts": "bash blender/run.sh --group all",
+    "parts": "for g in amr attachments battle breacher carbine lmg marksman pistol revolver rifle shotgun smg sniper trench; do bash blender/run.sh --group $g --bake || exit 1; done",
+    "textures": "node harness/compress-textures.mjs",
     "task": "node harness/run.mjs"
   },
-  "dependencies": { "three": "^0.170.0" },
-  "devDependencies": { "@types/three": "^0.170.0", "typescript": "^5.6.3", "vite": "^5.4.11" }
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "sharp": "^0.35.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
 }

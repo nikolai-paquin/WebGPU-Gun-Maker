@@ -164,7 +164,11 @@
      0.254
     ]
    },
-   "tris": 31524
+   "tris": 20696,
+   "maps": {
+    "ao": "parts/maps/sniper_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_20",
@@ -228,7 +232,11 @@
      0.0
     ]
    },
-   "tris": 2724
+   "tris": 2724,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_24",
@@ -285,7 +293,11 @@
      0.0
     ]
    },
-   "tris": 3156
+   "tris": 3156,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_24_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_26_heavy",
@@ -349,7 +361,11 @@
      0.0
     ]
    },
-   "tris": 2724
+   "tris": 2724,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_26_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_mlok",
@@ -437,7 +453,11 @@
      -0.0005
     ]
    },
-   "tris": 32820
+   "tris": 11416,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_rail",
@@ -544,7 +564,11 @@
      -0.0005
     ]
    },
-   "tris": 45260
+   "tris": 14252,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_rail_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_arca",
@@ -651,7 +675,11 @@
      -0.0005
     ]
    },
-   "tris": 36360
+   "tris": 12416,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_arca_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_fold",
@@ -684,7 +712,11 @@
      0.264
     ]
    },
-   "tris": 14614
+   "tris": 7046,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_fold_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_skeleton",
@@ -722,7 +754,11 @@
      0.261
     ]
    },
-   "tris": 5288
+   "tris": 4152,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_thumbhole",
@@ -760,7 +796,11 @@
      0.264
     ]
    },
-   "tris": 12644
+   "tris": 5972,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_minimal",
@@ -798,7 +838,11 @@
      0.246
     ]
    },
-   "tris": 8296
+   "tris": 4264,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_minimal_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_mag_5",
@@ -843,7 +887,11 @@
      0.0525
     ]
    },
-   "tris": 10032
+   "tris": 8152,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_5_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "sniper_mag_10",
@@ -890,7 +938,11 @@
      0.0525
     ]
    },
-   "tris": 14820
+   "tris": 11180,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_10_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "sniper_mag_20",
@@ -950,7 +1002,11 @@
      0.0525
     ]
    },
-   "tris": 27628
+   "tris": 23276,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_20_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

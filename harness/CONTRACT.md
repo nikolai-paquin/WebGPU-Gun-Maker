@@ -168,3 +168,10 @@ Revolver: 55 dmg / revolver, fireRate 180 / recoil 3.2 / spread 1.6 / ads 0.16 /
 
 Model to the v2 standard from the start: lofted / pillowed bodies (no slabs), layered construction, rounded slots,
 screws, a few text markings with fictional names, real bevels. 5-20k triangles per part typically, 40k hard cap.
+
+## Additions after v3
+
+- Material `wood`: oiled walnut that stays wood whatever furniture finish the player picks. Use it for stocks, forends and
+  handguards on designs that are wooden by nature. (`secondary` on those slots still follows the furniture finish.)
+- Slot `underbarrel`: a module slung under a shroud (launcher tube, canister, rail adaptor). Origin = top centre, against the shroud's underside.
+- The shipped build is `--bake` (light mesh + baked AO + Draco). Model and review WITHOUT `--bake`; the main session bakes afterwards.

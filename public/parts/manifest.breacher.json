@@ -1,0 +1,951 @@
+{
+ "group": "breacher",
+ "parts": [
+  {
+   "id": "breacher_receiver",
+   "name": "Oskard HB-10 Receiver",
+   "slot": "receiver",
+   "group": "breacher",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BREACHER",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 15,
+    "fireRate": 70,
+    "recoil": 3.8,
+    "spread": 4.0,
+    "adsSpread": 0.75,
+    "adsTime": 0.22,
+    "mobility": 1.0,
+    "range": 12,
+    "velocity": 380,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "10 GA 64mm",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.55,
+    "pellets": 9,
+    "feed": "tube"
+   },
+   "desc": "Short cast hump-backed pump receiver for the twin-tube HB-10: loading port underneath, ejection port right, recessed optic rail and low fixed notch sight.",
+   "file": "parts/breacher_receiver.glb",
+   "thumb": "parts/thumbs/breacher_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_mag_5",
+     "label": "Magazine Tube",
+     "pos": [
+      0.0,
+      -0.0565,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_fe_ribbed",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.165
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_grip_sculpt",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.082,
+      0.15
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_cap_round",
+     "label": "Rear Cap",
+     "pos": [
+      0.0,
+      -0.019,
+      0.21
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0535,
+      0.1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.022,
+      0.008,
+      0.084
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.055,
+      0.178
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0325,
+     -0.12,
+     -0.0045
+    ],
+    "max": [
+     0.0325,
+     0.059,
+     0.213
+    ]
+   },
+   "tris": 17051,
+   "maps": {
+    "ao": "parts/maps/breacher_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_std",
+   "name": "HB-10 Shrouded Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "460 mm barrel inside the heavy slab-topped shroud with side slots, bolted plates and a flat sighting rib.",
+   "file": "parts/breacher_barrel_std.glb",
+   "thumb": "parts/thumbs/breacher_barrel_std.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.466
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.466
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.466
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 14430,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_short",
+   "name": "HB-10 Entry Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.06,
+    "loudness": 0.1,
+    "mobility": 0.08,
+    "adsTime": -0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "360 mm entry-length shroud, barely past the tube clamp. Quick to swing through doorways, loud and wide.",
+   "file": "parts/breacher_barrel_short.glb",
+   "thumb": "parts/thumbs/breacher_barrel_short.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "breacher_choke_crown",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.366
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.366
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.366
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 11238,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_long",
+   "name": "HB-10 Long Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "range": 0.25,
+    "spread": -0.15,
+    "velocity": 0.06,
+    "recoil": -0.04,
+    "mobility": -0.09,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "560 mm shrouded barrel. Tighter, further-reaching pattern; nose-heavy.",
+   "file": "parts/breacher_barrel_long.glb",
+   "thumb": "parts/thumbs/breacher_barrel_long.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.566
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.566
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.566
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 17930,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_choke_crown",
+   "name": "Crown Stand-off Choke",
+   "slot": "choke",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "spread": 0.15,
+    "range": -0.1,
+    "recoil": -0.04,
+    "mobility": -0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.25
+   },
+   "base": null,
+   "desc": "Thick toothed stand-off ring sized to the HB-10 shroud. Bites into doors, vents gas sideways.",
+   "file": "parts/breacher_choke_crown.glb",
+   "thumb": "parts/thumbs/breacher_choke_crown.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.046
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_choke_crown_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.018,
+     -0.046
+    ],
+    "max": [
+     0.018,
+     0.0184,
+     0.03
+    ]
+   },
+   "tris": 2296,
+   "maps": {
+    "ao": "parts/maps/breacher_choke_crown_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "breacher_mag_5",
+   "name": "5-Round Fat Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.55,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Standard 39 mm magazine tube with its hose manifold, clamp band and stepped knurled end cap.",
+   "file": "parts/breacher_mag_5.glb",
+   "thumb": "parts/thumbs/breacher_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.3669,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 16336,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_mag_7",
+   "name": "7-Round Extended Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 7,
+    "reloadTime": 0.55,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Extended tube that runs out to the standard muzzle. Two more shells, nose-heavy.",
+   "file": "parts/breacher_mag_7.glb",
+   "thumb": "parts/thumbs/breacher_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_7_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.4949,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 17148,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_mag_3",
+   "name": "3-Round Stub Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.03,
+    "recoil": 0.02
+   },
+   "props": {
+    "magSize": 3,
+    "reloadTime": 0.55,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Short tube plugged inside the forend, with a slotted guide sleeve out to the clamp. Light and quick.",
+   "file": "parts/breacher_mag_3.glb",
+   "thumb": "parts/thumbs/breacher_mag_3.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_3_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.3379,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 16196,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_3_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_ribbed",
+   "name": "Ribbed Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Heavy wrap-around pump sleeve with deep grip ribs and flared stops, riding the fat magazine tube.",
+   "file": "parts/breacher_fe_ribbed.glb",
+   "thumb": "parts/thumbs/breacher_fe_ribbed.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0865,
+      -0.065
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_ribbed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0345,
+     -0.0905,
+     -0.131
+    ],
+    "max": [
+     0.0345,
+     -0.0289,
+     0.175
+    ]
+   },
+   "tris": 5964,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_ribbed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_strap",
+   "name": "Strap-Loop Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "cycleTime": -0.06,
+    "recoil": -0.03,
+    "mobility": -0.02,
+    "adsTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Smooth pump sleeve with a rubberised strap loop on the left; the hand cannot slip off a hard stroke.",
+   "file": "parts/breacher_fe_strap.glb",
+   "thumb": "parts/thumbs/breacher_fe_strap.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0865,
+      -0.065
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_strap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0555,
+     -0.091,
+     -0.131
+    ],
+    "max": [
+     0.035,
+     -0.0289,
+     0.175
+    ]
+   },
+   "tris": 4900,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_strap_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_vgrip",
+   "name": "Vertical-Grip Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.09,
+    "spread": -0.05,
+    "cycleTime": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.06
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Shorter pump sleeve with an integral vertical grip. Most control over the heavy stroke; bulky.",
+   "file": "parts/breacher_fe_vgrip.glb",
+   "thumb": "parts/thumbs/breacher_fe_vgrip.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.1325,
+      -0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_vgrip_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0335,
+     -0.1875,
+     -0.121
+    ],
+    "max": [
+     0.0335,
+     -0.0294,
+     0.175
+    ]
+   },
+   "tris": 8704,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_vgrip_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_sculpt",
+   "name": "Sculpted Checkered Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Deep, raked cast grip with finger swells, a checkered rubber insert and a flared heel.",
+   "file": "parts/breacher_grip_sculpt.glb",
+   "thumb": "parts/thumbs/breacher_grip_sculpt.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05228,
+      0.04794
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_sculpt_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0198,
+     -0.1194,
+     -0.0018
+    ],
+    "max": [
+     0.0198,
+     0.0168,
+     0.109
+    ]
+   },
+   "tris": 18432,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_sculpt_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_slim",
+   "name": "Slim Ribbed Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Straight, slimmer grip with a ribbed rubber backstrap. Quicker to point, less to hold on to.",
+   "file": "parts/breacher_grip_slim.glb",
+   "thumb": "parts/thumbs/breacher_grip_slim.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05264,
+      0.03881
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_slim_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0183,
+     -0.1087,
+     -0.0019
+    ],
+    "max": [
+     0.0183,
+     0.0144,
+     0.0773
+    ]
+   },
+   "tris": 2532,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_slim_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_brace",
+   "name": "Wrist-Brace Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.06,
+    "adsTime": 0.07,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Sculpted grip with an integral steel wrist brace and padded cuff that locks the forearm against the kick.",
+   "file": "parts/breacher_grip_brace.glb",
+   "thumb": "parts/thumbs/breacher_grip_brace.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05228,
+      0.04794
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_brace_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.03,
+     -0.1194,
+     -0.0018
+    ],
+    "max": [
+     0.0312,
+     0.0168,
+     0.215
+    ]
+   },
+   "tris": 19392,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_brace_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_cap_round",
+   "name": "Rounded Rear Cap",
+   "slot": "stock",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Domed cast end cap with a rubber bumper ring, QD cups and a sling loop. No shoulder stock.",
+   "file": "parts/breacher_cap_round.glb",
+   "thumb": "parts/thumbs/breacher_cap_round.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_cap_round_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0275,
+     -0.0463,
+     -0.0
+    ],
+    "max": [
+     0.0275,
+     0.0463,
+     0.05
+    ]
+   },
+   "tris": 3366,
+   "maps": {
+    "ao": "parts/maps/breacher_cap_round_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "breacher_cap_wire",
+   "name": "Folding Wire Brace",
+   "slot": "stock",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "spread": -0.08,
+    "adsTime": 0.08,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Minimal steel-wire brace on a right-side hinge, shown deployed. Takes the edge off; adds bulk.",
+   "file": "parts/breacher_cap_wire.glb",
+   "thumb": "parts/thumbs/breacher_cap_wire.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_cap_wire_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0713,
+     -0.0
+    ],
+    "max": [
+     0.0258,
+     0.0457,
+     0.256
+    ]
+   },
+   "tris": 3924,
+   "maps": {
+    "ao": "parts/maps/breacher_cap_wire_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

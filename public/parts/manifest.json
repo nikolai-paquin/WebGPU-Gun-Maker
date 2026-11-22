@@ -154,7 +154,11 @@
      0.4005
     ]
    },
-   "tris": 45426
+   "tris": 23722,
+   "maps": {
+    "ao": "parts/maps/amr_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_20",
@@ -219,7 +223,11 @@
      0.0
     ]
    },
-   "tris": 5204
+   "tris": 3700,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_29_fluted",
@@ -276,7 +284,11 @@
      0.0
     ]
    },
-   "tris": 5568
+   "tris": 4064,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_29_fluted_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_29_heavy",
@@ -340,7 +352,11 @@
      0.0
     ]
    },
-   "tris": 6216
+   "tris": 4136,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_29_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_arrow",
@@ -390,7 +406,11 @@
      0.0
     ]
    },
-   "tris": 3612
+   "tris": 2780,
+   "maps": {
+    "ao": "parts/maps/amr_mz_arrow_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_multiport",
@@ -440,7 +460,11 @@
      0.0
     ]
    },
-   "tris": 6216
+   "tris": 4888,
+   "maps": {
+    "ao": "parts/maps/amr_mz_multiport_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_suppressor",
@@ -492,7 +516,11 @@
      0.0
     ]
    },
-   "tris": 10950
+   "tris": 5940,
+   "maps": {
+    "ao": "parts/maps/amr_mz_suppressor_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_vented",
@@ -609,7 +637,11 @@
      -0.0005
     ]
    },
-   "tris": 37928
+   "tris": 13060,
+   "maps": {
+    "ao": "parts/maps/amr_hg_vented_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_skeleton",
@@ -702,7 +734,11 @@
      -0.0005
     ]
    },
-   "tris": 18872
+   "tris": 6716,
+   "maps": {
+    "ao": "parts/maps/amr_hg_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_rail",
@@ -824,7 +860,11 @@
      -0.0005
     ]
    },
-   "tris": 46214
+   "tris": 15622,
+   "maps": {
+    "ao": "parts/maps/amr_hg_rail_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_fixed",
@@ -857,7 +897,11 @@
      0.292
     ]
    },
-   "tris": 13038
+   "tris": 7238,
+   "maps": {
+    "ao": "parts/maps/amr_stock_fixed_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_skeleton",
@@ -895,7 +939,11 @@
      0.277
     ]
    },
-   "tris": 10748
+   "tris": 6460,
+   "maps": {
+    "ao": "parts/maps/amr_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_compact",
@@ -933,7 +981,11 @@
      0.184
     ]
    },
-   "tris": 9208
+   "tris": 4856,
+   "maps": {
+    "ao": "parts/maps/amr_stock_compact_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mag_5",
@@ -978,7 +1030,11 @@
      0.08
     ]
    },
-   "tris": 13260
+   "tris": 12668,
+   "maps": {
+    "ao": "parts/maps/amr_mag_5_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mag_10",
@@ -1025,7 +1081,11 @@
      0.08
     ]
    },
-   "tris": 18152
+   "tris": 17560,
+   "maps": {
+    "ao": "parts/maps/amr_mag_10_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "opt_irons",
@@ -1074,7 +1134,11 @@
      0.0615
     ]
    },
-   "tris": 22216
+   "tris": 11060,
+   "maps": {
+    "ao": "parts/maps/opt_irons_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_micro_dot",
@@ -1124,7 +1188,11 @@
      0.0145
     ]
    },
-   "tris": 7088
+   "tris": 3704,
+   "maps": {
+    "ao": "parts/maps/opt_micro_dot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_reflex",
@@ -1172,7 +1240,11 @@
      0.026
     ]
    },
-   "tris": 13516
+   "tris": 6636,
+   "maps": {
+    "ao": "parts/maps/opt_reflex_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_holo",
@@ -1221,7 +1293,11 @@
      0.0511
     ]
    },
-   "tris": 22424
+   "tris": 11936,
+   "maps": {
+    "ao": "parts/maps/opt_holo_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_tube_dot",
@@ -1269,7 +1345,11 @@
      0.0375
     ]
    },
-   "tris": 35916
+   "tris": 19452,
+   "maps": {
+    "ao": "parts/maps/opt_tube_dot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_prism_3x",
@@ -1318,7 +1398,11 @@
      0.0548
     ]
    },
-   "tris": 25828
+   "tris": 15704,
+   "maps": {
+    "ao": "parts/maps/opt_prism_3x_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_lpvo",
@@ -1367,7 +1451,11 @@
      0.1055
     ]
    },
-   "tris": 41956
+   "tris": 22708,
+   "maps": {
+    "ao": "parts/maps/opt_lpvo_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "opt_scope_8x",
@@ -1417,7 +1505,11 @@
      0.1735
     ]
    },
-   "tris": 51988
+   "tris": 27592,
+   "maps": {
+    "ao": "parts/maps/opt_scope_8x_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "mz_flash_hider",
@@ -1463,7 +1555,11 @@
      0.0
     ]
    },
-   "tris": 7136
+   "tris": 4000,
+   "maps": {
+    "ao": "parts/maps/mz_flash_hider_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_compensator",
@@ -1511,7 +1607,11 @@
      0.0
     ]
    },
-   "tris": 12180
+   "tris": 6212,
+   "maps": {
+    "ao": "parts/maps/mz_compensator_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_brake",
@@ -1549,17 +1649,21 @@
    ],
    "bbox": {
     "min": [
-     -0.0148,
+     -0.0146,
      -0.013,
      -0.072
     ],
     "max": [
-     0.0148,
+     0.0146,
      0.013,
      0.0
     ]
    },
-   "tris": 10900
+   "tris": 5468,
+   "maps": {
+    "ao": "parts/maps/mz_brake_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_supp_compact",
@@ -1608,7 +1712,11 @@
      0.0
     ]
    },
-   "tris": 6184
+   "tris": 6098,
+   "maps": {
+    "ao": "parts/maps/mz_supp_compact_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_supp_long",
@@ -1658,7 +1766,11 @@
      0.0
     ]
    },
-   "tris": 10804
+   "tris": 7663,
+   "maps": {
+    "ao": "parts/maps/mz_supp_long_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "mz_supp_box",
@@ -1707,7 +1819,11 @@
      0.0
     ]
    },
-   "tris": 13332
+   "tris": 6796,
+   "maps": {
+    "ao": "parts/maps/mz_supp_box_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rail_short",
@@ -1755,7 +1871,11 @@
      0.025
     ]
    },
-   "tris": 3544
+   "tris": 984,
+   "maps": {
+    "ao": "parts/maps/rail_short_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "rail_long",
@@ -1803,7 +1923,11 @@
      0.05
     ]
    },
-   "tris": 5692
+   "tris": 1564,
+   "maps": {
+    "ao": "parts/maps/rail_long_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_red",
@@ -1849,7 +1973,11 @@
      0.0298
     ]
    },
-   "tris": 12288
+   "tris": 6464,
+   "maps": {
+    "ao": "parts/maps/acc_laser_red_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_green",
@@ -1895,7 +2023,11 @@
      0.0298
     ]
    },
-   "tris": 12780
+   "tris": 6444,
+   "maps": {
+    "ao": "parts/maps/acc_laser_green_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_box",
@@ -1942,7 +2074,11 @@
      0.0471
     ]
    },
-   "tris": 21080
+   "tris": 10888,
+   "maps": {
+    "ao": "parts/maps/acc_laser_box_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_light",
@@ -1987,7 +2123,11 @@
      0.0745
     ]
    },
-   "tris": 23256
+   "tris": 15072,
+   "maps": {
+    "ao": "parts/maps/acc_light_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "acc_light_compact",
@@ -2032,7 +2172,11 @@
      0.036
     ]
    },
-   "tris": 12372
+   "tris": 5588,
+   "maps": {
+    "ao": "parts/maps/acc_light_compact_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_vertical",
@@ -2069,7 +2213,11 @@
      0.0205
     ]
    },
-   "tris": 13232
+   "tris": 7744,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_vertical_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_stubby",
@@ -2106,7 +2254,11 @@
      0.0186
     ]
    },
-   "tris": 7632
+   "tris": 4512,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_stubby_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_angled",
@@ -2143,7 +2295,11 @@
      0.046
     ]
    },
-   "tris": 10578
+   "tris": 4456,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_angled_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_handstop",
@@ -2175,11 +2331,15 @@
     ],
     "max": [
      0.02,
-     0.0298,
+     0.0297,
      0.024
     ]
    },
-   "tris": 6256
+   "tris": 2592,
+   "maps": {
+    "ao": "parts/maps/acc_handstop_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_bipod",
@@ -2214,10 +2374,2812 @@
     "max": [
      0.0248,
      0.034,
-     0.0258
+     0.0257
     ]
    },
-   "tris": 21852
+   "tris": 10612,
+   "maps": {
+    "ao": "parts/maps/acc_bipod_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_receiver",
+   "name": "Vane BR-48 Ironwood",
+   "slot": "receiver",
+   "group": "battle",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BATTLE",
+    "boltTravel": 0.075
+   },
+   "base": {
+    "damage": 48,
+    "fireRate": 600,
+    "recoil": 1.9,
+    "spread": 1.1,
+    "adsTime": 0.3,
+    "mobility": 0.88,
+    "range": 110,
+    "velocity": 850,
+    "loudness": 1.2,
+    "modes": [
+     "semi",
+     "auto"
+    ],
+    "caliber": "7.7 LR",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag",
+    "pellets": 1,
+    "adsSpread": 0.1
+   },
+   "desc": "Long, low forged-steel action with an exposed operating rod, aperture rear sight and a stripper-clip guide, bedded in a one-piece wooden stock.",
+   "file": "parts/battle_receiver.glb",
+   "thumb": "parts/thumbs/battle_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_fe_wood",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.008,
+      0.105
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0335,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.01,
+      0.016,
+      0.095
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.222
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0255,
+     -0.0755,
+     -0.028
+    ],
+    "max": [
+     0.0483,
+     0.044,
+     0.25
+    ]
+   },
+   "tris": 22650,
+   "maps": {
+    "ao": "parts/maps/battle_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_std",
+   "name": "22\" Service Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "580 mm stepped service barrel with a hooded front post and a slotted muzzle. The balanced default.",
+   "file": "parts/battle_barrel_std.glb",
+   "thumb": "parts/thumbs/battle_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.58
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.58
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     -0.012,
+     -0.58
+    ],
+    "max": [
+     0.012,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_short",
+   "name": "18\" Scout Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.07,
+    "mobility": 0.06,
+    "adsTime": -0.06,
+    "recoil": 0.08,
+    "loudness": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "460 mm scout barrel. Quicker on target, but louder, snappier and shorter-ranged.",
+   "file": "parts/battle_barrel_short.glb",
+   "thumb": "parts/thumbs/battle_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     -0.012,
+     -0.46
+    ],
+    "max": [
+     0.012,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_barrel_heavy",
+   "name": "26\" Heavy Match Barrel",
+   "slot": "barrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "range": 0.18,
+    "velocity": 0.05,
+    "spread": -0.12,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "660 mm heavy-contour match barrel. Tighter groups and more reach; noticeably muzzle-heavy.",
+   "file": "parts/battle_barrel_heavy.glb",
+   "thumb": "parts/thumbs/battle_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0134,
+     -0.0134,
+     -0.66
+    ],
+    "max": [
+     0.0134,
+     0.0462,
+     0.0
+    ]
+   },
+   "tris": 6428,
+   "maps": {
+    "ao": "parts/maps/battle_barrel_heavy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_wood",
+   "name": "Service Wood Forend",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Long walnut forend and upper handguard with deep finger grooves, a mid barrel band and a steel nose cap.",
+   "file": "parts/battle_fe_wood.glb",
+   "thumb": "parts/thumbs/battle_fe_wood.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.367
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.033,
+      -0.1512
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0245,
+     -0.052,
+     -0.4105
+    ],
+    "max": [
+     0.0245,
+     0.0205,
+     -0.0
+    ]
+   },
+   "tris": 6570,
+   "maps": {
+    "ao": "parts/maps/battle_fe_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_carbine",
+   "name": "Carbine Wood Forend",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": 0.06,
+    "adsTime": -0.05,
+    "recoil": 0.06,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Cut-down walnut forend. Lighter and quicker to swing, less to hold onto under recoil.",
+   "file": "parts/battle_fe_carbine.glb",
+   "thumb": "parts/thumbs/battle_fe_carbine.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.277
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.033,
+      -0.1134
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_carbine_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0245,
+     -0.052,
+     -0.3205
+    ],
+    "max": [
+     0.0245,
+     0.0205,
+     -0.0
+    ]
+   },
+   "tris": 6572,
+   "maps": {
+    "ao": "parts/maps/battle_fe_carbine_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_fe_vent",
+   "name": "Ventilated Steel Handguard",
+   "slot": "handguard",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.02,
+    "mobility": -0.04,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Pressed-steel cooling shroud with vent rows and M-LOK side and bottom slots. Steadier, heavier.",
+   "file": "parts/battle_fe_vent.glb",
+   "thumb": "parts/thumbs/battle_fe_vent.png",
+   "sockets": [
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_ub_spike",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.031,
+      -0.347
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0305,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0225,
+      -0.005,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0225,
+      -0.005,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0305,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_fe_vent_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0236,
+     -0.0316,
+     -0.3905
+    ],
+    "max": [
+     0.0236,
+     0.0217,
+     -0.0
+    ]
+   },
+   "tris": 8828,
+   "maps": {
+    "ao": "parts/maps/battle_fe_vent_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_ub_spike",
+   "name": "Folding Spike Bayonet",
+   "slot": "underbarrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.02,
+    "adsTime": 0.02,
+    "recoil": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed steel spike bayonet that folds back under the forend. A little front weight steadies the muzzle.",
+   "file": "parts/battle_ub_spike.glb",
+   "thumb": "parts/thumbs/battle_ub_spike.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_ub_spike_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0095,
+     -0.0143,
+     -0.014
+    ],
+    "max": [
+     0.0103,
+     0.0015,
+     0.249
+    ]
+   },
+   "tris": 3604,
+   "maps": {
+    "ao": "parts/maps/battle_ub_spike_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_ub_rod",
+   "name": "Cleaning Rod",
+   "slot": "underbarrel",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Plain steel cleaning rod stowed under the forend. Almost weightless, no bayonet.",
+   "file": "parts/battle_ub_rod.glb",
+   "thumb": "parts/thumbs/battle_ub_rod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_ub_rod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0095,
+     -0.0138,
+     -0.014
+    ],
+    "max": [
+     0.0103,
+     0.0015,
+     0.249
+    ]
+   },
+   "tris": 1436,
+   "maps": {
+    "ao": "parts/maps/battle_ub_rod_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_wood",
+   "name": "Service Walnut Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "One-piece oiled walnut stock with a semi-pistol-grip wrist, steel butt plate with trap door and a sling stud.",
+   "file": "parts/battle_stock_wood.glb",
+   "thumb": "parts/thumbs/battle_stock_wood.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.042,
+      0.035
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0225,
+     -0.1305,
+     -0.25
+    ],
+    "max": [
+     0.0225,
+     0.011,
+     0.2785
+    ]
+   },
+   "tris": 6526,
+   "maps": {
+    "ao": "parts/maps/battle_stock_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_cheek",
+   "name": "Match Cheek-Piece Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": -0.04,
+    "adsTime": 0.04,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Walnut match stock with a raised Monte-Carlo comb, a left cheek piece and a rubber recoil pad.",
+   "file": "parts/battle_stock_cheek.glb",
+   "thumb": "parts/thumbs/battle_stock_cheek.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.042,
+      0.035
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_cheek_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.1305,
+     -0.25
+    ],
+    "max": [
+     0.0225,
+     0.021,
+     0.286
+    ]
+   },
+   "tris": 7180,
+   "maps": {
+    "ao": "parts/maps/battle_stock_cheek_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_stock_chassis",
+   "name": "Polymer Chassis Stock",
+   "slot": "stock",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "recoil": -0.09,
+    "adsTime": -0.04,
+    "mobility": -0.06,
+    "loudness": 0.0,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Modern polymer chassis with a vertical pistol grip and a skeleton butt. Controls recoil and points fast, but it is bulkier and the grip rakes the hold off the bore line.",
+   "file": "parts/battle_stock_chassis.glb",
+   "thumb": "parts/thumbs/battle_stock_chassis.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08955,
+      0.00045
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_stock_chassis_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.022,
+     -0.1454,
+     -0.25
+    ],
+    "max": [
+     0.022,
+     0.0151,
+     0.26
+    ]
+   },
+   "tris": 5748,
+   "maps": {
+    "ao": "parts/maps/battle_stock_chassis_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "battle_mag_10",
+   "name": "10-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.2,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Short steel 10-rounder that sits almost flush with the stock.",
+   "file": "parts/battle_mag_10.glb",
+   "thumb": "parts/thumbs/battle_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.069,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 9704,
+   "maps": {
+    "ao": "parts/maps/battle_mag_10_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "battle_mag_20",
+   "name": "20-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 20,
+    "reloadTime": 2.6,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Standard pressed-steel 20-round box magazine.",
+   "file": "parts/battle_mag_20.glb",
+   "thumb": "parts/thumbs/battle_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.103,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 10920,
+   "maps": {
+    "ao": "parts/maps/battle_mag_20_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "battle_mag_30",
+   "name": "30-Round Box",
+   "slot": "magazine",
+   "group": "battle",
+   "fits": [
+    "battle"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 30,
+    "reloadTime": 3.0,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Long steel 30-rounder. More to shoot, heavier and slower to change.",
+   "file": "parts/battle_mag_30.glb",
+   "thumb": "parts/thumbs/battle_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "battle_mag_30_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.143,
+     -0.0437
+    ],
+    "max": [
+     0.015,
+     -0.0002,
+     0.042
+    ]
+   },
+   "tris": 10964,
+   "maps": {
+    "ao": "parts/maps/battle_mag_30_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_receiver",
+   "name": "Oskard HB-10 Receiver",
+   "slot": "receiver",
+   "group": "breacher",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BREACHER",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 15,
+    "fireRate": 70,
+    "recoil": 3.8,
+    "spread": 4.0,
+    "adsSpread": 0.75,
+    "adsTime": 0.22,
+    "mobility": 1.0,
+    "range": 12,
+    "velocity": 380,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "10 GA 64mm",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.55,
+    "pellets": 9,
+    "feed": "tube"
+   },
+   "desc": "Short cast hump-backed pump receiver for the twin-tube HB-10: loading port underneath, ejection port right, recessed optic rail and low fixed notch sight.",
+   "file": "parts/breacher_receiver.glb",
+   "thumb": "parts/thumbs/breacher_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_mag_5",
+     "label": "Magazine Tube",
+     "pos": [
+      0.0,
+      -0.0565,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_fe_ribbed",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.165
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_grip_sculpt",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.082,
+      0.15
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_cap_round",
+     "label": "Rear Cap",
+     "pos": [
+      0.0,
+      -0.019,
+      0.21
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0535,
+      0.1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.022,
+      0.008,
+      0.084
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.055,
+      0.178
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0325,
+     -0.12,
+     -0.0045
+    ],
+    "max": [
+     0.0325,
+     0.059,
+     0.213
+    ]
+   },
+   "tris": 17051,
+   "maps": {
+    "ao": "parts/maps/breacher_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_std",
+   "name": "HB-10 Shrouded Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "460 mm barrel inside the heavy slab-topped shroud with side slots, bolted plates and a flat sighting rib.",
+   "file": "parts/breacher_barrel_std.glb",
+   "thumb": "parts/thumbs/breacher_barrel_std.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.466
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.466
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.466
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 14430,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_short",
+   "name": "HB-10 Entry Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.06,
+    "loudness": 0.1,
+    "mobility": 0.08,
+    "adsTime": -0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "360 mm entry-length shroud, barely past the tube clamp. Quick to swing through doorways, loud and wide.",
+   "file": "parts/breacher_barrel_short.glb",
+   "thumb": "parts/thumbs/breacher_barrel_short.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "breacher_choke_crown",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.366
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.366
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.366
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 11238,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_barrel_long",
+   "name": "HB-10 Long Barrel",
+   "slot": "barrel",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "range": 0.25,
+    "spread": -0.15,
+    "velocity": 0.06,
+    "recoil": -0.04,
+    "mobility": -0.09,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "560 mm shrouded barrel. Tighter, further-reaching pattern; nose-heavy.",
+   "file": "parts/breacher_barrel_long.glb",
+   "thumb": "parts/thumbs/breacher_barrel_long.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "breacher"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.566
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.566
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0306,
+     -0.0325,
+     -0.566
+    ],
+    "max": [
+     0.0306,
+     0.055,
+     0.012
+    ]
+   },
+   "tris": 17930,
+   "maps": {
+    "ao": "parts/maps/breacher_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_choke_crown",
+   "name": "Crown Stand-off Choke",
+   "slot": "choke",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "spread": 0.15,
+    "range": -0.1,
+    "recoil": -0.04,
+    "mobility": -0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.25
+   },
+   "base": null,
+   "desc": "Thick toothed stand-off ring sized to the HB-10 shroud. Bites into doors, vents gas sideways.",
+   "file": "parts/breacher_choke_crown.glb",
+   "thumb": "parts/thumbs/breacher_choke_crown.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.046
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_choke_crown_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.018,
+     -0.046
+    ],
+    "max": [
+     0.018,
+     0.0184,
+     0.03
+    ]
+   },
+   "tris": 2296,
+   "maps": {
+    "ao": "parts/maps/breacher_choke_crown_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "breacher_mag_5",
+   "name": "5-Round Fat Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.55,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Standard 39 mm magazine tube with its hose manifold, clamp band and stepped knurled end cap.",
+   "file": "parts/breacher_mag_5.glb",
+   "thumb": "parts/thumbs/breacher_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.3669,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 16336,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_mag_7",
+   "name": "7-Round Extended Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 7,
+    "reloadTime": 0.55,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Extended tube that runs out to the standard muzzle. Two more shells, nose-heavy.",
+   "file": "parts/breacher_mag_7.glb",
+   "thumb": "parts/thumbs/breacher_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_7_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.4949,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 17148,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_mag_3",
+   "name": "3-Round Stub Tube",
+   "slot": "magazine",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.03,
+    "recoil": 0.02
+   },
+   "props": {
+    "magSize": 3,
+    "reloadTime": 0.55,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Short tube plugged inside the forend, with a slotted guide sleeve out to the clamp. Light and quick.",
+   "file": "parts/breacher_mag_3.glb",
+   "thumb": "parts/thumbs/breacher_mag_3.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_mag_3_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0585,
+     -0.3379,
+     -0.0543
+    ],
+    "max": [
+     0.0611,
+     0.0582,
+     0.0345
+    ]
+   },
+   "tris": 16196,
+   "maps": {
+    "ao": "parts/maps/breacher_mag_3_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_ribbed",
+   "name": "Ribbed Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Heavy wrap-around pump sleeve with deep grip ribs and flared stops, riding the fat magazine tube.",
+   "file": "parts/breacher_fe_ribbed.glb",
+   "thumb": "parts/thumbs/breacher_fe_ribbed.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0865,
+      -0.065
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_ribbed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0345,
+     -0.0905,
+     -0.131
+    ],
+    "max": [
+     0.0345,
+     -0.0289,
+     0.175
+    ]
+   },
+   "tris": 5964,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_ribbed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_strap",
+   "name": "Strap-Loop Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "cycleTime": -0.06,
+    "recoil": -0.03,
+    "mobility": -0.02,
+    "adsTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Smooth pump sleeve with a rubberised strap loop on the left; the hand cannot slip off a hard stroke.",
+   "file": "parts/breacher_fe_strap.glb",
+   "thumb": "parts/thumbs/breacher_fe_strap.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0865,
+      -0.065
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_strap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0555,
+     -0.091,
+     -0.131
+    ],
+    "max": [
+     0.035,
+     -0.0289,
+     0.175
+    ]
+   },
+   "tris": 4900,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_strap_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_fe_vgrip",
+   "name": "Vertical-Grip Pump Sleeve",
+   "slot": "handguard",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.09,
+    "spread": -0.05,
+    "cycleTime": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.06
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.08
+   },
+   "base": null,
+   "desc": "Shorter pump sleeve with an integral vertical grip. Most control over the heavy stroke; bulky.",
+   "file": "parts/breacher_fe_vgrip.glb",
+   "thumb": "parts/thumbs/breacher_fe_vgrip.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.1325,
+      -0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_fe_vgrip_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0335,
+     -0.1875,
+     -0.121
+    ],
+    "max": [
+     0.0335,
+     -0.0294,
+     0.175
+    ]
+   },
+   "tris": 8704,
+   "maps": {
+    "ao": "parts/maps/breacher_fe_vgrip_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_sculpt",
+   "name": "Sculpted Checkered Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Deep, raked cast grip with finger swells, a checkered rubber insert and a flared heel.",
+   "file": "parts/breacher_grip_sculpt.glb",
+   "thumb": "parts/thumbs/breacher_grip_sculpt.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05228,
+      0.04794
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_sculpt_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0198,
+     -0.1194,
+     -0.0018
+    ],
+    "max": [
+     0.0198,
+     0.0168,
+     0.109
+    ]
+   },
+   "tris": 18432,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_sculpt_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_slim",
+   "name": "Slim Ribbed Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Straight, slimmer grip with a ribbed rubber backstrap. Quicker to point, less to hold on to.",
+   "file": "parts/breacher_grip_slim.glb",
+   "thumb": "parts/thumbs/breacher_grip_slim.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05264,
+      0.03881
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_slim_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0183,
+     -0.1087,
+     -0.0019
+    ],
+    "max": [
+     0.0183,
+     0.0144,
+     0.0773
+    ]
+   },
+   "tris": 2532,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_slim_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_grip_brace",
+   "name": "Wrist-Brace Grip",
+   "slot": "grip",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.06,
+    "adsTime": 0.07,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Sculpted grip with an integral steel wrist brace and padded cuff that locks the forearm against the kick.",
+   "file": "parts/breacher_grip_brace.glb",
+   "thumb": "parts/thumbs/breacher_grip_brace.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05228,
+      0.04794
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_grip_brace_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.03,
+     -0.1194,
+     -0.0018
+    ],
+    "max": [
+     0.0312,
+     0.0168,
+     0.215
+    ]
+   },
+   "tris": 19392,
+   "maps": {
+    "ao": "parts/maps/breacher_grip_brace_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "breacher_cap_round",
+   "name": "Rounded Rear Cap",
+   "slot": "stock",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Domed cast end cap with a rubber bumper ring, QD cups and a sling loop. No shoulder stock.",
+   "file": "parts/breacher_cap_round.glb",
+   "thumb": "parts/thumbs/breacher_cap_round.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_cap_round_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0275,
+     -0.0463,
+     -0.0
+    ],
+    "max": [
+     0.0275,
+     0.0463,
+     0.05
+    ]
+   },
+   "tris": 3366,
+   "maps": {
+    "ao": "parts/maps/breacher_cap_round_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "breacher_cap_wire",
+   "name": "Folding Wire Brace",
+   "slot": "stock",
+   "group": "breacher",
+   "fits": [
+    "breacher"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "spread": -0.08,
+    "adsTime": 0.08,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Minimal steel-wire brace on a right-side hinge, shown deployed. Takes the edge off; adds bulk.",
+   "file": "parts/breacher_cap_wire.glb",
+   "thumb": "parts/thumbs/breacher_cap_wire.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "breacher_cap_wire_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0713,
+     -0.0
+    ],
+    "max": [
+     0.0258,
+     0.0457,
+     0.256
+    ]
+   },
+   "tris": 3924,
+   "maps": {
+    "ao": "parts/maps/breacher_cap_wire_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_receiver",
+   "name": "Cinder ARC-7 Receiver",
+   "slot": "receiver",
+   "group": "carbine",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "CARBINE",
+    "boltTravel": 0.035
+   },
+   "base": {
+    "damage": 31,
+    "fireRate": 780,
+    "recoil": 1.05,
+    "spread": 1.2,
+    "adsTime": 0.24,
+    "mobility": 0.95,
+    "range": 55,
+    "velocity": 820,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "6.8 CL",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag"
+   },
+   "desc": "Monolithic upper that shrouds the barrel, with a window onto its copper bolt carrier.",
+   "file": "parts/carbine_receiver.glb",
+   "thumb": "parts/thumbs/carbine_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_barrel_short",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.052,
+      0.205
+     ]
+    },
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_ub_launcher",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.026,
+      0.07
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_tube_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.046,
+      0.215
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0273,
+      -0.011,
+      0.095
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0273,
+      -0.011,
+      0.095
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.024,
+      0.012,
+      0.17
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0625,
+      0.376
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.054,
+      0.07
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0288,
+     -0.1042,
+     -0.0
+    ],
+    "max": [
+     0.0305,
+     0.067,
+     0.406
+    ]
+   },
+   "tris": 17092,
+   "maps": {
+    "ao": "parts/maps/carbine_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_barrel_short",
+   "name": "Short Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Stub barrel that barely clears the shroud. The baseline.",
+   "file": "parts/carbine_barrel_short.glb",
+   "thumb": "parts/thumbs/carbine_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_helix",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.038
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.038
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.038
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1872,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_short_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_barrel_long",
+   "name": "Long Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "range": 0.22,
+    "velocity": 0.08,
+    "spread": -0.1,
+    "mobility": -0.05,
+    "adsTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Adds reach and velocity at a cost in handling.",
+   "file": "parts/carbine_barrel_long.glb",
+   "thumb": "parts/thumbs/carbine_barrel_long.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_helix",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.16
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1928,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_barrel_heavy",
+   "name": "Heavy Fluted Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "range": 0.12,
+    "recoil": -0.08,
+    "spread": -0.14,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Thick fluted profile that soaks up heat and recoil.",
+   "file": "parts/carbine_barrel_heavy.glb",
+   "thumb": "parts/thumbs/carbine_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_block",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.115
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1432,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_heavy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mz_helix",
+   "name": "Helix Flash Suppressor",
+   "slot": "muzzle",
+   "group": "carbine",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "loudness": 0.04,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.5
+   },
+   "base": null,
+   "desc": "Spiral-fluted device that twists the blast and breaks up the flash.",
+   "file": "parts/carbine_mz_helix.glb",
+   "thumb": "parts/thumbs/carbine_mz_helix.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.082
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_mz_helix_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.0132,
+     -0.082
+    ],
+    "max": [
+     0.0132,
+     0.0132,
+     0.0
+    ]
+   },
+   "tris": 4480,
+   "maps": {
+    "ao": "parts/maps/carbine_mz_helix_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_mz_block",
+   "name": "Block Compensator",
+   "slot": "muzzle",
+   "group": "carbine",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.14,
+    "loudness": 0.18,
+    "adsTime": 0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.85
+   },
+   "base": null,
+   "desc": "Slab-sided brake with twin side ports. Tames climb, loud for everyone nearby.",
+   "file": "parts/carbine_mz_block.glb",
+   "thumb": "parts/thumbs/carbine_mz_block.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.068
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_mz_block_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.0135,
+     -0.068
+    ],
+    "max": [
+     0.015,
+     0.0141,
+     -0.0
+    ]
+   },
+   "tris": 1820,
+   "maps": {
+    "ao": "parts/maps/carbine_mz_block_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_stock_thumbhole",
+   "name": "Thumbhole Strut Stock",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Skeleton stock whose grip is tied to the butt by a ribbed diagonal strut.",
+   "file": "parts/carbine_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/carbine_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.022,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.022,
+     0.0418,
+     0.2173
+    ]
+   },
+   "tris": 6796,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_stock_skeleton",
+   "name": "Open Frame Stock",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": 0.08,
+    "mobility": 0.04,
+    "adsTime": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Two slim rails and a butt plate. Lighter and quicker, kicks more.",
+   "file": "parts/carbine_stock_skeleton.glb",
+   "thumb": "parts/thumbs/carbine_stock_skeleton.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0208,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.0208,
+     0.0398,
+     0.212
+    ]
+   },
+   "tris": 4564,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_stock_compact",
+   "name": "Compact Brace",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": 0.18,
+    "spread": 0.08,
+    "mobility": 0.08,
+    "adsTime": -0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby brace for tight spaces. Fastest handling, least control.",
+   "file": "parts/carbine_stock_compact.glb",
+   "thumb": "parts/thumbs/carbine_stock_compact.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0208,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.0208,
+     0.0378,
+     0.106
+    ]
+   },
+   "tris": 3748,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_compact_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mag_30",
+   "name": "30-Round Box Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 30,
+    "reloadTime": 2.1,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Standard polymer box magazine with a flared base.",
+   "file": "parts/carbine_mag_30.glb",
+   "thumb": "parts/thumbs/carbine_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_30_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.15,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 2808,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_30_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mag_20",
+   "name": "20-Round Short Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 1.9,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Short magazine that keeps the carbine compact.",
+   "file": "parts/carbine_mag_20.glb",
+   "thumb": "parts/thumbs/carbine_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_20_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.112,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 2512,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_20_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_mag_45",
+   "name": "45-Round Extended Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 45,
+    "reloadTime": 2.5,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Long magazine for sustained fire. Heavier and slower to swap.",
+   "file": "parts/carbine_mag_45.glb",
+   "thumb": "parts/thumbs/carbine_mag_45.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_45_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.198,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 3192,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_45_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_launcher",
+   "name": "Launcher Tube Housing",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05,
+    "recoil": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Large-bore tube slung under the shroud. Inert housing: adds front weight that steadies the muzzle.",
+   "file": "parts/carbine_ub_launcher.glb",
+   "thumb": "parts/thumbs/carbine_ub_launcher.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_launcher_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0579,
+     -0.095
+    ],
+    "max": [
+     0.0295,
+     0.001,
+     0.106
+    ]
+   },
+   "tris": 4300,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_launcher_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_canister",
+   "name": "Coolant Canister",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.03,
+    "recoil": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed canister plumbed into the shroud. Lighter than the launcher housing.",
+   "file": "parts/carbine_ub_canister.glb",
+   "thumb": "parts/thumbs/carbine_ub_canister.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_canister_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.055,
+     -0.083
+    ],
+    "max": [
+     0.0255,
+     0.001,
+     0.083
+    ]
+   },
+   "tris": 6304,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_canister_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_rail",
+   "name": "Rail Adaptor Block",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim handguard block with a bottom accessory slot for a rail, grip or bipod.",
+   "file": "parts/carbine_ub_rail.glb",
+   "thumb": "parts/thumbs/carbine_ub_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.035,
+      -0.0
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0216,
+     -0.035,
+     -0.078
+    ],
+    "max": [
+     0.0216,
+     0.003,
+     0.082
+    ]
+   },
+   "tris": 2052,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_rail_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_receiver",
@@ -2380,7 +5342,11 @@
      0.3
     ]
    },
-   "tris": 37138
+   "tris": 17906,
+   "maps": {
+    "ao": "parts/maps/lmg_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_std",
@@ -2437,7 +5403,11 @@
      0.0
     ]
    },
-   "tris": 11212
+   "tris": 5844,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_std_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_short",
@@ -2502,7 +5472,11 @@
      0.0
     ]
    },
-   "tris": 8358
+   "tris": 4242,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_short_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_heavy",
@@ -2566,7 +5540,11 @@
      0.0
     ]
    },
-   "tris": 11914
+   "tris": 6518,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_heatshield",
@@ -2654,7 +5632,11 @@
      -0.0005
     ]
    },
-   "tris": 28143
+   "tris": 10843,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_heatshield_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_mlok",
@@ -2747,7 +5729,11 @@
      -0.0005
     ]
    },
-   "tris": 21264
+   "tris": 8144,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_short_vfg",
@@ -2840,7 +5826,11 @@
      -0.0005
     ]
    },
-   "tris": 9484
+   "tris": 5828,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_short_vfg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_polymer",
@@ -2873,7 +5863,11 @@
      0.2795
     ]
    },
-   "tris": 7510
+   "tris": 5654,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_polymer_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_skeleton",
@@ -2910,7 +5904,11 @@
      0.2987
     ]
    },
-   "tris": 8318
+   "tris": 4798,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_collapsible",
@@ -2948,7 +5946,11 @@
      0.2705
     ]
    },
-   "tris": 7232
+   "tris": 5000,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_collapsible_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_para",
@@ -2986,7 +5988,11 @@
      0.2075
     ]
    },
-   "tris": 8234
+   "tris": 3290,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_para_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_100",
@@ -3031,7 +6037,11 @@
      0.05
     ]
    },
-   "tris": 13188
+   "tris": 8740,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_100_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_200",
@@ -3079,7 +6089,11 @@
      0.061
     ]
    },
-   "tris": 15360
+   "tris": 9040,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_200_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_60",
@@ -3127,7 +6141,712 @@
      0.0485
     ]
    },
-   "tris": 13256
+   "tris": 9944,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_60_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_receiver",
+   "name": "Valdra M86 Kestrel",
+   "slot": "receiver",
+   "group": "marksman",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "MARKSMAN",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 110,
+    "fireRate": 55,
+    "recoil": 3.4,
+    "spread": 2.6,
+    "adsTime": 0.4,
+    "mobility": 0.86,
+    "range": 350,
+    "velocity": 870,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "8.6 LR",
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 0.95,
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.01
+   },
+   "desc": "Gunmetal turn-bolt action with a long loading window, ball-knob bolt handle, flush top rail and a chunky single-feed box magazine well. Wears a walnut stock and a heavy jacketed barrel.",
+   "file": "parts/marksman_receiver.glb",
+   "thumb": "parts/thumbs/marksman_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_barrel_jacket",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.235
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.018,
+      0.09
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.021,
+      0.005,
+      0.0825
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0253,
+     -0.0648,
+     -0.0
+    ],
+    "max": [
+     0.0544,
+     0.03,
+     0.2565
+    ]
+   },
+   "tris": 20172,
+   "maps": {
+    "ao": "parts/maps/marksman_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_jacket",
+   "name": "26\" Jacketed Heavy Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "680 mm heavy barrel in a bright-steel cooling jacket, three clamp bands, walnut side panels, an under-rod with a front sling fitting and a ported muzzle block with a front sight. The balanced default.",
+   "file": "parts/marksman_barrel_jacket.glb",
+   "thumb": "parts/thumbs/marksman_barrel_jacket.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_jacket_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.054,
+     -0.68
+    ],
+    "max": [
+     0.0262,
+     0.0335,
+     -0.0005
+    ]
+   },
+   "tris": 13248,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_jacket_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_short",
+   "name": "18\" Jacketed Carbine Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.07,
+    "spread": 0.06,
+    "mobility": 0.08,
+    "adsTime": -0.08,
+    "loudness": 0.1,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "460 mm barrel in a short jacket with two bands and a threaded muzzle. Handier in close terrain, louder and gives up reach.",
+   "file": "parts/marksman_barrel_short.glb",
+   "thumb": "parts/thumbs/marksman_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0262,
+     -0.46
+    ],
+    "max": [
+     0.0262,
+     0.0255,
+     -0.0005
+    ]
+   },
+   "tris": 9340,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_fluted",
+   "name": "24\" Fluted Sporter Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.05,
+    "recoil": 0.06,
+    "spread": 0.05,
+    "range": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "620 mm exposed fluted barrel under a slim free-floated walnut forend. Lighter and quicker to the eye, walks more as it heats.",
+   "file": "parts/marksman_barrel_fluted.glb",
+   "thumb": "parts/thumbs/marksman_barrel_fluted.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.15
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.15
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_fluted_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.021,
+     -0.0435,
+     -0.62
+    ],
+    "max": [
+     0.021,
+     0.02,
+     0.0
+    ]
+   },
+   "tris": 25346,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_fluted_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_wood",
+   "name": "Walnut Stock, Butt Housing",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Walnut pistol-grip stock with a raised black cheek rest, a steel cap band and a boxy steel butt housing with a vented recoil pad.",
+   "file": "parts/marksman_stock_wood.glb",
+   "thumb": "parts/thumbs/marksman_stock_wood.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1398,
+     -0.0
+    ],
+    "max": [
+     0.024,
+     0.0381,
+     0.358
+    ]
+   },
+   "tris": 23612,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_sporter",
+   "name": "Plain Walnut Sporter Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.04,
+    "recoil": 0.07,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Classic walnut sporter stock with a straight comb, checkered grip and a thin rubber pad. Lighter and quicker to shoulder, kicks a little harder.",
+   "file": "parts/marksman_stock_sporter.glb",
+   "thumb": "parts/thumbs/marksman_stock_sporter.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_sporter_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.1398,
+     -0.0
+    ],
+    "max": [
+     0.0222,
+     0.013,
+     0.35
+    ]
+   },
+   "tris": 19400,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_sporter_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_skeleton",
+   "name": "Skeleton Steel Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": 0.06,
+    "adsTime": -0.06,
+    "recoil": 0.1,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined steel skeleton stock with a polymer pistol grip, a pad on the comb and a rubber butt. Light and fast, but transmits more recoil.",
+   "file": "parts/marksman_stock_skeleton.glb",
+   "thumb": "parts/thumbs/marksman_stock_skeleton.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.1414,
+     -0.0
+    ],
+    "max": [
+     0.0222,
+     0.0294,
+     0.3399
+    ]
+   },
+   "tris": 18586,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_mag_5",
+   "name": "5-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 2.6,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Steel 5-round box magazine with a flat front plate. Sits low for prone work.",
+   "file": "parts/marksman_mag_5.glb",
+   "thumb": "parts/thumbs/marksman_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0765,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 8328,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_5_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "marksman_mag_8",
+   "name": "8-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 2.9,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Steel 8-round box magazine. A bit more weight hanging under the action.",
+   "file": "parts/marksman_mag_8.glb",
+   "thumb": "parts/thumbs/marksman_mag_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0905,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 10704,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_8_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "marksman_mag_12",
+   "name": "12-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 12,
+    "reloadTime": 3.3,
+    "visibleRounds": 12
+   },
+   "base": null,
+   "desc": "Extended steel 12-round box. Fewer reloads, snags on rests and slows the rifle.",
+   "file": "parts/marksman_mag_12.glb",
+   "thumb": "parts/thumbs/marksman_mag_12.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_12_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.1105,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 13308,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_12_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_frame",
@@ -3247,7 +6966,11 @@
      0.1895
     ]
    },
-   "tris": 29492
+   "tris": 21380,
+   "maps": {
+    "ao": "parts/maps/pistol_frame_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_frame_tac",
@@ -3367,7 +7090,11 @@
      0.1895
     ]
    },
-   "tris": 32580
+   "tris": 22324,
+   "maps": {
+    "ao": "parts/maps/pistol_frame_tac_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_slide_std",
@@ -3427,7 +7154,11 @@
      0.1856
     ]
    },
-   "tris": 29232
+   "tris": 9156,
+   "maps": {
+    "ao": "parts/maps/pistol_slide_std_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_slide_ported",
@@ -3491,7 +7222,11 @@
      0.1856
     ]
    },
-   "tris": 32992
+   "tris": 10300,
+   "maps": {
+    "ao": "parts/maps/pistol_slide_ported_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_slide_long",
@@ -3557,7 +7292,11 @@
      0.1856
     ]
    },
-   "tris": 29328
+   "tris": 9256,
+   "maps": {
+    "ao": "parts/maps/pistol_slide_long_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_barrel_std",
@@ -3599,7 +7338,11 @@
      -0.0
     ]
    },
-   "tris": 2056
+   "tris": 1106,
+   "maps": {
+    "ao": "parts/maps/pistol_barrel_std_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "pistol_barrel_threaded",
@@ -3659,7 +7402,11 @@
      -0.0
     ]
    },
-   "tris": 4036
+   "tris": 2374,
+   "maps": {
+    "ao": "parts/maps/pistol_barrel_threaded_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "pistol_barrel_comp",
@@ -3723,7 +7470,11 @@
      -0.0
     ]
    },
-   "tris": 3524
+   "tris": 2170,
+   "maps": {
+    "ao": "parts/maps/pistol_barrel_comp_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_mag_15",
@@ -3762,7 +7513,11 @@
      0.0185
     ]
    },
-   "tris": 3932
+   "tris": 3148,
+   "maps": {
+    "ao": "parts/maps/pistol_mag_15_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "pistol_mag_21",
@@ -3804,7 +7559,11 @@
      0.0284
     ]
    },
-   "tris": 5320
+   "tris": 4536,
+   "maps": {
+    "ao": "parts/maps/pistol_mag_21_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_mag_33",
@@ -3847,7 +7606,11 @@
      0.0185
     ]
    },
-   "tris": 4976
+   "tris": 4192,
+   "maps": {
+    "ao": "parts/maps/pistol_mag_33_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "pistol_mag_drum_50",
@@ -3890,7 +7653,11 @@
      0.038
     ]
    },
-   "tris": 14164
+   "tris": 9192,
+   "maps": {
+    "ao": "parts/maps/pistol_mag_drum_50_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_frame",
@@ -4017,7 +7784,11 @@
      0.14
     ]
    },
-   "tris": 21072
+   "tris": 13568,
+   "maps": {
+    "ao": "parts/maps/revolver_frame_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_frame_tac",
@@ -4145,7 +7916,11 @@
      0.14
     ]
    },
-   "tris": 19644
+   "tris": 11984,
+   "maps": {
+    "ao": "parts/maps/revolver_frame_tac_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_barrel_3",
@@ -4195,7 +7970,11 @@
      0.0
     ]
    },
-   "tris": 3960
+   "tris": 3096,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_3_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_barrel_5",
@@ -4237,7 +8016,11 @@
      0.0
     ]
    },
-   "tris": 5520
+   "tris": 4664,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_5_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_barrel_7",
@@ -4330,7 +8113,11 @@
      -0.0
     ]
    },
-   "tris": 11400
+   "tris": 6122,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_7_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_cyl_6",
@@ -4374,7 +8161,11 @@
      0.022
     ]
    },
-   "tris": 11526
+   "tris": 9234,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_6_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_cyl_6_heavy",
@@ -4422,7 +8213,11 @@
      0.022
     ]
    },
-   "tris": 11764
+   "tris": 10420,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_6_heavy_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_cyl_8",
@@ -4473,7 +8268,11 @@
      0.022
     ]
    },
-   "tris": 12652
+   "tris": 11280,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_8_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_target",
@@ -4520,7 +8319,11 @@
      0.0837
     ]
    },
-   "tris": 19012
+   "tris": 15028,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_target_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_boot",
@@ -4567,7 +8370,11 @@
      0.0648
     ]
    },
-   "tris": 11468
+   "tris": 10236,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_boot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_panel",
@@ -4614,7 +8421,11 @@
      0.0855
     ]
    },
-   "tris": 13312
+   "tris": 11952,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_panel_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "rifle_receiver",
@@ -4763,7 +8574,11 @@
      0.212
     ]
    },
-   "tris": 42932
+   "tris": 22528,
+   "maps": {
+    "ao": "parts/maps/rifle_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_105",
@@ -4827,7 +8642,11 @@
      0.002
     ]
    },
-   "tris": 7656
+   "tris": 4320,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_105_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_145",
@@ -4884,7 +8703,11 @@
      0.002
     ]
    },
-   "tris": 7656
+   "tris": 4320,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_145_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_18_heavy",
@@ -4948,7 +8771,11 @@
      0.002
     ]
    },
-   "tris": 8424
+   "tris": 5088,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_18_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_9",
@@ -5045,7 +8872,11 @@
      0.007
     ]
    },
-   "tris": 25438
+   "tris": 8410,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_9_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_13",
@@ -5138,7 +8969,11 @@
      0.007
     ]
    },
-   "tris": 39478
+   "tris": 12368,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_13_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_15_quad",
@@ -5236,7 +9071,11 @@
      -0.0005
     ]
    },
-   "tris": 44960
+   "tris": 14824,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_15_quad_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_collapsible",
@@ -5269,7 +9108,11 @@
      0.2378
     ]
    },
-   "tris": 14520
+   "tris": 7216,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_collapsible_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_precision",
@@ -5307,7 +9150,11 @@
      0.2829
     ]
    },
-   "tris": 8166
+   "tris": 6214,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_precision_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_pdw",
@@ -5345,7 +9192,11 @@
      0.2
     ]
    },
-   "tris": 9784
+   "tris": 5000,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_pdw_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_tube",
@@ -5383,7 +9234,11 @@
      0.1995
     ]
    },
-   "tris": 9024
+   "tris": 4312,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_tube_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "grip_std",
@@ -5407,7 +9262,7 @@
    "bbox": {
     "min": [
      -0.016,
-     -0.0965,
+     -0.0964,
      -0.0
     ],
     "max": [
@@ -5416,7 +9271,11 @@
      0.0775
     ]
    },
-   "tris": 12000
+   "tris": 11776,
+   "maps": {
+    "ao": "parts/maps/grip_std_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "grip_ergo",
@@ -5452,7 +9311,11 @@
      0.0807
     ]
    },
-   "tris": 7788
+   "tris": 7084,
+   "maps": {
+    "ao": "parts/maps/grip_ergo_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "grip_skeleton",
@@ -5489,7 +9352,11 @@
      0.0779
     ]
    },
-   "tris": 5796
+   "tris": 3148,
+   "maps": {
+    "ao": "parts/maps/grip_skeleton_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "rifle_mag_20",
@@ -5531,7 +9398,11 @@
      0.0314
     ]
    },
-   "tris": 12876
+   "tris": 9840,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_30",
@@ -5570,7 +9441,11 @@
      0.0313
     ]
    },
-   "tris": 18216
+   "tris": 13976,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_30_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_30_window",
@@ -5633,7 +9508,11 @@
      0.0313
     ]
    },
-   "tris": 26776
+   "tris": 21152,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_30_window_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_drum_60",
@@ -5675,7 +9554,11 @@
      0.0542
     ]
    },
-   "tris": 13424
+   "tris": 10512,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_drum_60_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_receiver",
@@ -5818,7 +9701,11 @@
      0.215
     ]
    },
-   "tris": 24630
+   "tris": 12126,
+   "maps": {
+    "ao": "parts/maps/shotgun_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_14",
@@ -5883,7 +9770,11 @@
      0.03
     ]
    },
-   "tris": 24584
+   "tris": 8860,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_14_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_185",
@@ -5940,7 +9831,11 @@
      0.03
     ]
    },
-   "tris": 3752
+   "tris": 2324,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_185_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_barrel_24_rib",
@@ -6004,7 +9899,11 @@
      0.03
     ]
    },
-   "tris": 6452
+   "tris": 2936,
+   "maps": {
+    "ao": "parts/maps/shotgun_barrel_24_rib_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_choke_cyl",
@@ -6049,7 +9948,11 @@
      0.03
     ]
    },
-   "tris": 1104
+   "tris": 984,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_cyl_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_choke_breacher",
@@ -6099,7 +10002,11 @@
      0.03
     ]
    },
-   "tris": 1710
+   "tris": 1586,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_breacher_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_choke_ported",
@@ -6150,7 +10057,11 @@
      0.03
     ]
    },
-   "tris": 2712
+   "tris": 2336,
+   "maps": {
+    "ao": "parts/maps/shotgun_choke_ported_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "shotgun_mag_4",
@@ -6194,7 +10105,11 @@
      0.0287
     ]
    },
-   "tris": 6364
+   "tris": 3916,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_4_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_mag_6",
@@ -6237,7 +10152,11 @@
      0.0287
     ]
    },
-   "tris": 12256
+   "tris": 6480,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_6_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_mag_8",
@@ -6286,7 +10205,11 @@
      0.0287
     ]
    },
-   "tris": 14232
+   "tris": 7544,
+   "maps": {
+    "ao": "parts/maps/shotgun_mag_8_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_classic",
@@ -6331,7 +10254,11 @@
      0.102
     ]
    },
-   "tris": 29992
+   "tris": 12128,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_classic_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_mlok",
@@ -6427,7 +10354,11 @@
      0.102
     ]
    },
-   "tris": 18760
+   "tris": 6896,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_fe_vfg",
@@ -6478,7 +10409,11 @@
      0.102
     ]
    },
-   "tris": 12548
+   "tris": 5056,
+   "maps": {
+    "ao": "parts/maps/shotgun_fe_vfg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_pg",
@@ -6511,7 +10446,7 @@
    "bbox": {
     "min": [
      -0.02,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -6520,7 +10455,11 @@
      0.335
     ]
    },
-   "tris": 20870
+   "tris": 16742,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_pg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_straight",
@@ -6568,7 +10507,11 @@
      0.35
     ]
    },
-   "tris": 19248
+   "tris": 17760,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_straight_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_folding",
@@ -6606,7 +10549,7 @@
    "bbox": {
     "min": [
      -0.0215,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -6615,7 +10558,11 @@
      0.2969
     ]
    },
-   "tris": 20784
+   "tris": 15184,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_folding_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "shotgun_stock_pgo",
@@ -6654,7 +10601,7 @@
    "bbox": {
     "min": [
      -0.0185,
-     -0.1447,
+     -0.1446,
      -0.001
     ],
     "max": [
@@ -6663,7 +10610,11 @@
      0.08
     ]
    },
-   "tris": 17608
+   "tris": 13920,
+   "maps": {
+    "ao": "parts/maps/shotgun_stock_pgo_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_receiver",
@@ -6812,7 +10763,11 @@
      0.25
     ]
    },
-   "tris": 49466
+   "tris": 21274,
+   "maps": {
+    "ao": "parts/maps/smg_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_barrel_short",
@@ -6876,7 +10831,11 @@
      0.0
     ]
    },
-   "tris": 3786
+   "tris": 3262,
+   "maps": {
+    "ao": "parts/maps/smg_barrel_short_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "smg_barrel_std",
@@ -6933,7 +10892,11 @@
      0.0
     ]
    },
-   "tris": 4146
+   "tris": 3638,
+   "maps": {
+    "ao": "parts/maps/smg_barrel_std_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_barrel_long",
@@ -6996,7 +10959,11 @@
      0.0
     ]
    },
-   "tris": 4146
+   "tris": 3638,
+   "maps": {
+    "ao": "parts/maps/smg_barrel_long_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_hg_short",
@@ -7093,7 +11060,11 @@
      -0.0
     ]
    },
-   "tris": 20728
+   "tris": 6256,
+   "maps": {
+    "ao": "parts/maps/smg_hg_short_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "smg_hg_mlok",
@@ -7186,7 +11157,11 @@
      -0.0
     ]
    },
-   "tris": 31548
+   "tris": 9308,
+   "maps": {
+    "ao": "parts/maps/smg_hg_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_hg_quad",
@@ -7283,7 +11258,11 @@
      -0.0
     ]
    },
-   "tris": 34236
+   "tris": 9684,
+   "maps": {
+    "ao": "parts/maps/smg_hg_quad_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_stock_fold",
@@ -7321,7 +11300,11 @@
      0.234
     ]
    },
-   "tris": 18416
+   "tris": 7196,
+   "maps": {
+    "ao": "parts/maps/smg_stock_fold_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_stock_pdw",
@@ -7359,7 +11342,11 @@
      0.193
     ]
    },
-   "tris": 16340
+   "tris": 6496,
+   "maps": {
+    "ao": "parts/maps/smg_stock_pdw_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_stock_fixed",
@@ -7397,7 +11384,11 @@
      0.234
     ]
    },
-   "tris": 17124
+   "tris": 6940,
+   "maps": {
+    "ao": "parts/maps/smg_stock_fixed_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_stock_cap",
@@ -7435,7 +11426,11 @@
      0.044
     ]
    },
-   "tris": 6544
+   "tris": 2496,
+   "maps": {
+    "ao": "parts/maps/smg_stock_cap_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "smg_mag_20",
@@ -7478,7 +11473,11 @@
      0.0215
     ]
    },
-   "tris": 10560
+   "tris": 4696,
+   "maps": {
+    "ao": "parts/maps/smg_mag_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_mag_32",
@@ -7518,7 +11517,11 @@
      0.0215
     ]
    },
-   "tris": 12849
+   "tris": 5277,
+   "maps": {
+    "ao": "parts/maps/smg_mag_32_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_mag_32_window",
@@ -7583,7 +11586,11 @@
      0.0215
     ]
    },
-   "tris": 15100
+   "tris": 10632,
+   "maps": {
+    "ao": "parts/maps/smg_mag_32_window_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "smg_mag_drum_50",
@@ -7627,7 +11634,11 @@
      0.0287
     ]
    },
-   "tris": 21966
+   "tris": 11230,
+   "maps": {
+    "ao": "parts/maps/smg_mag_drum_50_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_receiver",
@@ -7792,7 +11803,11 @@
      0.254
     ]
    },
-   "tris": 31524
+   "tris": 20696,
+   "maps": {
+    "ao": "parts/maps/sniper_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_20",
@@ -7856,7 +11871,11 @@
      0.0
     ]
    },
-   "tris": 2724
+   "tris": 2724,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_24",
@@ -7913,7 +11932,11 @@
      0.0
     ]
    },
-   "tris": 3156
+   "tris": 3156,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_24_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_barrel_26_heavy",
@@ -7977,7 +12000,11 @@
      0.0
     ]
    },
-   "tris": 2724
+   "tris": 2724,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_26_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_mlok",
@@ -8065,7 +12092,11 @@
      -0.0005
     ]
    },
-   "tris": 32820
+   "tris": 11416,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_rail",
@@ -8172,7 +12203,11 @@
      -0.0005
     ]
    },
-   "tris": 45260
+   "tris": 14252,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_rail_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_fe_arca",
@@ -8279,7 +12314,11 @@
      -0.0005
     ]
    },
-   "tris": 36360
+   "tris": 12416,
+   "maps": {
+    "ao": "parts/maps/sniper_fe_arca_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_fold",
@@ -8312,7 +12351,11 @@
      0.264
     ]
    },
-   "tris": 14614
+   "tris": 7046,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_fold_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_skeleton",
@@ -8350,7 +12393,11 @@
      0.261
     ]
    },
-   "tris": 5288
+   "tris": 4152,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_thumbhole",
@@ -8388,7 +12435,11 @@
      0.264
     ]
    },
-   "tris": 12644
+   "tris": 5972,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_stock_minimal",
@@ -8426,7 +12477,11 @@
      0.246
     ]
    },
-   "tris": 8296
+   "tris": 4264,
+   "maps": {
+    "ao": "parts/maps/sniper_stock_minimal_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "sniper_mag_5",
@@ -8471,7 +12526,11 @@
      0.0525
     ]
    },
-   "tris": 10032
+   "tris": 8152,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_5_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "sniper_mag_10",
@@ -8518,7 +12577,11 @@
      0.0525
     ]
    },
-   "tris": 14820
+   "tris": 11180,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_10_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "sniper_mag_20",
@@ -8578,7 +12641,948 @@
      0.0525
     ]
    },
-   "tris": 27628
+   "tris": 23276,
+   "maps": {
+    "ao": "parts/maps/sniper_mag_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_receiver",
+   "name": "Hollis Vane TR-12 Receiver",
+   "slot": "receiver",
+   "group": "trench",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "TRENCH",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 14,
+    "fireRate": 75,
+    "recoil": 3.0,
+    "spread": 3.0,
+    "adsTime": 0.27,
+    "mobility": 0.9,
+    "range": 16,
+    "velocity": 400,
+    "loudness": 1.3,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12 GA",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.5,
+    "pellets": 8,
+    "feed": "tube",
+    "adsSpread": 0.7
+   },
+   "desc": "Humped steel pump receiver: short top rail with a protected ghost ring, loading port underneath, ejection port right and a shell-carrier mount on the left.",
+   "file": "parts/trench_receiver.glb",
+   "thumb": "parts/thumbs/trench_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_barrel_185",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_fe_grooved",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.095
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.019,
+      0.225
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0435,
+      0.118
+     ]
+    },
+    {
+     "name": "side",
+     "slot": "carrier",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_carrier_3",
+     "label": "Shell Carrier",
+     "pos": [
+      -0.018,
+      -0.016,
+      0.098
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.0015,
+      0.07
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.052,
+      0.163
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0205,
+     -0.082,
+     -0.0015
+    ],
+    "max": [
+     0.0205,
+     0.0602,
+     0.225
+    ]
+   },
+   "tris": 13262,
+   "maps": {
+    "ao": "parts/maps/trench_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_185",
+   "name": "18.5\" Shielded Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "470 mm barrel under a slotted, flat-sided heat shield, with a ribbed muzzle and hooded front sight. The default.",
+   "file": "parts/trench_barrel_185.glb",
+   "thumb": "parts/thumbs/trench_barrel_185.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_185_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0167,
+     -0.052,
+     -0.47
+    ],
+    "max": [
+     0.0167,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 11292,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_185_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_14",
+   "name": "14\" Bare Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.1,
+    "mobility": 0.07,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "356 mm barrel with no heat shield. Quick and light; wide pattern, loud, and hot to grab.",
+   "file": "parts/trench_barrel_14.glb",
+   "thumb": "parts/thumbs/trench_barrel_14.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.356
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.356
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_14_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.052,
+     -0.356
+    ],
+    "max": [
+     0.016,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 4780,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_14_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_22",
+   "name": "22\" Full-Shield Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "range": 0.22,
+    "spread": -0.12,
+    "velocity": 0.04,
+    "recoil": -0.04,
+    "mobility": -0.07,
+    "adsTime": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "560 mm barrel with a full-length ventilated shield. Tighter and reaching, but long and nose-heavy.",
+   "file": "parts/trench_barrel_22.glb",
+   "thumb": "parts/thumbs/trench_barrel_22.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_22_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0167,
+     -0.052,
+     -0.56
+    ],
+    "max": [
+     0.0167,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 13964,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_22_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_5",
+   "name": "5-Round Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.5,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Standard tube ending in a ribbed cap just behind the muzzle section. The balanced default.",
+   "file": "parts/trench_mag_5.glb",
+   "thumb": "parts/thumbs/trench_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.3945,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 4752,
+   "maps": {
+    "ao": "parts/maps/trench_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_7",
+   "name": "7-Round Extended Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 7,
+    "reloadTime": 0.5,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Extension tube with witness slots; reaches the muzzle of a 22\" barrel. More shells, nose-heavy.",
+   "file": "parts/trench_mag_7.glb",
+   "thumb": "parts/thumbs/trench_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_7_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.5345,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 6112,
+   "maps": {
+    "ao": "parts/maps/trench_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_4",
+   "name": "4-Round Short Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 4,
+    "reloadTime": 0.48,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Short tube capped right at the barrel lug. Light and handy, but few shells.",
+   "file": "parts/trench_mag_4.glb",
+   "thumb": "parts/thumbs/trench_mag_4.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_4_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.3525,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 4484,
+   "maps": {
+    "ao": "parts/maps/trench_mag_4_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_grooved",
+   "name": "Grooved Walnut Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Chunky walnut slide forend with moulded finger grooves between black end collars.",
+   "file": "parts/trench_fe_grooved.glb",
+   "thumb": "parts/thumbs/trench_fe_grooved.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_grooved_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0271,
+     -0.0662,
+     -0.18
+    ],
+    "max": [
+     0.0271,
+     -0.0084,
+     0.102
+    ]
+   },
+   "tris": 6506,
+   "maps": {
+    "ao": "parts/maps/trench_fe_grooved_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_corncob",
+   "name": "Slim Corncob Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "cycleTime": -0.05,
+    "recoil": 0.04,
+    "adsTime": -0.02
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Slender walnut forend ringed with corncob grooves. Light, fast stroke, less to hold onto.",
+   "file": "parts/trench_fe_corncob.glb",
+   "thumb": "parts/thumbs/trench_fe_corncob.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.056,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_corncob_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0211,
+     -0.0551,
+     -0.17
+    ],
+    "max": [
+     0.0211,
+     -0.0104,
+     0.102
+    ]
+   },
+   "tris": 9664,
+   "maps": {
+    "ao": "parts/maps/trench_fe_corncob_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_rail",
+   "name": "Polymer Rail Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02,
+    "recoil": -0.03,
+    "cycleTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Square-sided polymer slide forend with M-LOK slots on three faces for lights and grips. Heavier stroke.",
+   "file": "parts/trench_fe_rail.glb",
+   "thumb": "parts/thumbs/trench_fe_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.025,
+      -0.0355,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.025,
+      -0.0355,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.071,
+     -0.18
+    ],
+    "max": [
+     0.026,
+     -0.0059,
+     0.102
+    ]
+   },
+   "tris": 5676,
+   "maps": {
+    "ao": "parts/maps/trench_fe_rail_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_thumbhole",
+   "name": "Walnut Thumbhole Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Deep walnut thumbhole stock with a grooved pistol grip, inlaid butt, rubber pad and a compact wrist device.",
+   "file": "parts/trench_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/trench_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.088,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0237,
+     -0.147,
+     -0.0
+    ],
+    "max": [
+     0.0237,
+     0.0602,
+     0.3386
+    ]
+   },
+   "tris": 9810,
+   "maps": {
+    "ao": "parts/maps/trench_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_field",
+   "name": "Walnut Field Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.03,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Plain closed walnut field stock with a checkered semi-pistol grip and white-line pad. Steady, slower to shoulder.",
+   "file": "parts/trench_stock_field.glb",
+   "thumb": "parts/thumbs/trench_stock_field.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_field_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0227,
+     -0.1278,
+     -0.0
+    ],
+    "max": [
+     0.0227,
+     0.045,
+     0.3386
+    ]
+   },
+   "tris": 24476,
+   "maps": {
+    "ao": "parts/maps/trench_stock_field_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_polymer",
+   "name": "Polymer Thumbhole Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.03,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Black moulded thumbhole stock with rubber grip panels and cored-out butt. Lighter, kicks a little harder.",
+   "file": "parts/trench_stock_polymer.glb",
+   "thumb": "parts/thumbs/trench_stock_polymer.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.088,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_polymer_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0235,
+     -0.1459,
+     -0.0
+    ],
+    "max": [
+     0.0235,
+     0.047,
+     0.3386
+    ]
+   },
+   "tris": 8576,
+   "maps": {
+    "ao": "parts/maps/trench_stock_polymer_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_carrier_3",
+   "name": "3-Shell Side Saddle",
+   "slot": "carrier",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Moulded side saddle holding three spare shells on the left of the receiver.",
+   "file": "parts/trench_carrier_3.glb",
+   "thumb": "parts/thumbs/trench_carrier_3.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_carrier_3_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0259,
+     -0.0405,
+     -0.0377
+    ],
+    "max": [
+     0.0,
+     0.03,
+     0.0377
+    ]
+   },
+   "tris": 4524,
+   "maps": {
+    "ao": "parts/maps/trench_carrier_3_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "trench_carrier_6",
+   "name": "6-Shell Side Saddle",
+   "slot": "carrier",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length side saddle with six spare shells. More on hand, more weight on the left.",
+   "file": "parts/trench_carrier_6.glb",
+   "thumb": "parts/thumbs/trench_carrier_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_carrier_6_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0259,
+     -0.0405,
+     -0.0715
+    ],
+    "max": [
+     0.0,
+     0.03,
+     0.0715
+    ]
+   },
+   "tris": 7920,
+   "maps": {
+    "ao": "parts/maps/trench_carrier_6_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

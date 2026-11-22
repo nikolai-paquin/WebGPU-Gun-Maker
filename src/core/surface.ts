@@ -56,16 +56,16 @@ const pendingAssign = new Map<string, { name: string; scale: number }>();
 /** Loads the scanned surface maps and grime overlays. The shader falls back to flat maps until they arrive. */
 export async function loadSurfaceTextures(): Promise<void> {
   const T = '/textures/';
-  const amb = (id: string) => loadScan(id, { n: `${T}${id}_normal.jpg`, r: `${T}${id}_rough.jpg` });
+  const amb = (id: string) => loadScan(id, { n: `${T}${id}_normal.webp`, r: `${T}${id}_rough.webp` });
   await Promise.all([
     amb('Metal027'), amb('Metal009'), amb('Metal050A'), amb('Plastic012A'), amb('Rubber001'),
-    loadScan('walnut', { n: `${T}walnut_veneer_nor_gl.jpg`, r: `${T}walnut_veneer_rough.jpg`, c: `${T}walnut_veneer_diff.jpg` }),
+    loadScan('walnut', { n: `${T}walnut_veneer_nor_gl.webp`, r: `${T}walnut_veneer_rough.webp`, c: `${T}walnut_veneer_diff.webp` }),
   ].map(p => p.catch(e => console.warn('surface texture failed', e))));
   for (const [key, a] of [...pendingAssign]) { pendingAssign.delete(key); assignScan(key, a.name, a.scale); }
   // pack the three greyscale overlays into one texture
   try {
     const imgs = await Promise.all(['overlay_scratches', 'overlay_fingerprints', 'overlay_smear'].map(n => new Promise<HTMLImageElement>((res, rej) => {
-      const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = `${T}${n}.jpg`;
+      const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = `${T}${n}.webp`;
     })));
     const N = 1024, chan: Uint8ClampedArray[] = [];
     for (const im of imgs) {
@@ -94,6 +94,7 @@ export interface DetailParams {
   variation: number;   // roughness / tone variation strength
   streak?: number;     // machining / brushing streaks along the bore (metals)
   furniture?: boolean; // follows the furniture finish (can turn to wood)
+  wood?: boolean;      // always oiled walnut
   scan?: string;       // scan key (see assignScan) supplying tiling normal + roughness
   scanK?: [number, number];   // strength of the scanned normal and roughness
   grime?: number;      // fingerprints, scratches and smears (0 = none)
@@ -265,7 +266,7 @@ export function applyDetail<T extends THREE.MeshStandardMaterial>(mat: T, p: Det
       uWearColor: { value: new THREE.Color(p.wearColor) }, uWearMetal: { value: p.wearMetal }, uWearRough: { value: p.wearRough },
       uScanN: scan(p.scan ?? 'none').n, uScanR: scan(p.scan ?? 'none').r, uScanC: scan(p.scan ?? 'none').c, uScanScale: scan(p.scan ?? 'none').scale,
       uScanK: { value: new THREE.Vector2(...(p.scan ? p.scanK ?? [0.6, 0.6] : [0, 0])) }, uOverlay: OVERLAY, uGrime: { value: p.grime ?? 0 },
-      uVar: { value: p.variation }, uStreak: { value: p.streak ?? 0 }, uWood: p.furniture ? FURNITURE_WOOD : { value: 0 },
+      uVar: { value: p.variation }, uStreak: { value: p.streak ?? 0 }, uWood: p.wood ? { value: 1 } : p.furniture ? FURNITURE_WOOD : { value: 0 },
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n' + VERT_DECL)

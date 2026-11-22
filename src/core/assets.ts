@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { ALL } from './manifest';
+import type { PartDef } from './types';
 import { makeStudioEnvironment } from './environment';
 import { adoptWearAttribute, applyDetail, assignScan, cloneDetailed, FURNITURE_WOOD, WEAR } from './surface';
 
@@ -30,6 +32,7 @@ export const MATERIALS: Record<string, THREE.MeshStandardMaterial> = {
   window: std({ color: 0x4a3d30, metalness: 0.0, roughness: 0.25, transparent: true, opacity: 0.42, depthWrite: false }),
   emit: std({ color: 0x111111, emissive: 0xff3322, emissiveIntensity: 1.6, roughness: 0.3 }),
   mark: std({ color: 0xc9c9c2, metalness: 0.0, roughness: 0.62 }),
+  wood: std({ color: 0x5a3018, metalness: 0.0, roughness: 0.5 }),
 };
 for (const [k, m] of Object.entries(MATERIALS)) m.name = k;
 
@@ -55,6 +58,8 @@ assignScan('bare', 'Metal050A', 5);
 assignScan('polymer', 'Plastic012A', 7);
 assignScan('rubber', 'Rubber001', 9);
 assignScan('furniture', 'Plastic012A', 7);
+assignScan('wood', 'walnut', 3.2);
+applyDetail(MATERIALS.wood, { grain: 60, bump: 0.00003, wearable: 0.35, wearColor: 0x8a6a4a, wearMetal: 0, wearRough: 0.7, variation: 1.2, wood: true, scan: 'wood', scanK: [0.8, 0.7], grime: 0.6 });
 export const FURNITURE_SLOTS = new Set(['stock', 'grip', 'handguard']);
 export const FURNITURES: { id: string; name: string; color: number; rough: number; wood?: boolean }[] = [
   { id: 'black', name: 'Black polymer', color: 0x101113, rough: 0.72 },
@@ -69,6 +74,7 @@ export function setFurniture(id: string): void {
   currentFurniture = f.id;
   MATERIALS.furniture.color.setHex(f.color);
   MATERIALS.furniture.roughness = f.rough;
+  syncPartMaterials();
   FURNITURE_WOOD.value = f.wood ? 1 : 0;
   if (f.wood) assignScan('furniture', 'walnut', 3.2); else assignScan('furniture', 'Plastic012A', 7);
 }
@@ -85,6 +91,7 @@ export function setFinish(id: string): void {
   MATERIALS.primary.color.setHex(f.color);
   MATERIALS.primary.metalness = f.metal;
   MATERIALS.primary.roughness = f.rough;
+  syncPartMaterials();
 }
 export const getFinish = () => currentFinish;
 
@@ -118,15 +125,53 @@ export function highlightMaterial(base: THREE.MeshStandardMaterial, strength = 1
 // ----------------------------------------------------------------------------- GLB cache
 
 const loader = new GLTFLoader();
+loader.setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'));   // parts are Draco-compressed by blender/build.py
 const cache = new Map<string, THREE.Object3D>();
 
-function prepare(scene: THREE.Object3D): void {
+// ---- per-part materials: a part with baked maps needs its own material instances (same look, its own AO / normal map)
+const mapLoader = new THREE.TextureLoader();
+const partMats = new Map<string, { role: string; mat: THREE.MeshStandardMaterial }>();
+const USE_NORMAL = !location.search.includes('nonormal') && !location.hash.includes('nonormal');
+function bakedMap(url: string): THREE.Texture {
+  const t = mapLoader.load('/' + url);
+  t.flipY = false;                       // glTF UV convention
+  t.colorSpace = THREE.NoColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+function partMaterial(role: string, def: PartDef): THREE.MeshStandardMaterial {
+  const base = MATERIALS[role];
+  if (!def.maps || base.transparent || role === 'emit') return base;
+  const key = role + '|' + def.id;
+  let e = partMats.get(key);
+  if (!e) {
+    const mat = cloneDetailed(base);
+    mat.color = base.color;              // shared, so finish changes reach every part
+    if (def.maps.ao) { mat.aoMap = bakedMap(def.maps.ao); mat.aoMapIntensity = 1.15; }
+    if (def.maps.normal && USE_NORMAL) mat.normalMap = bakedMap(def.maps.normal);
+    e = { role, mat };
+    partMats.set(key, e);
+  }
+  return e.mat;
+}
+function syncPartMaterials(): void {
+  for (const { role, mat } of partMats.values()) { mat.metalness = MATERIALS[role].metalness; mat.roughness = MATERIALS[role].roughness; }
+}
+
+function prepare(scene: THREE.Object3D, def: PartDef): void {
   scene.traverse(o => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const name = (mesh.material as THREE.Material)?.name?.replace(/\.\d+$/, '') ?? 'primary';
-    mesh.material = MATERIALS[name] ?? MATERIALS.primary;
-    mesh.userData.mat = MATERIALS[name] ? name : 'primary';
+    let role = MATERIALS[name] ? name : 'primary';
+    if (role === 'secondary' && FURNITURE_SLOTS.has(def.slot)) role = 'furniture';
+    // baked maps cover the part's main body only (other nodes have no UVs)
+    let body = false;
+    for (let p: THREE.Object3D | null = mesh; p; p = p.parent) if (p.name.endsWith('_body')) { body = true; break; }
+    const mapped = !!def.maps && body && !!mesh.geometry.getAttribute('uv');
+    mesh.material = mapped ? partMaterial(role, def) : MATERIALS[role];
+    mesh.userData.mat = role;
+    mesh.userData.mapped = mapped && mesh.material !== MATERIALS[role];
     adoptWearAttribute(mesh.geometry);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -138,8 +183,8 @@ export async function preloadParts(onProgress?: (done: number, total: number) =>
   await Promise.all(ALL.map(async p => {
     if (!cache.has(p.id)) {
       try {
-        const gltf = await loader.loadAsync('/' + p.file + '?v=3-' + p.tris);
-        prepare(gltf.scene);
+        const gltf = await loader.loadAsync('/' + p.file + '?v=5-' + p.tris);
+        prepare(gltf.scene, p);
         cache.set(p.id, gltf.scene);
       } catch (e) {
         console.warn('failed to load part', p.id, e);

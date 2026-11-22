@@ -1,0 +1,706 @@
+{
+ "group": "marksman",
+ "parts": [
+  {
+   "id": "marksman_receiver",
+   "name": "Valdra M86 Kestrel",
+   "slot": "receiver",
+   "group": "marksman",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "MARKSMAN",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 110,
+    "fireRate": 55,
+    "recoil": 3.4,
+    "spread": 2.6,
+    "adsTime": 0.4,
+    "mobility": 0.86,
+    "range": 350,
+    "velocity": 870,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "8.6 LR",
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 0.95,
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.01
+   },
+   "desc": "Gunmetal turn-bolt action with a long loading window, ball-knob bolt handle, flush top rail and a chunky single-feed box magazine well. Wears a walnut stock and a heavy jacketed barrel.",
+   "file": "parts/marksman_receiver.glb",
+   "thumb": "parts/thumbs/marksman_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_barrel_jacket",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.235
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.018,
+      0.09
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.021,
+      0.005,
+      0.0825
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0253,
+     -0.0648,
+     -0.0
+    ],
+    "max": [
+     0.0544,
+     0.03,
+     0.2565
+    ]
+   },
+   "tris": 20172,
+   "maps": {
+    "ao": "parts/maps/marksman_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_jacket",
+   "name": "26\" Jacketed Heavy Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "680 mm heavy barrel in a bright-steel cooling jacket, three clamp bands, walnut side panels, an under-rod with a front sling fitting and a ported muzzle block with a front sight. The balanced default.",
+   "file": "parts/marksman_barrel_jacket.glb",
+   "thumb": "parts/thumbs/marksman_barrel_jacket.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_jacket_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.054,
+     -0.68
+    ],
+    "max": [
+     0.0262,
+     0.0335,
+     -0.0005
+    ]
+   },
+   "tris": 13248,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_jacket_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_short",
+   "name": "18\" Jacketed Carbine Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.07,
+    "spread": 0.06,
+    "mobility": 0.08,
+    "adsTime": -0.08,
+    "loudness": 0.1,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "460 mm barrel in a short jacket with two bands and a threaded muzzle. Handier in close terrain, louder and gives up reach.",
+   "file": "parts/marksman_barrel_short.glb",
+   "thumb": "parts/thumbs/marksman_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.46
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.026,
+      -0.101
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0262,
+     -0.46
+    ],
+    "max": [
+     0.0262,
+     0.0255,
+     -0.0005
+    ]
+   },
+   "tris": 9340,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_barrel_fluted",
+   "name": "24\" Fluted Sporter Barrel",
+   "slot": "barrel",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.05,
+    "recoil": 0.06,
+    "spread": 0.05,
+    "range": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "620 mm exposed fluted barrel under a slim free-floated walnut forend. Lighter and quicker to the eye, walks more as it heats.",
+   "file": "parts/marksman_barrel_fluted.glb",
+   "thumb": "parts/thumbs/marksman_barrel_fluted.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.15
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.15
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_barrel_fluted_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.021,
+     -0.0435,
+     -0.62
+    ],
+    "max": [
+     0.021,
+     0.02,
+     0.0
+    ]
+   },
+   "tris": 25346,
+   "maps": {
+    "ao": "parts/maps/marksman_barrel_fluted_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_wood",
+   "name": "Walnut Stock, Butt Housing",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Walnut pistol-grip stock with a raised black cheek rest, a steel cap band and a boxy steel butt housing with a vented recoil pad.",
+   "file": "parts/marksman_stock_wood.glb",
+   "thumb": "parts/thumbs/marksman_stock_wood.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1398,
+     -0.0
+    ],
+    "max": [
+     0.024,
+     0.0381,
+     0.358
+    ]
+   },
+   "tris": 23612,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_wood_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_sporter",
+   "name": "Plain Walnut Sporter Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.04,
+    "recoil": 0.07,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Classic walnut sporter stock with a straight comb, checkered grip and a thin rubber pad. Lighter and quicker to shoulder, kicks a little harder.",
+   "file": "parts/marksman_stock_sporter.glb",
+   "thumb": "parts/thumbs/marksman_stock_sporter.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_sporter_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.1398,
+     -0.0
+    ],
+    "max": [
+     0.0222,
+     0.013,
+     0.35
+    ]
+   },
+   "tris": 19400,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_sporter_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_skeleton",
+   "name": "Skeleton Steel Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": 0.06,
+    "adsTime": -0.06,
+    "recoil": 0.1,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined steel skeleton stock with a polymer pistol grip, a pad on the comb and a rubber butt. Light and fast, but transmits more recoil.",
+   "file": "parts/marksman_stock_skeleton.glb",
+   "thumb": "parts/thumbs/marksman_stock_skeleton.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.1414,
+     -0.0
+    ],
+    "max": [
+     0.0222,
+     0.0294,
+     0.3399
+    ]
+   },
+   "tris": 18586,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_mag_5",
+   "name": "5-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 2.6,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Steel 5-round box magazine with a flat front plate. Sits low for prone work.",
+   "file": "parts/marksman_mag_5.glb",
+   "thumb": "parts/thumbs/marksman_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0765,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 8328,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_5_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "marksman_mag_8",
+   "name": "8-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 2.9,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Steel 8-round box magazine. A bit more weight hanging under the action.",
+   "file": "parts/marksman_mag_8.glb",
+   "thumb": "parts/thumbs/marksman_mag_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0905,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 10704,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_8_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "marksman_mag_12",
+   "name": "12-Round Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 12,
+    "reloadTime": 3.3,
+    "visibleRounds": 12
+   },
+   "base": null,
+   "desc": "Extended steel 12-round box. Fewer reloads, snags on rests and slows the rifle.",
+   "file": "parts/marksman_mag_12.glb",
+   "thumb": "parts/thumbs/marksman_mag_12.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_12_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.1105,
+     -0.0448
+    ],
+    "max": [
+     0.0175,
+     -0.0007,
+     0.0536
+    ]
+   },
+   "tris": 13308,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_12_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

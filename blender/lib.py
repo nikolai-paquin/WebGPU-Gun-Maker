@@ -26,6 +26,7 @@ MATS = {
     'window':    ((0.150, 0.130, 0.110), 0.0, 0.25, 0.45),  # translucent smoke polymer (mag windows)
     'emit':      ((1.000, 0.150, 0.080), 0.0, 0.30, 1.0),   # LED / emitter faces
     'mark':      ((0.780, 0.780, 0.760), 0.0, 0.60, 1.0),   # paint-filled markings and lettering
+    'wood':      ((0.230, 0.110, 0.055), 0.0, 0.50, 1.0),   # oiled walnut; always wood in the app, whatever the furniture finish
 }
 
 REGISTRY = {}   # id -> dict(meta..., fn=callable)
@@ -91,15 +92,32 @@ _AXIS = {  # rotation taking local +Z to the requested axis
 # Global smoothness of the catalogue. Edges get a wider, three-step round instead of a tight two-step chamfer, and
 # round parts get enough segments that their silhouettes read as curves. Raise these for hero renders.
 BEVEL_SCALE = 1.45
-BEVEL_SEGS = 3
-MIN_ROUND_SEGS = 36
+
+# Build quality. The bake stage builds each part twice: 'high' (very smooth, the bake source) and 'low' (single
+# chamfers, authored segment counts, the mesh that ships) and bakes the difference into a normal map.
+#   bevel_segs   steps in every edge round          min_round  segments for small / large round parts
+#   sharp        face angle (degrees) above which an edge is shaded hard
+QUALITY = 'mid'
+LEVELS = {
+    'low':  dict(bevel_segs=1, min_round=(0, 0), sharp=62),
+    'mid':  dict(bevel_segs=3, min_round=(36, 56), sharp=34),
+    'high': dict(bevel_segs=4, min_round=(64, 96), sharp=34),
+}
 
 
-def _round_segs(segs, radius):
+def _level(node=None):
+    """Only the main body is baked; moving pieces (bolt, cartridges) keep real geometry at 'mid' in a low build."""
+    if QUALITY == 'low' and (node or 'body') != 'body':
+        return LEVELS['mid']
+    return LEVELS[QUALITY]
+
+
+def _round_segs(segs, radius, node=None):
     """Round parts authored with a 'round' segment count (>= 16) are refined; deliberate polygons (hex, octagon) are kept."""
+    small, large = _level(node)['min_round']
     if segs < 16 or radius < 0.004:
         return segs
-    return max(segs, MIN_ROUND_SEGS if radius < 0.03 else 56)
+    return max(segs, small if radius < 0.03 else large)
 
 
 class Builder:
@@ -147,7 +165,7 @@ class Builder:
             r2=None, rot=(0, 0, 0), node=None):
         """Cylinder / cone. loc = CENTRE, `axis` = direction of its length. r = radius at the
         -axis end, r2 = radius at the +axis end (defaults to r)."""
-        segs = _round_segs(segs, max(r, r2 or r))
+        segs = _round_segs(segs, max(r, r2 or r), node)
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs,
                               radius1=r, radius2=r if r2 is None else r2, depth=length)
@@ -156,7 +174,7 @@ class Builder:
     def tube(self, name, r, r_in, length, loc=(0, 0, 0), axis='Y', mat='metal', segs=24, bevel=0.0005,
              rot=(0, 0, 0), node=None):
         """Hollow cylinder (open bore). loc = CENTRE."""
-        segs = _round_segs(segs, r)
+        segs = _round_segs(segs, r, node)
         bm = bmesh.new()
         h = length / 2
         rings = []
@@ -326,7 +344,7 @@ class Builder:
     def lathe(self, name, pts, loc=(0, 0, 0), axis='Y', mat='metal', segs=24, bevel=0.0, rot=(0, 0, 0), node=None):
         """Solid of revolution: `pts` = [(along_axis, radius), ...] ordered along the axis. Ends are capped.
         Good for barrels with steps, suppressors, scope bodies (solid), bullets."""
-        segs = _round_segs(segs, max(p[1] for p in pts))
+        segs = _round_segs(segs, max(p[1] for p in pts), node)
         bm = bmesh.new()
         rings = []
         for (z, rad) in pts:
@@ -441,6 +459,7 @@ class Builder:
         lo = Vector((1e9, 1e9, 1e9))
         hi = Vector((-1e9, -1e9, -1e9))
         for node, obs in groups.items():
+            lvl = _level(node)
             out = bmesh.new()
             mats = []
             tints = []
@@ -452,7 +471,7 @@ class Builder:
                     edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(28)]
                     if edges:
                         try:
-                            bmesh.ops.bevel(bm, geom=edges, offset=w * BEVEL_SCALE, offset_type='OFFSET', segments=BEVEL_SEGS,
+                            bmesh.ops.bevel(bm, geom=edges, offset=w * BEVEL_SCALE, offset_type='OFFSET', segments=lvl['bevel_segs'],
                                             profile=0.5, affect='EDGES', clamp_overlap=True)
                         except Exception as ex:
                             print('bevel failed', ob.name, ex)
@@ -480,7 +499,7 @@ class Builder:
                 f.smooth = True
                 tris += len(f.verts) - 2
             for e in out.edges:
-                e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(34))
+                e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(lvl['sharp']))
             # Wear mask in vertex colours (exported as COLOR_0, read by the app's detail shader):
             #   R = 1 on thin faces that sit on a convex edge (bevel strips, rail teeth, small raised detail):
             #       where paint and finish rub off first.   B = random value per primitive for subtle variation.

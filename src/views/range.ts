@@ -13,7 +13,7 @@ import { go, h } from '../ui';
 const rad = THREE.MathUtils.degToRad;
 const lerp = THREE.MathUtils.lerp;
 const smooth = (a: number, b: number, x: number) => THREE.MathUtils.smoothstep(x, a, b);
-const BASE_FOV = 72, VM_FOV = 60;
+const BASE_FOV = 72, VM_FOV = 54;
 
 function radialTexture(stops: [number, string][], spikes = 0): THREE.CanvasTexture {
   const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -99,7 +99,7 @@ export function mountRange(el: HTMLElement): () => void {
   const S = weapon.sightLocal();
   const M = weapon.muzzleLocal();
   const eyeD = isPistol ? 0.36 : THREE.MathUtils.clamp(stats.eyeRelief, 0.13, 0.22);
-  const hipPos = new THREE.Vector3(isPistol ? 0.06 : 0.075, isPistol ? -0.065 : -0.07, isPistol ? -0.48 : -0.36).sub(S);
+  const hipPos = new THREE.Vector3(isPistol ? 0.07 : 0.085, isPistol ? -0.075 : -0.082, isPistol ? -0.38 : -0.27).sub(S);   // closer and larger in view
   const adsPos = new THREE.Vector3(0, 0, -eyeD).sub(S);
   const scoped = stats.zoom >= 1.5;
   const zoomEff = scoped ? stats.zoom : 1.25;

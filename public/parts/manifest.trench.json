@@ -1,0 +1,942 @@
+{
+ "group": "trench",
+ "parts": [
+  {
+   "id": "trench_receiver",
+   "name": "Hollis Vane TR-12 Receiver",
+   "slot": "receiver",
+   "group": "trench",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "TRENCH",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 14,
+    "fireRate": 75,
+    "recoil": 3.0,
+    "spread": 3.0,
+    "adsTime": 0.27,
+    "mobility": 0.9,
+    "range": 16,
+    "velocity": 400,
+    "loudness": 1.3,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12 GA",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.5,
+    "pellets": 8,
+    "feed": "tube",
+    "adsSpread": 0.7
+   },
+   "desc": "Humped steel pump receiver: short top rail with a protected ghost ring, loading port underneath, ejection port right and a shell-carrier mount on the left.",
+   "file": "parts/trench_receiver.glb",
+   "thumb": "parts/thumbs/trench_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_barrel_185",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_fe_grooved",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.095
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.019,
+      0.225
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0435,
+      0.118
+     ]
+    },
+    {
+     "name": "side",
+     "slot": "carrier",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_carrier_3",
+     "label": "Shell Carrier",
+     "pos": [
+      -0.018,
+      -0.016,
+      0.098
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.0015,
+      0.07
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.052,
+      0.163
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0205,
+     -0.082,
+     -0.0015
+    ],
+    "max": [
+     0.0205,
+     0.0602,
+     0.225
+    ]
+   },
+   "tris": 13262,
+   "maps": {
+    "ao": "parts/maps/trench_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_185",
+   "name": "18.5\" Shielded Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "470 mm barrel under a slotted, flat-sided heat shield, with a ribbed muzzle and hooded front sight. The default.",
+   "file": "parts/trench_barrel_185.glb",
+   "thumb": "parts/thumbs/trench_barrel_185.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_185_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0167,
+     -0.052,
+     -0.47
+    ],
+    "max": [
+     0.0167,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 11292,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_185_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_14",
+   "name": "14\" Bare Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.1,
+    "mobility": 0.07,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "356 mm barrel with no heat shield. Quick and light; wide pattern, loud, and hot to grab.",
+   "file": "parts/trench_barrel_14.glb",
+   "thumb": "parts/thumbs/trench_barrel_14.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.356
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.356
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_14_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.052,
+     -0.356
+    ],
+    "max": [
+     0.016,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 4780,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_14_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_barrel_22",
+   "name": "22\" Full-Shield Barrel",
+   "slot": "barrel",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "range": 0.22,
+    "spread": -0.12,
+    "velocity": 0.04,
+    "recoil": -0.04,
+    "mobility": -0.07,
+    "adsTime": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "560 mm barrel with a full-length ventilated shield. Tighter and reaching, but long and nose-heavy.",
+   "file": "parts/trench_barrel_22.glb",
+   "thumb": "parts/thumbs/trench_barrel_22.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "trench",
+      "shotgun"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_barrel_22_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0167,
+     -0.052,
+     -0.56
+    ],
+    "max": [
+     0.0167,
+     0.0465,
+     0.03
+    ]
+   },
+   "tris": 13964,
+   "maps": {
+    "ao": "parts/maps/trench_barrel_22_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_5",
+   "name": "5-Round Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.5,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Standard tube ending in a ribbed cap just behind the muzzle section. The balanced default.",
+   "file": "parts/trench_mag_5.glb",
+   "thumb": "parts/thumbs/trench_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.3945,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 4752,
+   "maps": {
+    "ao": "parts/maps/trench_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_7",
+   "name": "7-Round Extended Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 7,
+    "reloadTime": 0.5,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Extension tube with witness slots; reaches the muzzle of a 22\" barrel. More shells, nose-heavy.",
+   "file": "parts/trench_mag_7.glb",
+   "thumb": "parts/thumbs/trench_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_7_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.5345,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 6112,
+   "maps": {
+    "ao": "parts/maps/trench_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_mag_4",
+   "name": "4-Round Short Tube",
+   "slot": "magazine",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 4,
+    "reloadTime": 0.48,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Short tube capped right at the barrel lug. Light and handy, but few shells.",
+   "file": "parts/trench_mag_4.glb",
+   "thumb": "parts/thumbs/trench_mag_4.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_mag_4_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.0144,
+     -0.3525,
+     -0.0144
+    ],
+    "max": [
+     0.0144,
+     0.0555,
+     0.0287
+    ]
+   },
+   "tris": 4484,
+   "maps": {
+    "ao": "parts/maps/trench_mag_4_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_grooved",
+   "name": "Grooved Walnut Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Chunky walnut slide forend with moulded finger grooves between black end collars.",
+   "file": "parts/trench_fe_grooved.glb",
+   "thumb": "parts/thumbs/trench_fe_grooved.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_grooved_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0271,
+     -0.0662,
+     -0.18
+    ],
+    "max": [
+     0.0271,
+     -0.0084,
+     0.102
+    ]
+   },
+   "tris": 6506,
+   "maps": {
+    "ao": "parts/maps/trench_fe_grooved_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_corncob",
+   "name": "Slim Corncob Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "cycleTime": -0.05,
+    "recoil": 0.04,
+    "adsTime": -0.02
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Slender walnut forend ringed with corncob grooves. Light, fast stroke, less to hold onto.",
+   "file": "parts/trench_fe_corncob.glb",
+   "thumb": "parts/thumbs/trench_fe_corncob.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.056,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_corncob_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0211,
+     -0.0551,
+     -0.17
+    ],
+    "max": [
+     0.0211,
+     -0.0104,
+     0.102
+    ]
+   },
+   "tris": 9664,
+   "maps": {
+    "ao": "parts/maps/trench_fe_corncob_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_fe_rail",
+   "name": "Polymer Rail Forend",
+   "slot": "handguard",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02,
+    "recoil": -0.03,
+    "cycleTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Square-sided polymer slide forend with M-LOK slots on three faces for lights and grips. Heavier stroke.",
+   "file": "parts/trench_fe_rail.glb",
+   "thumb": "parts/thumbs/trench_fe_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.025,
+      -0.0355,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.025,
+      -0.0355,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.065,
+      -0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_fe_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.071,
+     -0.18
+    ],
+    "max": [
+     0.026,
+     -0.0059,
+     0.102
+    ]
+   },
+   "tris": 5676,
+   "maps": {
+    "ao": "parts/maps/trench_fe_rail_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_thumbhole",
+   "name": "Walnut Thumbhole Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Deep walnut thumbhole stock with a grooved pistol grip, inlaid butt, rubber pad and a compact wrist device.",
+   "file": "parts/trench_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/trench_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.088,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0237,
+     -0.147,
+     -0.0
+    ],
+    "max": [
+     0.0237,
+     0.0602,
+     0.3386
+    ]
+   },
+   "tris": 9810,
+   "maps": {
+    "ao": "parts/maps/trench_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_field",
+   "name": "Walnut Field Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.03,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Plain closed walnut field stock with a checkered semi-pistol grip and white-line pad. Steady, slower to shoulder.",
+   "file": "parts/trench_stock_field.glb",
+   "thumb": "parts/thumbs/trench_stock_field.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_field_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0227,
+     -0.1278,
+     -0.0
+    ],
+    "max": [
+     0.0227,
+     0.045,
+     0.3386
+    ]
+   },
+   "tris": 24476,
+   "maps": {
+    "ao": "parts/maps/trench_stock_field_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_stock_polymer",
+   "name": "Polymer Thumbhole Stock",
+   "slot": "stock",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.03,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Black moulded thumbhole stock with rubber grip panels and cored-out butt. Lighter, kicks a little harder.",
+   "file": "parts/trench_stock_polymer.glb",
+   "thumb": "parts/thumbs/trench_stock_polymer.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.088,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_stock_polymer_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0235,
+     -0.1459,
+     -0.0
+    ],
+    "max": [
+     0.0235,
+     0.047,
+     0.3386
+    ]
+   },
+   "tris": 8576,
+   "maps": {
+    "ao": "parts/maps/trench_stock_polymer_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "trench_carrier_3",
+   "name": "3-Shell Side Saddle",
+   "slot": "carrier",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Moulded side saddle holding three spare shells on the left of the receiver.",
+   "file": "parts/trench_carrier_3.glb",
+   "thumb": "parts/thumbs/trench_carrier_3.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_carrier_3_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0259,
+     -0.0405,
+     -0.0377
+    ],
+    "max": [
+     0.0,
+     0.03,
+     0.0377
+    ]
+   },
+   "tris": 4524,
+   "maps": {
+    "ao": "parts/maps/trench_carrier_3_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "trench_carrier_6",
+   "name": "6-Shell Side Saddle",
+   "slot": "carrier",
+   "group": "trench",
+   "fits": [
+    "trench"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length side saddle with six spare shells. More on hand, more weight on the left.",
+   "file": "parts/trench_carrier_6.glb",
+   "thumb": "parts/thumbs/trench_carrier_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "trench_carrier_6_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0259,
+     -0.0405,
+     -0.0715
+    ],
+    "max": [
+     0.0,
+     0.03,
+     0.0715
+    ]
+   },
+   "tris": 7920,
+   "maps": {
+    "ao": "parts/maps/trench_carrier_6_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

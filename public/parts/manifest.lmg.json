@@ -162,7 +162,11 @@
      0.3
     ]
    },
-   "tris": 37138
+   "tris": 17906,
+   "maps": {
+    "ao": "parts/maps/lmg_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_std",
@@ -219,7 +223,11 @@
      0.0
     ]
    },
-   "tris": 11212
+   "tris": 5844,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_std_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_short",
@@ -284,7 +292,11 @@
      0.0
     ]
    },
-   "tris": 8358
+   "tris": 4242,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_short_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_barrel_heavy",
@@ -348,7 +360,11 @@
      0.0
     ]
    },
-   "tris": 11914
+   "tris": 6518,
+   "maps": {
+    "ao": "parts/maps/lmg_barrel_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_heatshield",
@@ -436,7 +452,11 @@
      -0.0005
     ]
    },
-   "tris": 28143
+   "tris": 10843,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_heatshield_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_mlok",
@@ -529,7 +549,11 @@
      -0.0005
     ]
    },
-   "tris": 21264
+   "tris": 8144,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_mlok_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_hg_short_vfg",
@@ -622,7 +646,11 @@
      -0.0005
     ]
    },
-   "tris": 9484
+   "tris": 5828,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_short_vfg_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_polymer",
@@ -655,7 +683,11 @@
      0.2795
     ]
    },
-   "tris": 7510
+   "tris": 5654,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_polymer_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_skeleton",
@@ -692,7 +724,11 @@
      0.2987
     ]
    },
-   "tris": 8318
+   "tris": 4798,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_collapsible",
@@ -730,7 +766,11 @@
      0.2705
     ]
    },
-   "tris": 7232
+   "tris": 5000,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_collapsible_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_stock_para",
@@ -768,7 +808,11 @@
      0.2075
     ]
    },
-   "tris": 8234
+   "tris": 3290,
+   "maps": {
+    "ao": "parts/maps/lmg_stock_para_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_100",
@@ -813,7 +857,11 @@
      0.05
     ]
    },
-   "tris": 13188
+   "tris": 8740,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_100_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_200",
@@ -861,7 +909,11 @@
      0.061
     ]
    },
-   "tris": 15360
+   "tris": 9040,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_200_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "lmg_belt_60",
@@ -909,7 +961,11 @@
      0.0485
     ]
    },
-   "tris": 13256
+   "tris": 9944,
+   "maps": {
+    "ao": "parts/maps/lmg_belt_60_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

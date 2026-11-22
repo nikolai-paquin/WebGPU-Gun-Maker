@@ -12,7 +12,7 @@ Outputs
   public/parts/manifest.json (merged), blender/previews/<id>.png (side + 3/4 for review),
   blender/previews/asm_<name>.png (assemblies)
 """
-import bpy, sys, os, json, importlib, traceback, glob
+import bpy, sys, os, json, importlib, traceback, glob, math
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +47,114 @@ def world_bbox(builders):
     return lo, hi
 
 
-def build_group(group, only=None, render=True):
+_cycles_ready = False
+
+
+def _setup_cycles():
+    global _cycles_ready
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    if not _cycles_ready:
+        try:
+            prefs = bpy.context.preferences.addons['cycles'].preferences
+            prefs.compute_device_type = 'METAL'
+            prefs.get_devices()
+            for d in prefs.devices:
+                d.use = True
+            sc.cycles.device = 'GPU'
+        except Exception as ex:
+            print('cycles GPU unavailable, baking on CPU:', ex)
+        _cycles_ready = True
+    else:
+        try:
+            sc.cycles.device = 'GPU'
+        except Exception:
+            pass
+    sc.cycles.use_denoising = False
+
+
+DRACO = True           # --no-draco: write uncompressed geometry
+BAKE_NORMALS = False   # --bake-normals: also build the high version and bake a tangent-space normal map from it
+
+
+def bake_maps(pid, b):
+    """Bake stage. `b` is the LOW build of the part. Builds the HIGH version alongside it, unwraps the low body and bakes
+    an ambient-occlusion map (public/parts/maps/<id>_ao.webp). With --bake-normals it also builds the HIGH version and
+    bakes a tangent-space normal map from it (<id>_n.webp); on these parts that adds little, because the low mesh already
+    shades its chamfers smoothly, so it is off by default. Only the main body is baked; other nodes keep real geometry."""
+    body = next((o for o in b.final if o.name.endswith('_body')), None)
+    if body is None or len(body.data.polygons) == 0:
+        return None
+    hb = None
+    if BAKE_NORMALS:
+        lib.QUALITY = 'high'
+        try:
+            hb = lib.build_part(pid)
+        finally:
+            lib.QUALITY = 'low'
+    highs = hb.final if hb else []
+    vl = bpy.context.view_layer
+    vl.update()
+
+    def select(objs, active):
+        for o in bpy.data.objects:
+            o.select_set(False)
+        for o in objs:
+            o.select_set(True)
+        vl.objects.active = active
+
+    # UV unwrap: islands split at the same angle the low mesh shades hard, so no hard edge sits inside an island
+    select([body], body)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(lib.LEVELS['low']['sharp']), island_margin=0.012, area_weight=0.0)
+    bpy.ops.object.mode_set(mode='OBJECT')
+
+    lo, hi = b.bbox
+    size = 1024 if (hi - lo).length >= 0.15 else 512
+    _setup_cycles()
+    sc = bpy.context.scene
+    os.makedirs(os.path.join(OUT, 'maps'), exist_ok=True)
+    out = {}
+    for kind, tag, samples in ((('NORMAL', 'n', 4),) if BAKE_NORMALS else ()) + (('AO', 'ao', 40),):
+        img = bpy.data.images.new('%s_%s' % (pid, tag), size, size, alpha=False)
+        img.colorspace_settings.name = 'Non-Color'
+        added = []
+        for m in body.data.materials:
+            n = m.node_tree.nodes.new('ShaderNodeTexImage')
+            n.image = img
+            m.node_tree.nodes.active = n
+            added.append((m.node_tree, n))
+        sc.cycles.samples = samples
+        if kind == 'NORMAL':
+            for o in highs:
+                o.hide_render = False
+            select(highs + [body], body)
+            bpy.ops.object.bake(type='NORMAL', use_selected_to_active=True, cage_extrusion=0.0012, max_ray_distance=0.0035,
+                                margin=6, normal_space='TANGENT')
+        else:
+            for o in highs:             # occlusion of the shipped mesh itself, with its neighbours (bolt, rounds) in place
+                o.hide_render = True
+            select([body], body)
+            bpy.ops.object.bake(type='AO', use_selected_to_active=False, margin=6)
+        path = os.path.join(OUT, 'maps', '%s_%s.webp' % (pid, tag))
+        img.filepath_raw = path
+        img.file_format = 'WEBP'
+        img.save(quality=88)
+        out['normal' if kind == 'NORMAL' else 'ao'] = 'parts/maps/%s_%s.webp' % (pid, tag)
+        for nt, n in added:
+            nt.nodes.remove(n)
+        bpy.data.images.remove(img)
+    for o in (hb.all_objects() if hb else []):
+        me = o.data if o.type == 'MESH' else None
+        bpy.data.objects.remove(o)
+        if me:
+            bpy.data.meshes.remove(me)
+    out['size'] = size
+    return out
+
+
+def build_group(group, only=None, render=True, bake=False):
     entries = []
     errors = []
     for pid in ORDER:
@@ -57,12 +164,18 @@ def build_group(group, only=None, render=True):
         if only and pid not in only:
             continue
         lib.clear_scene()
+        maps = None
         try:
+            lib.QUALITY = 'low' if bake else 'mid'
             b = lib.build_part(pid)
+            if bake:
+                maps = bake_maps(pid, b)
         except Exception as ex:
             traceback.print_exc()
             errors.append((pid, str(ex)))
             continue
+        finally:
+            lib.QUALITY = 'mid'
         bpy.context.view_layer.update()
         lo, hi = b.bbox
         if render:
@@ -73,10 +186,21 @@ def build_group(group, only=None, render=True):
                                 size=(320, 200), transparent=True, clay=True)
             except Exception:
                 traceback.print_exc()
+        # make sure the wear mask is the colour attribute the exporter picks up (the bake stage can change the active one)
+        for ob in b.final:
+            ca = ob.data.color_attributes
+            if 'Col' in ca:
+                ca.active_color = ca['Col']
+                ca.render_color_index = list(ca.keys()).index('Col')
         path = os.path.join(OUT, pid + '.glb')
         bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_apply=True,
                                   use_selection=False, export_cameras=False, export_lights=False,
-                                  export_animations=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False)
+                                  export_animations=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False,
+                                  export_tangents=bool(maps and maps.get("normal")), export_texcoords=True,
+                                  # Draco: ~10x smaller geometry; decoded back to plain floats in the browser
+                                  export_draco_mesh_compression_enable=DRACO, export_draco_mesh_compression_level=6,
+                                  export_draco_position_quantization=14, export_draco_normal_quantization=10,
+                                  export_draco_texcoord_quantization=12, export_draco_color_quantization=8)
         entries.append(dict(
             id=pid, name=meta['name'], slot=meta['slot'], group=group, fits=meta['fits'], mods=meta['mods'],
             props=meta['props'], base=meta['base'], desc=meta['desc'],
@@ -87,6 +211,7 @@ def build_group(group, only=None, render=True):
             nodes=[ob.name for ob in b.final],
             bbox=dict(min=[round(lo.x, 4), round(lo.z, 4), round(-hi.y, 4)], max=[round(hi.x, 4), round(hi.z, 4), round(-lo.y, 4)]),
             tris=b.tris,
+            maps=maps,
         ))
         print('OK  %-34s tris=%-6d size(mm) x=%d y=%d z=%d' % (pid, b.tris, (hi.x - lo.x) * 1000, (hi.y - lo.y) * 1000, (hi.z - lo.z) * 1000))
     gpath = os.path.join(OUT, 'manifest.%s.json' % group)
@@ -163,7 +288,7 @@ def assemble(root_id, sets, out):
 
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-    group = None; only = []; asm = None; sets = {}; out = None; render = True
+    group = None; only = []; asm = None; sets = {}; out = None; render = True; bake = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -173,6 +298,9 @@ def main():
         elif a == '--set': k, v = argv[i + 1].split('=', 1); sets[k] = v; i += 1
         elif a == '--out': out = argv[i + 1]; i += 1
         elif a == '--no-render': render = False
+        elif a == '--bake': bake = True
+        elif a == '--no-draco': globals()['DRACO'] = False
+        elif a == '--bake-normals': bake = True; globals()['BAKE_NORMALS'] = True
         i += 1
     os.makedirs(os.path.join(OUT, 'thumbs'), exist_ok=True)
     os.makedirs(PREV, exist_ok=True)
@@ -184,7 +312,7 @@ def main():
     load(groups)
     errs = []
     for g in groups:
-        errs += build_group(g, only or None, render)
+        errs += build_group(g, only or None, render, bake)
     merge()
     if errs:
         sys.exit(1)

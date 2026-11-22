@@ -1,0 +1,908 @@
+{
+ "group": "carbine",
+ "parts": [
+  {
+   "id": "carbine_receiver",
+   "name": "Cinder ARC-7 Receiver",
+   "slot": "receiver",
+   "group": "carbine",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "CARBINE",
+    "boltTravel": 0.035
+   },
+   "base": {
+    "damage": 31,
+    "fireRate": 780,
+    "recoil": 1.05,
+    "spread": 1.2,
+    "adsTime": 0.24,
+    "mobility": 0.95,
+    "range": 55,
+    "velocity": 820,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "6.8 CL",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag"
+   },
+   "desc": "Monolithic upper that shrouds the barrel, with a window onto its copper bolt carrier.",
+   "file": "parts/carbine_receiver.glb",
+   "thumb": "parts/thumbs/carbine_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_barrel_short",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.052,
+      0.205
+     ]
+    },
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_ub_launcher",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.026,
+      0.07
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_tube_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.046,
+      0.215
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0273,
+      -0.011,
+      0.095
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0273,
+      -0.011,
+      0.095
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.024,
+      0.012,
+      0.17
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0625,
+      0.376
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.054,
+      0.07
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0288,
+     -0.1042,
+     -0.0
+    ],
+    "max": [
+     0.0305,
+     0.067,
+     0.406
+    ]
+   },
+   "tris": 17092,
+   "maps": {
+    "ao": "parts/maps/carbine_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_barrel_short",
+   "name": "Short Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Stub barrel that barely clears the shroud. The baseline.",
+   "file": "parts/carbine_barrel_short.glb",
+   "thumb": "parts/thumbs/carbine_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_helix",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.038
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.038
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.038
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1872,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_short_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_barrel_long",
+   "name": "Long Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "range": 0.22,
+    "velocity": 0.08,
+    "spread": -0.1,
+    "mobility": -0.05,
+    "adsTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Adds reach and velocity at a cost in handling.",
+   "file": "parts/carbine_barrel_long.glb",
+   "thumb": "parts/thumbs/carbine_barrel_long.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_helix",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.16
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1928,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_barrel_heavy",
+   "name": "Heavy Fluted Barrel",
+   "slot": "barrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "range": 0.12,
+    "recoil": -0.08,
+    "spread": -0.14,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Thick fluted profile that soaks up heat and recoil.",
+   "file": "parts/carbine_barrel_heavy.glb",
+   "thumb": "parts/thumbs/carbine_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "carbine_mz_block",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.115
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0147,
+     -0.0147,
+     -0.115
+    ],
+    "max": [
+     0.0147,
+     0.0147,
+     0.06
+    ]
+   },
+   "tris": 1432,
+   "maps": {
+    "ao": "parts/maps/carbine_barrel_heavy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mz_helix",
+   "name": "Helix Flash Suppressor",
+   "slot": "muzzle",
+   "group": "carbine",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "loudness": 0.04,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.5
+   },
+   "base": null,
+   "desc": "Spiral-fluted device that twists the blast and breaks up the flash.",
+   "file": "parts/carbine_mz_helix.glb",
+   "thumb": "parts/thumbs/carbine_mz_helix.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.082
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_mz_helix_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.0132,
+     -0.082
+    ],
+    "max": [
+     0.0132,
+     0.0132,
+     0.0
+    ]
+   },
+   "tris": 4480,
+   "maps": {
+    "ao": "parts/maps/carbine_mz_helix_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_mz_block",
+   "name": "Block Compensator",
+   "slot": "muzzle",
+   "group": "carbine",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.14,
+    "loudness": 0.18,
+    "adsTime": 0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.85
+   },
+   "base": null,
+   "desc": "Slab-sided brake with twin side ports. Tames climb, loud for everyone nearby.",
+   "file": "parts/carbine_mz_block.glb",
+   "thumb": "parts/thumbs/carbine_mz_block.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.068
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_mz_block_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.0135,
+     -0.068
+    ],
+    "max": [
+     0.015,
+     0.0141,
+     -0.0
+    ]
+   },
+   "tris": 1820,
+   "maps": {
+    "ao": "parts/maps/carbine_mz_block_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_stock_thumbhole",
+   "name": "Thumbhole Strut Stock",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Skeleton stock whose grip is tied to the butt by a ribbed diagonal strut.",
+   "file": "parts/carbine_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/carbine_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.022,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.022,
+     0.0418,
+     0.2173
+    ]
+   },
+   "tris": 6796,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_thumbhole_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_stock_skeleton",
+   "name": "Open Frame Stock",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": 0.08,
+    "mobility": 0.04,
+    "adsTime": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Two slim rails and a butt plate. Lighter and quicker, kicks more.",
+   "file": "parts/carbine_stock_skeleton.glb",
+   "thumb": "parts/thumbs/carbine_stock_skeleton.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0208,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.0208,
+     0.0398,
+     0.212
+    ]
+   },
+   "tris": 4564,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_stock_compact",
+   "name": "Compact Brace",
+   "slot": "stock",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": 0.18,
+    "spread": 0.08,
+    "mobility": 0.08,
+    "adsTime": -0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby brace for tight spaces. Fastest handling, least control.",
+   "file": "parts/carbine_stock_compact.glb",
+   "thumb": "parts/thumbs/carbine_stock_compact.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.10782,
+      -0.02538
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_stock_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0208,
+     -0.1655,
+     -0.0633
+    ],
+    "max": [
+     0.0208,
+     0.0378,
+     0.106
+    ]
+   },
+   "tris": 3748,
+   "maps": {
+    "ao": "parts/maps/carbine_stock_compact_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mag_30",
+   "name": "30-Round Box Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 30,
+    "reloadTime": 2.1,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Standard polymer box magazine with a flared base.",
+   "file": "parts/carbine_mag_30.glb",
+   "thumb": "parts/thumbs/carbine_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_30_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.15,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 2808,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_30_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_mag_20",
+   "name": "20-Round Short Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 1.9,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Short magazine that keeps the carbine compact.",
+   "file": "parts/carbine_mag_20.glb",
+   "thumb": "parts/thumbs/carbine_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_20_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.112,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 2512,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_20_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_mag_45",
+   "name": "45-Round Extended Magazine",
+   "slot": "magazine",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 45,
+    "reloadTime": 2.5,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Long magazine for sustained fire. Heavier and slower to swap.",
+   "file": "parts/carbine_mag_45.glb",
+   "thumb": "parts/thumbs/carbine_mag_45.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_mag_45_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0195,
+     -0.198,
+     -0.0429
+    ],
+    "max": [
+     0.0195,
+     0.0025,
+     0.0409
+    ]
+   },
+   "tris": 3192,
+   "maps": {
+    "ao": "parts/maps/carbine_mag_45_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_launcher",
+   "name": "Launcher Tube Housing",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.05,
+    "recoil": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Large-bore tube slung under the shroud. Inert housing: adds front weight that steadies the muzzle.",
+   "file": "parts/carbine_ub_launcher.glb",
+   "thumb": "parts/thumbs/carbine_ub_launcher.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_launcher_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0579,
+     -0.095
+    ],
+    "max": [
+     0.0295,
+     0.001,
+     0.106
+    ]
+   },
+   "tris": 4300,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_launcher_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_canister",
+   "name": "Coolant Canister",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.03,
+    "recoil": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed canister plumbed into the shroud. Lighter than the launcher housing.",
+   "file": "parts/carbine_ub_canister.glb",
+   "thumb": "parts/thumbs/carbine_ub_canister.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_canister_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.055,
+     -0.083
+    ],
+    "max": [
+     0.0255,
+     0.001,
+     0.083
+    ]
+   },
+   "tris": 6304,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_canister_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_ub_rail",
+   "name": "Rail Adaptor Block",
+   "slot": "underbarrel",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim handguard block with a bottom accessory slot for a rail, grip or bipod.",
+   "file": "parts/carbine_ub_rail.glb",
+   "thumb": "parts/thumbs/carbine_ub_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.035,
+      -0.0
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "carbine_ub_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0216,
+     -0.035,
+     -0.078
+    ],
+    "max": [
+     0.0216,
+     0.003,
+     0.082
+    ]
+   },
+   "tris": 2052,
+   "maps": {
+    "ao": "parts/maps/carbine_ub_rail_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

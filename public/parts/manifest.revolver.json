@@ -126,7 +126,11 @@
      0.14
     ]
    },
-   "tris": 21072
+   "tris": 13568,
+   "maps": {
+    "ao": "parts/maps/revolver_frame_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_frame_tac",
@@ -254,7 +258,11 @@
      0.14
     ]
    },
-   "tris": 19644
+   "tris": 11984,
+   "maps": {
+    "ao": "parts/maps/revolver_frame_tac_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_barrel_3",
@@ -304,7 +312,11 @@
      0.0
     ]
    },
-   "tris": 3960
+   "tris": 3096,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_3_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_barrel_5",
@@ -346,7 +358,11 @@
      0.0
     ]
    },
-   "tris": 5520
+   "tris": 4664,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_5_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_barrel_7",
@@ -439,7 +455,11 @@
      -0.0
     ]
    },
-   "tris": 11400
+   "tris": 6122,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_7_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "revolver_cyl_6",
@@ -483,7 +503,11 @@
      0.022
     ]
    },
-   "tris": 11526
+   "tris": 9234,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_6_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_cyl_6_heavy",
@@ -531,7 +555,11 @@
      0.022
     ]
    },
-   "tris": 11764
+   "tris": 10420,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_6_heavy_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_cyl_8",
@@ -582,7 +610,11 @@
      0.022
     ]
    },
-   "tris": 12652
+   "tris": 11280,
+   "maps": {
+    "ao": "parts/maps/revolver_cyl_8_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_target",
@@ -629,7 +661,11 @@
      0.0837
     ]
    },
-   "tris": 19012
+   "tris": 15028,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_target_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_boot",
@@ -676,7 +712,11 @@
      0.0648
     ]
    },
-   "tris": 11468
+   "tris": 10236,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_boot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "revolver_grip_panel",
@@ -723,7 +763,11 @@
      0.0855
     ]
    },
-   "tris": 13312
+   "tris": 11952,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_panel_ao.webp",
+    "size": 512
+   }
   }
  ]
 }

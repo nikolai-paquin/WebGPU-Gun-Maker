@@ -154,7 +154,11 @@
      0.4005
     ]
    },
-   "tris": 45426
+   "tris": 23722,
+   "maps": {
+    "ao": "parts/maps/amr_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_20",
@@ -219,7 +223,11 @@
      0.0
     ]
    },
-   "tris": 5204
+   "tris": 3700,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_29_fluted",
@@ -276,7 +284,11 @@
      0.0
     ]
    },
-   "tris": 5568
+   "tris": 4064,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_29_fluted_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_barrel_29_heavy",
@@ -340,7 +352,11 @@
      0.0
     ]
    },
-   "tris": 6216
+   "tris": 4136,
+   "maps": {
+    "ao": "parts/maps/amr_barrel_29_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_arrow",
@@ -390,7 +406,11 @@
      0.0
     ]
    },
-   "tris": 3612
+   "tris": 2780,
+   "maps": {
+    "ao": "parts/maps/amr_mz_arrow_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_multiport",
@@ -440,7 +460,11 @@
      0.0
     ]
    },
-   "tris": 6216
+   "tris": 4888,
+   "maps": {
+    "ao": "parts/maps/amr_mz_multiport_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mz_suppressor",
@@ -492,7 +516,11 @@
      0.0
     ]
    },
-   "tris": 10950
+   "tris": 5940,
+   "maps": {
+    "ao": "parts/maps/amr_mz_suppressor_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_vented",
@@ -609,7 +637,11 @@
      -0.0005
     ]
    },
-   "tris": 37928
+   "tris": 13060,
+   "maps": {
+    "ao": "parts/maps/amr_hg_vented_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_skeleton",
@@ -702,7 +734,11 @@
      -0.0005
     ]
    },
-   "tris": 18872
+   "tris": 6716,
+   "maps": {
+    "ao": "parts/maps/amr_hg_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_hg_rail",
@@ -824,7 +860,11 @@
      -0.0005
     ]
    },
-   "tris": 46214
+   "tris": 15622,
+   "maps": {
+    "ao": "parts/maps/amr_hg_rail_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_fixed",
@@ -857,7 +897,11 @@
      0.292
     ]
    },
-   "tris": 13038
+   "tris": 7238,
+   "maps": {
+    "ao": "parts/maps/amr_stock_fixed_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_skeleton",
@@ -895,7 +939,11 @@
      0.277
     ]
    },
-   "tris": 10748
+   "tris": 6460,
+   "maps": {
+    "ao": "parts/maps/amr_stock_skeleton_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_stock_compact",
@@ -933,7 +981,11 @@
      0.184
     ]
    },
-   "tris": 9208
+   "tris": 4856,
+   "maps": {
+    "ao": "parts/maps/amr_stock_compact_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mag_5",
@@ -978,7 +1030,11 @@
      0.08
     ]
    },
-   "tris": 13260
+   "tris": 12668,
+   "maps": {
+    "ao": "parts/maps/amr_mag_5_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "amr_mag_10",
@@ -1025,7 +1081,11 @@
      0.08
     ]
    },
-   "tris": 18152
+   "tris": 17560,
+   "maps": {
+    "ao": "parts/maps/amr_mag_10_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

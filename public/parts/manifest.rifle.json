@@ -148,7 +148,11 @@
      0.212
     ]
    },
-   "tris": 42932
+   "tris": 22528,
+   "maps": {
+    "ao": "parts/maps/rifle_receiver_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_105",
@@ -212,7 +216,11 @@
      0.002
     ]
    },
-   "tris": 7656
+   "tris": 4320,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_105_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_145",
@@ -269,7 +277,11 @@
      0.002
     ]
    },
-   "tris": 7656
+   "tris": 4320,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_145_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_barrel_18_heavy",
@@ -333,7 +345,11 @@
      0.002
     ]
    },
-   "tris": 8424
+   "tris": 5088,
+   "maps": {
+    "ao": "parts/maps/rifle_barrel_18_heavy_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_9",
@@ -430,7 +446,11 @@
      0.007
     ]
    },
-   "tris": 25438
+   "tris": 8410,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_9_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_13",
@@ -523,7 +543,11 @@
      0.007
     ]
    },
-   "tris": 39478
+   "tris": 12368,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_13_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_hg_15_quad",
@@ -621,7 +645,11 @@
      -0.0005
     ]
    },
-   "tris": 44960
+   "tris": 14824,
+   "maps": {
+    "ao": "parts/maps/rifle_hg_15_quad_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_collapsible",
@@ -654,7 +682,11 @@
      0.2378
     ]
    },
-   "tris": 14520
+   "tris": 7216,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_collapsible_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_precision",
@@ -692,7 +724,11 @@
      0.2829
     ]
    },
-   "tris": 8166
+   "tris": 6214,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_precision_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_pdw",
@@ -730,7 +766,11 @@
      0.2
     ]
    },
-   "tris": 9784
+   "tris": 5000,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_pdw_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_stock_tube",
@@ -768,7 +808,11 @@
      0.1995
     ]
    },
-   "tris": 9024
+   "tris": 4312,
+   "maps": {
+    "ao": "parts/maps/rifle_stock_tube_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "grip_std",
@@ -792,7 +836,7 @@
    "bbox": {
     "min": [
      -0.016,
-     -0.0965,
+     -0.0964,
      -0.0
     ],
     "max": [
@@ -801,7 +845,11 @@
      0.0775
     ]
    },
-   "tris": 12000
+   "tris": 11776,
+   "maps": {
+    "ao": "parts/maps/grip_std_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "grip_ergo",
@@ -837,7 +885,11 @@
      0.0807
     ]
    },
-   "tris": 7788
+   "tris": 7084,
+   "maps": {
+    "ao": "parts/maps/grip_ergo_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "grip_skeleton",
@@ -874,7 +926,11 @@
      0.0779
     ]
    },
-   "tris": 5796
+   "tris": 3148,
+   "maps": {
+    "ao": "parts/maps/grip_skeleton_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "rifle_mag_20",
@@ -916,7 +972,11 @@
      0.0314
     ]
    },
-   "tris": 12876
+   "tris": 9840,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_20_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_30",
@@ -955,7 +1015,11 @@
      0.0313
     ]
    },
-   "tris": 18216
+   "tris": 13976,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_30_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_30_window",
@@ -1018,7 +1082,11 @@
      0.0313
     ]
    },
-   "tris": 26776
+   "tris": 21152,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_30_window_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rifle_mag_drum_60",
@@ -1060,7 +1128,11 @@
      0.0542
     ]
    },
-   "tris": 13424
+   "tris": 10512,
+   "maps": {
+    "ao": "parts/maps/rifle_mag_drum_60_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

@@ -48,7 +48,11 @@
      0.0615
     ]
    },
-   "tris": 22216
+   "tris": 11060,
+   "maps": {
+    "ao": "parts/maps/opt_irons_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_micro_dot",
@@ -98,7 +102,11 @@
      0.0145
     ]
    },
-   "tris": 7088
+   "tris": 3704,
+   "maps": {
+    "ao": "parts/maps/opt_micro_dot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_reflex",
@@ -146,7 +154,11 @@
      0.026
     ]
    },
-   "tris": 13516
+   "tris": 6636,
+   "maps": {
+    "ao": "parts/maps/opt_reflex_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_holo",
@@ -195,7 +207,11 @@
      0.0511
     ]
    },
-   "tris": 22424
+   "tris": 11936,
+   "maps": {
+    "ao": "parts/maps/opt_holo_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_tube_dot",
@@ -243,7 +259,11 @@
      0.0375
     ]
    },
-   "tris": 35916
+   "tris": 19452,
+   "maps": {
+    "ao": "parts/maps/opt_tube_dot_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_prism_3x",
@@ -292,7 +312,11 @@
      0.0548
     ]
    },
-   "tris": 25828
+   "tris": 15704,
+   "maps": {
+    "ao": "parts/maps/opt_prism_3x_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "opt_lpvo",
@@ -341,7 +365,11 @@
      0.1055
     ]
    },
-   "tris": 41956
+   "tris": 22708,
+   "maps": {
+    "ao": "parts/maps/opt_lpvo_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "opt_scope_8x",
@@ -391,7 +419,11 @@
      0.1735
     ]
    },
-   "tris": 51988
+   "tris": 27592,
+   "maps": {
+    "ao": "parts/maps/opt_scope_8x_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "mz_flash_hider",
@@ -437,7 +469,11 @@
      0.0
     ]
    },
-   "tris": 7136
+   "tris": 4000,
+   "maps": {
+    "ao": "parts/maps/mz_flash_hider_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_compensator",
@@ -485,7 +521,11 @@
      0.0
     ]
    },
-   "tris": 12180
+   "tris": 6212,
+   "maps": {
+    "ao": "parts/maps/mz_compensator_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_brake",
@@ -523,17 +563,21 @@
    ],
    "bbox": {
     "min": [
-     -0.0148,
+     -0.0146,
      -0.013,
      -0.072
     ],
     "max": [
-     0.0148,
+     0.0146,
      0.013,
      0.0
     ]
    },
-   "tris": 10900
+   "tris": 5468,
+   "maps": {
+    "ao": "parts/maps/mz_brake_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_supp_compact",
@@ -582,7 +626,11 @@
      0.0
     ]
    },
-   "tris": 6184
+   "tris": 6098,
+   "maps": {
+    "ao": "parts/maps/mz_supp_compact_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "mz_supp_long",
@@ -632,7 +680,11 @@
      0.0
     ]
    },
-   "tris": 10804
+   "tris": 7663,
+   "maps": {
+    "ao": "parts/maps/mz_supp_long_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "mz_supp_box",
@@ -681,7 +733,11 @@
      0.0
     ]
    },
-   "tris": 13332
+   "tris": 6796,
+   "maps": {
+    "ao": "parts/maps/mz_supp_box_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "rail_short",
@@ -729,7 +785,11 @@
      0.025
     ]
    },
-   "tris": 3544
+   "tris": 984,
+   "maps": {
+    "ao": "parts/maps/rail_short_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "rail_long",
@@ -777,7 +837,11 @@
      0.05
     ]
    },
-   "tris": 5692
+   "tris": 1564,
+   "maps": {
+    "ao": "parts/maps/rail_long_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_red",
@@ -823,7 +887,11 @@
      0.0298
     ]
    },
-   "tris": 12288
+   "tris": 6464,
+   "maps": {
+    "ao": "parts/maps/acc_laser_red_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_green",
@@ -869,7 +937,11 @@
      0.0298
     ]
    },
-   "tris": 12780
+   "tris": 6444,
+   "maps": {
+    "ao": "parts/maps/acc_laser_green_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_laser_box",
@@ -916,7 +988,11 @@
      0.0471
     ]
    },
-   "tris": 21080
+   "tris": 10888,
+   "maps": {
+    "ao": "parts/maps/acc_laser_box_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_light",
@@ -961,7 +1037,11 @@
      0.0745
     ]
    },
-   "tris": 23256
+   "tris": 15072,
+   "maps": {
+    "ao": "parts/maps/acc_light_ao.webp",
+    "size": 1024
+   }
   },
   {
    "id": "acc_light_compact",
@@ -1006,7 +1086,11 @@
      0.036
     ]
    },
-   "tris": 12372
+   "tris": 5588,
+   "maps": {
+    "ao": "parts/maps/acc_light_compact_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_vertical",
@@ -1043,7 +1127,11 @@
      0.0205
     ]
    },
-   "tris": 13232
+   "tris": 7744,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_vertical_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_stubby",
@@ -1080,7 +1168,11 @@
      0.0186
     ]
    },
-   "tris": 7632
+   "tris": 4512,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_stubby_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_foregrip_angled",
@@ -1117,7 +1209,11 @@
      0.046
     ]
    },
-   "tris": 10578
+   "tris": 4456,
+   "maps": {
+    "ao": "parts/maps/acc_foregrip_angled_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_handstop",
@@ -1149,11 +1245,15 @@
     ],
     "max": [
      0.02,
-     0.0298,
+     0.0297,
      0.024
     ]
    },
-   "tris": 6256
+   "tris": 2592,
+   "maps": {
+    "ao": "parts/maps/acc_handstop_ao.webp",
+    "size": 512
+   }
   },
   {
    "id": "acc_bipod",
@@ -1188,10 +1288,14 @@
     "max": [
      0.0248,
      0.034,
-     0.0258
+     0.0257
     ]
    },
-   "tris": 21852
+   "tris": 10612,
+   "maps": {
+    "ao": "parts/maps/acc_bipod_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }
