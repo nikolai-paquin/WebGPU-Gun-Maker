@@ -1,0 +1,729 @@
+{
+ "group": "revolver",
+ "parts": [
+  {
+   "id": "revolver_frame",
+   "name": "Halberd R6 Frame",
+   "slot": "receiver",
+   "group": "revolver",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "REVOLVER",
+    "boltTravel": 0.006
+   },
+   "base": {
+    "damage": 55,
+    "fireRate": 180,
+    "recoil": 3.2,
+    "spread": 1.6,
+    "adsTime": 0.16,
+    "mobility": 1.05,
+    "range": 30,
+    "velocity": 420,
+    "loudness": 1.25,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".44",
+    "class": "revolver",
+    "action": "revolver",
+    "feed": "cylinder",
+    "adsSpread": 0.1
+   },
+   "desc": "Large-frame double-action revolver: full top strap, exposed hammer, adjustable rear sight.",
+   "file": "parts/revolver_frame.glb",
+   "thumb": "parts/thumbs/revolver_frame.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_barrel_5",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_cyl_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_grip_target",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03092,
+      0.08322
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0175,
+      0.036
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.032,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0222,
+      0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_frame_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0784,
+     -0.0
+    ],
+    "max": [
+     0.0204,
+     0.0234,
+     0.14
+    ]
+   },
+   "tris": 16400
+  },
+  {
+   "id": "revolver_frame_tac",
+   "name": "Halberd R6-T Frame",
+   "slot": "receiver",
+   "group": "revolver",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "REVOLVER",
+    "boltTravel": 0.005
+   },
+   "base": {
+    "damage": 55,
+    "fireRate": 180,
+    "recoil": 3.1,
+    "spread": 1.6,
+    "adsTime": 0.165,
+    "mobility": 1.02,
+    "range": 30,
+    "velocity": 420,
+    "loudness": 1.25,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".44",
+    "class": "revolver",
+    "action": "revolver",
+    "feed": "cylinder",
+    "adsSpread": 0.1
+   },
+   "desc": "Tactical frame: top-strap picatinny section, bobbed snag-free hammer, lightening cut.",
+   "file": "parts/revolver_frame_tac.glb",
+   "thumb": "parts/thumbs/revolver_frame_tac.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_barrel_7",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_cyl_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_grip_boot",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03092,
+      0.08322
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro",
+      "pic"
+     ],
+     "default": "opt_micro_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0267,
+      0.0325
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.032,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.027,
+      0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_frame_tac_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0784,
+     -0.0
+    ],
+    "max": [
+     0.0204,
+     0.0292,
+     0.14
+    ]
+   },
+   "tris": 15042
+  },
+  {
+   "id": "revolver_barrel_3",
+   "name": "3\" Snub Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": -0.3,
+    "velocity": -0.12,
+    "spread": 0.15,
+    "recoil": 0.1,
+    "loudness": 0.08,
+    "adsTime": -0.12,
+    "mobility": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short round barrel with a half-length ejector shroud and serrated ramp front sight.",
+   "file": "parts/revolver_barrel_3.glb",
+   "thumb": "parts/thumbs/revolver_barrel_3.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0655
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_3_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0111,
+     -0.0239,
+     -0.0655
+    ],
+    "max": [
+     0.0108,
+     0.0218,
+     0.0
+    ]
+   },
+   "tris": 3428
+  },
+  {
+   "id": "revolver_barrel_5",
+   "name": "5\" Vent-Rib Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Full-underlug 5-inch barrel with a ventilated sight rib and red-insert blade sight.",
+   "file": "parts/revolver_barrel_5.glb",
+   "thumb": "parts/thumbs/revolver_barrel_5.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.1165
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_5_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0108,
+     -0.0252,
+     -0.1167
+    ],
+    "max": [
+     0.0108,
+     0.0228,
+     0.0
+    ]
+   },
+   "tris": 4996
+  },
+  {
+   "id": "revolver_barrel_7",
+   "name": "7\" Slab Shroud",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": 0.25,
+    "velocity": 0.08,
+    "spread": -0.12,
+    "recoil": -0.1,
+    "adsTime": 0.12,
+    "mobility": -0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slab-sided full shroud with a top picatinny section, under-rail and threaded muzzle.",
+   "file": "parts/revolver_barrel_7.glb",
+   "thumb": "parts/thumbs/revolver_barrel_7.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "micro",
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0195,
+      -0.075
+     ]
+    },
+    {
+     "name": "accessory",
+     "slot": "accessory",
+     "tags": [
+      "pistol_rail"
+     ],
+     "default": null,
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      -0.0354,
+      -0.1355
+     ]
+    },
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.179
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.179
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_7_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0117,
+     -0.0354,
+     -0.179
+    ],
+    "max": [
+     0.0117,
+     0.0232,
+     -0.0
+    ]
+   },
+   "tris": 8310
+  },
+  {
+   "id": "revolver_cyl_6",
+   "name": "6rd Fluted Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 6,
+    "reloadTime": 2.6,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Six-shot fluted .44 cylinder. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_6.glb",
+   "thumb": "parts/thumbs/revolver_cyl_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_6_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 8146
+  },
+  {
+   "id": "revolver_cyl_6_heavy",
+   "name": "6rd Heavy Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 6,
+    "reloadTime": 2.75,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Unfluted heavy six-shot cylinder: extra mass soaks recoil, slower to swing. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_6_heavy.glb",
+   "thumb": "parts/thumbs/revolver_cyl_6_heavy.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_6_heavy_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 9332
+  },
+  {
+   "id": "revolver_cyl_8",
+   "name": "8rd .357 Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "damage": -0.18,
+    "recoil": -0.15,
+    "velocity": 0.05
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 2.9,
+    "visibleRounds": 8,
+    "cylinder": true,
+    "caliber": ".357"
+   },
+   "base": null,
+   "desc": "Eight-shot .357 cylinder with a moon-clip recess: more shots, lighter hits. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_8.glb",
+   "thumb": "parts/thumbs/revolver_cyl_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 9712
+  },
+  {
+   "id": "revolver_grip_target",
+   "name": "Target Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.08,
+    "adsTime": 0.06,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length target grip with finger grooves, palm swell and textured rubber flanks.",
+   "file": "parts/revolver_grip_target.glb",
+   "thumb": "parts/thumbs/revolver_grip_target.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.03273,
+      0.04288
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_target_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0177,
+     -0.0893,
+     0.0
+    ],
+    "max": [
+     0.0182,
+     0.0188,
+     0.0837
+    ]
+   },
+   "tris": 16596
+  },
+  {
+   "id": "revolver_grip_boot",
+   "name": "Compact Boot Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": 0.08,
+    "spread": 0.05,
+    "adsTime": -0.05,
+    "mobility": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short round-butt rubber boot grip: quick and snag-free, harder to control.",
+   "file": "parts/revolver_grip_boot.glb",
+   "thumb": "parts/thumbs/revolver_grip_boot.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.01961,
+      0.03468
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_boot_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0587,
+     0.0
+    ],
+    "max": [
+     0.018,
+     0.0188,
+     0.0648
+    ]
+   },
+   "tris": 10588
+  },
+  {
+   "id": "revolver_grip_panel",
+   "name": "Slim Panel Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": 0.04,
+    "adsTime": -0.03,
+    "mobility": 0.02,
+    "spread": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Classic square-butt grip frame with slim checkered side panels: fast and flat, more felt recoil.",
+   "file": "parts/revolver_grip_panel.glb",
+   "thumb": "parts/thumbs/revolver_grip_panel.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.03328,
+      0.0417
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_panel_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0146,
+     -0.0891,
+     0.0
+    ],
+    "max": [
+     0.0153,
+     0.0188,
+     0.0855
+    ]
+   },
+   "tris": 12432
+  }
+ ]
+}

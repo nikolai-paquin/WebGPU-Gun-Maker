@@ -21,7 +21,7 @@ export function validateParts(): Map<string, string[]> {
     need(Math.max(...size) < 1.3 && Math.max(...size) > 0.008, `suspicious size ${size.map(v => (v * 1000).toFixed(0)).join('×')} mm`);
     for (const s of p.sockets) {
       if (!s.default) continue;
-      const d = PARTS.get(s.default);
+      const d = PARTS.get(s.default.split('>')[0]);
       if (!d) issues.push(`socket ${s.name}: default "${s.default}" does not exist`);
       else if (!fits(d, s, p.slot === 'rail' ? [...s.tags, ...railTags] : s.tags)) issues.push(`socket ${s.name}: default "${s.default}" does not fit`);
     }
@@ -38,7 +38,7 @@ export function validateParts(): Map<string, string[]> {
         need(p.nodes.some(n => n.startsWith('round_')), 'no visible round_N nodes');
         break;
       case 'rail': need(sock.has('mount'), 'missing mount socket'); break;
-      case 'handguard': need(['rail_bottom', 'rail_left', 'rail_right'].every(n => sock.has(n)), 'missing rail sockets'); break;
+      case 'handguard': if (!p.props.pumps) need(['rail_bottom', 'rail_left', 'rail_right'].every(n => sock.has(n)), 'missing rail sockets'); break;   // pump forends hug the magazine tube
       case 'accessory': if (p.props.laserColor || p.props.lumens) need(fx.has('emit'), 'missing fx emit'); break;
     }
     if (p.slot !== 'receiver') need(contexts.some(c => fits(p, c.s, c.ctx)), 'orphan: no socket accepts this part');

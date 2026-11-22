@@ -113,3 +113,58 @@ Use only the names in `lib.MATS`: `primary` (main finish, recoloured by the app'
 - Triangle budget for v2: typically 5-20k per part, hard cap 40k.
 - Edge wear, grain and scuffs are added by the app's shader from a mask the library bakes automatically: bevelled
   edges and small raised details wear first, so real bevels and layered detail directly improve the final look.
+
+## New weapon classes (v3): shotgun, sniper, anti-materiel, LMG, revolver
+
+Everything above still applies. A new platform is one group file `blender/parts/<group>.py` with its own receiver and
+platform-specific parts; shared attachments (optics on `pic`, rails on `mlok`, accessories, `ar_grip` grips) keep working
+wherever you provide the matching socket.
+
+### Receiver `base` extras (all optional; defaults give the existing self-loading behaviour)
+
+| key | values | meaning |
+|---|---|---|
+| `class` | `pistol` `smg` `rifle` `shotgun` `sniper` `amr` `lmg` `revolver` | drives sound, recoil character, smoke and how the weapon is held |
+| `action` | `auto` (default), `pump`, `bolt`, `revolver` | `pump` / `bolt`: the shooter cycles the action after every shot (takes `cycleTime` seconds) |
+| `cycleTime` | seconds | duration of one pump or bolt cycle |
+| `pellets` | int, default 1 | projectiles per shot; `damage` is PER PELLET; `spread` is the pellet cone |
+| `feed` | `mag` (default), `tube`, `cylinder`, `belt` | `tube`: loaded one round at a time, the magazine's `reloadTime` is seconds PER ROUND |
+| `adsSpread` | multiplier, default 0.1 | fraction of `spread` left when aiming (precision rifles: 0.01) |
+
+Also set `props.platform` on the receiver to the tab label (`"SHOTGUN"`, `"SNIPER"`, `"AMR"`, `"LMG"`, `"REVOLVER"`) and
+`props.boltTravel` (metres) where the default 0.04 is wrong.
+
+Reference stats. Shotgun: 14 dmg x 8 pellets / pump, cycleTime 0.5 / recoil 3.2 / spread 3.2 / ads 0.25 / range 15 / 400 m/s.
+Sniper: 95 dmg / bolt, cycleTime 1.0 / recoil 3.0 / spread 2.5, adsSpread 0.01 / ads 0.38 / range 300 / 850 m/s.
+Anti-materiel: 180 dmg / bolt or semi (fireRate 90) / recoil 5.0 / spread 3.0, adsSpread 0.01 / ads 0.5 / mobility 0.7 / range 600 / 900 m/s.
+LMG: 32 dmg / auto 750 rpm / recoil 1.1 / spread 2.2 / ads 0.4 / mobility 0.75 / range 80 / 880 m/s; belt of 100-200, reloadTime ~5 s.
+Revolver: 55 dmg / revolver, fireRate 180 / recoil 3.2 / spread 1.6 / ads 0.16 / range 30 / 420 m/s; 6 rounds, reloadTime ~2.6 s.
+`modes` is `["semi"]` for pump, bolt and revolver actions.
+
+### Moving parts the app animates
+
+- **Pump**: the forend is a `handguard`-slot part with `props.pumps = true` and `props.travel` (m, ~0.09). The app slides the
+  WHOLE part back toward the shooter and forward again each cycle, so the barrel and magazine tube must be separate parts.
+- **Bolt**: the receiver's `anim_bolt` node (bolt body + handle) slides back by `props.boltTravel` during the cycle.
+- **Revolver cylinder**: the cylinder is the `magazine`-slot part, with `props.cylinder = true`. Its ORIGIN must lie on the
+  cylinder's axis (the frame's `magazine` socket sits on that axis), axis along Y. The app turns it one chamber
+  (360 / magSize degrees) per shot. Its cartridges are `round_0..N` nodes as usual.
+- **Belt**: the LMG's `magazine`-slot parts are belt boxes / drums; show the exposed belt running up to the feed tray as `round_N` nodes.
+
+### Hand markers (optional `fx` markers the app uses to place the rigged hands)
+
+- `fx hand_r`: on a receiver (or stock) where the firing hand wraps when there is no separate `grip` part. An unrotated
+  marker means a vertical grip; rotate about X to rake it. Place it at the centre of the grip, mid-height.
+- `fx hand_l`: on a forend / handguard / receiver, on the BORE-SIDE centre line of where the support hand cups the weapon
+  from below. Without it the app guesses from the handguard's bounding box.
+
+### New slots
+
+- `choke`: shotgun muzzle devices (shotgun barrels offer socket `choke`, slot `choke`). Universal rifle muzzle devices do not fit.
+- `muzzle_heavy`: anti-materiel muzzle brakes (socket `muzzle`, slot `muzzle_heavy`).
+- All other slots as before. A platform may omit slots that make no sense for it (a revolver has no handguard or stock).
+
+### Quality
+
+Model to the v2 standard from the start: lofted / pillowed bodies (no slabs), layered construction, rounded slots,
+screws, a few text markings with fictional names, real bevels. 5-20k triangles per part typically, 40k hard cap.

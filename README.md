@@ -29,6 +29,14 @@ npm run dev        # http://localhost:5173
 
 The full rules are in [harness/CONTRACT.md](harness/CONTRACT.md).
 
+## Platforms
+
+Eight platforms, 142 parts: SMG, rifle, pistol, pump shotgun, bolt-action sniper rifle, anti-materiel rifle, belt-fed LMG
+and revolver, plus shared attachments. A platform is one group file in `blender/parts/`; its receiver's `base` block
+declares how it behaves (`class`, `action`, `pellets`, `feed`, `cycleTime`), and the range reads that to drive pump and
+bolt cycling, round-by-round loading, cylinder rotation, sound and recoil scale. See "New weapon classes (v3)" in
+[harness/CONTRACT.md](harness/CONTRACT.md). To add another, write `harness/tasks/model-<group>.md` and run it.
+
 ## Look
 
 - **Surface detail** (`src/core/surface.ts`): parts carry a wear mask in their vertex colours, baked by `blender/lib.py`.

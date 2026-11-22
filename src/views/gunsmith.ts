@@ -11,10 +11,10 @@ import { Weapon } from '../core/weapon';
 import type { PartDef, Stats } from '../core/types';
 import { go, h, pct } from '../ui';
 
-const LOWER_BETTER = new Set(['recoil', 'spread', 'adsTime', 'loudness']);
+const LOWER_BETTER = new Set(['recoil', 'spread', 'adsTime', 'loudness', 'cycleTime']);
 const MOD_LABEL: Record<string, string> = {
   damage: 'Damage', fireRate: 'Rate', recoil: 'Recoil', spread: 'Spread', adsTime: 'ADS', mobility: 'Mobility',
-  range: 'Range', velocity: 'Velocity', loudness: 'Noise',
+  range: 'Range', velocity: 'Velocity', loudness: 'Noise', cycleTime: 'Cycle',
 };
 
 export function platformLabel(def: PartDef): string {

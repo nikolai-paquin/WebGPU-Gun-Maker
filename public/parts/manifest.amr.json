@@ -1,0 +1,1031 @@
+{
+ "group": "amr",
+ "parts": [
+  {
+   "id": "amr_receiver",
+   "name": "Verdun HM-12 Receiver",
+   "slot": "receiver",
+   "group": "amr",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "AMR",
+    "boltTravel": 0.12
+   },
+   "base": {
+    "damage": 180,
+    "fireRate": 90,
+    "recoil": 5.0,
+    "spread": 3.0,
+    "adsTime": 0.5,
+    "mobility": 0.7,
+    "range": 600,
+    "velocity": 900,
+    "loudness": 1.6,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12.7x99",
+    "class": "amr",
+    "action": "auto",
+    "adsSpread": 0.01,
+    "feed": "mag"
+   },
+   "desc": "Massive recoil-operated 12.7 mm semi-auto upper with a long top rail, offset carry handle and integrated front bipod lug.",
+   "file": "parts/amr_receiver.glb",
+   "thumb": "parts/thumbs/amr_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_barrel_29_fluted",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_hg_vented",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.056,
+      0.275
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.036,
+      0.12
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0475,
+      0.31
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.03,
+      0.004,
+      0.14
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0475,
+      0.31
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0532,
+     -0.0868,
+     -0.0
+    ],
+    "max": [
+     0.0795,
+     0.0918,
+     0.4005
+    ]
+   },
+   "tris": 31534
+  },
+  {
+   "id": "amr_barrel_20",
+   "name": "20\" Assault Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "range": -0.15,
+    "velocity": -0.07,
+    "recoil": 0.08,
+    "loudness": 0.1,
+    "mobility": 0.08,
+    "adsTime": -0.08,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short 508 mm tapered barrel. Handier for urban use; louder and loses reach.",
+   "file": "parts/amr_barrel_20.glb",
+   "thumb": "parts/thumbs/amr_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_multiport",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.448
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.47
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 4372
+  },
+  {
+   "id": "amr_barrel_29_fluted",
+   "name": "29\" Fluted Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "737 mm match barrel with eight deep flutes. The balanced default.",
+   "file": "parts/amr_barrel_29_fluted.glb",
+   "thumb": "parts/thumbs/amr_barrel_29_fluted.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_arrow",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.658
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_29_fluted_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.68
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 4736
+  },
+  {
+   "id": "amr_barrel_29_heavy",
+   "name": "29\" Heavy Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "spread": -0.12,
+    "range": 0.1,
+    "velocity": 0.02,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "737 mm bull-profile barrel. Holds zero under sustained fire, but very nose-heavy.",
+   "file": "parts/amr_barrel_29_heavy.glb",
+   "thumb": "parts/thumbs/amr_barrel_29_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_arrow",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.658
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_29_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.68
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 5096
+  },
+  {
+   "id": "amr_mz_arrow",
+   "name": "Arrowhead Twin-Chamber Brake",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.3,
+    "loudness": 0.15,
+    "mobility": -0.02,
+    "spread": -0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.6
+   },
+   "base": null,
+   "desc": "Two big side chambers behind an arrowhead nose. Tames most of the recoil, brutal side blast.",
+   "file": "parts/amr_mz_arrow.glb",
+   "thumb": "parts/thumbs/amr_mz_arrow.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_arrow_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.042,
+     -0.026,
+     -0.145
+    ],
+    "max": [
+     0.042,
+     0.0265,
+     0.0
+    ]
+   },
+   "tris": 3100
+  },
+  {
+   "id": "amr_mz_multiport",
+   "name": "Multi-Port Cylinder Brake",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.22,
+    "loudness": 0.1,
+    "spread": -0.04,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.45
+   },
+   "base": null,
+   "desc": "Cylindrical brake with 42 radial ports, top-biased to fight muzzle climb. No ground blast.",
+   "file": "parts/amr_mz_multiport.glb",
+   "thumb": "parts/thumbs/amr_mz_multiport.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.128
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_multiport_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0285,
+     -0.0285,
+     -0.128
+    ],
+    "max": [
+     0.0285,
+     0.0285,
+     0.0
+    ]
+   },
+   "tris": 5528
+  },
+  {
+   "id": "amr_mz_suppressor",
+   "name": "Heavy Suppressor",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "loudness": -0.55,
+    "velocity": 0.02,
+    "mobility": -0.1,
+    "adsTime": 0.07,
+    "spread": -0.03
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.05
+   },
+   "base": null,
+   "desc": "310 mm, 70 mm-wide titanium can. Takes the crack off the .50, adds a lot of weight up front.",
+   "file": "parts/amr_mz_suppressor.glb",
+   "thumb": "parts/thumbs/amr_mz_suppressor.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.316
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_suppressor_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0359,
+     -0.036,
+     -0.316
+    ],
+    "max": [
+     0.0359,
+     0.0405,
+     0.0
+    ]
+   },
+   "tris": 7860
+  },
+  {
+   "id": "amr_hg_vented",
+   "name": "Vented Barrel Shroud",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "400 mm heat-vented steel shroud with a full top rail, M-LOK flanks and an integrated front bipod rail.",
+   "file": "parts/amr_hg_vented.glb",
+   "thumb": "parts/thumbs/amr_hg_vented.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.204
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      -0.019,
+      -0.204
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      -0.019,
+      -0.204
+     ]
+    },
+    {
+     "name": "bipod",
+     "slot": "accessory",
+     "tags": [
+      "bottom",
+      "pic"
+     ],
+     "default": "acc_bipod",
+     "label": "Bipod Rail",
+     "pos": [
+      0.0,
+      -0.0485,
+      -0.359
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0475,
+      -0.34
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_vented_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0485,
+     -0.4
+    ],
+    "max": [
+     0.0364,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 24350
+  },
+  {
+   "id": "amr_hg_skeleton",
+   "name": "Skeleton Forend",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.05,
+    "recoil": 0.05,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short 250 mm truss forend. Saves a lot of weight; less to brace against.",
+   "file": "parts/amr_hg_skeleton.glb",
+   "thumb": "parts/thumbs/amr_hg_skeleton.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.146
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      0.002,
+      -0.135
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      0.002,
+      -0.135
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.1
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0384,
+     -0.25
+    ],
+    "max": [
+     0.0364,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 12194
+  },
+  {
+   "id": "amr_hg_rail",
+   "name": "Full Rail Shroud",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.05,
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "430 mm four-rail shroud. Rigid and heavy; Picatinny everywhere, bipod rail at the nose.",
+   "file": "parts/amr_hg_rail.glb",
+   "thumb": "parts/thumbs/amr_hg_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0435,
+      -0.215
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0405,
+      0.002,
+      -0.215
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0405,
+      0.002,
+      -0.215
+     ]
+    },
+    {
+     "name": "bipod",
+     "slot": "accessory",
+     "tags": [
+      "bottom",
+      "pic"
+     ],
+     "default": "acc_bipod",
+     "label": "Bipod Rail",
+     "pos": [
+      0.0,
+      -0.0435,
+      -0.38
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0475,
+      -0.36
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0405,
+     -0.0435,
+     -0.43
+    ],
+    "max": [
+     0.0405,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 29502
+  },
+  {
+   "id": "amr_stock_fixed",
+   "name": "Fixed Stock with Monopod",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Heavy fixed stock: adjustable cheek riser, rear monopod and a 35 mm recoil-absorbing pad.",
+   "file": "parts/amr_stock_fixed.glb",
+   "thumb": "parts/thumbs/amr_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.19,
+     -0.0
+    ],
+    "max": [
+     0.0375,
+     0.0743,
+     0.292
+    ]
+   },
+   "tris": 9646
+  },
+  {
+   "id": "amr_stock_skeleton",
+   "name": "Adjustable Skeleton Stock",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.05,
+    "mobility": 0.04,
+    "recoil": 0.07,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open-frame aluminium stock with length-of-pull and comb adjustment. Lighter, kicks harder.",
+   "file": "parts/amr_stock_skeleton.glb",
+   "thumb": "parts/thumbs/amr_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1307,
+     -0.0
+    ],
+    "max": [
+     0.0314,
+     0.0692,
+     0.277
+    ]
+   },
+   "tris": 8172
+  },
+  {
+   "id": "amr_stock_compact",
+   "name": "Compact Folding Stock",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.12,
+    "mobility": 0.1,
+    "recoil": 0.16,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short side-folding stock for vehicle crews. Quick to shoulder; you will feel every shot.",
+   "file": "parts/amr_stock_compact.glb",
+   "thumb": "parts/thumbs/amr_stock_compact.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1112,
+     -0.0
+    ],
+    "max": [
+     0.035,
+     0.0475,
+     0.184
+    ]
+   },
+   "tris": 6452
+  },
+  {
+   "id": "amr_mag_5",
+   "name": "5-Round Box Magazine",
+   "slot": "magazine",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.03,
+    "mobility": 0.03
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 3.0,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Short steel 5-rounder. Low for prone, lighter, reloads sooner.",
+   "file": "parts/amr_mag_5.glb",
+   "thumb": "parts/thumbs/amr_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.0998,
+     -0.082
+    ],
+    "max": [
+     0.023,
+     -0.001,
+     0.08
+    ]
+   },
+   "tris": 11596
+  },
+  {
+   "id": "amr_mag_10",
+   "name": "10-Round Box Magazine",
+   "slot": "magazine",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 10,
+    "reloadTime": 3.6,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Staggered steel 10-round box with witness slots.",
+   "file": "parts/amr_mag_10.glb",
+   "thumb": "parts/thumbs/amr_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.1648,
+     -0.082
+    ],
+    "max": [
+     0.023,
+     -0.001,
+     0.08
+    ]
+   },
+   "tris": 15288
+  }
+ ]
+}

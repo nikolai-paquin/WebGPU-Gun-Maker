@@ -1,0 +1,956 @@
+{
+ "group": "sniper",
+ "parts": [
+  {
+   "id": "sniper_receiver",
+   "name": "Corvane CR-7 Heron",
+   "slot": "receiver",
+   "group": "sniper",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SNIPER",
+    "boltTravel": 0.095
+   },
+   "base": {
+    "damage": 95,
+    "fireRate": 55,
+    "recoil": 3.0,
+    "spread": 2.5,
+    "adsTime": 0.38,
+    "mobility": 0.88,
+    "range": 300,
+    "velocity": 850,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "7.62x51",
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 1.0,
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.01
+   },
+   "desc": "Round bolt action bedded in a machined aluminium chassis with a 20 MOA top rail, AICS-pattern magwell and a folding-stock interface.",
+   "file": "parts/sniper_receiver.glb",
+   "thumb": "parts/thumbs/sniper_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_barrel_24",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_fe_mlok",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.034,
+      0.188
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.081
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.006,
+      0.076
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0728,
+      0.2234
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.0625,
+     -0.0
+    ],
+    "max": [
+     0.0639,
+     0.03,
+     0.254
+    ]
+   },
+   "tris": 22616
+  },
+  {
+   "id": "sniper_barrel_20",
+   "name": "20\" Sporter Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "range": -0.1,
+    "velocity": -0.05,
+    "mobility": 0.06,
+    "adsTime": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "508 mm medium sporter contour. Handy and suppressor-friendly, gives up some velocity.",
+   "file": "parts/sniper_barrel_20.glb",
+   "thumb": "parts/thumbs/sniper_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_supp_long",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.508
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 2724
+  },
+  {
+   "id": "sniper_barrel_24",
+   "name": "24\" Fluted Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "610 mm medium-heavy barrel with six straight flutes. The balanced default.",
+   "file": "parts/sniper_barrel_24.glb",
+   "thumb": "parts/thumbs/sniper_barrel_24.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_24_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.61
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 3156
+  },
+  {
+   "id": "sniper_barrel_26_heavy",
+   "name": "26\" Heavy Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.04,
+    "spread": -0.12,
+    "recoil": -0.08,
+    "mobility": -0.09,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "660 mm bull-contour barrel. Most velocity and the steadiest string of shots, but heavy.",
+   "file": "parts/sniper_barrel_26_heavy.glb",
+   "thumb": "parts/thumbs/sniper_barrel_26_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_26_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.66
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 2724
+  },
+  {
+   "id": "sniper_fe_mlok",
+   "name": "13\" Slim M-LOK Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "330 mm slim free-float tube, M-LOK on five faces, short top rail to extend the action rail.",
+   "file": "parts/sniper_fe_mlok.glb",
+   "thumb": "parts/thumbs/sniper_fe_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.025,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0215,
+      -0.00325,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0215,
+      -0.00325,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.025,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0247,
+     -0.0268,
+     -0.3305
+    ],
+    "max": [
+     0.0237,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 20930
+  },
+  {
+   "id": "sniper_fe_rail",
+   "name": "15\" Full-Rail Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.04,
+    "mobility": -0.05,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "380 mm forend with a full-length top rail for clip-on optics. Stiffer and steadier, heavier.",
+   "file": "parts/sniper_fe_rail.glb",
+   "thumb": "parts/thumbs/sniper_fe_rail.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.33
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.027,
+      -0.25
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.00425,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.00425,
+      -0.21
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.027,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0272,
+     -0.0288,
+     -0.3805
+    ],
+    "max": [
+     0.0262,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 28048
+  },
+  {
+   "id": "sniper_fe_arca",
+   "name": "12\" Skeleton Arca Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "spread": -0.05,
+    "mobility": 0.02,
+    "adsTime": -0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "300 mm skeletonised forend on a full-length arca-swiss rail for tripods and barricades. Light, but less mass to soak recoil.",
+   "file": "parts/sniper_fe_arca.glb",
+   "thumb": "parts/thumbs/sniper_fe_arca.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.25
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      -0.00375,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      -0.00375,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_arca_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0354,
+     -0.3005
+    ],
+    "max": [
+     0.0252,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 23092
+  },
+  {
+   "id": "sniper_stock_fold",
+   "name": "Folding Precision Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Side-folding skeleton stock with a tool-less adjustable cheek riser and height-adjustable butt plate.",
+   "file": "parts/sniper_stock_fold.glb",
+   "thumb": "parts/thumbs/sniper_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.112,
+     0.0005
+    ],
+    "max": [
+     0.0265,
+     0.0401,
+     0.264
+    ]
+   },
+   "tris": 9278
+  },
+  {
+   "id": "sniper_stock_skeleton",
+   "name": "Fixed Skeleton Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.04,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed machined skeleton stock with an integral raised comb. Rigid, no fold.",
+   "file": "parts/sniper_stock_skeleton.glb",
+   "thumb": "parts/thumbs/sniper_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1109,
+     0.0005
+    ],
+    "max": [
+     0.024,
+     0.0341,
+     0.261
+    ]
+   },
+   "tris": 4696
+  },
+  {
+   "id": "sniper_stock_thumbhole",
+   "name": "Thumbhole Polymer Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.06,
+    "adsTime": 0.06,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full polymer thumbhole-style stock with a high comb and a forward toe. Soaks recoil, heavy.",
+   "file": "parts/sniper_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/sniper_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1139,
+     0.0005
+    ],
+    "max": [
+     0.024,
+     0.0362,
+     0.264
+    ]
+   },
+   "tris": 8964
+  },
+  {
+   "id": "sniper_stock_minimal",
+   "name": "Lightweight Minimal Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "adsTime": -0.08,
+    "mobility": 0.08,
+    "recoil": 0.15,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Single carbon-tube stock with a clamp-on cheek pad and a slim butt. Fast and light, kicks harder.",
+   "file": "parts/sniper_stock_minimal.glb",
+   "thumb": "parts/thumbs/sniper_stock_minimal.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_minimal_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.0802,
+     0.0005
+    ],
+    "max": [
+     0.03,
+     0.027,
+     0.246
+    ]
+   },
+   "tris": 5536
+  },
+  {
+   "id": "sniper_mag_5",
+   "name": "5-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 2.4,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Near-flush steel 5-rounder. Low profile for prone and bags.",
+   "file": "parts/sniper_mag_5.glb",
+   "thumb": "parts/thumbs/sniper_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.06,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 9004
+  },
+  {
+   "id": "sniper_mag_10",
+   "name": "10-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.7,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Steel double-stack 10-rounder with witness holes.",
+   "file": "parts/sniper_mag_10.glb",
+   "thumb": "parts/thumbs/sniper_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.088,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 12812
+  },
+  {
+   "id": "sniper_mag_20",
+   "name": "20-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 3.2,
+    "visibleRounds": 20
+   },
+   "base": null,
+   "desc": "Long polymer 20-rounder with a smoked window. Snags on bags and slows handling.",
+   "file": "parts/sniper_mag_20.glb",
+   "thumb": "parts/thumbs/sniper_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11",
+    "round_12",
+    "round_13",
+    "round_14",
+    "round_15",
+    "round_16",
+    "round_17",
+    "round_18",
+    "round_19"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.148,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 25232
+  }
+ ]
+}

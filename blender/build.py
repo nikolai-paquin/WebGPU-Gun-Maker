@@ -125,7 +125,8 @@ def assemble(root_id, sets, out):
     lib.clear_scene()
     builders = []
 
-    def rec(pid, base, depth=0, ctx=()):
+    def rec(spec, base, depth=0, ctx=()):
+        pid, _, pending = spec.partition('>')   # "rail_long>acc_bipod": chained default
         if pid not in REGISTRY:
             print('  (missing part %s, skipped)' % pid)
             return
@@ -135,13 +136,16 @@ def assemble(root_id, sets, out):
         print('  ' * depth + '- ' + pid)
         for s in b.sockets:
             child = s['default']
+            if pending and pending.split('>')[0] in REGISTRY and REGISTRY[pending.split('>')[0]]['slot'] == s['slot']:
+                child, pending = pending, ''
             for key in (s['name'], s['slot']):
                 if key in sets:
                     child = sets[key]
             if not child or child == 'NONE':
                 continue
             inherit = ctx if REGISTRY[pid]['slot'] == 'rail' else ()
-            if child in REGISTRY and not fits(REGISTRY[child], s, inherit):
+            cid = child.split('>')[0]
+            if cid in REGISTRY and not fits(REGISTRY[cid], s, inherit):
                 print('  !! %s does not fit socket %s (slot=%s tags=%s)' % (child, s['name'], s['slot'], s['tags']))
             bpy.context.view_layer.update()
             rec(child, s['obj'].matrix_world.copy(), depth + 1, s['tags'])

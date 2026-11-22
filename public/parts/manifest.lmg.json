@@ -1,0 +1,915 @@
+{
+ "group": "lmg",
+ "parts": [
+  {
+   "id": "lmg_receiver",
+   "name": "Vargr LM-9 Receiver",
+   "slot": "receiver",
+   "group": "lmg",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LMG",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 32,
+    "fireRate": 750,
+    "recoil": 1.1,
+    "spread": 2.2,
+    "adsTime": 0.4,
+    "mobility": 0.75,
+    "range": 80,
+    "velocity": 880,
+    "loudness": 1.15,
+    "modes": [
+     "auto"
+    ],
+    "caliber": "5.56x45",
+    "class": "lmg",
+    "action": "auto",
+    "feed": "belt",
+    "adsSpread": 0.12
+   },
+   "desc": "Belt-fed, open-bolt light machine gun receiver. Hinged feed cover with a full top rail, quick-change barrel trunnion.",
+   "file": "parts/lmg_receiver.glb",
+   "thumb": "parts/thumbs/lmg_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_hg_heatshield",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_stock_polymer",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.004,
+      0.3
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.046,
+      0.245
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_belt_100",
+     "label": "Belt",
+     "pos": [
+      0.0,
+      -0.032,
+      0.11
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.026,
+      -0.02,
+      0.112
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.085,
+      0.2805
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.033,
+     -0.0745,
+     -0.0
+    ],
+    "max": [
+     0.044,
+     0.0515,
+     0.3
+    ]
+   },
+   "tris": 25300
+  },
+  {
+   "id": "lmg_barrel_std",
+   "name": "Quick-Change Barrel 465",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "465 mm quick-change barrel with folding carry handle, gas regulator and front sight.",
+   "file": "parts/lmg_barrel_std.glb",
+   "thumb": "parts/thumbs/lmg_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.465
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.465
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0342,
+     -0.0305,
+     -0.465
+    ],
+    "max": [
+     0.021,
+     0.0555,
+     0.0
+    ]
+   },
+   "tris": 7764
+  },
+  {
+   "id": "lmg_barrel_short",
+   "name": "Assault Barrel 349",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.08,
+    "spread": 0.1,
+    "recoil": 0.08,
+    "loudness": 0.08,
+    "mobility": 0.08,
+    "adsTime": -0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "349 mm short barrel without carry handle. Handy for room work, loses reach and gets loud.",
+   "file": "parts/lmg_barrel_short.glb",
+   "thumb": "parts/thumbs/lmg_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.349
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.349
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0155,
+     -0.0305,
+     -0.349
+    ],
+    "max": [
+     0.0155,
+     0.03,
+     0.0
+    ]
+   },
+   "tris": 5610
+  },
+  {
+   "id": "lmg_barrel_heavy",
+   "name": "Heavy Fluted Barrel 520",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.05,
+    "spread": -0.15,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "520 mm heavy fluted profile for sustained fire. Tight groups, a lot of weight up front.",
+   "file": "parts/lmg_barrel_heavy.glb",
+   "thumb": "parts/thumbs/lmg_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.52
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.52
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0342,
+     -0.0305,
+     -0.52
+    ],
+    "max": [
+     0.021,
+     0.0555,
+     0.0
+    ]
+   },
+   "tris": 8438
+  },
+  {
+   "id": "lmg_hg_heatshield",
+   "name": "Polymer Heat-Shield Forend",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Vented polymer forend with an integral bipod folded into its lower corners.",
+   "file": "parts/lmg_hg_heatshield.glb",
+   "thumb": "parts/thumbs/lmg_hg_heatshield.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_heatshield_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.027,
+     -0.048,
+     -0.204
+    ],
+    "max": [
+     0.027,
+     0.0221,
+     -0.0005
+    ]
+   },
+   "tris": 18552
+  },
+  {
+   "id": "lmg_hg_mlok",
+   "name": "M-LOK Alloy Forend",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.04,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy forend with M-LOK slots on three faces; ships with a bottom rail section.",
+   "file": "parts/lmg_hg_mlok.glb",
+   "thumb": "parts/thumbs/lmg_hg_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.1
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.1
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0272,
+     -0.039,
+     -0.2
+    ],
+    "max": [
+     0.0252,
+     0.023,
+     -0.0005
+    ]
+   },
+   "tris": 13972
+  },
+  {
+   "id": "lmg_hg_short_vfg",
+   "name": "Short Forend with Grip",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "adsTime": -0.04,
+    "spread": 0.06,
+    "loudness": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby polymer forend with a moulded vertical grip. Controls climb, but the short heat shield lets the hand drift.",
+   "file": "parts/lmg_hg_short_vfg.glb",
+   "thumb": "parts/thumbs/lmg_hg_short_vfg.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.035
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.055
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.055
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.083,
+      -0.1
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_short_vfg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0241,
+     -0.1315,
+     -0.14
+    ],
+    "max": [
+     0.0244,
+     0.0221,
+     -0.0005
+    ]
+   },
+   "tris": 7492
+  },
+  {
+   "id": "lmg_stock_polymer",
+   "name": "Buffered Polymer Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Solid polymer stock on an exposed hydraulic recoil buffer. The steady default.",
+   "file": "parts/lmg_stock_polymer.glb",
+   "thumb": "parts/thumbs/lmg_stock_polymer.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_polymer_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.1038,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.041,
+     0.2795
+    ]
+   },
+   "tris": 6150
+  },
+  {
+   "id": "lmg_stock_skeleton",
+   "name": "Skeleton Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.04,
+    "recoil": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed alloy skeleton stock with a fold-up shoulder rest. Lighter, kicks a little more.",
+   "file": "parts/lmg_stock_skeleton.glb",
+   "thumb": "parts/thumbs/lmg_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.1024,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0476,
+     0.2987
+    ]
+   },
+   "tris": 6166
+  },
+  {
+   "id": "lmg_stock_collapsible",
+   "name": "Collapsible Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "adsTime": -0.06,
+    "mobility": 0.05,
+    "recoil": 0.08,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Six-position polymer stock on a buffer tube adapter. Adjustable and lighter than the buffered stock.",
+   "file": "parts/lmg_stock_collapsible.glb",
+   "thumb": "parts/thumbs/lmg_stock_collapsible.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_collapsible_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0974,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0375,
+     0.2705
+    ]
+   },
+   "tris": 6048
+  },
+  {
+   "id": "lmg_stock_para",
+   "name": "Para Folding Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "adsTime": -0.1,
+    "mobility": 0.08,
+    "recoil": 0.15,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Compact tubular side-folding stock for vehicle and airborne crews. Fast, but a poor shoulder weld.",
+   "file": "parts/lmg_stock_para.glb",
+   "thumb": "parts/thumbs/lmg_stock_para.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_para_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0902,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0311,
+     0.2075
+    ]
+   },
+   "tris": 4434
+  },
+  {
+   "id": "lmg_belt_100",
+   "name": "100-Round Soft Pouch",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 100,
+    "reloadTime": 5.0,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Nylon belt pouch on a rigid frame. Light and quiet, the standard load.",
+   "file": "parts/lmg_belt_100.glb",
+   "thumb": "parts/thumbs/lmg_belt_100.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_100_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0595,
+     -0.123,
+     -0.0585
+    ],
+    "max": [
+     0.031,
+     0.0455,
+     0.05
+    ]
+   },
+   "tris": 10132
+  },
+  {
+   "id": "lmg_belt_200",
+   "name": "200-Round Hard Box",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": -0.08,
+    "adsTime": 0.06
+   },
+   "props": {
+    "magSize": 200,
+    "reloadTime": 6.0,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Ribbed polymer ammo box for sustained fire. Twice the belt, noticeably heavier.",
+   "file": "parts/lmg_belt_200.glb",
+   "thumb": "parts/thumbs/lmg_belt_200.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_200_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0627,
+     -0.138,
+     -0.065
+    ],
+    "max": [
+     0.035,
+     0.0455,
+     0.061
+    ]
+   },
+   "tris": 11296
+  },
+  {
+   "id": "lmg_belt_60",
+   "name": "60-Round Belt Drum",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.04
+   },
+   "props": {
+    "magSize": 60,
+    "reloadTime": 4.5,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Compact belt drum for assault use. Quick to swap and light, runs dry fast.",
+   "file": "parts/lmg_belt_60.glb",
+   "thumb": "parts/thumbs/lmg_belt_60.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_60_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0548,
+     -0.11,
+     -0.0485
+    ],
+    "max": [
+     0.029,
+     0.0455,
+     0.0485
+    ]
+   },
+   "tris": 10600
+  }
+ ]
+}

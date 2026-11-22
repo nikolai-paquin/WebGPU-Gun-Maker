@@ -3,6 +3,7 @@ import type { BuildNode, PartDef, SocketDef, Stats } from './types';
 export const SLOT_LABEL: Record<string, string> = {
   receiver: 'Receiver', slide: 'Slide', barrel: 'Barrel', muzzle: 'Muzzle', handguard: 'Handguard',
   stock: 'Stock', grip: 'Grip', magazine: 'Magazine', optic: 'Optic', rail: 'Rail', accessory: 'Accessory',
+  choke: 'Choke', muzzle_heavy: 'Muzzle',
 };
 
 export const PARTS = new Map<string, PartDef>();
@@ -34,13 +35,22 @@ export function compatible(socket: SocketDef, ctx: string[]): PartDef[] {
 
 // ----------------------------------------------------------------------------- build tree
 
-export function defaultNode(partId: string, depth = 0): BuildNode {
+/**
+ * Default build of a part. A socket default may be a chain, "rail_long>acc_bipod": mount the first part, then put
+ * the next one into the first socket of it that accepts that slot (so a platform can ship a rail with a bipod on it).
+ */
+export function defaultNode(spec: string, depth = 0): BuildNode {
+  const [partId, ...chain] = spec.split('>');
   const def = PARTS.get(partId)!;
   const node: BuildNode = { part: partId, children: {} };
   if (depth > 6) return node;
+  let pending = chain.join('>');
   for (const s of def.sockets) {
-    const d = s.default ? PARTS.get(s.default) : undefined;
-    node.children[s.name] = d && d.slot === s.slot ? defaultNode(d.id, depth + 1) : null;
+    let want = s.default ?? '';
+    const next = pending ? PARTS.get(pending.split('>')[0]) : undefined;
+    if (next && next.slot === s.slot) { want = pending; pending = ''; }
+    const d = want ? PARTS.get(want.split('>')[0]) : undefined;
+    node.children[s.name] = d && d.slot === s.slot ? defaultNode(want, depth + 1) : null;
   }
   return node;
 }
@@ -127,7 +137,7 @@ export function sanitize(root: BuildNode): BuildNode | null {
 
 // ----------------------------------------------------------------------------- stats
 
-const MOD_KEYS = ['damage', 'fireRate', 'recoil', 'spread', 'adsTime', 'mobility', 'range', 'velocity', 'loudness'] as const;
+const MOD_KEYS = ['damage', 'fireRate', 'recoil', 'spread', 'adsTime', 'mobility', 'range', 'velocity', 'loudness', 'cycleTime'] as const;
 
 const MISSING: Record<string, { mods: Record<string, number>; note: string }> = {
   stock: { mods: { recoil: 0.5, spread: 0.25, adsTime: -0.1, mobility: 0.06 }, note: 'No stock: heavy recoil' },
@@ -144,6 +154,8 @@ export function computeStats(root: BuildNode): Stats {
     range: b.range, velocity: b.velocity, loudness: b.loudness ?? 1,
     magSize: 1, reloadTime: 1.2, modes: b.modes?.length ? b.modes : ['semi'],
     zoom: 1, reticle: 'irons', eyeRelief: 0.16, suppressed: false, flash: 1, canFire: true, notes: [], partCount: 0,
+    weaponClass: b.class ?? (rdef.sockets.some(x => x.slot === 'slide') ? 'pistol' : rdef.id.startsWith('rifle') ? 'rifle' : 'smg'),
+    action: b.action ?? 'auto', cycleTime: b.cycleTime ?? 0.6, pellets: b.pellets ?? 1, feed: b.feed ?? 'mag', adsSpread: b.adsSpread ?? 0.1,
   };
   const mult: Record<string, number> = {};
   for (const k of MOD_KEYS) mult[k] = 1;
@@ -172,7 +184,7 @@ export function computeStats(root: BuildNode): Stats {
       s.reticle = d.props.reticle ?? 'dot';
       s.eyeRelief = d.props.eyeRelief ?? 0.16;
     }
-    if (d.slot === 'muzzle') {
+    if (d.slot === 'muzzle' || d.slot === 'muzzle_heavy' || d.slot === 'choke') {
       if (d.props.suppressed) s.suppressed = true;
       if (typeof d.props.flash === 'number') s.flash = d.props.flash;
     }
@@ -185,11 +197,11 @@ export function computeStats(root: BuildNode): Stats {
 
 /** 0..1 bars for the UI. `better` says which direction is good. */
 export const STAT_ROWS: { key: string; label: string; fmt: (s: Stats) => string; bar: (s: Stats) => number; lowerBetter?: boolean }[] = [
-  { key: 'damage', label: 'Damage', fmt: s => s.damage.toFixed(0), bar: s => s.damage / 60 },
-  { key: 'fireRate', label: 'Fire rate', fmt: s => `${s.fireRate} rpm`, bar: s => s.fireRate / 1100 },
-  { key: 'recoil', label: 'Recoil', fmt: s => s.recoil.toFixed(2) + '°', bar: s => s.recoil / 2.6, lowerBetter: true },
+  { key: 'damage', label: 'Damage', fmt: s => s.damage.toFixed(0) + (s.pellets > 1 ? ' × ' + s.pellets : ''), bar: s => (s.damage * s.pellets) / 200 },
+  { key: 'fireRate', label: 'Fire rate', fmt: s => (s.action === 'pump' || s.action === 'bolt' ? `${s.action} · ${s.cycleTime.toFixed(1)} s` : `${s.fireRate} rpm`), bar: s => (s.action === 'pump' || s.action === 'bolt' ? 60 / s.cycleTime : s.fireRate) / 1100 },
+  { key: 'recoil', label: 'Recoil', fmt: s => s.recoil.toFixed(2) + '°', bar: s => s.recoil / 6, lowerBetter: true },
   { key: 'spread', label: 'Spread', fmt: s => s.spread.toFixed(2) + '°', bar: s => s.spread / 3.5, lowerBetter: true },
-  { key: 'range', label: 'Range', fmt: s => s.range.toFixed(0) + ' m', bar: s => s.range / 130 },
+  { key: 'range', label: 'Range', fmt: s => s.range.toFixed(0) + ' m', bar: s => s.range / 600 },
   { key: 'adsTime', label: 'ADS time', fmt: s => (s.adsTime * 1000).toFixed(0) + ' ms', bar: s => s.adsTime / 0.5, lowerBetter: true },
   { key: 'mobility', label: 'Mobility', fmt: s => (s.mobility * 100).toFixed(0) + '%', bar: s => s.mobility / 1.3 },
   { key: 'loudness', label: 'Noise', fmt: s => (s.loudness * 100).toFixed(0) + '%', bar: s => s.loudness / 1.3, lowerBetter: true },

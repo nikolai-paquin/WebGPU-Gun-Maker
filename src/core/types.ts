@@ -13,6 +13,8 @@ export interface BaseStats {
   damage: number; fireRate: number; recoil: number; spread: number; adsTime: number;
   mobility: number; range: number; velocity: number; loudness: number;
   modes: string[]; caliber?: string;
+  /** v3 weapon-class extras, see harness/CONTRACT.md */
+  class?: string; action?: string; cycleTime?: number; pellets?: number; feed?: string; adsSpread?: number;
 }
 
 export interface PartDef {
@@ -43,5 +45,6 @@ export interface Stats {
   zoom: number; reticle: string; eyeRelief: number;
   suppressed: boolean; flash: number;
   canFire: boolean; notes: string[];
+  weaponClass: string; action: string; cycleTime: number; pellets: number; feed: string; adsSpread: number;
   partCount: number;
 }

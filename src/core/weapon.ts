@@ -30,6 +30,7 @@ const EXPLODE: Record<string, [number, number, number]> = {
   barrel: [0, 0, -0.10], handguard: [0, -0.075, -0.05], muzzle: [0, 0, -0.07], stock: [0, 0, 0.09],
   grip: [0, -0.06, 0.01], magazine: [0, -0.10, 0], optic: [0, 0.07, 0], rail: [0, 0.035, 0],
   accessory: [0, 0.045, 0], slide: [0, 0.055, 0],
+  choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09],
 };
 
 export class Weapon {
@@ -164,6 +165,16 @@ export class Weapon {
         b.position.z = b.userData.z0 + travel * t;
       }
     }
+  }
+
+  /** Pump-action forend: slides the whole `props.pumps` part back (t = 1) and forward (t = 0). */
+  setPump(t: number): void {
+    for (const p of this.parts.values()) if (p.def.props.pumps) p.holder.position.z = (p.def.props.travel ?? 0.09) * t;
+  }
+
+  /** Revolver cylinder: turns `props.cylinder` parts about the bore axis. */
+  setCylinder(angle: number): void {
+    for (const p of this.parts.values()) if (p.def.props.cylinder) p.root.rotation.z = angle;
   }
 
   /** Show only as many visible cartridges as there are rounds left. */

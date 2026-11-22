@@ -1,0 +1,993 @@
+{
+ "group": "shotgun",
+ "parts": [
+  {
+   "id": "shotgun_receiver",
+   "name": "Brannoc PX-12 Receiver",
+   "slot": "receiver",
+   "group": "shotgun",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SHOTGUN",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 14,
+    "fireRate": 75,
+    "recoil": 3.2,
+    "spread": 3.2,
+    "adsTime": 0.25,
+    "mobility": 0.92,
+    "range": 15,
+    "velocity": 400,
+    "loudness": 1.3,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12ga 70mm",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.5,
+    "pellets": 8,
+    "feed": "tube",
+    "adsSpread": 0.7
+   },
+   "desc": "Milled 12-gauge pump receiver: flat-top rail, loading port underneath, ejection port right, cross-bolt safety and action release in a polymer trigger group.",
+   "file": "parts/shotgun_receiver.glb",
+   "thumb": "parts/thumbs/shotgun_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_barrel_185",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_mag_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_fe_classic",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.092
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_stock_pg",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.012,
+      0.215
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0265,
+      0.105
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.001,
+      0.0675
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0265,
+      0.105
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0185,
+     -0.0775,
+     -0.0015
+    ],
+    "max": [
+     0.0173,
+     0.0265,
+     0.215
+    ]
+   },
+   "tris": 16074
+  },
+  {
+   "id": "shotgun_barrel_14",
+   "name": "14\" Breacher Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.1,
+    "mobility": 0.07,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "330 mm barrel with a perforated heat shield and a blade front sight. Fast, loud, wide pattern.",
+   "file": "parts/shotgun_barrel_14.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_14.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_breacher",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.33
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.33
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_14_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.33
+    ],
+    "max": [
+     0.016,
+     0.0185,
+     0.03
+    ]
+   },
+   "tris": 15764
+  },
+  {
+   "id": "shotgun_barrel_185",
+   "name": "18.5\" Bead Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "445 mm plain barrel with a brass-style bead on a ramp. The balanced default.",
+   "file": "parts/shotgun_barrel_185.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_185.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.445
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.445
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_185_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.445
+    ],
+    "max": [
+     0.016,
+     0.0194,
+     0.03
+    ]
+   },
+   "tris": 2848
+  },
+  {
+   "id": "shotgun_barrel_24_rib",
+   "name": "24\" Vent-Rib Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "range": 0.25,
+    "spread": -0.15,
+    "velocity": 0.05,
+    "recoil": -0.04,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "585 mm field barrel with a ventilated sighting rib and twin beads. Tight and reaching, but long.",
+   "file": "parts/shotgun_barrel_24_rib.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_24_rib.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.585
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.585
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_24_rib_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.585
+    ],
+    "max": [
+     0.016,
+     0.0206,
+     0.03
+    ]
+   },
+   "tris": 4376
+  },
+  {
+   "id": "shotgun_choke_cyl",
+   "name": "Cylinder Bore Choke",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "suppressed": false,
+    "flash": 1.0
+   },
+   "base": null,
+   "desc": "Near-flush cylinder choke with a knurled rim. Open pattern, no penalties.",
+   "file": "parts/shotgun_choke_cyl.glb",
+   "thumb": "parts/thumbs/shotgun_choke_cyl.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.008
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_cyl_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0104,
+     -0.0104,
+     -0.008
+    ],
+    "max": [
+     0.0104,
+     0.0104,
+     0.03
+    ]
+   },
+   "tris": 984
+  },
+  {
+   "id": "shotgun_choke_breacher",
+   "name": "Breacher Stand-off",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "spread": 0.18,
+    "range": -0.12,
+    "recoil": -0.03,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.2
+   },
+   "base": null,
+   "desc": "Crenellated stand-off choke with gas vents. Bites into doors; opens the pattern.",
+   "file": "parts/shotgun_choke_breacher.glb",
+   "thumb": "parts/thumbs/shotgun_choke_breacher.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_breacher_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0136,
+     -0.0136,
+     -0.05
+    ],
+    "max": [
+     0.0136,
+     0.014,
+     0.03
+    ]
+   },
+   "tris": 1586
+  },
+  {
+   "id": "shotgun_choke_ported",
+   "name": "Extended Ported Choke",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "spread": -0.25,
+    "range": 0.2,
+    "recoil": -0.1,
+    "loudness": 0.1,
+    "adsTime": 0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.3
+   },
+   "base": null,
+   "desc": "Extended full choke with top ports. Tight pattern and less muzzle rise, more blast.",
+   "file": "parts/shotgun_choke_ported.glb",
+   "thumb": "parts/thumbs/shotgun_choke_ported.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_ported_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0126,
+     -0.0126,
+     -0.056
+    ],
+    "max": [
+     0.0126,
+     0.013,
+     0.03
+    ]
+   },
+   "tris": 2336
+  },
+  {
+   "id": "shotgun_mag_4",
+   "name": "4-Round Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 4,
+    "reloadTime": 0.5,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Short factory tube capped at the barrel lug. Light, but few shells.",
+   "file": "parts/shotgun_mag_4.glb",
+   "thumb": "parts/thumbs/shotgun_mag_4.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_4_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.0134,
+     -0.3062,
+     -0.0134
+    ],
+    "max": [
+     0.0134,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 4092
+  },
+  {
+   "id": "shotgun_mag_6",
+   "name": "6-Round Extended Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 6,
+    "reloadTime": 0.5,
+    "visibleRounds": 6
+   },
+   "base": null,
+   "desc": "Extension tube with a barrel clamp and witness slots. Flush with an 18.5\" muzzle.",
+   "file": "parts/shotgun_mag_6.glb",
+   "thumb": "parts/thumbs/shotgun_mag_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_6_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.4462,
+     -0.0442
+    ],
+    "max": [
+     0.0152,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 7872
+  },
+  {
+   "id": "shotgun_mag_8",
+   "name": "8-Round Extended Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 0.5,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Full-length extension, flush with a 24\" muzzle. Lots of shells, nose-heavy.",
+   "file": "parts/shotgun_mag_8.glb",
+   "thumb": "parts/thumbs/shotgun_mag_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.5862,
+     -0.0442
+    ],
+    "max": [
+     0.0152,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 9320
+  },
+  {
+   "id": "shotgun_fe_classic",
+   "name": "Ribbed Pump Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Classic polymer slide forend with wrap-around grip ribs and flared hand stops.",
+   "file": "parts/shotgun_fe_classic.glb",
+   "thumb": "parts/thumbs/shotgun_fe_classic.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.058,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_classic_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.062,
+     -0.17
+    ],
+    "max": [
+     0.025,
+     -0.004,
+     0.102
+    ]
+   },
+   "tris": 18316
+  },
+  {
+   "id": "shotgun_fe_mlok",
+   "name": "M-LOK Pump Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02,
+    "recoil": -0.03,
+    "cycleTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Aluminium slide forend with M-LOK slots on three faces for lights and grips. Slightly heavier stroke.",
+   "file": "parts/shotgun_fe_mlok.glb",
+   "thumb": "parts/thumbs/shotgun_fe_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.062,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.025,
+      -0.033,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.025,
+      -0.033,
+      -0.085
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.062,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.068,
+     -0.17
+    ],
+    "max": [
+     0.026,
+     -0.0039,
+     0.102
+    ]
+   },
+   "tris": 12128
+  },
+  {
+   "id": "shotgun_fe_vfg",
+   "name": "Vertical-Grip Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.04,
+    "mobility": -0.05,
+    "adsTime": 0.05,
+    "cycleTime": -0.08
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Slim forend with an integrated vertical grip. Fastest, most controlled stroke; bulky.",
+   "file": "parts/shotgun_fe_vfg.glb",
+   "thumb": "parts/thumbs/shotgun_fe_vfg.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.096,
+      -0.077
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_vfg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.151,
+     -0.15
+    ],
+    "max": [
+     0.023,
+     -0.0059,
+     0.102
+    ]
+   },
+   "tris": 8154
+  },
+  {
+   "id": "shotgun_stock_pg",
+   "name": "Fixed Pistol-Grip Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Fixed polymer stock with a pistol grip, thumbhole web, raised cheek riser and rubber pad.",
+   "file": "parts/shotgun_stock_pg.glb",
+   "thumb": "parts/thumbs/shotgun_stock_pg.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_pg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.02,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0275,
+     0.0412,
+     0.335
+    ]
+   },
+   "tris": 18374
+  },
+  {
+   "id": "shotgun_stock_straight",
+   "name": "Classic Field Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.04,
+    "adsTime": 0.06,
+    "mobility": -0.04,
+    "cycleTime": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Straight-grip field stock with a checkered wrist and a thick recoil pad. Smooth, slower to shoulder.",
+   "file": "parts/shotgun_stock_straight.glb",
+   "thumb": "parts/thumbs/shotgun_stock_straight.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.018,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_straight_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.021,
+     -0.1334,
+     -0.0
+    ],
+    "max": [
+     0.021,
+     0.0295,
+     0.35
+    ]
+   },
+   "tris": 18224
+  },
+  {
+   "id": "shotgun_stock_folding",
+   "name": "Side-Folding Wire Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": 0.1,
+    "spread": 0.05,
+    "mobility": 0.06,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Steel wire stock on a right-side hinge, behind a polymer pistol-grip module. Shown deployed.",
+   "file": "parts/shotgun_stock_folding.glb",
+   "thumb": "parts/thumbs/shotgun_stock_folding.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_folding_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0225,
+     0.0321,
+     0.2969
+    ]
+   },
+   "tris": 17424
+  },
+  {
+   "id": "shotgun_stock_pgo",
+   "name": "Pistol-Grip End Cap",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": 0.35,
+    "spread": 0.25,
+    "mobility": 0.12,
+    "adsTime": -0.15,
+    "cycleTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless: a rounded end cap with a pistol grip and sling loop. Compact and brutal to shoot.",
+   "file": "parts/shotgun_stock_pgo.glb",
+   "thumb": "parts/thumbs/shotgun_stock_pgo.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_pgo_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0185,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0185,
+     0.0295,
+     0.08
+    ]
+   },
+   "tris": 15184
+  }
+ ]
+}

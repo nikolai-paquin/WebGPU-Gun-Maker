@@ -15,6 +15,8 @@ export interface Clip {
   dur: number;
   tracks: Record<string, Key[]>;
   lh?: [number, string][];
+  /** Firing hand anchor over time (grip, boltR). Defaults to staying on the grip. */
+  rh?: [number, string][];
   events?: [number, string][];
   /** May be interrupted by firing or aiming (inspect). */
   cancelable?: boolean;
@@ -63,10 +65,11 @@ export class Animator {
     return k ? sample(k, this.u) : fallback;
   }
 
-  /** Support-hand anchors to blend between right now. */
-  lh(): { a: string; b: string; k: number } {
-    const keys = this.clip?.lh;
-    if (!keys) return { a: 'support', b: 'support', k: 0 };
+  /** Hand anchors to blend between right now ('lh' support hand, 'rh' firing hand). */
+  lh(which: 'lh' | 'rh' = 'lh'): { a: string; b: string; k: number } {
+    const keys = this.clip?.[which];
+    const rest = which === 'lh' ? 'support' : 'grip';
+    if (!keys) return { a: rest, b: rest, k: 0 };
     if (this.u <= keys[0][0]) return { a: keys[0][1], b: keys[0][1], k: 0 };
     for (let i = 0; i < keys.length - 1; i++) {
       if (this.u <= keys[i + 1][0]) return { a: keys[i][1], b: keys[i + 1][1], k: ease((this.u - keys[i][0]) / Math.max(1e-6, keys[i + 1][0] - keys[i][0])) };
@@ -110,8 +113,37 @@ export function makeClips(pistol: boolean): Record<string, Clip> {
     events: [[0.13, 'magOut'], [0.33, 'swap'], [0.56, 'magIn'], [0.745, 'boltRelease']],
   };
 
+  const loadPose = (v: number): Record<string, Key[]> => ({ rz: [[0, -0.3 * v], [1, -0.3 * v]], rx: [[0, 0.16 * v], [1, 0.16 * v]], py: [[0, 0.03 * v], [1, 0.03 * v]], px: [[0, -0.03 * v], [1, -0.03 * v]] });
   return {
     reloadTactical, reloadEmpty,
+    // pump action: forend back (ejects), forward (chambers)
+    pump: {
+      name: 'cycle', dur: 0.5,
+      tracks: { pump: [[0, 0], [0.4, 1], [0.52, 1], [0.92, 0], [1, 0]], pz: [[0, 0], [0.38, 0.014], [0.9, -0.008], [1, 0]], rx: [[0, 0], [0.38, 0.035], [0.9, -0.01], [1, 0]], rz: [[0, 0], [0.4, -0.03], [1, 0]] },
+      events: [[0.3, 'pumpBack'], [0.36, 'eject'], [0.86, 'pumpFwd']],
+    },
+    // bolt action: firing hand lifts the handle, draws the bolt back (ejects), drives it home
+    boltCycle: {
+      name: 'cycle', dur: 1.0,
+      tracks: { bolt: [[0, 0], [0.2, 0], [0.42, 1], [0.56, 1], [0.82, 0], [1, 0]], rz: hold(-0.1, 0.18, 0.84), rx: hold(0.03, 0.18, 0.84), pz: [[0, 0], [0.4, 0.012], [0.82, -0.006], [1, 0]] },
+      rh: [[0, 'grip'], [0.17, 'boltR'], [0.84, 'boltR'], [1, 'grip']],
+      events: [[0.2, 'boltOpen'], [0.4, 'eject'], [0.8, 'boltClose']],
+    },
+    // tube magazines load one round at a time: ease into the loading pose, repeat loadShell, ease out
+    loadStart: { name: 'loadStart', dur: 0.28, tracks: { rz: [[0, 0], [1, -0.3]], rx: [[0, 0], [1, 0.16]], py: [[0, 0], [1, 0.03]], px: [[0, 0], [1, -0.03]] }, lh: [[0, 'support'], [1, 'pouch']] },
+    loadShell: {
+      name: 'loadShell', dur: 0.5, tracks: { ...loadPose(1), pz: [[0, 0], [0.62, 0], [0.7, 0.006], [1, 0]] },
+      lh: [[0, 'pouch'], [0.12, 'pouch'], [0.55, 'port'], [0.72, 'port'], [1, 'pouch']],
+      events: [[0.64, 'shellIn']],
+    },
+    loadEnd: { name: 'loadEnd', dur: 0.3, tracks: { rz: [[0, -0.3], [1, 0]], rx: [[0, 0.16], [1, 0]], py: [[0, 0.03], [1, 0]], px: [[0, -0.03], [1, 0]] }, lh: [[0, 'pouch'], [1, 'support']] },
+    // revolver: swing the cylinder out, dump the empties, drop in a speed-loader, close
+    revolverReload: {
+      name: 'reload', dur: 2.6,
+      tracks: { ...tilt(0.1, 0.86), cyl: [[0, 0], [0.1, 0], [0.2, 1], [0.74, 1], [0.84, 0], [1, 0]], rx: [[0, 0], [0.12, 0.4], [0.24, 0.95], [0.36, 0.4], [0.86, 0.4], [1, 0]] },
+      lh: [[0, 'support'], [0.1, 'mag'], [0.22, 'mag'], [0.4, 'pouch'], [0.52, 'pouch'], [0.62, 'mag'], [0.84, 'mag'], [0.95, 'support'], [1, 'support']],
+      events: [[0.12, 'cylOpen'], [0.26, 'dump'], [0.6, 'swap'], [0.66, 'magIn'], [0.82, 'cylClose']],
+    },
     // no magazine fitted: single-load and rack
     reloadSingle: {
       name: 'reload', dur: 1.1, tracks: { ...tilt(0.2, 0.75, 0.6), bolt: [[0, 0], [0.3, 0], [0.45, 1], [0.6, 1], [0.7, 0], [1, 0]] },

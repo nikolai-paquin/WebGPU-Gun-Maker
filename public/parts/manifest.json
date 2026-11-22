@@ -2,6 +2,1032 @@
  "version": 1,
  "parts": [
   {
+   "id": "amr_receiver",
+   "name": "Verdun HM-12 Receiver",
+   "slot": "receiver",
+   "group": "amr",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "AMR",
+    "boltTravel": 0.12
+   },
+   "base": {
+    "damage": 180,
+    "fireRate": 90,
+    "recoil": 5.0,
+    "spread": 3.0,
+    "adsTime": 0.5,
+    "mobility": 0.7,
+    "range": 600,
+    "velocity": 900,
+    "loudness": 1.6,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12.7x99",
+    "class": "amr",
+    "action": "auto",
+    "adsSpread": 0.01,
+    "feed": "mag"
+   },
+   "desc": "Massive recoil-operated 12.7 mm semi-auto upper with a long top rail, offset carry handle and integrated front bipod lug.",
+   "file": "parts/amr_receiver.glb",
+   "thumb": "parts/thumbs/amr_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_barrel_29_fluted",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_hg_vented",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.056,
+      0.275
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.036,
+      0.12
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0475,
+      0.31
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.03,
+      0.004,
+      0.14
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0475,
+      0.31
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0532,
+     -0.0868,
+     -0.0
+    ],
+    "max": [
+     0.0795,
+     0.0918,
+     0.4005
+    ]
+   },
+   "tris": 31534
+  },
+  {
+   "id": "amr_barrel_20",
+   "name": "20\" Assault Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "range": -0.15,
+    "velocity": -0.07,
+    "recoil": 0.08,
+    "loudness": 0.1,
+    "mobility": 0.08,
+    "adsTime": -0.08,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short 508 mm tapered barrel. Handier for urban use; louder and loses reach.",
+   "file": "parts/amr_barrel_20.glb",
+   "thumb": "parts/thumbs/amr_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_multiport",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.448
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.47
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.47
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 4372
+  },
+  {
+   "id": "amr_barrel_29_fluted",
+   "name": "29\" Fluted Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "737 mm match barrel with eight deep flutes. The balanced default.",
+   "file": "parts/amr_barrel_29_fluted.glb",
+   "thumb": "parts/thumbs/amr_barrel_29_fluted.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_arrow",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.658
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_29_fluted_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.68
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 4736
+  },
+  {
+   "id": "amr_barrel_29_heavy",
+   "name": "29\" Heavy Barrel",
+   "slot": "barrel",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "spread": -0.12,
+    "range": 0.1,
+    "velocity": 0.02,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "737 mm bull-profile barrel. Holds zero under sustained fire, but very nose-heavy.",
+   "file": "parts/amr_barrel_29_heavy.glb",
+   "thumb": "parts/thumbs/amr_barrel_29_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle_heavy",
+     "tags": [
+      "amr"
+     ],
+     "default": "amr_mz_arrow",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.658
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.68
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_barrel_29_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0252,
+     -0.68
+    ],
+    "max": [
+     0.0246,
+     0.0252,
+     0.0
+    ]
+   },
+   "tris": 5096
+  },
+  {
+   "id": "amr_mz_arrow",
+   "name": "Arrowhead Twin-Chamber Brake",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.3,
+    "loudness": 0.15,
+    "mobility": -0.02,
+    "spread": -0.02
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.6
+   },
+   "base": null,
+   "desc": "Two big side chambers behind an arrowhead nose. Tames most of the recoil, brutal side blast.",
+   "file": "parts/amr_mz_arrow.glb",
+   "thumb": "parts/thumbs/amr_mz_arrow.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_arrow_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.042,
+     -0.026,
+     -0.145
+    ],
+    "max": [
+     0.042,
+     0.0265,
+     0.0
+    ]
+   },
+   "tris": 3100
+  },
+  {
+   "id": "amr_mz_multiport",
+   "name": "Multi-Port Cylinder Brake",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.22,
+    "loudness": 0.1,
+    "spread": -0.04,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.45
+   },
+   "base": null,
+   "desc": "Cylindrical brake with 42 radial ports, top-biased to fight muzzle climb. No ground blast.",
+   "file": "parts/amr_mz_multiport.glb",
+   "thumb": "parts/thumbs/amr_mz_multiport.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.128
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_multiport_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0285,
+     -0.0285,
+     -0.128
+    ],
+    "max": [
+     0.0285,
+     0.0285,
+     0.0
+    ]
+   },
+   "tris": 5528
+  },
+  {
+   "id": "amr_mz_suppressor",
+   "name": "Heavy Suppressor",
+   "slot": "muzzle_heavy",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.15,
+    "loudness": -0.55,
+    "velocity": 0.02,
+    "mobility": -0.1,
+    "adsTime": 0.07,
+    "spread": -0.03
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.05
+   },
+   "base": null,
+   "desc": "310 mm, 70 mm-wide titanium can. Takes the crack off the .50, adds a lot of weight up front.",
+   "file": "parts/amr_mz_suppressor.glb",
+   "thumb": "parts/thumbs/amr_mz_suppressor.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.316
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_mz_suppressor_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0359,
+     -0.036,
+     -0.316
+    ],
+    "max": [
+     0.0359,
+     0.0405,
+     0.0
+    ]
+   },
+   "tris": 7860
+  },
+  {
+   "id": "amr_hg_vented",
+   "name": "Vented Barrel Shroud",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "400 mm heat-vented steel shroud with a full top rail, M-LOK flanks and an integrated front bipod rail.",
+   "file": "parts/amr_hg_vented.glb",
+   "thumb": "parts/thumbs/amr_hg_vented.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.204
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      -0.019,
+      -0.204
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      -0.019,
+      -0.204
+     ]
+    },
+    {
+     "name": "bipod",
+     "slot": "accessory",
+     "tags": [
+      "bottom",
+      "pic"
+     ],
+     "default": "acc_bipod",
+     "label": "Bipod Rail",
+     "pos": [
+      0.0,
+      -0.0485,
+      -0.359
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0475,
+      -0.34
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_vented_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0485,
+     -0.4
+    ],
+    "max": [
+     0.0364,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 24350
+  },
+  {
+   "id": "amr_hg_skeleton",
+   "name": "Skeleton Forend",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.05,
+    "recoil": 0.05,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short 250 mm truss forend. Saves a lot of weight; less to brace against.",
+   "file": "parts/amr_hg_skeleton.glb",
+   "thumb": "parts/thumbs/amr_hg_skeleton.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.146
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      0.002,
+      -0.135
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      0.002,
+      -0.135
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.1
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0384,
+     -0.25
+    ],
+    "max": [
+     0.0364,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 12194
+  },
+  {
+   "id": "amr_hg_rail",
+   "name": "Full Rail Shroud",
+   "slot": "handguard",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.05,
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "430 mm four-rail shroud. Rigid and heavy; Picatinny everywhere, bipod rail at the nose.",
+   "file": "parts/amr_hg_rail.glb",
+   "thumb": "parts/thumbs/amr_hg_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0435,
+      -0.215
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0405,
+      0.002,
+      -0.215
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0405,
+      0.002,
+      -0.215
+     ]
+    },
+    {
+     "name": "bipod",
+     "slot": "accessory",
+     "tags": [
+      "bottom",
+      "pic"
+     ],
+     "default": "acc_bipod",
+     "label": "Bipod Rail",
+     "pos": [
+      0.0,
+      -0.0435,
+      -0.38
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0475,
+      -0.36
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "amr_hg_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0405,
+     -0.0435,
+     -0.43
+    ],
+    "max": [
+     0.0405,
+     0.0475,
+     -0.0005
+    ]
+   },
+   "tris": 29502
+  },
+  {
+   "id": "amr_stock_fixed",
+   "name": "Fixed Stock with Monopod",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Heavy fixed stock: adjustable cheek riser, rear monopod and a 35 mm recoil-absorbing pad.",
+   "file": "parts/amr_stock_fixed.glb",
+   "thumb": "parts/thumbs/amr_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.19,
+     -0.0
+    ],
+    "max": [
+     0.0375,
+     0.0743,
+     0.292
+    ]
+   },
+   "tris": 9646
+  },
+  {
+   "id": "amr_stock_skeleton",
+   "name": "Adjustable Skeleton Stock",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.05,
+    "mobility": 0.04,
+    "recoil": 0.07,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open-frame aluminium stock with length-of-pull and comb adjustment. Lighter, kicks harder.",
+   "file": "parts/amr_stock_skeleton.glb",
+   "thumb": "parts/thumbs/amr_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1307,
+     -0.0
+    ],
+    "max": [
+     0.0314,
+     0.0692,
+     0.277
+    ]
+   },
+   "tris": 8172
+  },
+  {
+   "id": "amr_stock_compact",
+   "name": "Compact Folding Stock",
+   "slot": "stock",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.12,
+    "mobility": 0.1,
+    "recoil": 0.16,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short side-folding stock for vehicle crews. Quick to shoulder; you will feel every shot.",
+   "file": "parts/amr_stock_compact.glb",
+   "thumb": "parts/thumbs/amr_stock_compact.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_stock_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1112,
+     -0.0
+    ],
+    "max": [
+     0.035,
+     0.0475,
+     0.184
+    ]
+   },
+   "tris": 6452
+  },
+  {
+   "id": "amr_mag_5",
+   "name": "5-Round Box Magazine",
+   "slot": "magazine",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {
+    "adsTime": -0.03,
+    "mobility": 0.03
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 3.0,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Short steel 5-rounder. Low for prone, lighter, reloads sooner.",
+   "file": "parts/amr_mag_5.glb",
+   "thumb": "parts/thumbs/amr_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.0998,
+     -0.082
+    ],
+    "max": [
+     0.023,
+     -0.001,
+     0.08
+    ]
+   },
+   "tris": 11596
+  },
+  {
+   "id": "amr_mag_10",
+   "name": "10-Round Box Magazine",
+   "slot": "magazine",
+   "group": "amr",
+   "fits": [
+    "amr"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 10,
+    "reloadTime": 3.6,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Staggered steel 10-round box with witness slots.",
+   "file": "parts/amr_mag_10.glb",
+   "thumb": "parts/thumbs/amr_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "amr_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.1648,
+     -0.082
+    ],
+    "max": [
+     0.023,
+     -0.001,
+     0.08
+    ]
+   },
+   "tris": 15288
+  },
+  {
    "id": "opt_irons",
    "name": "Fold-Up Iron Sights",
    "slot": "optic",
@@ -1194,6 +2220,916 @@
    "tris": 13624
   },
   {
+   "id": "lmg_receiver",
+   "name": "Vargr LM-9 Receiver",
+   "slot": "receiver",
+   "group": "lmg",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LMG",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 32,
+    "fireRate": 750,
+    "recoil": 1.1,
+    "spread": 2.2,
+    "adsTime": 0.4,
+    "mobility": 0.75,
+    "range": 80,
+    "velocity": 880,
+    "loudness": 1.15,
+    "modes": [
+     "auto"
+    ],
+    "caliber": "5.56x45",
+    "class": "lmg",
+    "action": "auto",
+    "feed": "belt",
+    "adsSpread": 0.12
+   },
+   "desc": "Belt-fed, open-bolt light machine gun receiver. Hinged feed cover with a full top rail, quick-change barrel trunnion.",
+   "file": "parts/lmg_receiver.glb",
+   "thumb": "parts/thumbs/lmg_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_hg_heatshield",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_stock_polymer",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.004,
+      0.3
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.046,
+      0.245
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_belt_100",
+     "label": "Belt",
+     "pos": [
+      0.0,
+      -0.032,
+      0.11
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.026,
+      -0.02,
+      0.112
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.085,
+      0.2805
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.033,
+     -0.0745,
+     -0.0
+    ],
+    "max": [
+     0.044,
+     0.0515,
+     0.3
+    ]
+   },
+   "tris": 25300
+  },
+  {
+   "id": "lmg_barrel_std",
+   "name": "Quick-Change Barrel 465",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "465 mm quick-change barrel with folding carry handle, gas regulator and front sight.",
+   "file": "parts/lmg_barrel_std.glb",
+   "thumb": "parts/thumbs/lmg_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.465
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.465
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0342,
+     -0.0305,
+     -0.465
+    ],
+    "max": [
+     0.021,
+     0.0555,
+     0.0
+    ]
+   },
+   "tris": 7764
+  },
+  {
+   "id": "lmg_barrel_short",
+   "name": "Assault Barrel 349",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.08,
+    "spread": 0.1,
+    "recoil": 0.08,
+    "loudness": 0.08,
+    "mobility": 0.08,
+    "adsTime": -0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "349 mm short barrel without carry handle. Handy for room work, loses reach and gets loud.",
+   "file": "parts/lmg_barrel_short.glb",
+   "thumb": "parts/thumbs/lmg_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.349
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.349
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0155,
+     -0.0305,
+     -0.349
+    ],
+    "max": [
+     0.0155,
+     0.03,
+     0.0
+    ]
+   },
+   "tris": 5610
+  },
+  {
+   "id": "lmg_barrel_heavy",
+   "name": "Heavy Fluted Barrel 520",
+   "slot": "barrel",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.05,
+    "spread": -0.15,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "520 mm heavy fluted profile for sustained fire. Tight groups, a lot of weight up front.",
+   "file": "parts/lmg_barrel_heavy.glb",
+   "thumb": "parts/thumbs/lmg_barrel_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.52
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.52
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_barrel_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0342,
+     -0.0305,
+     -0.52
+    ],
+    "max": [
+     0.021,
+     0.0555,
+     0.0
+    ]
+   },
+   "tris": 8438
+  },
+  {
+   "id": "lmg_hg_heatshield",
+   "name": "Polymer Heat-Shield Forend",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Vented polymer forend with an integral bipod folded into its lower corners.",
+   "file": "parts/lmg_hg_heatshield.glb",
+   "thumb": "parts/thumbs/lmg_hg_heatshield.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_heatshield_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.027,
+     -0.048,
+     -0.204
+    ],
+    "max": [
+     0.027,
+     0.0221,
+     -0.0005
+    ]
+   },
+   "tris": 18552
+  },
+  {
+   "id": "lmg_hg_mlok",
+   "name": "M-LOK Alloy Forend",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.04,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy forend with M-LOK slots on three faces; ships with a bottom rail section.",
+   "file": "parts/lmg_hg_mlok.glb",
+   "thumb": "parts/thumbs/lmg_hg_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.1
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.1
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0272,
+     -0.039,
+     -0.2
+    ],
+    "max": [
+     0.0252,
+     0.023,
+     -0.0005
+    ]
+   },
+   "tris": 13972
+  },
+  {
+   "id": "lmg_hg_short_vfg",
+   "name": "Short Forend with Grip",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "adsTime": -0.04,
+    "spread": 0.06,
+    "loudness": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby polymer forend with a moulded vertical grip. Controls climb, but the short heat shield lets the hand drift.",
+   "file": "parts/lmg_hg_short_vfg.glb",
+   "thumb": "parts/thumbs/lmg_hg_short_vfg.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.035
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.055
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.055
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.083,
+      -0.1
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_short_vfg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0241,
+     -0.1315,
+     -0.14
+    ],
+    "max": [
+     0.0244,
+     0.0221,
+     -0.0005
+    ]
+   },
+   "tris": 7492
+  },
+  {
+   "id": "lmg_stock_polymer",
+   "name": "Buffered Polymer Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Solid polymer stock on an exposed hydraulic recoil buffer. The steady default.",
+   "file": "parts/lmg_stock_polymer.glb",
+   "thumb": "parts/thumbs/lmg_stock_polymer.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_polymer_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.1038,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.041,
+     0.2795
+    ]
+   },
+   "tris": 6150
+  },
+  {
+   "id": "lmg_stock_skeleton",
+   "name": "Skeleton Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.04,
+    "recoil": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed alloy skeleton stock with a fold-up shoulder rest. Lighter, kicks a little more.",
+   "file": "parts/lmg_stock_skeleton.glb",
+   "thumb": "parts/thumbs/lmg_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.1024,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0476,
+     0.2987
+    ]
+   },
+   "tris": 6166
+  },
+  {
+   "id": "lmg_stock_collapsible",
+   "name": "Collapsible Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "adsTime": -0.06,
+    "mobility": 0.05,
+    "recoil": 0.08,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Six-position polymer stock on a buffer tube adapter. Adjustable and lighter than the buffered stock.",
+   "file": "parts/lmg_stock_collapsible.glb",
+   "thumb": "parts/thumbs/lmg_stock_collapsible.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_collapsible_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0974,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0375,
+     0.2705
+    ]
+   },
+   "tris": 6048
+  },
+  {
+   "id": "lmg_stock_para",
+   "name": "Para Folding Stock",
+   "slot": "stock",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "adsTime": -0.1,
+    "mobility": 0.08,
+    "recoil": 0.15,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Compact tubular side-folding stock for vehicle and airborne crews. Fast, but a poor shoulder weld.",
+   "file": "parts/lmg_stock_para.glb",
+   "thumb": "parts/thumbs/lmg_stock_para.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_stock_para_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0902,
+     -0.0
+    ],
+    "max": [
+     0.0239,
+     0.0311,
+     0.2075
+    ]
+   },
+   "tris": 4434
+  },
+  {
+   "id": "lmg_belt_100",
+   "name": "100-Round Soft Pouch",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 100,
+    "reloadTime": 5.0,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Nylon belt pouch on a rigid frame. Light and quiet, the standard load.",
+   "file": "parts/lmg_belt_100.glb",
+   "thumb": "parts/thumbs/lmg_belt_100.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_100_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0595,
+     -0.123,
+     -0.0585
+    ],
+    "max": [
+     0.031,
+     0.0455,
+     0.05
+    ]
+   },
+   "tris": 10132
+  },
+  {
+   "id": "lmg_belt_200",
+   "name": "200-Round Hard Box",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": -0.08,
+    "adsTime": 0.06
+   },
+   "props": {
+    "magSize": 200,
+    "reloadTime": 6.0,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Ribbed polymer ammo box for sustained fire. Twice the belt, noticeably heavier.",
+   "file": "parts/lmg_belt_200.glb",
+   "thumb": "parts/thumbs/lmg_belt_200.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_200_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0627,
+     -0.138,
+     -0.065
+    ],
+    "max": [
+     0.035,
+     0.0455,
+     0.061
+    ]
+   },
+   "tris": 11296
+  },
+  {
+   "id": "lmg_belt_60",
+   "name": "60-Round Belt Drum",
+   "slot": "magazine",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.04
+   },
+   "props": {
+    "magSize": 60,
+    "reloadTime": 4.5,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Compact belt drum for assault use. Quick to swap and light, runs dry fast.",
+   "file": "parts/lmg_belt_60.glb",
+   "thumb": "parts/thumbs/lmg_belt_60.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lmg_belt_60_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0548,
+     -0.11,
+     -0.0485
+    ],
+    "max": [
+     0.029,
+     0.0455,
+     0.0485
+    ]
+   },
+   "tris": 10600
+  },
+  {
    "id": "pistol_frame",
    "name": "Warden P9 Frame",
    "slot": "receiver",
@@ -1955,6 +3891,730 @@
     ]
    },
    "tris": 11176
+  },
+  {
+   "id": "revolver_frame",
+   "name": "Halberd R6 Frame",
+   "slot": "receiver",
+   "group": "revolver",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "REVOLVER",
+    "boltTravel": 0.006
+   },
+   "base": {
+    "damage": 55,
+    "fireRate": 180,
+    "recoil": 3.2,
+    "spread": 1.6,
+    "adsTime": 0.16,
+    "mobility": 1.05,
+    "range": 30,
+    "velocity": 420,
+    "loudness": 1.25,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".44",
+    "class": "revolver",
+    "action": "revolver",
+    "feed": "cylinder",
+    "adsSpread": 0.1
+   },
+   "desc": "Large-frame double-action revolver: full top strap, exposed hammer, adjustable rear sight.",
+   "file": "parts/revolver_frame.glb",
+   "thumb": "parts/thumbs/revolver_frame.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_barrel_5",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_cyl_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_grip_target",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03092,
+      0.08322
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0175,
+      0.036
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.032,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0222,
+      0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_frame_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0784,
+     -0.0
+    ],
+    "max": [
+     0.0204,
+     0.0234,
+     0.14
+    ]
+   },
+   "tris": 16400
+  },
+  {
+   "id": "revolver_frame_tac",
+   "name": "Halberd R6-T Frame",
+   "slot": "receiver",
+   "group": "revolver",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "REVOLVER",
+    "boltTravel": 0.005
+   },
+   "base": {
+    "damage": 55,
+    "fireRate": 180,
+    "recoil": 3.1,
+    "spread": 1.6,
+    "adsTime": 0.165,
+    "mobility": 1.02,
+    "range": 30,
+    "velocity": 420,
+    "loudness": 1.25,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".44",
+    "class": "revolver",
+    "action": "revolver",
+    "feed": "cylinder",
+    "adsSpread": 0.1
+   },
+   "desc": "Tactical frame: top-strap picatinny section, bobbed snag-free hammer, lightening cut.",
+   "file": "parts/revolver_frame_tac.glb",
+   "thumb": "parts/thumbs/revolver_frame_tac.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_barrel_7",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_cyl_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "revolver"
+     ],
+     "default": "revolver_grip_boot",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03092,
+      0.08322
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro",
+      "pic"
+     ],
+     "default": "opt_micro_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0267,
+      0.0325
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.032,
+      -0.0145,
+      0.0325
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.027,
+      0.064
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_frame_tac_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0784,
+     -0.0
+    ],
+    "max": [
+     0.0204,
+     0.0292,
+     0.14
+    ]
+   },
+   "tris": 15042
+  },
+  {
+   "id": "revolver_barrel_3",
+   "name": "3\" Snub Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": -0.3,
+    "velocity": -0.12,
+    "spread": 0.15,
+    "recoil": 0.1,
+    "loudness": 0.08,
+    "adsTime": -0.12,
+    "mobility": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short round barrel with a half-length ejector shroud and serrated ramp front sight.",
+   "file": "parts/revolver_barrel_3.glb",
+   "thumb": "parts/thumbs/revolver_barrel_3.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0655
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_3_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0111,
+     -0.0239,
+     -0.0655
+    ],
+    "max": [
+     0.0108,
+     0.0218,
+     0.0
+    ]
+   },
+   "tris": 3428
+  },
+  {
+   "id": "revolver_barrel_5",
+   "name": "5\" Vent-Rib Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Full-underlug 5-inch barrel with a ventilated sight rib and red-insert blade sight.",
+   "file": "parts/revolver_barrel_5.glb",
+   "thumb": "parts/thumbs/revolver_barrel_5.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.1165
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_5_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0108,
+     -0.0252,
+     -0.1167
+    ],
+    "max": [
+     0.0108,
+     0.0228,
+     0.0
+    ]
+   },
+   "tris": 4996
+  },
+  {
+   "id": "revolver_barrel_7",
+   "name": "7\" Slab Shroud",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": 0.25,
+    "velocity": 0.08,
+    "spread": -0.12,
+    "recoil": -0.1,
+    "adsTime": 0.12,
+    "mobility": -0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slab-sided full shroud with a top picatinny section, under-rail and threaded muzzle.",
+   "file": "parts/revolver_barrel_7.glb",
+   "thumb": "parts/thumbs/revolver_barrel_7.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "micro",
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0195,
+      -0.075
+     ]
+    },
+    {
+     "name": "accessory",
+     "slot": "accessory",
+     "tags": [
+      "pistol_rail"
+     ],
+     "default": null,
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      -0.0354,
+      -0.1355
+     ]
+    },
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.179
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.179
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_7_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0117,
+     -0.0354,
+     -0.179
+    ],
+    "max": [
+     0.0117,
+     0.0232,
+     -0.0
+    ]
+   },
+   "tris": 8310
+  },
+  {
+   "id": "revolver_cyl_6",
+   "name": "6rd Fluted Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 6,
+    "reloadTime": 2.6,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Six-shot fluted .44 cylinder. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_6.glb",
+   "thumb": "parts/thumbs/revolver_cyl_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_6_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 8146
+  },
+  {
+   "id": "revolver_cyl_6_heavy",
+   "name": "6rd Heavy Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 6,
+    "reloadTime": 2.75,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Unfluted heavy six-shot cylinder: extra mass soaks recoil, slower to swing. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_6_heavy.glb",
+   "thumb": "parts/thumbs/revolver_cyl_6_heavy.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_6_heavy_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 9332
+  },
+  {
+   "id": "revolver_cyl_8",
+   "name": "8rd .357 Cylinder",
+   "slot": "magazine",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "damage": -0.18,
+    "recoil": -0.15,
+    "velocity": 0.05
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 2.9,
+    "visibleRounds": 8,
+    "cylinder": true,
+    "caliber": ".357"
+   },
+   "base": null,
+   "desc": "Eight-shot .357 cylinder with a moon-clip recess: more shots, lighter hits. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/revolver_cyl_8.glb",
+   "thumb": "parts/thumbs/revolver_cyl_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "revolver_cyl_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.0215,
+     -0.022
+    ],
+    "max": [
+     0.0215,
+     0.0215,
+     0.022
+    ]
+   },
+   "tris": 9712
+  },
+  {
+   "id": "revolver_grip_target",
+   "name": "Target Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.08,
+    "adsTime": 0.06,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length target grip with finger grooves, palm swell and textured rubber flanks.",
+   "file": "parts/revolver_grip_target.glb",
+   "thumb": "parts/thumbs/revolver_grip_target.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.03273,
+      0.04288
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_target_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0177,
+     -0.0893,
+     0.0
+    ],
+    "max": [
+     0.0182,
+     0.0188,
+     0.0837
+    ]
+   },
+   "tris": 16596
+  },
+  {
+   "id": "revolver_grip_boot",
+   "name": "Compact Boot Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": 0.08,
+    "spread": 0.05,
+    "adsTime": -0.05,
+    "mobility": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short round-butt rubber boot grip: quick and snag-free, harder to control.",
+   "file": "parts/revolver_grip_boot.glb",
+   "thumb": "parts/thumbs/revolver_grip_boot.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.01961,
+      0.03468
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_boot_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0173,
+     -0.0587,
+     0.0
+    ],
+    "max": [
+     0.018,
+     0.0188,
+     0.0648
+    ]
+   },
+   "tris": 10588
+  },
+  {
+   "id": "revolver_grip_panel",
+   "name": "Slim Panel Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "recoil": 0.04,
+    "adsTime": -0.03,
+    "mobility": 0.02,
+    "spread": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Classic square-butt grip frame with slim checkered side panels: fast and flat, more felt recoil.",
+   "file": "parts/revolver_grip_panel.glb",
+   "thumb": "parts/thumbs/revolver_grip_panel.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.03328,
+      0.0417
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_panel_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0146,
+     -0.0891,
+     0.0
+    ],
+    "max": [
+     0.0153,
+     0.0188,
+     0.0855
+    ]
+   },
+   "tris": 12432
   },
   {
    "id": "rifle_receiver",
@@ -3018,6 +5678,994 @@
    "tris": 11424
   },
   {
+   "id": "shotgun_receiver",
+   "name": "Brannoc PX-12 Receiver",
+   "slot": "receiver",
+   "group": "shotgun",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SHOTGUN",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 14,
+    "fireRate": 75,
+    "recoil": 3.2,
+    "spread": 3.2,
+    "adsTime": 0.25,
+    "mobility": 0.92,
+    "range": 15,
+    "velocity": 400,
+    "loudness": 1.3,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12ga 70mm",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.5,
+    "pellets": 8,
+    "feed": "tube",
+    "adsSpread": 0.7
+   },
+   "desc": "Milled 12-gauge pump receiver: flat-top rail, loading port underneath, ejection port right, cross-bolt safety and action release in a polymer trigger group.",
+   "file": "parts/shotgun_receiver.glb",
+   "thumb": "parts/thumbs/shotgun_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_barrel_185",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_mag_6",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_fe_classic",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.092
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_stock_pg",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.012,
+      0.215
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0265,
+      0.105
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.001,
+      0.0675
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0265,
+      0.105
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0185,
+     -0.0775,
+     -0.0015
+    ],
+    "max": [
+     0.0173,
+     0.0265,
+     0.215
+    ]
+   },
+   "tris": 16074
+  },
+  {
+   "id": "shotgun_barrel_14",
+   "name": "14\" Breacher Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "range": -0.2,
+    "spread": 0.15,
+    "velocity": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.1,
+    "mobility": 0.07,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "330 mm barrel with a perforated heat shield and a blade front sight. Fast, loud, wide pattern.",
+   "file": "parts/shotgun_barrel_14.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_14.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_breacher",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.33
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.33
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_14_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.33
+    ],
+    "max": [
+     0.016,
+     0.0185,
+     0.03
+    ]
+   },
+   "tris": 15764
+  },
+  {
+   "id": "shotgun_barrel_185",
+   "name": "18.5\" Bead Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "445 mm plain barrel with a brass-style bead on a ramp. The balanced default.",
+   "file": "parts/shotgun_barrel_185.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_185.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.445
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.445
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_185_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.445
+    ],
+    "max": [
+     0.016,
+     0.0194,
+     0.03
+    ]
+   },
+   "tris": 2848
+  },
+  {
+   "id": "shotgun_barrel_24_rib",
+   "name": "24\" Vent-Rib Barrel",
+   "slot": "barrel",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "range": 0.25,
+    "spread": -0.15,
+    "velocity": 0.05,
+    "recoil": -0.04,
+    "mobility": -0.08,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "585 mm field barrel with a ventilated sighting rib and twin beads. Tight and reaching, but long.",
+   "file": "parts/shotgun_barrel_24_rib.glb",
+   "thumb": "parts/thumbs/shotgun_barrel_24_rib.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.585
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.585
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_barrel_24_rib_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.016,
+     -0.046,
+     -0.585
+    ],
+    "max": [
+     0.016,
+     0.0206,
+     0.03
+    ]
+   },
+   "tris": 4376
+  },
+  {
+   "id": "shotgun_choke_cyl",
+   "name": "Cylinder Bore Choke",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "suppressed": false,
+    "flash": 1.0
+   },
+   "base": null,
+   "desc": "Near-flush cylinder choke with a knurled rim. Open pattern, no penalties.",
+   "file": "parts/shotgun_choke_cyl.glb",
+   "thumb": "parts/thumbs/shotgun_choke_cyl.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.008
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_cyl_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0104,
+     -0.0104,
+     -0.008
+    ],
+    "max": [
+     0.0104,
+     0.0104,
+     0.03
+    ]
+   },
+   "tris": 984
+  },
+  {
+   "id": "shotgun_choke_breacher",
+   "name": "Breacher Stand-off",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "spread": 0.18,
+    "range": -0.12,
+    "recoil": -0.03,
+    "mobility": -0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.2
+   },
+   "base": null,
+   "desc": "Crenellated stand-off choke with gas vents. Bites into doors; opens the pattern.",
+   "file": "parts/shotgun_choke_breacher.glb",
+   "thumb": "parts/thumbs/shotgun_choke_breacher.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_breacher_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0136,
+     -0.0136,
+     -0.05
+    ],
+    "max": [
+     0.0136,
+     0.014,
+     0.03
+    ]
+   },
+   "tris": 1586
+  },
+  {
+   "id": "shotgun_choke_ported",
+   "name": "Extended Ported Choke",
+   "slot": "choke",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "spread": -0.25,
+    "range": 0.2,
+    "recoil": -0.1,
+    "loudness": 0.1,
+    "adsTime": 0.01
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 1.3
+   },
+   "base": null,
+   "desc": "Extended full choke with top ports. Tight pattern and less muzzle rise, more blast.",
+   "file": "parts/shotgun_choke_ported.glb",
+   "thumb": "parts/thumbs/shotgun_choke_ported.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_choke_ported_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0126,
+     -0.0126,
+     -0.056
+    ],
+    "max": [
+     0.0126,
+     0.013,
+     0.03
+    ]
+   },
+   "tris": 2336
+  },
+  {
+   "id": "shotgun_mag_4",
+   "name": "4-Round Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 4,
+    "reloadTime": 0.5,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Short factory tube capped at the barrel lug. Light, but few shells.",
+   "file": "parts/shotgun_mag_4.glb",
+   "thumb": "parts/thumbs/shotgun_mag_4.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_4_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.0134,
+     -0.3062,
+     -0.0134
+    ],
+    "max": [
+     0.0134,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 4092
+  },
+  {
+   "id": "shotgun_mag_6",
+   "name": "6-Round Extended Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 6,
+    "reloadTime": 0.5,
+    "visibleRounds": 6
+   },
+   "base": null,
+   "desc": "Extension tube with a barrel clamp and witness slots. Flush with an 18.5\" muzzle.",
+   "file": "parts/shotgun_mag_6.glb",
+   "thumb": "parts/thumbs/shotgun_mag_6.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_6_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.4462,
+     -0.0442
+    ],
+    "max": [
+     0.0152,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 7872
+  },
+  {
+   "id": "shotgun_mag_8",
+   "name": "8-Round Extended Tube",
+   "slot": "magazine",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.04,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 8,
+    "reloadTime": 0.5,
+    "visibleRounds": 8
+   },
+   "base": null,
+   "desc": "Full-length extension, flush with a 24\" muzzle. Lots of shells, nose-heavy.",
+   "file": "parts/shotgun_mag_8.glb",
+   "thumb": "parts/thumbs/shotgun_mag_8.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "shotgun_mag_8_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.5862,
+     -0.0442
+    ],
+    "max": [
+     0.0152,
+     0.0522,
+     0.0287
+    ]
+   },
+   "tris": 9320
+  },
+  {
+   "id": "shotgun_fe_classic",
+   "name": "Ribbed Pump Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Classic polymer slide forend with wrap-around grip ribs and flared hand stops.",
+   "file": "parts/shotgun_fe_classic.glb",
+   "thumb": "parts/thumbs/shotgun_fe_classic.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.058,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_classic_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.062,
+     -0.17
+    ],
+    "max": [
+     0.025,
+     -0.004,
+     0.102
+    ]
+   },
+   "tris": 18316
+  },
+  {
+   "id": "shotgun_fe_mlok",
+   "name": "M-LOK Pump Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.02,
+    "recoil": -0.03,
+    "cycleTime": 0.03
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Aluminium slide forend with M-LOK slots on three faces for lights and grips. Slightly heavier stroke.",
+   "file": "parts/shotgun_fe_mlok.glb",
+   "thumb": "parts/thumbs/shotgun_fe_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.062,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.025,
+      -0.033,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.025,
+      -0.033,
+      -0.085
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.062,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.068,
+     -0.17
+    ],
+    "max": [
+     0.026,
+     -0.0039,
+     0.102
+    ]
+   },
+   "tris": 12128
+  },
+  {
+   "id": "shotgun_fe_vfg",
+   "name": "Vertical-Grip Forend",
+   "slot": "handguard",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.04,
+    "mobility": -0.05,
+    "adsTime": 0.05,
+    "cycleTime": -0.08
+   },
+   "props": {
+    "pumps": true,
+    "travel": 0.09
+   },
+   "base": null,
+   "desc": "Slim forend with an integrated vertical grip. Fastest, most controlled stroke; bulky.",
+   "file": "parts/shotgun_fe_vfg.glb",
+   "thumb": "parts/thumbs/shotgun_fe_vfg.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.096,
+      -0.077
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_fe_vfg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.151,
+     -0.15
+    ],
+    "max": [
+     0.023,
+     -0.0059,
+     0.102
+    ]
+   },
+   "tris": 8154
+  },
+  {
+   "id": "shotgun_stock_pg",
+   "name": "Fixed Pistol-Grip Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Fixed polymer stock with a pistol grip, thumbhole web, raised cheek riser and rubber pad.",
+   "file": "parts/shotgun_stock_pg.glb",
+   "thumb": "parts/thumbs/shotgun_stock_pg.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_pg_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.02,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0275,
+     0.0412,
+     0.335
+    ]
+   },
+   "tris": 18374
+  },
+  {
+   "id": "shotgun_stock_straight",
+   "name": "Classic Field Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.04,
+    "adsTime": 0.06,
+    "mobility": -0.04,
+    "cycleTime": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Straight-grip field stock with a checkered wrist and a thick recoil pad. Smooth, slower to shoulder.",
+   "file": "parts/shotgun_stock_straight.glb",
+   "thumb": "parts/thumbs/shotgun_stock_straight.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.018,
+      0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_straight_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.021,
+     -0.1334,
+     -0.0
+    ],
+    "max": [
+     0.021,
+     0.0295,
+     0.35
+    ]
+   },
+   "tris": 18224
+  },
+  {
+   "id": "shotgun_stock_folding",
+   "name": "Side-Folding Wire Stock",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": 0.1,
+    "spread": 0.05,
+    "mobility": 0.06,
+    "adsTime": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Steel wire stock on a right-side hinge, behind a polymer pistol-grip module. Shown deployed.",
+   "file": "parts/shotgun_stock_folding.glb",
+   "thumb": "parts/thumbs/shotgun_stock_folding.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_folding_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0225,
+     0.0321,
+     0.2969
+    ]
+   },
+   "tris": 17424
+  },
+  {
+   "id": "shotgun_stock_pgo",
+   "name": "Pistol-Grip End Cap",
+   "slot": "stock",
+   "group": "shotgun",
+   "fits": [
+    "shotgun"
+   ],
+   "mods": {
+    "recoil": 0.35,
+    "spread": 0.25,
+    "mobility": 0.12,
+    "adsTime": -0.15,
+    "cycleTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless: a rounded end cap with a pistol grip and sling loop. Compact and brutal to shoot.",
+   "file": "parts/shotgun_stock_pgo.glb",
+   "thumb": "parts/thumbs/shotgun_stock_pgo.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08117,
+      0.03872
+     ]
+    }
+   ],
+   "nodes": [
+    "shotgun_stock_pgo_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0185,
+     -0.1447,
+     -0.001
+    ],
+    "max": [
+     0.0185,
+     0.0295,
+     0.08
+    ]
+   },
+   "tris": 15184
+  },
+  {
    "id": "smg_receiver",
    "name": "Strix 9 Receiver",
    "slot": "receiver",
@@ -3980,6 +7628,957 @@
     ]
    },
    "tris": 16066
+  },
+  {
+   "id": "sniper_receiver",
+   "name": "Corvane CR-7 Heron",
+   "slot": "receiver",
+   "group": "sniper",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SNIPER",
+    "boltTravel": 0.095
+   },
+   "base": {
+    "damage": 95,
+    "fireRate": 55,
+    "recoil": 3.0,
+    "spread": 2.5,
+    "adsTime": 0.38,
+    "mobility": 0.88,
+    "range": 300,
+    "velocity": 850,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "7.62x51",
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 1.0,
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.01
+   },
+   "desc": "Round bolt action bedded in a machined aluminium chassis with a 20 MOA top rail, AICS-pattern magwell and a folding-stock interface.",
+   "file": "parts/sniper_receiver.glb",
+   "thumb": "parts/thumbs/sniper_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_barrel_24",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_fe_mlok",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.034,
+      0.188
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.081
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.006,
+      0.076
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0728,
+      0.2234
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.0625,
+     -0.0
+    ],
+    "max": [
+     0.0639,
+     0.03,
+     0.254
+    ]
+   },
+   "tris": 22616
+  },
+  {
+   "id": "sniper_barrel_20",
+   "name": "20\" Sporter Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "range": -0.1,
+    "velocity": -0.05,
+    "mobility": 0.06,
+    "adsTime": -0.05,
+    "recoil": 0.05,
+    "loudness": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "508 mm medium sporter contour. Handy and suppressor-friendly, gives up some velocity.",
+   "file": "parts/sniper_barrel_20.glb",
+   "thumb": "parts/thumbs/sniper_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_supp_long",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.508
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 2724
+  },
+  {
+   "id": "sniper_barrel_24",
+   "name": "24\" Fluted Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "610 mm medium-heavy barrel with six straight flutes. The balanced default.",
+   "file": "parts/sniper_barrel_24.glb",
+   "thumb": "parts/thumbs/sniper_barrel_24.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_24_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.61
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 3156
+  },
+  {
+   "id": "sniper_barrel_26_heavy",
+   "name": "26\" Heavy Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.04,
+    "spread": -0.12,
+    "recoil": -0.08,
+    "mobility": -0.09,
+    "adsTime": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "660 mm bull-contour barrel. Most velocity and the steadiest string of shots, but heavy.",
+   "file": "parts/sniper_barrel_26_heavy.glb",
+   "thumb": "parts/thumbs/sniper_barrel_26_heavy.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.66
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_26_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0175,
+     -0.0175,
+     -0.66
+    ],
+    "max": [
+     0.0175,
+     0.0175,
+     0.0
+    ]
+   },
+   "tris": 2724
+  },
+  {
+   "id": "sniper_fe_mlok",
+   "name": "13\" Slim M-LOK Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "330 mm slim free-float tube, M-LOK on five faces, short top rail to extend the action rail.",
+   "file": "parts/sniper_fe_mlok.glb",
+   "thumb": "parts/thumbs/sniper_fe_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.025,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0215,
+      -0.00325,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0215,
+      -0.00325,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.025,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0247,
+     -0.0268,
+     -0.3305
+    ],
+    "max": [
+     0.0237,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 20930
+  },
+  {
+   "id": "sniper_fe_rail",
+   "name": "15\" Full-Rail Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.04,
+    "mobility": -0.05,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "380 mm forend with a full-length top rail for clip-on optics. Stiffer and steadier, heavier.",
+   "file": "parts/sniper_fe_rail.glb",
+   "thumb": "parts/thumbs/sniper_fe_rail.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.33
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.027,
+      -0.25
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.00425,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.00425,
+      -0.21
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.027,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0272,
+     -0.0288,
+     -0.3805
+    ],
+    "max": [
+     0.0262,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 28048
+  },
+  {
+   "id": "sniper_fe_arca",
+   "name": "12\" Skeleton Arca Forend",
+   "slot": "handguard",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "spread": -0.05,
+    "mobility": 0.02,
+    "adsTime": -0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "300 mm skeletonised forend on a full-length arca-swiss rail for tripods and barricades. Light, but less mass to soak recoil.",
+   "file": "parts/sniper_fe_arca.glb",
+   "thumb": "parts/thumbs/sniper_fe_arca.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.25
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.21
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      -0.00375,
+      -0.17
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      -0.00375,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_fe_arca_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.0354,
+     -0.3005
+    ],
+    "max": [
+     0.0252,
+     0.03,
+     -0.0005
+    ]
+   },
+   "tris": 23092
+  },
+  {
+   "id": "sniper_stock_fold",
+   "name": "Folding Precision Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Side-folding skeleton stock with a tool-less adjustable cheek riser and height-adjustable butt plate.",
+   "file": "parts/sniper_stock_fold.glb",
+   "thumb": "parts/thumbs/sniper_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.112,
+     0.0005
+    ],
+    "max": [
+     0.0265,
+     0.0401,
+     0.264
+    ]
+   },
+   "tris": 9278
+  },
+  {
+   "id": "sniper_stock_skeleton",
+   "name": "Fixed Skeleton Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.04,
+    "mobility": -0.03,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed machined skeleton stock with an integral raised comb. Rigid, no fold.",
+   "file": "parts/sniper_stock_skeleton.glb",
+   "thumb": "parts/thumbs/sniper_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1109,
+     0.0005
+    ],
+    "max": [
+     0.024,
+     0.0341,
+     0.261
+    ]
+   },
+   "tris": 4696
+  },
+  {
+   "id": "sniper_stock_thumbhole",
+   "name": "Thumbhole Polymer Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.06,
+    "adsTime": 0.06,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full polymer thumbhole-style stock with a high comb and a forward toe. Soaks recoil, heavy.",
+   "file": "parts/sniper_stock_thumbhole.glb",
+   "thumb": "parts/thumbs/sniper_stock_thumbhole.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_thumbhole_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.1139,
+     0.0005
+    ],
+    "max": [
+     0.024,
+     0.0362,
+     0.264
+    ]
+   },
+   "tris": 8964
+  },
+  {
+   "id": "sniper_stock_minimal",
+   "name": "Lightweight Minimal Stock",
+   "slot": "stock",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "adsTime": -0.08,
+    "mobility": 0.08,
+    "recoil": 0.15,
+    "spread": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Single carbon-tube stock with a clamp-on cheek pad and a slim butt. Fast and light, kicks harder.",
+   "file": "parts/sniper_stock_minimal.glb",
+   "thumb": "parts/thumbs/sniper_stock_minimal.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_stock_minimal_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.0802,
+     0.0005
+    ],
+    "max": [
+     0.03,
+     0.027,
+     0.246
+    ]
+   },
+   "tris": 5536
+  },
+  {
+   "id": "sniper_mag_5",
+   "name": "5-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.02
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 2.4,
+    "visibleRounds": 5
+   },
+   "base": null,
+   "desc": "Near-flush steel 5-rounder. Low profile for prone and bags.",
+   "file": "parts/sniper_mag_5.glb",
+   "thumb": "parts/thumbs/sniper_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.06,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 9004
+  },
+  {
+   "id": "sniper_mag_10",
+   "name": "10-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.7,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Steel double-stack 10-rounder with witness holes.",
+   "file": "parts/sniper_mag_10.glb",
+   "thumb": "parts/thumbs/sniper_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.088,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 12812
+  },
+  {
+   "id": "sniper_mag_20",
+   "name": "20-Round Magazine",
+   "slot": "magazine",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "mobility": -0.06,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 3.2,
+    "visibleRounds": 20
+   },
+   "base": null,
+   "desc": "Long polymer 20-rounder with a smoked window. Snags on bags and slows handling.",
+   "file": "parts/sniper_mag_20.glb",
+   "thumb": "parts/thumbs/sniper_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "sniper_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11",
+    "round_12",
+    "round_13",
+    "round_14",
+    "round_15",
+    "round_16",
+    "round_17",
+    "round_18",
+    "round_19"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.148,
+     -0.0453
+    ],
+    "max": [
+     0.0156,
+     0.0,
+     0.0525
+    ]
+   },
+   "tris": 25232
   }
  ]
 }

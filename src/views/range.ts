@@ -88,8 +88,14 @@ export function mountRange(el: HTMLElement): () => void {
   const stats = weapon.stats;
   vmRoot.add(weapon.root);
   const recv = weapon.receiver;
-  const isPistol = recv.sockets.some(s => s.slot === 'slide');
-  const kind: 'pistol' | 'smg' | 'rifle' = isPistol ? 'pistol' : recv.id.startsWith('rifle') ? 'rifle' : 'smg';
+  const cls = stats.weaponClass;
+  const isPistol = cls === 'pistol' || cls === 'revolver';                       // one-handed frame, held out front
+  const kind: 'pistol' | 'smg' | 'rifle' = isPistol ? 'pistol' : cls === 'smg' ? 'smg' : 'rifle';
+  const snd = ({ pistol: 'pistol', revolver: 'magnum', smg: 'smg', rifle: 'rifle', lmg: 'rifle', sniper: 'sniper', shotgun: 'shotgun', amr: 'heavy' } as Record<string, string>)[cls] ?? 'rifle';
+  const power = ({ shotgun: 1.7, sniper: 1.5, amr: 2.4, lmg: 1.1, revolver: 1.35 } as Record<string, number>)[cls] ?? 1;   // blast, smoke and shake scale
+  const manual = stats.action === 'pump' || stats.action === 'bolt';             // shooter cycles the action after each shot
+  const isRevolver = stats.action === 'revolver';
+  const adsK = stats.pellets > 1 ? Math.max(stats.adsSpread, 0.75) : stats.adsSpread;
   const S = weapon.sightLocal();
   const M = weapon.muzzleLocal();
   const eyeD = isPistol ? 0.36 : THREE.MathUtils.clamp(stats.eyeRelief, 0.13, 0.22);
@@ -97,7 +103,7 @@ export function mountRange(el: HTMLElement): () => void {
   const adsPos = new THREE.Vector3(0, 0, -eyeD).sub(S);
   const scoped = stats.zoom >= 1.5;
   const zoomEff = scoped ? stats.zoom : 1.25;
-  const fireInterval = 60 / stats.fireRate;
+  const fireInterval = manual ? 0.05 : 60 / stats.fireRate;
   let mode = stats.modes[0];
   let jam: null | 'stovepipe' | 'doublefeed' = null;
   let ammo = stats.magSize;
@@ -108,7 +114,7 @@ export function mountRange(el: HTMLElement): () => void {
   const flashTex = radialTexture([[0, 'rgba(255,250,235,1)'], [0.25, 'rgba(255,200,110,.9)'], [0.6, 'rgba(255,120,30,.35)'], [1, 'rgba(255,90,0,0)']], 7);
   const flashMat = new THREE.MeshBasicMaterial({ map: flashTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const flash = new THREE.Group();
-  const fScale = (kind === 'rifle' ? 0.2 : 0.14) * stats.flash;
+  const fScale = (kind === 'rifle' ? 0.2 : 0.14) * stats.flash * (0.6 + 0.4 * power);
   const fFace = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flashMat);
   const fA = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.8), flashMat); fA.rotation.set(-Math.PI / 2, 0, 0); fA.position.z = -0.7;
   const fB = fA.clone(); fB.rotation.set(-Math.PI / 2, Math.PI / 2, 0);
@@ -156,8 +162,10 @@ export function mountRange(el: HTMLElement): () => void {
     return { m, life: 0 };
   });
   let tracerI = 0;
-  const caseGeo = (kind === 'rifle' ? new THREE.CylinderGeometry(0.0048, 0.0048, 0.044, 8) : new THREE.CylinderGeometry(0.005, 0.005, 0.019, 8));
-  const caseMat = new THREE.MeshStandardMaterial({ color: 0xc79a3a, metalness: 1, roughness: 0.3 });
+  const caseDim = ({ shotgun: [0.0102, 0.068], amr: [0.0102, 0.099], sniper: [0.0059, 0.051], revolver: [0.0058, 0.033], lmg: [0.0048, 0.044] } as Record<string, number[]>)[cls]
+    ?? (kind === 'rifle' ? [0.0048, 0.044] : [0.005, 0.019]);
+  const caseGeo = new THREE.CylinderGeometry(caseDim[0], caseDim[0], caseDim[1], 10);
+  const caseMat = cls === 'shotgun' ? new THREE.MeshStandardMaterial({ color: 0xa3261c, metalness: 0.1, roughness: 0.55 }) : new THREE.MeshStandardMaterial({ color: 0xc79a3a, metalness: 1, roughness: 0.3 });
   const casings = Array.from({ length: 28 }, () => {
     const m = new THREE.Mesh(caseGeo, caseMat); m.visible = false; m.castShadow = true; scene.add(m);
     return { m, v: new THREE.Vector3(), w: new THREE.Vector3(), life: 0 };
@@ -182,19 +190,23 @@ export function mountRange(el: HTMLElement): () => void {
   // firing hand
   let rOff: THREE.Vector3, rRot: THREE.Quaternion;
   const magSock = recvPart.sockets.get('magazine');
-  if (isPistol && magSock) { rOff = inRoot(magSock, 0, -0.055, 0); rRot = magSock.getWorldQuaternion(new THREE.Quaternion()); }
+  const findFx = (name: string) => { for (const p of weapon.parts.values()) { const m = p.fx.get(name); if (m) return m; } return null; };
+  const handR = findFx('hand_r'), handL = findFx('hand_l');
+  if (handR) { rOff = inRoot(handR); rRot = handR.getWorldQuaternion(new THREE.Quaternion()); }
+  else if (isPistol && magSock) { rOff = inRoot(magSock, 0, -0.055, 0); rRot = magSock.getWorldQuaternion(new THREE.Quaternion()); }
   else {
     const g = weapon.partsBySlot('grip')[0]?.root ?? recvPart.sockets.get('grip');
     rOff = g ? inRoot(g, 0, -0.05, 0.036) : new THREE.Vector3(0, -0.08, 0.16);
     rRot = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, 0, 0));
   }
   // support hand anchors, in weapon-root space
-  const anchors: Record<string, { off: THREE.Vector3; rot: THREE.Quaternion }> = {};
+  const anchors: Record<string, { off: THREE.Vector3; rot: THREE.Quaternion; obj?: THREE.Object3D }> = {};
   let leftA = 0.02;   // half-width of whatever the support hand wraps
   const foregrip = [...weapon.parts.values()].find(p => /foregrip|handstop/.test(p.def.id));
   const hg = weapon.partsBySlot('handguard')[0];
   if (isPistol) anchors.support = { off: rOff.clone().add(new THREE.Vector3(-0.004, -0.014, -0.004)), rot: rRot };
   else if (foregrip) anchors.support = { off: inRoot(foregrip.root, 0, /handstop/.test(foregrip.def.id) ? 0.02 : 0.055, /handstop/.test(foregrip.def.id) ? 0.03 : 0), rot: /vertical|stubby/.test(foregrip.def.id) ? qId : qUnder };
+  else if (handL) { leftA = 0.024; anchors.support = { off: new THREE.Vector3(), rot: qUnder, obj: handL }; }   // follows a pumping forend
   else if (hg) { const bb = hg.def.bbox; leftA = Math.min(0.028, Math.max(0.018, -bb.min[1] - 0.002)); anchors.support = { off: inRoot(hg.root, 0, 0, (bb.min[2] + bb.max[2]) / 2), rot: qUnder }; }
   else anchors.support = { off: magSock ? inRoot(magSock, 0, -0.03, -0.04) : new THREE.Vector3(0, -0.05, 0.02), rot: qId };
   const ejM = weapon.eject();
@@ -202,6 +214,11 @@ export function mountRange(el: HTMLElement): () => void {
   anchors.bolt = { off: new THREE.Vector3(-Math.abs(ejP.x) - 0.018, ejP.y - 0.01, ejP.z), rot: qId };
   anchors.rack = isPistol ? { off: S.clone().add(new THREE.Vector3(0, 0.012, 0.03)), rot: qOver }
     : { off: new THREE.Vector3(0, recv.bbox.max[1] - 0.005, recv.bbox.max[2] - 0.05), rot: qOver };
+  anchors.boltR = { off: new THREE.Vector3(Math.abs(ejP.x) + 0.035, ejP.y + 0.012, ejP.z + 0.035), rot: rRot };   // bolt handle, right side
+  anchors.grip = { off: rOff, rot: rRot };
+  anchors.port = stats.feed === 'tube'
+    ? { off: new THREE.Vector3(0, recv.bbox.min[1] + 0.012, (recv.bbox.min[2] + recv.bbox.max[2]) / 2 - 0.02), rot: qUnder }
+    : { off: magSock ? inRoot(magSock, 0, -0.02, 0) : new THREE.Vector3(0, -0.05, 0.05), rot: qUnder };   // loading port under the receiver
   anchors.magFallback = { off: magSock ? inRoot(magSock, 0, -0.06, 0) : new THREE.Vector3(0, -0.08, 0.05), rot: qId };
   const hands = createHands(vmScene, { a: isPistol ? 0.014 : 0.015, b: isPistol ? 0.024 : 0.021, trigger: true }, { a: isPistol ? 0.03 : leftA, b: isPistol ? 0.032 : leftA });
   const pouch = new THREE.Vector3(-0.2, -0.52, -0.12);
@@ -211,7 +228,7 @@ export function mountRange(el: HTMLElement): () => void {
     if (name === 'pouch') { p.copy(pouch); q.copy(gunQ); return; }
     if (name === 'mag' && mags[0]) { mags[0].holder.localToWorld(p.set(0, -0.075, 0)); mags[0].holder.getWorldQuaternion(q); return; }
     const a = anchors[name === 'mag' ? 'magFallback' : name] ?? anchors.support;
-    weapon.root.localToWorld(p.copy(a.off));
+    if (a.obj) a.obj.localToWorld(p.copy(a.off)); else weapon.root.localToWorld(p.copy(a.off));
     q.copy(gunQ).multiply(a.rot);
   }
 
@@ -247,7 +264,7 @@ export function mountRange(el: HTMLElement): () => void {
   function drawHud(): void {
     ammoN.replaceChildren(String(ammo), h('small', {}, '/ ' + stats.magSize));
     ammoN.classList.toggle('low', ammo <= Math.max(1, stats.magSize * 0.2));
-    ammoSub.textContent = [jam ? 'malfunction' : '', mode, stats.suppressed ? 'supp' : '', laserOn && lasers.length ? 'laser' : '', lightOn && lights.length ? 'light' : ''].filter(Boolean).join(' · ');
+    ammoSub.textContent = [jam ? 'malfunction' : '', manual ? stats.action : isRevolver ? 'double action' : mode, stats.suppressed ? 'supp' : '', laserOn && lasers.length ? 'laser' : '', lightOn && lights.length ? 'light' : ''].filter(Boolean).join(' · ');
     readout.replaceChildren(h('div', {}, 'last hit ', h('b', {}, lastHit)), h('div', {}, 'shots ', h('b', {}, String(shots)), '  hits ', h('b', {}, String(hits)),
       '  acc ', h('b', {}, shots ? Math.round(100 * hits / shots) + '%' : '—')));
   }
@@ -270,6 +287,7 @@ export function mountRange(el: HTMLElement): () => void {
   const sGunZ = new Spring(190, 15), sGunPitch = new Spring(165, 12.5), sGunRoll = new Spring(150, 10), sGunYaw = new Spring(150, 12), sGunY = new Spring(170, 13);
   const sCamPunch = new Spring(130, 15), sCamRoll = new Spring(210, 13), sFov = new Spring(260, 22);
   const sLookX = new Spring(95, 11), sLookY = new Spring(95, 11), sHop = new Spring(120, 10.5), sCamDip = new Spring(140, 14);
+  let needCycle = false, cycleDelay = 0, loading = false, stopLoad = false, loadFromEmpty = false, cylAngle = 0, cylTarget = 0;
   let strafeT = 0, fwdT = 0, sinceShot = 9, burst = 0, heat = 0, wispAcc = 0, wasAiming = false;
   const anim = new Animator();
   const clips = makeClips(isPistol);
@@ -368,7 +386,7 @@ export function mountRange(el: HTMLElement): () => void {
   /** Everything that leaves the gun besides the bullet: blast, lingering smoke, brake jets, port venting. */
   function emitShotGas(mw: THREE.Vector3, dir: THREE.Vector3): void {
     gasUp.set(0, 1, 0).applyQuaternion(camera.quaternion); gasRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
-    const big = kind === 'rifle' ? 1.35 : kind === 'smg' ? 0.95 : 1.0, sup = stats.suppressed;
+    const big = (kind === 'rifle' ? 1.35 : kind === 'smg' ? 0.95 : 1.0) * (0.6 + 0.4 * power), sup = stats.suppressed;
     // pressure wave: a fast, faint cone that is gone in a tenth of a second
     if (!sup) for (let i = 0; i < 3; i++) smoke.emit(mw, jitter(gasV.copy(dir).multiplyScalar(7 + i * 4), 1.6), { size: 0.05 * big, grow: 2.6 * big, life: 0.13 + i * 0.03, alpha: 0.24, drag: 9, rise: 0 });
     // smoke that hangs and drifts; a suppressor turns the blast into a slower, denser cloud of gas
@@ -386,7 +404,13 @@ export function mountRange(el: HTMLElement): () => void {
     const ej = weapon.eject();
     if (ej) smoke.emit(vmToWorld(ej.getWorldPosition(tmpV2), gasP), jitter(gasV.copy(gasRight).multiplyScalar(0.9).addScaledVector(gasUp, 0.5), 0.3),
       { size: 0.022, grow: 0.38, life: 0.45 + Math.random() * 0.25, alpha: sup ? 0.16 : 0.1, drag: 4, rise: 0.5 });
-    heat = Math.min(40, heat + (kind === 'rifle' ? 1.3 : 1));
+    heat = Math.min(40, heat + (kind === 'rifle' ? 1.3 : 1) * power);
+    // big cartridges lift dust off the ground under the muzzle
+    if (power > 1.4 && !sup) for (let i = 0; i < Math.round(power * 3); i++) {
+      const a = Math.random() * Math.PI * 2, d = 0.4 + Math.random() * 1.4;
+      smoke.emit(gasP.set(mw.x + dir.x * d + Math.cos(a) * 0.4, 0.04, mw.z + dir.z * d + Math.sin(a) * 0.4), gasV.set(Math.cos(a) * 1.4, 0.5 + Math.random() * 0.6, Math.sin(a) * 1.4),
+        { size: 0.12, grow: 0.9, life: 1.2 + Math.random() * 0.8, alpha: 0.16, drag: 3, rise: 0.12, shade: 0.72 });
+    }
   }
 
   // ------------------------------------------------------------------ actions
@@ -394,8 +418,11 @@ export function mountRange(el: HTMLElement): () => void {
     if (blocked()) return;
     if (jam) { anim.play(jam === 'stovepipe' ? clips.clearStovepipe : clips.clearDoubleFeed); return; }
     if (ammo >= stats.magSize) return;
+    if (stats.feed === 'tube' && mags.length) { loading = true; stopLoad = false; loadFromEmpty = ammo === 0 && !needCycle; anim.play(clips.loadStart); return; }
+    if (isRevolver && mags.length) { anim.play(clips.revolverReload, clips.revolverReload.dur * stats.reloadTime / 2.6); return; }
     if (!mags.length) { anim.play(clips.reloadSingle); return; }
-    const c = ammo === 0 ? clips.reloadEmpty : clips.reloadTactical;   // empty: bolt is locked back and gets released
+    const c = ammo === 0 && !manual ? clips.reloadEmpty : clips.reloadTactical;   // empty: bolt is locked back and gets released
+    if (manual && ammo === 0) loadFromEmpty = true;
     anim.play(c, c.dur * stats.reloadTime / (isPistol ? 1.6 : 2.2));
   }
 
@@ -439,11 +466,24 @@ export function mountRange(el: HTMLElement): () => void {
       case 'click': sfx.click(); break;
       case 'handling': sfx.thud(); break;
       case 'melee': melee(); break;
+      case 'eject': spawnCasing(); break;
+      case 'pumpBack': sfx.pump(true); kickZ += 0.006; break;
+      case 'pumpFwd': sfx.pump(false); kickZ -= 0.006; break;
+      case 'boltOpen': sfx.boltAction(true); break;
+      case 'boltClose': sfx.boltAction(false); kickZ -= 0.004; break;
+      case 'shellIn': ammo = Math.min(stats.magSize, ammo + 1); weapon.setAmmo(ammo); sfx.shell(); drawHud(); break;
+      case 'cylOpen': sfx.click(); break;
+      case 'cylClose': sfx.magIn(); break;
+      case 'dump': for (let i = 0, n = stats.magSize - ammo; i < n; i++) spawnCasing(); sfx.magOut(); weapon.setAmmo(0); break;
     }
   };
   anim.onEnd = (c) => {
     if (c.name === 'clear') { jam = null; holdOpen = ammo === 0 && mags.length > 0; drawHud(); }
-    else if (c.name === 'reload') holdOpen = false;
+    else if (c.name === 'reload') { holdOpen = false; if (manual && loadFromEmpty) { loadFromEmpty = false; needCycle = true; cycleDelay = 0.05; } }
+    else if (c.name === 'cycle') needCycle = false;
+    else if (c.name === 'loadStart') anim.play(clips.loadShell, Math.max(0.3, stats.reloadTime));
+    else if (c.name === 'loadShell') { if (ammo < stats.magSize && !stopLoad) anim.play(clips.loadShell, Math.max(0.3, stats.reloadTime)); else anim.play(clips.loadEnd); }
+    else if (c.name === 'loadEnd') { loading = false; if (loadFromEmpty) { loadFromEmpty = false; needCycle = true; cycleDelay = 0.05; } }
     else if (c.name === 'holster') go('gunsmith');
   };
 
@@ -469,90 +509,99 @@ export function mountRange(el: HTMLElement): () => void {
     if (!stats.canFire) { sfx.click(); say('cannot fire'); return; }
     if (jam) { sfx.click(); say('malfunction · R to clear'); if (!anim.busy) anim.play(clips.dryFire); return; }
     if (ammo <= 0) { sfx.click(); say('empty · R to reload'); if (!anim.busy) anim.play(clips.dryFire); return; }
+    if (needCycle) return;
     ammo--; shots++;
-    weapon.setAmmo(ammo);
+    weapon.setAmmo(isRevolver ? stats.magSize : ammo);   // a revolver keeps its (spent) cases until reloaded
     cooldown = fireInterval;
     bolt = 1; flashT = 0.045;
-    sfx.shot(kind, stats.suppressed, stats.loudness);
+    sfx.shot(snd, stats.suppressed, stats.loudness);
 
     const adsE = smooth(0, 1, ads);
-    const spreadDeg = (stats.spread * lerp(1, 0.1, adsE) + bloom) * (1 + moveAmt * 0.6) * (pos.y > 0.01 ? 2 : 1);
-    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Math.tan(rad(spreadDeg));
+    const spreadDeg = (stats.spread * lerp(1, adsK, adsE) + bloom) * (1 + moveAmt * 0.6) * (pos.y > 0.01 ? 2 : 1);
     camera.updateMatrixWorld();
-    const dir = tmpV.set(Math.cos(a) * r, Math.sin(a) * r, -1).normalize().applyQuaternion(camera.quaternion).clone();
     const origin = camera.getWorldPosition(new THREE.Vector3());
-    ray.set(origin, dir); ray.far = 500;
-    const hit = ray.intersectObjects(world.hittables, false)[0];
-    const end = hit ? hit.point.clone() : origin.clone().addScaledVector(dir, 300);
-    const dist = origin.distanceTo(end);
-
-    // tracer from the muzzle
+    const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);   // where the weapon points; pellets scatter around it
     weapon.root.updateWorldMatrix(true, false);
     const mw = vmToWorld(vmRoot.localToWorld(tmpV2.copy(M)), new THREE.Vector3());
-    if (dist > 4) {
-      const t = tracers[tracerI++ % tracers.length];
-      t.m.position.copy(mw); t.m.lookAt(end);
-      t.m.scale.set(0.012, 0.012, mw.distanceTo(end));
-      t.m.visible = true; t.life = 0.06;
-    }
     muzzleLight.position.copy(mw);
-    muzzleLight.intensity = 30 * stats.flash;
+    muzzleLight.intensity = 30 * stats.flash * power;
 
-    if (hit) {
+    let anyHit = false, dealt = 0, pelletsOn = 0, label = '', hitDist = 0, down = false, crit = false, steelSize = 0;
+    for (let pi = 0; pi < stats.pellets; pi++) {
+      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Math.tan(rad(spreadDeg));
+      const pd = tmpV.set(Math.cos(a) * r, Math.sin(a) * r, -1).normalize().applyQuaternion(camera.quaternion).clone();
+      ray.set(origin, pd); ray.far = 700;
+      const hit = ray.intersectObjects(world.hittables, false)[0];
+      const end = hit ? hit.point.clone() : origin.clone().addScaledVector(pd, 300);
+      const dist = origin.distanceTo(end);
+      if (dist > 4 && pi < 4) {   // tracer from the muzzle
+        const t = tracers[tracerI++ % tracers.length];
+        t.m.position.copy(mw); t.m.lookAt(end);
+        t.m.scale.set(0.012, 0.012, mw.distanceTo(end));
+        t.m.visible = true; t.life = 0.06;
+      }
+      if (!hit) continue;
       const obj = hit.object as THREE.Mesh;
-      const n = hit.face ? hit.face.normal.clone().transformDirection(obj.matrixWorld) : dir.clone().negate();
+      const n = hit.face ? hit.face.normal.clone().transformDirection(obj.matrixWorld) : pd.clone().negate();
       const target = obj.userData.target as Target | undefined;
       let steel = false;
       if (target) {
         const falloff = dist <= stats.range ? 1 : Math.max(0.4, 1 - ((dist - stats.range) / (stats.range * 2)) * 0.6);
         const res = target.hit(obj, hit.point, stats.damage * falloff);
         steel = res.steel;
-        hits++; hitT = 0.18;
-        hitmark.style.filter = res.critical || res.down ? 'drop-shadow(0 0 3px #ff6a2a)' : '';
-        lastHit = `${res.label} · ${dist.toFixed(0)} m` + (res.steel ? '' : ` · ${res.damageDealt.toFixed(0)} dmg`) + (res.down ? ' · down' : '');
-        // sound arrives after the bullet's flight time
-        const delay = Math.min(900, (dist / stats.velocity) * 1000 + (dist / 343) * 1000);
-        if (res.steel) setTimeout(() => sfx.ding(res.size), delay); else setTimeout(() => sfx.thud(), delay);
+        anyHit = true; pelletsOn++; dealt += res.damageDealt; hitDist = dist; label = res.label;
+        down = down || res.down; crit = crit || res.critical;
+        if (res.steel) steelSize = res.size;
       }
       const d = decals[decalI++ % decals.length];
       d.removeFromParent();
       d.material = steel ? decalSteelMat : decalMat;
       d.position.copy(hit.point).addScaledVector(n, 0.002);
       d.quaternion.setFromUnitVectors(Z, n);
-      d.scale.setScalar(steel ? 1.8 : 1);
+      d.scale.setScalar((steel ? 1.8 : 1) * (cls === 'amr' ? 2.2 : cls === 'shotgun' ? 0.7 : 1));
       d.visible = true;
       scene.add(d);
       obj.attach(d);
-      spawnPuff(hit.point.clone().addScaledVector(n, 0.03), steel, steel ? 0.25 : 0.35);
+      if (pi < 3) spawnPuff(hit.point.clone().addScaledVector(n, 0.03), steel, (steel ? 0.25 : 0.35) * (0.7 + 0.3 * power));
+    }
+    if (anyHit) {
+      hits++; hitT = 0.18;
+      hitmark.style.filter = crit || down ? 'drop-shadow(0 0 3px #ff6a2a)' : '';
+      lastHit = `${label} · ${hitDist.toFixed(0)} m` + (steelSize ? '' : ` · ${dealt.toFixed(0)} dmg`) + (stats.pellets > 1 ? ` · ${pelletsOn}/${stats.pellets} pellets` : '') + (down ? ' · down' : '');
+      // sound arrives after the bullet's flight time
+      const delay = Math.min(900, (hitDist / stats.velocity) * 1000 + (hitDist / 343) * 1000);
+      if (steelSize) setTimeout(() => sfx.ding(steelSize), delay); else setTimeout(() => sfx.thud(), delay);
     }
 
     // malfunction roll (J forces one), otherwise eject normally; the last round locks the action open
-    if (ammo > 0 && (forceJam || Math.random() < 0.005)) {
+    if (manual) { needCycle = true; cycleDelay = stats.action === 'pump' ? 0.1 : 0.16; }
+    else if (isRevolver) cylTarget += (Math.PI * 2) / Math.max(1, stats.magSize);
+    else if (ammo > 0 && (forceJam || Math.random() < 0.005)) {
       forceJam = false;
       jam = Math.random() < 0.4 ? 'doublefeed' : 'stovepipe';
       stoveCase.visible = jam === 'stovepipe';
       if (jam === 'doublefeed') spawnCasing();
       say(jam === 'stovepipe' ? 'stovepipe · R to clear' : 'double feed · R to clear');
     } else spawnCasing();
-    if (ammo === 0 && mags.length) holdOpen = true;
+    if (ammo === 0 && mags.length && stats.action === 'auto' && cls !== 'lmg') holdOpen = true;
 
     // recoil
     const k = stats.recoil * lerp(1, 0.75, adsE);
-    const rc = stats.recoil, af = lerp(1, 0.62, adsE), snap = isPistol ? 1.7 : kind === 'rifle' ? 1.1 : 0.85;
+    const rc = Math.min(stats.recoil, 3.4), af = lerp(1, 0.62, adsE), snap = isPistol ? 1.7 : kind === 'rifle' ? 1.1 : 0.85, pw = 0.7 + 0.3 * power;
     burst = sinceShot < 0.25 ? burst + 1 : 0;
     sinceShot = 0;
     // aim climb: builds through a burst, wanders sideways in a loose pattern
     recoilTP += rad(k * 1.45);
     recoilTY += rad(k * (Math.sin(burst * 0.85 + 0.6) * 0.5 + (Math.random() - 0.5) * 0.7));
     // visual kick: the weapon drives back and flips up, twists, then springs home past its rest pose
-    sGunZ.kick((0.5 + 0.42 * rc) * af * (isPistol ? 0.8 : 1));
+    sGunZ.kick((0.5 + 0.42 * rc) * af * (isPistol ? 0.8 : 1) * pw);
     sGunPitch.kick((0.75 + 0.7 * rc) * af * snap);
     sGunRoll.kick((Math.random() - 0.5) * (0.9 + 0.5 * rc) * af);
     sGunYaw.kick((Math.random() - 0.5) * (0.5 + 0.3 * rc) * af);
     sGunY.kick((0.1 + 0.06 * rc) * af);
-    sCamPunch.kick((0.1 + 0.11 * rc) * af);
-    sCamRoll.kick((Math.random() - 0.5) * (0.16 + 0.08 * rc));
-    sFov.kick(34 * af * (kind === 'rifle' ? 1.2 : 1));
+    sCamPunch.kick((0.1 + 0.11 * rc) * af * power);
+    sCamRoll.kick((Math.random() - 0.5) * (0.16 + 0.08 * rc) * power);
+    sFov.kick(34 * af * (kind === 'rifle' ? 1.2 : 1) * power);
     emitShotGas(mw, dir);
     bloom = Math.min(stats.spread * 1.5, bloom + stats.spread * 0.18);
     fFace.rotation.z = Math.random() * 6.28;
@@ -632,17 +681,26 @@ export function mountRange(el: HTMLElement): () => void {
 
     // --- weapon state
     if (anim.busy && anim.clip!.cancelable && anim.is('inspect') && (aiming || trigger)) anim.stop();
-    ads = THREE.MathUtils.clamp(ads + (aiming && !blocked() && !sprint ? 1 : -1) * dt / Math.max(0.05, stats.adsTime), 0, 1);
+    ads = THREE.MathUtils.clamp(ads + (aiming && (!blocked() || anim.is('cycle')) && !sprint ? 1 : -1) * dt / Math.max(0.05, stats.adsTime), 0, 1);
     const adsE = smooth(0, 1, ads);
     cooldown -= dt;
-    if (active && trigger && !blocked() && cooldown <= 0 && !sprint && (mode === 'auto' || triggerFresh)) fire();
+    if (loading && triggerFresh) stopLoad = true;                      // a trigger pull interrupts round-by-round loading
+    if (needCycle && !anim.busy) { cycleDelay -= dt; if (cycleDelay <= 0) anim.play(stats.action === 'pump' ? clips.pump : clips.boltCycle, stats.cycleTime); }
+    if (active && trigger && !blocked() && !needCycle && cooldown <= 0 && !sprint && (mode === 'auto' || triggerFresh)) fire();
     triggerFresh = false;
     bloom = Math.max(0, bloom - dt * stats.spread * 2.2);
     bolt = Math.max(0, bolt - dt / Math.min(0.09, fireInterval * 0.8));
     anim.update(dt);
     const magOff = anim.get('mag');
-    for (const m of mags) { m.holder.position.y = -0.34 * magOff * magOff; m.holder.position.x = -0.05 * magOff; m.holder.visible = magOff < 0.985; }
-    weapon.setBolt(anim.has('bolt') ? anim.get('bolt') : jam ? (jam === 'stovepipe' ? 0.45 : 0.6) : holdOpen ? 1 : Math.sin(Math.PI * bolt));
+    for (const m of mags) if (!m.def.props.cylinder) { m.holder.position.y = -0.34 * magOff * magOff; m.holder.position.x = -0.05 * magOff; m.holder.visible = magOff < 0.985; }
+    weapon.setBolt(anim.has('bolt') ? anim.get('bolt') : jam ? (jam === 'stovepipe' ? 0.45 : 0.6) : holdOpen ? 1 : manual ? 0 : Math.sin(Math.PI * bolt));
+    weapon.setPump(anim.get('pump'));
+    if (isRevolver) {
+      cylAngle = lerp(cylAngle, cylTarget, Math.min(1, dt * 22));
+      weapon.setCylinder(cylAngle);
+      const co = anim.get('cyl');
+      for (const m of mags) if (m.def.props.cylinder) { m.holder.position.set(-0.032 * co, -0.01 * co, 0); m.holder.visible = true; }
+    }
     sprintT = lerp(sprintT, sprint && !blocked() ? 1 : 0, Math.min(1, dt * 9));
     const air = pos.y > 0.001;
     if (wasAir && !air) { landKick = 0.02; sHop.kick(-1.1); sCamDip.kick(-0.55); }
@@ -689,8 +747,11 @@ export function mountRange(el: HTMLElement): () => void {
     hands.setVisible(handsOn);
     if (handsOn) {
       weapon.root.getWorldQuaternion(gunQ);
-      hands.right.position.copy(weapon.root.localToWorld(tmpV.copy(rOff)));
-      hands.right.quaternion.copy(gunQ).multiply(rRot);
+      const rh = anim.lh('rh');   // the firing hand leaves the grip to work a bolt
+      anchor(rh.a, lpB, lqB);
+      if (rh.b !== rh.a) { anchor(rh.b, lpA, lqA); lpB.lerp(lpA, rh.k); lqB.slerp(lqA, rh.k); lpB.y += Math.sin(Math.PI * rh.k) * 0.015; }
+      hands.right.position.copy(lpB);
+      hands.right.quaternion.copy(lqB);
       const l = anim.lh();
       anchor(l.a, lpA, lqA);
       const travel = l.b !== l.a ? Math.sin(Math.PI * l.k) : 0;   // the hand opens while it moves between holds
@@ -767,7 +828,7 @@ export function mountRange(el: HTMLElement): () => void {
 
     // --- HUD
     const hgt = el.clientHeight;
-    const spreadNow = (stats.spread * lerp(1, 0.1, adsE) + bloom) * (1 + moveAmt * 0.6);
+    const spreadNow = (stats.spread * lerp(1, adsK, adsE) + bloom) * (1 + moveAmt * 0.6);
     const gap = 3 + (Math.tan(rad(spreadNow)) / Math.tan(rad(camera.fov / 2))) * (hgt / 2);
     const [cl, cr, cu, cd] = cross.children as unknown as HTMLElement[];
     cl.style.left = -gap - 7 + 'px'; cr.style.left = gap + 'px'; cu.style.top = -gap - 7 + 'px'; cd.style.top = gap + 'px';
