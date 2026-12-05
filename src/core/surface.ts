@@ -55,7 +55,7 @@ const pendingAssign = new Map<string, { name: string; scale: number }>();
 
 /** Loads the scanned surface maps and grime overlays. The shader falls back to flat maps until they arrive. */
 export async function loadSurfaceTextures(): Promise<void> {
-  const T = '/textures/';
+  const T = import.meta.env.BASE_URL + 'textures/';
   const amb = (id: string) => loadScan(id, { n: `${T}${id}_normal.webp`, r: `${T}${id}_rough.webp` });
   await Promise.all([
     amb('Metal027'), amb('Metal009'), amb('Metal050A'), amb('Plastic012A'), amb('Rubber001'),

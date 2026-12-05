@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { BASE } from './manifest';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
 // CC0 HDRIs from Poly Haven. Loaded once at start-up; the generated environments below are the fallback.
-const HDRI_FILES = { studio: '/hdri/studio_small_09_1k.hdr', sky: '/hdri/kloofendal_43d_clear_puresky_2k.hdr' };
+const HDRI_FILES = { studio: BASE + 'hdri/studio_small_09_1k.hdr', sky: BASE + 'hdri/kloofendal_43d_clear_puresky_2k.hdr' };
 const hdri: Partial<Record<keyof typeof HDRI_FILES, THREE.DataTexture>> = {};
 
 export async function loadHDRIs(): Promise<void> {

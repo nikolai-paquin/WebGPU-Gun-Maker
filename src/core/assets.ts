@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { ALL } from './manifest';
+import { ALL, BASE } from './manifest';
 import type { PartDef } from './types';
 import { makeStudioEnvironment } from './environment';
 import { adoptWearAttribute, applyDetail, assignScan, cloneDetailed, FURNITURE_WOOD, WEAR } from './surface';
@@ -132,7 +132,7 @@ export function highlightMaterial(base: THREE.MeshStandardMaterial, strength = 1
 // ----------------------------------------------------------------------------- GLB cache
 
 const loader = new GLTFLoader();
-loader.setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'));   // parts are Draco-compressed by blender/build.py
+loader.setDRACOLoader(new DRACOLoader().setDecoderPath(BASE + 'draco/'));   // parts are Draco-compressed by blender/build.py
 const cache = new Map<string, THREE.Object3D>();
 
 // ---- per-part materials: a part with baked maps needs its own material instances (same look, its own AO / normal map)
@@ -140,7 +140,7 @@ const mapLoader = new THREE.TextureLoader();
 const partMats = new Map<string, { role: string; mat: THREE.MeshStandardMaterial }>();
 const USE_NORMAL = !location.search.includes('nonormal') && !location.hash.includes('nonormal');
 function bakedMap(url: string): THREE.Texture {
-  const t = mapLoader.load('/' + url);
+  const t = mapLoader.load(BASE + url);
   t.flipY = false;                       // glTF UV convention
   t.colorSpace = THREE.NoColorSpace;
   t.anisotropy = 4;
@@ -219,7 +219,7 @@ export async function preloadParts(onProgress?: (done: number, total: number) =>
   await Promise.all(ALL.map(async p => {
     if (!cache.has(p.id)) {
       try {
-        const gltf = await loader.loadAsync('/' + p.file + '?v=5-' + p.tris);
+        const gltf = await loader.loadAsync(BASE + p.file + '?v=5-' + p.tris);
         prepare(gltf.scene, p);
         cache.set(p.id, gltf.scene);
       } catch (e) {

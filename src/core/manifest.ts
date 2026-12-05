@@ -6,11 +6,14 @@ export const SLOT_LABEL: Record<string, string> = {
   choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel', jaw: 'Jaw', carrier: 'Shell carrier',
 };
 
+/** Where the site is served from: './' in a build, so it also works under a sub-path such as GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL;
+
 export const PARTS = new Map<string, PartDef>();
 export let ALL: PartDef[] = [];
 
 export async function loadManifest(): Promise<void> {
-  const res = await fetch('/parts/manifest.json', { cache: 'no-store' });
+  const res = await fetch(BASE + 'parts/manifest.json', { cache: 'no-store' });
   const data = await res.json();
   ALL = data.parts as PartDef[];
   PARTS.clear();

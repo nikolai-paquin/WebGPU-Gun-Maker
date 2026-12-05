@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { FINISHES, FURNITURES, getFinish, getFurniture, getWear, makeEnvironment } from '../core/assets';
 import { addFinish, aoPass, bloomPass, makeComposer, RenderPass } from '../core/post';
-import { compatible, computeStats, PARTS, receivers, setPart, SLOT_LABEL, STAT_ROWS, walk, type Visit } from '../core/manifest';
+import { BASE, compatible, computeStats, PARTS, receivers, setPart, SLOT_LABEL, STAT_ROWS, walk, type Visit } from '../core/manifest';
 import {
   activeReceiver, applyFinish, applyFurniture, applyWear, currentBuild, deleteSaved, loadSaved, onChange, resetBuild, saveBuild, savedBuilds,
   selectReceiver, setBuild,
@@ -184,7 +184,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     if (!v.socket) {
       right.replaceChildren(h('header', {}, h('div', { class: 'label' }, 'Receiver'), h('h2', {}, v.def!.name), h('p', {}, v.def!.desc || 'The core of the weapon. Every other part mounts to it.')),
         h('div', { class: 'options' }, receivers().map(r => h('button', { class: 'opt' + (r.id === v.def!.id ? ' on' : ''), onclick: () => selectReceiver(r.id) },
-          h('div', { class: 'thumb' }, h('img', { src: '/' + r.thumb, alt: '' })), h('div', { class: 'meta' }, h('b', {}, r.name), h('div', { class: 'chips' }, h('span', {}, r.base?.caliber ?? ''), h('span', {}, `${r.base?.fireRate ?? ''} rpm`)))))));
+          h('div', { class: 'thumb' }, h('img', { src: BASE + r.thumb, alt: '' })), h('div', { class: 'meta' }, h('b', {}, r.name), h('div', { class: 'chips' }, h('span', {}, r.base?.caliber ?? ''), h('span', {}, `${r.base?.fireRate ?? ''} rpm`)))))));
       return;
     }
     const opts = compatible(v.socket, v.ctx);
@@ -197,7 +197,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
         h('button', { class: 'opt' + (!v.def ? ' on' : ''), onclick: () => mount(v.path, null), onmouseenter: hoverPreview(null), onmouseleave: clear },
           h('div', { class: 'thumb none' }, '∅'), h('div', { class: 'meta' }, h('b', {}, 'None'), h('div', { class: 'chips' }, h('span', {}, 'Remove this part')))),
         opts.map(p => h('button', { class: 'opt' + (v.def?.id === p.id ? ' on' : ''), onclick: () => mount(v.path, p.id), onmouseenter: hoverPreview(p.id), onmouseleave: clear },
-          h('div', { class: 'thumb' }, h('img', { src: '/' + p.thumb, alt: '', loading: 'lazy' })), h('div', { class: 'meta' }, h('b', {}, p.name), chips(p)))),
+          h('div', { class: 'thumb' }, h('img', { src: BASE + p.thumb, alt: '', loading: 'lazy' })), h('div', { class: 'meta' }, h('b', {}, p.name), chips(p)))),
         opts.length === 0 ? h('div', { class: 'chips', style: { padding: '8px' } }, 'No compatible parts') : null),
     );
   }

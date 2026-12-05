@@ -29,7 +29,7 @@ const MATS: Record<string, THREE.Material> = { glove_fabric: fabric, glove_leath
 
 export async function loadHands(): Promise<void> {
   if (template) return;
-  const gltf = await new GLTFLoader().loadAsync('/hands/hand.glb?v=2');
+  const gltf = await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'hands/hand.glb?v=2');
   gltf.scene.traverse(o => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
