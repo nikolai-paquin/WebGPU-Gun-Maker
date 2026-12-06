@@ -790,37 +790,37 @@ def shotgun_stock_pgo(b):
       desc="Gas-operated self-loading 12-gauge receiver: swelled alloy upper on a polymer trigger pack, a short optic "
            "rail between two ramps and a reciprocating charging handle.")
 def shotgun_receiver_gas(b):
-    ZC, H = (RX_TOP + RX_BOT) / 2, RX_TOP - RX_BOT
-    XS = RX_W / 2 + 0.0010                      # half width of the swelled mid-section
-    sec = dict(w=RX_W, h=H, z=ZC, rt=0.0085, rb=0.0045)
-    body = b.loft('body', [dict(sec, y=-RX_LEN, w=RX_W - 0.002, h=H - 0.002),
-                           dict(sec, y=-RX_LEN + 0.003),
-                           dict(sec, y=-0.190, w=2 * XS), dict(sec, y=-0.110, w=2 * XS), dict(sec, y=-0.030, w=2 * XS),
-                           dict(sec, y=-0.004),
-                           dict(sec, y=0.0, w=RX_W - 0.002, h=H - 0.002)], bevel=0.0007, interp=2)
+    XS = RX_W / 2
+    HT = 0.0268                                # sight hump behind the rail (level with the rail top)
+    GB = -0.0560                               # underside of the gas housing at the front
+    # side silhouette: humped, sloped back; relieved belly over the loading port; deep gas housing at the front
+    body = side(b, 'body', [(0.0, RX_TOP, 0.0), (-0.1660, RX_TOP, 0.0020), (-0.1710, HT, 0.0030), (-0.1930, HT, 0.0070),
+                            (-0.2150, RX_TOP + 0.0002, 0.0030), (-0.2150, RX_BOT, 0.0030), (-0.1280, RX_BOT, 0.0020),
+                            (-0.1200, -0.0430, 0.0040), (-0.0470, -0.0430, 0.0040), (-0.0380, GB, 0.0050), (0.0, GB, 0.0)],
+                RX_W, r=0.002, mat='primary', round=0.0045, n=3)
+    b.cut(body, b.box('notch', (0.0050, 0.040, 0.0080), (0, -0.1820, HT + 0.0010), bevel=0))
     # ejection port: machined surround, then the port pocket (right side)
     b.cut(body, b.profile('port_sur', rrect(-0.1040, -0.0310, -0.0135, 0.0150, 0.0040), 0.010,
                           loc=(XS + 0.005 - 0.0012, 0, 0)))
     b.cut(body, b.profile('port_cut', rrect(-0.1000, -0.0350, -0.0100, 0.0120, 0.0025), 0.030, loc=(0.019, 0, 0)))
     # loading port underneath (pocket with a chamfered mouth)
-    b.cut(body, b.stadium('lport', 0.0900, 0.0235, 0.060, loc=(0, -0.0805, -0.0485), long='Y', deep='Z'))
-    b.cut(body, b.stadium('lport_ch', 0.0960, 0.0285, 0.006, loc=(0, -0.0805, -0.0500), long='Y', deep='Z'))
+    b.cut(body, b.stadium('lport', 0.0700, 0.0235, 0.060, loc=(0, -0.0840, -0.0485), long='Y', deep='Z'))
+    b.cut(body, b.stadium('lport_ch', 0.0740, 0.0275, 0.004, loc=(0, -0.0840, -0.0430), long='Y', deep='Z'))
     # raked lightening cuts behind the port (both sides), marking panel on the left, belt line under the port
-    b.cut(body, mslot(b, 'speed', [(0.0270, 0.0056, 0.0050, (sx * XS, yy, -0.0010), (55, 0, 0))
-                                   for sx in (1, -1) for yy in (-0.1860, -0.1680, -0.1500, -0.1320)]))
+    b.cut(body, mslot(b, 'speed', [(0.0270, 0.0056, 0.0050, (sx * XS, yy, 0.0005), (55, 0, 0))
+                                   for sx in (1, -1) for yy in (-0.1800, -0.1620, -0.1440, -0.1260)]))
     b.cut(body, b.profile('pnl_l', rrect(-0.1120, -0.0340, -0.0300, -0.0050, 0.0040), 0.010,
                           loc=(-(XS + 0.005 - 0.0008), 0, 0)))
-    b.cut(body, mslot(b, 'belt', [(0.0900, 0.0016, 0.0016, (sx * XS, -0.0800, -0.0395)) for sx in (1, -1)]))
-    # steel barrel-extension collar round the front, with gas vents drilled through into the body
-    cs = dict(w=2 * XS + 0.0016, h=H + 0.0050, z=ZC - 0.0018, rt=0.0092, rb=0.0060)
-    col = b.loft('collar_f', [dict(cs, y=-0.0275, w=2 * XS, h=H + 0.0034), dict(cs, y=-0.0260), dict(cs, y=-0.0045),
-                              dict(cs, y=-0.0030, w=2 * XS - 0.001, h=H + 0.0034)], mat='metal', bevel=0.0004, interp=0)
-    vents = [(0.0036, 0.0036, 0.0070, (sx * (XS + 0.0006), -0.0150, zz)) for sx in (1, -1) for zz in (0.0050, -0.0030, -0.0110)]
-    b.cut(col, mslot(b, 'gas_v', vents))
-    b.cut(body, mslot(b, 'gas_v2', vents))
+    # gas-piston housing: a proud steel block low at the front, drilled vents, a gas plug under the magazine tube
+    gb = side(b, 'gas_blk', [(-0.0440, -0.0260, 0.0050), (-0.0020, -0.0260, 0.0020), (-0.0020, GB - 0.0015, 0.0040),
+                             (-0.0360, GB - 0.0015, 0.0060), (-0.0460, -0.0440, 0.0030)], RX_W + 0.0040, mat='metal', round=0.0028)
+    b.cut(gb, mslot(b, 'gas_v', [(0.0040, 0.0040, 0.0080, (sx * (XS + 0.0020), yy, -0.0495)) for sx in (1, -1)
+                                 for yy in (-0.0300, -0.0210, -0.0120)]))
     for sx in (1, -1):
-        b.screw('col_sc%d' % sx, (sx * (XS + 0.0007), -0.0150, -0.0300), axis='X' if sx > 0 else '-X', r=0.0020,
+        b.screw('gb_sc%d' % sx, (sx * (XS + 0.0019), -0.0360, -0.0330), axis='X' if sx > 0 else '-X', r=0.0020,
                 height=0.0008, kind='hex')
+    b.cyl('gas_plug', 0.0050, 0.0100, (0, 0.0030, -0.0505), mat='metal', segs=20, bevel=0.0006)
+    b.cyl('gas_nut', 0.0036, 0.0030, (0, 0.0090, -0.0505), mat='bare', segs=6, bevel=0.0003)
     # front: barrel-ring face and mag-tube ring
     b.tube('mag_ring', 0.0140, 0.0116, 0.0015, (0, 0.00075, TUBE_Z), mat='metal', segs=28)
     b.lathe('bbl_ring', [(0.0, 0.0158), (0.0010, 0.0162), (0.0015, 0.0150)], loc=(0, 0.0, 0), mat='metal', segs=32)
@@ -829,11 +829,9 @@ def shotgun_receiver_gas(b):
     side(b, 'ramp_f', [(-0.0455, RX_TOP - 0.0010, 0.0), (-0.0455, 0.0228, 0.0015), (-0.0370, 0.0228, 0.0040),
                        (-0.0130, RX_TOP + 0.0006, 0.0010), (-0.0130, RX_TOP - 0.0010, 0.0)], 0.0190, r=0.001,
          mat='primary', round=0.0025)
-    side(b, 'ramp_r', [(-0.1645, RX_TOP - 0.0010, 0.0), (-0.1645, 0.0228, 0.0015), (-0.1740, 0.0228, 0.0040),
-                       (-0.2030, RX_TOP + 0.0006, 0.0010), (-0.2030, RX_TOP - 0.0010, 0.0)], 0.0190, r=0.001,
-         mat='primary', round=0.0025)
-    for nm, yy in (('f', -0.0410), ('r', -0.1690)):
-        b.screw('ramp_sc_' + nm, (0, yy, 0.0227), axis='Z', r=0.0019, height=0.0006, kind='hex')
+    b.screw('ramp_sc_f', (0, -0.0410, 0.0227), axis='Z', r=0.0019, height=0.0006, kind='hex')
+    mbox(b, 'hump_dots', [((0.0014, 0.0008, 0.0014), (sx * 0.0045, -0.1932, HT - 0.0020), (-24, 0, 0)) for sx in (1, -1)],
+         mat='accent', bevel=0)
     # interior wall seen through the open port, then the bolt with its charging handle (animated)
     b.box('port_wall', (0.0008, 0.064, 0.021), (0.0044, -0.0675, 0.0010), mat='metal', bevel=0.0)
     bolt = b.box('bolt', (0.0120, 0.0700, 0.0200), (0.0035, -0.0640, 0.0010), mat='bare', bevel=0.0010, node='anim_bolt')
@@ -877,8 +875,8 @@ def shotgun_receiver_gas(b):
     PINS = [(-0.1500, -0.0405), (-0.2060, -0.0440)]
     mcyl(b, 'pins', [(0.0023, 2 * XS + 0.0030, (0, y, z)) for (y, z) in PINS], mat='bare', segs=14)
     # QD sling cup at the rear (left)
-    b.cyl('qd', 0.0060, 0.0030, (-RX_W / 2, -0.2050, 0.0030), axis='X', mat='metal', segs=20, bevel=0.0004)
-    b.cyl('qd_in', 0.0029, 0.0034, (-RX_W / 2 - 0.0003, -0.2050, 0.0030), axis='X', mat='secondary', segs=12)
+    b.cyl('qd', 0.0060, 0.0030, (-RX_W / 2, -0.2040, -0.0080), axis='X', mat='metal', segs=20, bevel=0.0004)
+    b.cyl('qd_in', 0.0029, 0.0034, (-RX_W / 2 - 0.0003, -0.2040, -0.0080), axis='X', mat='secondary', segs=12)
     # markings
     b.text('t_model', 'BRANNOC AX-12', 0.0034, (-XS + 0.0007, -0.0730, -0.0135), side='left')
     b.text('t_cal', '12 GA 70 mm  GAS SEMI', 0.0021, (-XS + 0.0007, -0.0730, -0.0230), side='left')

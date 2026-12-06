@@ -810,13 +810,15 @@ def trench_receiver_slug(b):
     # heavy barrel collar round the front, with clamp screws
     fz, fh = (RX_FRONT_TOP + RX_BOT) / 2, RX_FRONT_TOP - RX_BOT
     b.loft('f_collar', [L(-0.0185, RX_W + 0.0004, fh + 0.0004, fz, rt=0.0060, rb=0.0050),
-                        L(-0.0165, RX_W + 0.0032, fh + 0.0030, fz, rt=0.0070, rb=0.0060),
-                        L(-0.0020, RX_W + 0.0032, fh + 0.0030, fz, rt=0.0070, rb=0.0060),
+                        L(-0.0170, RX_W + 0.0044, fh + 0.0040, fz, rt=0.0110, rb=0.0100),
+                        L(-0.0105, RX_W + 0.0044, fh + 0.0040, fz, rt=0.0110, rb=0.0100),
+                        L(-0.0090, RX_W + 0.0018, fh + 0.0016, fz, rt=0.0095, rb=0.0085),
+                        L(-0.0020, RX_W + 0.0018, fh + 0.0016, fz, rt=0.0095, rb=0.0085),
                         L(-0.0005, RX_W + 0.0004, fh + 0.0004, fz, rt=0.0060, rb=0.0050)], mat='metal', bevel=0.0004, interp=0)
-    cut_each(b, b.objs[-1], [mslot(b, 'fc_split', [(0.0220, 0.0013, 0.0030, (sx * (xs + 0.0016), -0.0093, -0.0160)) for sx in (1, -1)])])
+    cut_each(b, b.objs[-1], [mslot(b, 'fc_split', [(0.0050, 0.0013, 0.0040, (sx * (xs + 0.0022), -0.0138, -0.0160)) for sx in (1, -1)])])
     for sx in (1, -1):
         for zz in (0.0085, -0.0400):
-            b.screw('fc_sc%d_%d' % (sx, int(zz * 1e4 + 500)), (sx * (xs + 0.0015), -0.0093, zz), axis='X' if sx > 0 else '-X',
+            b.screw('fc_sc%d_%d' % (sx, int(zz * 1e4 + 500)), (sx * (xs + 0.0021), -0.0138, zz), axis='X' if sx > 0 else '-X',
                     r=0.0022, height=0.0009, kind='hex')
     # bolted steel bolsters over the rear half (both sides), each with a milled fuller
     BP = [(-0.2140, -0.0440), (-0.2140, 0.0020), (-0.2000, 0.0160), (-0.1180, 0.0160), (-0.1100, 0.0080), (-0.1100, -0.0440)]
@@ -824,7 +826,7 @@ def trench_receiver_slug(b):
     for sx in (1, -1):
         pl = b.profile('bolster%d' % sx, dedupe(fillet(BP, 0.0040)), 0.0030, loc=(sx * (xs + 0.0003), 0, 0), mat='metal',
                        bevel=0.0, round=0.0010)
-        cut_each(b, pl, [b.stadium('fuller%d' % sx, 0.0640, 0.0070, 0.0034, loc=(sx * FX, -0.1600, 0.0060), long='Y', deep='X')])
+        cut_each(b, pl, [b.stadium('fuller%d' % sx, 0.0660, 0.0080, 0.0200, loc=(sx * FX, -0.1590, 0.0050), long='Y', deep='X')])
         for (yy, zz) in ((-0.2085, -0.0050), (-0.1975, 0.0095), (-0.1160, 0.0090), (-0.1160, -0.0385), (-0.2085, -0.0385)):
             b.screw('bs%d_%d_%d' % (sx, int(-yy * 1e4), int(zz * 1e4 + 500)), (sx * FX, yy, zz), axis='X' if sx > 0 else '-X',
                     r=0.0021, height=0.0009, kind='torx')

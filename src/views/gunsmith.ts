@@ -125,7 +125,7 @@ export function mountGunsmith(shell: Shell): () => void {
     box.getCenter(center);
     floor.position.y = box.min.y - 0.09;
     if (lastReceiver !== build.part) {
-      lastReceiver = build.part;
+      if (!need.length) lastReceiver = build.part;   // still fetching parts: frame it again once the whole gun is here
       selected = null;
       fit(box);
     }

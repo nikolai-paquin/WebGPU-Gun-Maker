@@ -988,6 +988,13 @@ def breacher_receiver_lite(b):
             cy = sum(p[0] for p in pts) / len(pts)
             b.screw('lsc%d_%d' % (sx, k), (sx * (XS - D + 0.0007), cy, 0.0120), axis='X' if sx > 0 else '-X', r=0.0024,
                     height=0.0009, kind='hex')
+    # right side: stepped relief panel round the trigger group with a raised steel strake
+    cut_each(b, body, [b.profile('relief', fillet([(-0.1920, -0.0640), (-0.1920, -0.0300), (-0.1860, -0.0240), (-0.1040, -0.0240),
+                                                   (-0.0980, -0.0300), (-0.0980, -0.0560), (-0.1060, -0.0640)], 0.0030), 0.010,
+                                 loc=(XS + 0.005 - 0.0014, 0, 0), bevel=0)])
+    b.stadium('strake', 0.0560, 0.0056, 0.0030, loc=(XS - 0.0012, -0.1340, -0.0530), long='Y', deep='X', mat='metal', bevel=0.0006)
+    for yy in (-0.1540, -0.1140):
+        b.screw('stk_sc%d' % int(-yy * 1000), (XS + 0.0003, yy, -0.0530), axis='X', r=0.0017, height=0.0007, kind='hex')
     # parting line under the pockets and a row of lightening holes low at the front (both sides)
     cut_each(b, body, [mslot(b, 'part%d' % sx, [(0.1600, 0.0018, 0.0024, (sx * XS, -0.1050, -0.0180))]) for sx in (1, -1)])
     lp = para(-0.0760, 0.0520, zb=-0.0690, zt=-0.0510, sk=0.0060)
@@ -1031,9 +1038,9 @@ def breacher_receiver_lite(b):
     mbox(b, 'latches', [((0.0024, 0.0100, 0.0060), (sx * 0.0150, -0.0140, -0.0480)) for sx in (1, -1)], mat='bare')
     # angular steel trigger guard and a drilled flat trigger
     guard = side(b, 'guard', [(-0.0860, -0.0790, 0.0), (-0.0860, -0.0990, 0.004), (-0.0990, -0.1170, 0.008),
-                              (-0.1490, -0.1170, 0.008), (-0.1490, -0.0790, 0.0)], 0.0110, mat='metal', round=0.0025)
+                              (-0.1660, -0.1170, 0.006), (-0.1520, -0.0790, 0.0)], 0.0110, mat='metal', round=0.0025)
     cut_each(b, guard, [b.profile('guard_in', fillet([(-0.0925, -0.0830), (-0.0925, -0.0975), (-0.1015, -0.1110),
-                                                      (-0.1430, -0.1110), (-0.1430, -0.0830)], 0.0040), 0.04)])
+                                                      (-0.1555, -0.1110), (-0.1440, -0.0830)], 0.0040), 0.04)])
     trig = side(b, 'trigger', [(-0.1160, -0.0820), (-0.1175, -0.1040, 0.0012), (-0.1225, -0.1065, 0.0012),
                                (-0.1265, -0.0940), (-0.1270, -0.0820)], 0.0070, r=0.0014, mat='bare', round=0.0014, n=2)
     cut_each(b, trig, [mslot(b, 'trig_h', [(0.0042, 0.0042, 0.02, (0, -0.1218, -0.0900 - k * 0.0065)) for k in range(2)], segs=6)])
@@ -1055,9 +1062,9 @@ def breacher_receiver_lite(b):
     # markings and one small hazard mark per side
     b.text('t_model', 'OSKARD  LB-10', 0.0046, (-(XS + 0.0001), -0.1050, -0.0300), side='left')
     b.text('t_cal', '10 GA  64 mm  PUMP', 0.0024, (-(XS + 0.0001), -0.1050, -0.0400), side='left')
-    b.text('t_wasp', 'WASP', 0.0040, (XS + 0.0001, -0.0840, -0.0300), side='right')
-    b.text('t_serial', 'LB-01893', 0.0024, (XS + 0.0001, -0.0840, -0.0400), side='right')
-    warn_tri(b, 'warn1', (-0.1600, -0.0310), 0.010, 1, XS)
+    b.text('t_wasp', 'WASP', 0.0040, (XS - 0.0013, -0.1340, -0.0360), side='right')
+    b.text('t_serial', 'LB-01893', 0.0024, (XS + 0.0001, -0.0700, -0.0330), side='right')
+    warn_tri(b, 'warn1', (-0.1760, -0.0340), 0.010, 1, XS - 0.0014)
     warn_tri(b, 'warn-1', (-0.1640, -0.0300), 0.010, -1, XS)
     # ---------------------------------------------------------------- sockets / fx (identical to breacher_receiver)
     b.socket('barrel', (0, 0, 0), slot='barrel', tags=['breacher'], default='breacher_barrel_std')

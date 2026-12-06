@@ -333,6 +333,7 @@ export function mountRange(shell: Shell): () => void {
     else if (hadLock) { hadLock = false; pause(); }   // Esc released the lock
   };
   let edgeX = 0, edgeY = 0, thermalOn = false;
+  let dbgView: [number, number, number, number] | null = null;
   const onLeave = () => { edgeX = edgeY = 0; };
   const vel = new THREE.Vector3();
   const onMouseMove = (e: MouseEvent) => {
@@ -659,6 +660,8 @@ export function mountRange(shell: Shell): () => void {
       renderer.info.autoReset = true;
       return r;
     },
+    /** Hold the weapon still at a position and yaw in front of the camera, to look at it and the hands from outside. */
+    view(x?: number, y?: number, z?: number, ry?: number) { dbgView = x === undefined ? null : [x, y ?? 0, z ?? -0.6, ry ?? 0]; },
     reload, night() { onKeyDown(new KeyboardEvent('keydown', { code: 'KeyN' })); },
     state: () => ({ ammo, shots, hits, lastHit, ads, mode, active, stats, jam, clip: anim.clip?.name ?? null, u: anim.u, holdOpen }),
   };
@@ -789,6 +792,7 @@ export function mountRange(shell: Shell): () => void {
       kickR + sGunPitch.x + sLookY.x * lookK + sHop.x * 0.13 + Math.cos(bobT * 2) * 0.006 * bobA + anim.get('rx') + sp.rx * sprintT + idleRx - landKick * 1.5,
       (1 - adsE) * 0.035 + sGunYaw.x + sLookX.x * lookK + idleRy + anim.get('ry') + sp.ry * sprintT,
       (side ? side.roll * cantE * adsE : 0) + sGunRoll.x + sLookX.x * 0.75 * lookK - strafeT * 0.055 * calm + Math.sin(bobT) * 0.016 * bobA + anim.get('rz') + sp.rz * sprintT);
+    if (dbgView) { vmRoot.position.set(dbgView[0], dbgView[1], dbgView[2]); vmRoot.rotation.set(0, dbgView[3], 0); }
     vmRoot.updateMatrixWorld(true);
 
     // --- hands

@@ -917,7 +917,7 @@ def lmg_hg_walnut(b):
             "range": 65, "velocity": 860, "loudness": 1.2, "modes": ["auto", "semi"], "caliber": "5.56x45",
             "class": "lmg", "action": "auto", "feed": "belt", "adsSpread": 0.14},
       props={"platform": "LMG", "boltTravel": 0.06},
-      desc="Lightened machined-alloy assault receiver with a full-length top rail and a faster cyclic rate: quicker to "
+      desc="Lightened machined-alloy assault receiver with a wedge-nosed feed cover and a faster cyclic rate: quicker to "
            "shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.")
 def lmg_receiver_raider(b):
     HW = RX_W / 2
@@ -953,38 +953,45 @@ def lmg_receiver_raider(b):
     cz = 0.033
     cov = b.loft('cover', [dict(y=-0.2070, w=0.0500, h=0.0150, z=cz - 0.0005, rt=0.0060, rb=0.0010),
                            dict(y=-0.2030, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
-                           dict(y=-0.0540, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
-                           dict(y=-0.0430, w=0.0460, h=0.0130, z=cz - 0.0015, rt=0.0050, rb=0.0010)], bevel=0.0008,
+                           dict(y=-0.0860, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
+                           dict(y=-0.0800, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
+                           dict(y=-0.0430, w=0.0460, h=0.0070, z=0.0275, rt=0.0030, rb=0.0010)], bevel=0.0008,
                  interp=1)
-    b.cut(cov, mslot(b, 'cov_sl', [(0.014, 0.0040, 0.008, (sx * 0.0255, -0.1800 + i * 0.0340, 0.0385), (0, -sx * 45, 0))
+    b.cut(cov, mslot(b, 'cov_sl', [(0.014, 0.0040, 0.008, (sx * 0.0255, -0.1820 + i * 0.0290, 0.0385), (0, -sx * 45, 0))
                                    for i in range(4) for sx in (1, -1)], segs=4))
     side(b, 'cov_skirt', [(-0.1500, 0.0300), (-0.0700, 0.0300), (-0.0760, 0.0180, 0.004), (-0.1440, 0.0180, 0.004)],
          0.0030, r=0.0015, x=-0.0290, mat='primary', round=0.0010)
-    b.rail('rail', 0.150, (0, -0.2000, 0.0420))
-    b.cyl('hinge_pin', 0.0030, 0.0600, (0, -0.0470, 0.0300), axis='X', mat='bare', segs=14)
+    b.rail('rail', 0.120, (0, -0.2000, 0.0420))
+    b.cyl('hinge_pin', 0.0030, 0.0600, (0, -0.0470, 0.0285), axis='X', mat='bare', segs=14)
     for sx in (1, -1):
-        b.box('hinge_k%d' % sx, (0.0080, 0.0120, 0.0110), (sx * 0.0225, -0.0465, 0.0285), mat='primary', bevel=0.0020)
+        b.box('hinge_k%d' % sx, (0.0080, 0.0120, 0.0110), (sx * 0.0225, -0.0465, 0.0275), mat='primary', bevel=0.0020)
         b.cyl('latch%d' % sx, 0.0039, 0.0050, (sx * 0.0290, -0.1990, 0.0310), axis='X', mat='bare', segs=14, bevel=0.0006)
     # ---------------- fixed rear bridge carrying the rail on to the back of the receiver
-    brg = b.loft('bridge', [dict(y=-0.2965, w=0.0300, h=0.0160, z=0.0320, r=0.0040),
-                            dict(y=-0.2920, w=0.0360, h=0.0200, z=0.0320, r=0.0050),
+    brg = b.loft('bridge', [dict(y=-0.2965, w=0.0320, h=0.0060, z=0.0250, r=0.0025),
+                            dict(y=-0.2740, w=0.0360, h=0.0200, z=0.0320, r=0.0050),
                             dict(y=-0.2130, w=0.0360, h=0.0200, z=0.0320, r=0.0050),
                             dict(y=-0.2095, w=0.0320, h=0.0180, z=0.0320, r=0.0040)], bevel=0.0006, interp=0)
-    b.cut(brg, mslot(b, 'brg_win', [(0.026, 0.0060, 0.060, (0, yy, 0.0330)) for yy in (-0.2720, -0.2350)]))
-    b.rail('rail_rear', 0.080, (0, -0.2900, 0.0420))
-    mcyl(b, 'brg_pin', [(0.0020, 0.0376, (0, -0.2535, 0.0330))], mat='bare', segs=8)
+    b.cut(brg, mslot(b, 'brg_win', [(0.026, 0.0060, 0.060, (0, yy, 0.0330)) for yy in (-0.2400,)]))
+    b.rail('rail_rear', 0.060, (0, -0.2700, 0.0420))
+    mcyl(b, 'brg_pin', [(0.0020, 0.0376, (0, -0.2640, 0.0320))], mat='bare', segs=8)
     # ---------------- steel trunnion collar with cross bolts, rotary barrel latch (left)
     tsec = dict(w=RX_W + 0.003, h=H + 0.003, z=ZC, rt=0.0130, rb=0.0090)
-    tr = b.loft('trunnion', [dict(y=-0.0240, w=RX_W + 0.0005, h=H + 0.0005, z=ZC, rt=0.0115, rb=0.0075),
-                             dict(tsec, y=-0.0220), dict(tsec, y=-0.0020),
-                             dict(y=0.0000, w=RX_W, h=H, z=ZC, rt=0.0115, rb=0.0075)], mat='metal', bevel=0.0,
-                interp=0)
-    b.cut(tr, mbox(b, 'tr_fl', [((0.0044, 0.0036, 0.0280), (sx * (HW + 0.0015), -0.0185 + k * 0.0065, 0.0040))
+    tr = b.loft('trunnion', [dict(y=-0.0300, w=RX_W + 0.0005, h=H + 0.0005, z=ZC, rt=0.0115, rb=0.0075),
+                             dict(tsec, y=-0.0270), dict(tsec, y=-0.0070),
+                             dict(y=-0.0050, w=RX_W + 0.0005, h=H + 0.0005, z=ZC, rt=0.0115, rb=0.0075)],
+                mat='primary', bevel=0.0, interp=0)
+    b.cut(tr, mbox(b, 'tr_fl', [((0.0044, 0.0036, 0.0240), (sx * (HW + 0.0015), -0.0235 + k * 0.0065, -0.0010))
                                 for k in range(3) for sx in (1, -1)], bevel=0))
-    b.cut(tr, mbox(b, 'tr_fl_t', [((0.0240, 0.0036, 0.0044), (0, -0.0185 + k * 0.0065, RX_TOP + 0.0015))
-                                  for k in range(3)], bevel=0))
+    b.loft('lock_ring', [dict(y=-0.0048, w=RX_W + 0.0016, h=H + 0.0016, z=ZC, rt=0.0120, rb=0.0080),
+                         dict(y=-0.0004, w=RX_W + 0.0016, h=H + 0.0016, z=ZC, rt=0.0120, rb=0.0080)], mat='bare',
+           bevel=0.0005, interp=0)
+    blk = side(b, 'front_blk', [(-0.0400, 0.0220, 0.0), (-0.0010, 0.0220, 0.0), (-0.0010, 0.0380, 0.003),
+                                (-0.0230, 0.0380, 0.005), (-0.0400, 0.0290, 0.003)], 0.0300, mat='primary',
+               round=0.0040, bevel=0.0006)
+    b.cut(blk, mslot(b, 'blk_win', [(0.0130, 0.0050, 0.050, (0, -0.0140, 0.0315))], segs=5))
+    mcyl(b, 'blk_pin', [(0.0022, 0.0316, (0, -0.0300, 0.0265))], mat='bare', segs=8)
     for sx, ax in ((1, 'X'), (-1, '-X')):
-        b.screw('tr_sc%d' % sx, (sx * (HW + 0.0014), -0.0120, -0.0190), axis=ax, r=0.0030, height=0.0014, kind='torx',
+        b.screw('tr_sc%d' % sx, (sx * (HW + 0.0014), -0.0170, -0.0210), axis=ax, r=0.0030, height=0.0014, kind='torx',
                 mat='bare')
     b.lathe('qc_knob', [(0.0, 0.0085), (0.0010, 0.0095), (0.0050, 0.0095), (0.0062, 0.0080), (0.0066, 0.0001)],
             loc=(-HW - 0.0012, -0.0450, 0.0060), axis='X', rot=(0, 0, 180), mat='metal', segs=20)
@@ -1004,10 +1011,10 @@ def lmg_receiver_raider(b):
          mat='metal', bevel=0.0008)
     b.box('mount_latch', (0.020, 0.0100, 0.0080), (0, -0.0560, RX_BOT - 0.0020), mat='metal', bevel=0.0010)
     # ---------------- front sling lug bridging the step down to the handguard
-    lug = side(b, 'front_lug', [(-0.0470, -0.0300, 0.0), (-0.0020, -0.0300, 0.0), (-0.0020, -0.0390, 0.003),
-                                (-0.0300, -0.0390, 0.004), (-0.0470, -0.0335, 0.002)], 0.0300, mat='primary',
+    lug = side(b, 'front_lug', [(-0.0400, -0.0300, 0.0), (-0.0020, -0.0300, 0.0), (-0.0020, -0.0520, 0.005),
+                                (-0.0180, -0.0540, 0.006), (-0.0400, -0.0350, 0.003)], 0.0260, mat='primary',
                round=0.0030, bevel=0.0006)
-    b.cut(lug, mslot(b, 'lug_sl', [(0.0160, 0.0036, 0.050, (0, -0.0170, -0.0352))], segs=5))
+    b.cut(lug, mslot(b, 'lug_sl', [(0.0120, 0.0060, 0.050, (0, -0.0130, -0.0440))], segs=5))
     # ---------------- body cross bolts (machined construction, no rivets)
     mcyl(b, 'xbolts', [(0.0024, RX_W + 0.0014, (0, y, z)) for y, z in ((-0.1500, 0.0200), (-0.0620, 0.0210),
                                                                      (-0.1850, -0.0270), (-0.0700, -0.0270))],
@@ -1015,16 +1022,17 @@ def lmg_receiver_raider(b):
     # ---------------- polymer trigger housing, squared guard, trigger, three-position selector
     LW = 0.036
     th = side(b, 'trig_house', [(-0.1760, -0.0280, 0.0), (-0.2990, -0.0280, 0.0), (-0.2990, -0.0390, 0.0040),
-                                (-0.2930, -0.0460, 0.0030), (-0.1860, -0.0460, 0.0030), (-0.1760, -0.0400, 0.0040)],
+                                (-0.2930, -0.0460, 0.0030), (-0.2395, -0.0460, 0.0015), (-0.2360, -0.0570, 0.0030),
+                                (-0.1920, -0.0570, 0.0050), (-0.1780, -0.0440, 0.0050)],
               LW, mat='secondary', round=0.0030, bevel=0.0008)
     b.cut(th, mbox(b, 'th_gr', [((0.0030, 0.0026, 0.0120), (sx * LW / 2, -0.2560 - i * 0.0080, -0.0385))
                                 for i in range(3) for sx in (1, -1)], bevel=0))
-    side(b, 'guard', [(-0.1800, -0.0440, 0.001), (-0.1800, -0.0740, 0.005), (-0.2270, -0.0800, 0.009),
-                      (-0.2375, -0.0690, 0.005), (-0.2375, -0.0450, 0.0), (-0.2320, -0.0450, 0.0),
-                      (-0.2320, -0.0670, 0.003), (-0.2250, -0.0745, 0.005), (-0.1855, -0.0690, 0.003),
-                      (-0.1855, -0.0440, 0.001)], 0.0140, mat='secondary', round=0.0030, bevel=0.0006)
-    side(b, 'trigger', [(-0.2000, -0.0450), (-0.2015, -0.0540), (-0.2022, -0.0640, 0.0010), (-0.2068, -0.0646, 0.0010),
-                        (-0.2076, -0.0540), (-0.2070, -0.0450)], 0.0060, r=0.0010, mat='bare', round=0.0012, n=2)
+    side(b, 'guard', [(-0.1840, -0.0520, 0.001), (-0.1840, -0.0840, 0.005), (-0.2270, -0.0910, 0.009),
+                      (-0.2375, -0.0800, 0.005), (-0.2375, -0.0500, 0.0), (-0.2320, -0.0500, 0.0),
+                      (-0.2320, -0.0780, 0.003), (-0.2250, -0.0855, 0.005), (-0.1895, -0.0790, 0.003),
+                      (-0.1895, -0.0520, 0.001)], 0.0140, mat='secondary', round=0.0030, bevel=0.0006)
+    side(b, 'trigger', [(-0.2040, -0.0560), (-0.2055, -0.0650), (-0.2062, -0.0750, 0.0010), (-0.2108, -0.0756, 0.0010),
+                        (-0.2116, -0.0650), (-0.2110, -0.0560)], 0.0060, r=0.0010, mat='bare', round=0.0012, n=2)
     mcyl(b, 'sel_boss', [(0.0039, LW + 0.0050, (0, -0.2180, -0.0370))], mat='metal', segs=14)
     for sx in (1, -1):
         side(b, 'sel%d' % sx, [(-0.2200, -0.0345), (-0.2050, -0.0358, 0.0015), (-0.2050, -0.0382, 0.0015),

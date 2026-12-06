@@ -957,7 +957,7 @@
   },
   {
    "id": "carbine_hg_vent",
-   "name": "Vented Shroud Extension",
+   "name": "Vented Top Cover",
    "slot": "handguard",
    "group": "carbine",
    "fits": [
@@ -971,25 +971,10 @@
    },
    "props": {},
    "base": null,
-   "desc": "Slotted alloy extension that carries the top rail forward and adds three accessory faces.",
+   "desc": "Slotted alloy bridge that carries the top rail forward over the muzzle and adds two side accessory faces.",
    "file": "parts/carbine_hg_vent.glb",
    "thumb": "parts/thumbs/carbine_hg_vent.png",
    "sockets": [
-    {
-     "name": "rail_bottom",
-     "slot": "rail",
-     "tags": [
-      "mlok",
-      "bottom"
-     ],
-     "default": null,
-     "label": "Rail Bottom",
-     "pos": [
-      0.0,
-      -0.0228,
-      -0.076
-     ]
-    },
     {
      "name": "rail_left",
      "slot": "rail",
@@ -1001,8 +986,8 @@
      "label": "Rail Left",
      "pos": [
       -0.027,
-      0.0035,
-      -0.062
+      0.0243,
+      -0.079
      ]
     },
     {
@@ -1016,8 +1001,8 @@
      "label": "Rail Right",
      "pos": [
       0.027,
-      0.0035,
-      -0.062
+      0.0243,
+      -0.079
      ]
     },
     {
@@ -1043,7 +1028,7 @@
     "min": [
      -0.0296,
      -0.0228,
-     -0.128
+     -0.127
     ],
     "max": [
      0.0296,
@@ -1051,7 +1036,7 @@
      0.005
     ]
    },
-   "tris": 6796,
+   "tris": 5520,
    "maps": {
     "ao": "parts/maps/carbine_hg_vent_ao.webp",
     "size": 1024
@@ -1073,25 +1058,10 @@
    },
    "props": {},
    "base": null,
-   "desc": "Long box-section heat shield, drilled all over. Front-heavy and steady.",
+   "desc": "Long, wide box-section heat shield with drilled flanks, open underneath. Front-heavy and steady.",
    "file": "parts/carbine_hg_shield.glb",
    "thumb": "parts/thumbs/carbine_hg_shield.png",
    "sockets": [
-    {
-     "name": "rail_bottom",
-     "slot": "rail",
-     "tags": [
-      "mlok",
-      "bottom"
-     ],
-     "default": null,
-     "label": "Rail Bottom",
-     "pos": [
-      0.0,
-      -0.0228,
-      -0.085
-     ]
-    },
     {
      "name": "rail_left",
      "slot": "rail",
@@ -1102,9 +1072,9 @@
      "default": null,
      "label": "Rail Left",
      "pos": [
-      -0.027,
+      -0.031,
       0.007,
-      -0.075
+      -0.084
      ]
     },
     {
@@ -1117,9 +1087,9 @@
      "default": null,
      "label": "Rail Right",
      "pos": [
-      0.027,
+      0.031,
       0.007,
-      -0.075
+      -0.084
      ]
     }
    ],
@@ -1129,17 +1099,17 @@
    ],
    "bbox": {
     "min": [
-     -0.0296,
+     -0.0336,
      -0.0228,
      -0.152
     ],
     "max": [
-     0.0296,
+     0.0336,
      0.0375,
      0.005
     ]
    },
-   "tris": 9040,
+   "tris": 8628,
    "maps": {
     "ao": "parts/maps/carbine_hg_shield_ao.webp",
     "size": 1024
@@ -1327,16 +1297,16 @@
    "bbox": {
     "min": [
      -0.0287,
-     -0.1042,
+     -0.12,
      -0.0
     ],
     "max": [
      0.0405,
-     0.0732,
-     0.406
+     0.067,
+     0.438
     ]
    },
-   "tris": 15340,
+   "tris": 14876,
    "maps": {
     "ao": "parts/maps/carbine_receiver_bastion_ao.webp",
     "size": 1024

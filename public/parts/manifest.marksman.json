@@ -852,7 +852,7 @@
      -0.0
     ]
    },
-   "tris": 4236,
+   "tris": 4988,
    "maps": {
     "ao": "parts/maps/marksman_hg_walnut_ao.webp",
     "size": 1024
@@ -893,7 +893,7 @@
      0.0005
     ]
    },
-   "tris": 5164,
+   "tris": 5916,
    "maps": {
     "ao": "parts/maps/marksman_hg_vent_ao.webp",
     "size": 1024
@@ -980,7 +980,7 @@
      -0.0
     ]
    },
-   "tris": 6584,
+   "tris": 7456,
    "maps": {
     "ao": "parts/maps/marksman_hg_rail_ao.webp",
     "size": 1024

@@ -1088,12 +1088,12 @@
      -0.0015
     ],
     "max": [
-     0.0207,
+     0.021,
      0.0638,
      0.225
     ]
    },
-   "tris": 17894,
+   "tris": 18236,
    "maps": {
     "ao": "parts/maps/trench_receiver_slug_ao.webp",
     "size": 1024

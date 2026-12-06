@@ -1236,12 +1236,12 @@
      -0.0
     ],
     "max": [
-     0.0832,
+     0.0857,
      0.0475,
      0.4
     ]
    },
-   "tris": 17400,
+   "tris": 17524,
    "maps": {
     "ao": "parts/maps/amr_receiver_bolt_ao.webp",
     "size": 1024

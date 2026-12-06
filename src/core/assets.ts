@@ -97,7 +97,7 @@ export const PATTERNS: { id: string; name: string; type: number; colors: [number
   { id: 'woodland', name: 'Woodland', type: 1, colors: [0x6b5d3f, 0x33421f, 0x3b2817, 0x0e0f0c] },
   { id: 'desert', name: 'Desert', type: 1, colors: [0xa08a63, 0x7c6644, 0xc2ae88, 0x54432c] },
   { id: 'arctic', name: 'Arctic', type: 1, colors: [0xd4d7da, 0x8f969d, 0xeef0f1, 0x4b5057] },
-  { id: 'digital', name: 'Urban digital', type: 2, colors: [0x6c7075, 0x3f4347, 0x9a9ea3, 0x17181a] },
+  { id: 'digital', name: 'Urban digital', type: 2, colors: [0x4e5257, 0x2b2e31, 0x7d8186, 0x121314] },
   { id: 'tiger', name: 'Tiger stripe', type: 3, colors: [0x5e5a34, 0x14150f, 0x3c4a26, 0x14150f] },
 ];
 let currentPattern = 'none';

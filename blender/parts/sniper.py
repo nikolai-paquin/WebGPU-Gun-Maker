@@ -755,23 +755,28 @@ def sniper_receiver_shrike(b):
     b.cut(act, b.cyl('act_bore', 0.0108, 0.2200, (0, -0.1300, 0), segs=28))          # open at the rear
     b.cut(act, b.profile('port_cut', rrect(-0.1100, -0.0420, -0.0010, 0.0135, 0.0035), 0.022, loc=(0.0150, 0, 0)))
     b.cut(act, b.profile('handle_slot', rrect(-0.2400, -0.1860, -0.0062, 0.0062, 0.0025), 0.022, loc=(0.0150, 0, 0)))
+    # open top between the two rail bridges: the bolt runs exposed under the rail
+    b.cut(act, b.box('top_cut', (0.0500, 0.1040, 0.0200), (0, -0.1160, 0.0195), bevel=0))
     # lightening flutes: through to the raceway on the left, shallow on the upper flats
     b.cut(act, mslot(b, 'act_fl', [(0.0500, 0.0050, 0.0200, (-AW / 2, -0.0600, 0.0030)),
                                    (0.0500, 0.0050, 0.0200, (-AW / 2, -0.1600, 0.0030))]))
     b.lathe('ring', [(-0.0125, 0.0160), (-0.0110, 0.0176), (-0.0008, 0.0176), (0.0, 0.0168)], mat='metal', segs=40)
-    # skeleton top rail on three pedestals (daylight under the rail between them)
-    for k, yy in enumerate((-0.2020, -0.1110, -0.0200)):
-        b.loft('ped%d' % k, [dict(y=yy - 0.0180, w=0.0170, h=0.0060, z=0.0180, r=0.0012),
-                             dict(y=yy - 0.0150, w=0.0190, h=0.0060, z=0.0180, r=0.0015),
-                             dict(y=yy + 0.0150, w=0.0190, h=0.0060, z=0.0180, r=0.0015),
-                             dict(y=yy + 0.0180, w=0.0170, h=0.0060, z=0.0180, r=0.0012)], mat='metal', bevel=0.0004,
-               interp=0)
+    # short bridge rail: two bridges with daylight between them over the open action, raked nose ahead of it
+    for k, (ya, yb) in enumerate(((-0.2140, -0.1700), (-0.0620, -0.0380))):
+        b.loft('bridge%d' % k, [dict(y=ya, w=0.0260, h=0.0070, z=0.0170, r=0.0020),
+                                dict(y=ya + 0.0030, w=0.0300, h=0.0080, z=0.0167, r=0.0028),
+                                dict(y=yb - 0.0030, w=0.0300, h=0.0080, z=0.0167, r=0.0028),
+                                dict(y=yb, w=0.0260, h=0.0070, z=0.0170, r=0.0020)], mat='metal', bevel=0.0004, interp=0)
         for sx, ax in ((1, 'X'), (-1, '-X')):
-            b.screw('ped_sc%d_%d' % (k, sx), (sx * 0.0095, yy, 0.0180), axis=ax, r=0.0016, height=0.0007, kind='torx',
-                    mat='bare')
-    b.rail('top_rail', 0.222, (0, -0.222, 0.0205))
-    for k, yy in enumerate((-0.201, -0.111, -0.021)):
+            b.screw('br_sc%d_%d' % (k, sx), (sx * 0.0150, (ya + yb) / 2, 0.0172), axis=ax, r=0.0018, height=0.0008,
+                    kind='torx', mat='bare')
+    b.rail('top_rail', 0.172, (0, -0.212, 0.0205))
+    for k, yy in enumerate((-0.196, -0.056)):
         b.screw('rail_sc%d' % k, (0, yy, 0.0260), axis='Z', r=0.0019, height=0.0008, kind='torx', mat='bare')
+    side(b, 'nose', [(-0.0400, 0.0140), (-0.0400, 0.0258, 0.002), (-0.0340, 0.0258, 0.004), (-0.0060, 0.0185, 0.003),
+                     (-0.0030, 0.0140)], 0.0200, r=0.001, mat='metal', round=0.0035, n=3)
+    b.cut(b.objs[-1], mbox(b, 'nose_gr', [((0.0300, 0.0012, 0.0030), (0, -0.0300 + k * 0.0050, 0.0252 - k * 0.0013),
+                                           (-14.6, 0, 0)) for k in range(5)], bevel=0))
     # bolt release (left rear of the action), markings on the flats
     side(b, 'bolt_rel', [(-0.2140, 0.0020), (-0.1960, 0.0035, 0.002), (-0.1955, -0.0035, 0.002), (-0.2140, -0.0040)],
          0.0030, r=0.001, x=-(AW / 2 + 0.0002), mat='bare', round=0.0008, n=2)
@@ -786,6 +791,14 @@ def sniper_receiver_shrike(b):
                              (-0.2190, CT, 0.0030), (-0.0520, CT, 0.0060), (-0.0370, 0.0060, 0.0040)],
               CH_W, r=0.002, mat='primary', round=0.0035)
     b.cut(ch, b.box('mw_cut1', (MW_IN_W, MW_IN_D, 0.060), (0, MAG_Y, -0.0400)))
+    # left tang fence beside the cocking piece (the right side stays open for the bolt handle)
+    side(b, 'tang_ear', [(-0.2490, -0.0135), (-0.2200, -0.0135), (-0.2200, 0.0050, 0.003), (-0.2290, 0.0050, 0.004),
+                         (-0.2490, -0.0100, 0.003)], 0.0070, r=0.001, x=-0.0195, mat='primary', round=0.0020, n=3)
+    # raked barricade stop under the front bridge, running into the magwell
+    side(b, 'stop', [(-0.0360, -0.0330), (-0.0040, -0.0330), (-0.0060, -0.0400, 0.003), (-0.0300, -0.0600, 0.004),
+                     (-0.0360, -0.0600)], 0.0300, r=0.001, mat='primary', round=0.0040, n=3)
+    b.cut(b.objs[-1], mbox(b, 'stop_gr', [((0.0400, 0.0014, 0.0030), (0, -0.0100 - k * 0.0050, -0.0430 - k * 0.0042),
+                                           (39.8, 0, 0)) for k in range(4)], bevel=0))
     # raked lightening slots through the front bridge, an open window through the rear tang
     b.cut(ch, mslot(b, 'ch_sl', [(0.0170, 0.0052, 0.0600, (0, -0.0105 - i * 0.0085, -0.0165), (55, 0, 0))
                                  for i in range(3)]))
@@ -799,20 +812,20 @@ def sniper_receiver_shrike(b):
     b.cut(ch, b.profile('pk_m', fillet([(-0.1720, -0.0290), (-0.1330, -0.0290), (-0.1270, -0.0125), (-0.1660, -0.0125)],
                                        0.0030), 0.010, loc=(-(CH_W / 2 + 0.0030), 0, 0)))
     # magwell housing: same interface as the CR-7, grooved flanks instead of pockets
-    mw = zloft(b, 'magwell', [dict(z=-0.0565, w=0.0420, d=0.1000, r=0.0045),
-                              dict(z=-0.0530, w=0.0400, d=0.0975, r=0.0040),
-                              dict(z=-0.0460, w=0.0385, d=0.0960, r=0.0035),
+    mw = zloft(b, 'magwell', [dict(z=-0.0605, w=0.0420, d=0.1000, r=0.0045),
+                              dict(z=-0.0570, w=0.0400, d=0.0975, r=0.0040),
+                              dict(z=-0.0500, w=0.0385, d=0.0960, r=0.0035),
                               dict(z=-0.0300, w=0.0385, d=0.0960, r=0.0035)], yc=MAG_Y, bevel=0.0008)
     b.cut(mw, b.box('mw_cut2', (MW_IN_W, MW_IN_D, 0.060), (0, MAG_Y, -0.0400)))
-    b.cut(mw, zloft(b, 'mw_funnel', [dict(z=-0.0620, w=0.0350, d=0.0940, r=0.004),
-                                     dict(z=-0.0560, w=0.0320, d=0.0910, r=0.003),
-                                     dict(z=-0.0490, w=MW_IN_W, d=MW_IN_D, r=0.001)], yc=MAG_Y, bevel=0, interp=1))
+    b.cut(mw, zloft(b, 'mw_funnel', [dict(z=-0.0660, w=0.0350, d=0.0940, r=0.004),
+                                     dict(z=-0.0600, w=0.0320, d=0.0910, r=0.003),
+                                     dict(z=-0.0530, w=MW_IN_W, d=MW_IN_D, r=0.001)], yc=MAG_Y, bevel=0, interp=1))
     b.cut(mw, mbox(b, 'mw_gr', [((0.0030, 0.0720, 0.0016), (sx * 0.01975, MAG_Y, -0.0372 - k * 0.0033))
                                 for sx in (1, -1) for k in range(3)], bevel=0))
     # squared winter trigger guard, trigger, trigger housing, magazine release paddle
-    side(b, 'guard', [(-0.1280, -0.0480, 0.001), (-0.1280, -0.0650, 0.003), (-0.1755, -0.0650, 0.005),
-                      (-0.1810, -0.0595, 0.004), (-0.1810, -0.0330, 0.0), (-0.1760, -0.0330, 0.0),
-                      (-0.1760, -0.0580, 0.003), (-0.1735, -0.0600, 0.003), (-0.1385, -0.0600, 0.002),
+    side(b, 'guard', [(-0.1280, -0.0480, 0.001), (-0.1280, -0.0700, 0.004), (-0.1500, -0.0700, 0.006),
+                      (-0.1810, -0.0480, 0.006), (-0.1810, -0.0330, 0.0), (-0.1760, -0.0330, 0.0),
+                      (-0.1760, -0.0460, 0.004), (-0.1490, -0.0650, 0.005), (-0.1385, -0.0650, 0.002),
                       (-0.1385, -0.0480, 0.001)], 0.0140, mat='primary', round=0.0030, bevel=0.0006)
     b.loft('trig_house', [dict(y=-0.1690, w=0.0150, h=0.0060, z=CH_BOT - 0.0020, r=0.0020),
                           dict(y=-0.1440, w=0.0150, h=0.0060, z=CH_BOT - 0.0020, r=0.0020)], mat='metal',
@@ -830,7 +843,7 @@ def sniper_receiver_shrike(b):
     b.cyl('safe_dot', 0.0011, 0.0006, (CH_W / 2 + 0.0002, -0.1690, -0.0245), axis='X', mat='accent', segs=10, bevel=0)
     b.text('t_s', 'S', 0.0020, (CH_W / 2 + 0.0001, -0.1650, -0.0245), side='right')
     b.text('t_f', 'F', 0.0020, (CH_W / 2 + 0.0001, -0.1740, -0.0245), side='right')
-    for yy in (-0.0240, -0.2150):
+    for yy in (-0.2150,):
         b.screw('act_sc%d' % int(-yy * 1e4), (0, yy, CH_BOT), axis='-Z', r=0.0034, height=0.0012, kind='hex', mat='metal')
     mcyl(b, 'pins', [(0.0022, CH_W + 0.0012, (0, -0.1520, -0.0310)), (0.0022, CH_W + 0.0012, (0, -0.1250, -0.0310))],
          mat='bare', segs=12)
@@ -862,12 +875,15 @@ def sniper_receiver_shrike(b):
                      (0.0114, 0.0080), (0.0120, 0.0088), (0.0160, 0.0088), (0.0166, 0.0080), (0.0184, 0.0080),
                      (0.0190, 0.0088), (0.0225, 0.0088), (0.0250, 0.0072), (0.0262, 0.0001)],
             loc=tuple(p0 + d * 0.0170), axis='X', rot=HR, mat='secondary', segs=24, node=BN)
-    b.lathe('shroud', [(-0.0220, 0.0055), (-0.0212, 0.0090), (-0.0170, 0.0110), (-0.0040, 0.0120),
-                       (-0.0008, 0.0120), (0.0, 0.0112)], loc=(0, -0.2220, 0.0), mat='metal', segs=32, node=BN)
-    mbox(b, 'shroud_gr', [((0.0010, 0.0110, 0.0016), (0.0118 * math.sin(math.radians(a)), -0.2320,
-                                                      0.0118 * math.cos(math.radians(a))), (0, a, 0))
-                          for a in (-60, -30, 30, 60)], mat='metal', bevel=0, node=BN)
-    b.cyl('cock_ind', 0.0026, 0.0030, (0, -0.2445, 0.0), mat='accent', segs=14, node=BN)
+    b.loft('shroud', [dict(y=-0.2500, w=0.0180, h=0.0180, z=0.0010, r=0.0060),
+                      dict(y=-0.2470, w=0.0230, h=0.0235, z=0.0010, r=0.0080),
+                      dict(y=-0.2240, w=0.0240, h=0.0240, z=0.0010, r=0.0085),
+                      dict(y=-0.2215, w=0.0220, h=0.0220, z=0.0010, r=0.0080)], mat='metal', interp=1, node=BN)
+    spur = side(b, 'spur', [(-0.2330, 0.0090), (-0.2500, 0.0090), (-0.2590, 0.0270, 0.003), (-0.2520, 0.0295, 0.003),
+                            (-0.2400, 0.0170, 0.005)], 0.0100, r=0.001, mat='metal', round=0.0025, n=3, node=BN)
+    mbox(b, 'spur_gr', [((0.0104, 0.0010, 0.0012), (0, -0.2548 - k * 0.0011, 0.0200 + k * 0.0024), (26.6, 0, 0))
+                        for k in range(4)], mat='bare', bevel=0, node=BN)
+    b.cyl('cock_ind', 0.0026, 0.0030, (0, -0.2510, 0.0010), mat='accent', segs=14, node=BN)
 
     # ---------------------------------------------------------------- sockets / fx (identical to sniper_receiver)
     b.socket('barrel', (0, 0, 0), slot='barrel', tags=['sniper'], default='sniper_barrel_24')

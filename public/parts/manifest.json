@@ -1396,12 +1396,12 @@
      -0.0
     ],
     "max": [
-     0.0832,
+     0.0857,
      0.0475,
      0.4
     ]
    },
-   "tris": 17400,
+   "tris": 17524,
    "maps": {
     "ao": "parts/maps/amr_receiver_bolt_ao.webp",
     "size": 1024
@@ -4989,7 +4989,7 @@
      0.213
     ]
    },
-   "tris": 14782,
+   "tris": 15554,
    "maps": {
     "ao": "parts/maps/breacher_receiver_lite_ao.webp",
     "size": 1024
@@ -5951,7 +5951,7 @@
   },
   {
    "id": "carbine_hg_vent",
-   "name": "Vented Shroud Extension",
+   "name": "Vented Top Cover",
    "slot": "handguard",
    "group": "carbine",
    "fits": [
@@ -5965,25 +5965,10 @@
    },
    "props": {},
    "base": null,
-   "desc": "Slotted alloy extension that carries the top rail forward and adds three accessory faces.",
+   "desc": "Slotted alloy bridge that carries the top rail forward over the muzzle and adds two side accessory faces.",
    "file": "parts/carbine_hg_vent.glb",
    "thumb": "parts/thumbs/carbine_hg_vent.png",
    "sockets": [
-    {
-     "name": "rail_bottom",
-     "slot": "rail",
-     "tags": [
-      "mlok",
-      "bottom"
-     ],
-     "default": null,
-     "label": "Rail Bottom",
-     "pos": [
-      0.0,
-      -0.0228,
-      -0.076
-     ]
-    },
     {
      "name": "rail_left",
      "slot": "rail",
@@ -5995,8 +5980,8 @@
      "label": "Rail Left",
      "pos": [
       -0.027,
-      0.0035,
-      -0.062
+      0.0243,
+      -0.079
      ]
     },
     {
@@ -6010,8 +5995,8 @@
      "label": "Rail Right",
      "pos": [
       0.027,
-      0.0035,
-      -0.062
+      0.0243,
+      -0.079
      ]
     },
     {
@@ -6037,7 +6022,7 @@
     "min": [
      -0.0296,
      -0.0228,
-     -0.128
+     -0.127
     ],
     "max": [
      0.0296,
@@ -6045,7 +6030,7 @@
      0.005
     ]
    },
-   "tris": 6796,
+   "tris": 5520,
    "maps": {
     "ao": "parts/maps/carbine_hg_vent_ao.webp",
     "size": 1024
@@ -6067,25 +6052,10 @@
    },
    "props": {},
    "base": null,
-   "desc": "Long box-section heat shield, drilled all over. Front-heavy and steady.",
+   "desc": "Long, wide box-section heat shield with drilled flanks, open underneath. Front-heavy and steady.",
    "file": "parts/carbine_hg_shield.glb",
    "thumb": "parts/thumbs/carbine_hg_shield.png",
    "sockets": [
-    {
-     "name": "rail_bottom",
-     "slot": "rail",
-     "tags": [
-      "mlok",
-      "bottom"
-     ],
-     "default": null,
-     "label": "Rail Bottom",
-     "pos": [
-      0.0,
-      -0.0228,
-      -0.085
-     ]
-    },
     {
      "name": "rail_left",
      "slot": "rail",
@@ -6096,9 +6066,9 @@
      "default": null,
      "label": "Rail Left",
      "pos": [
-      -0.027,
+      -0.031,
       0.007,
-      -0.075
+      -0.084
      ]
     },
     {
@@ -6111,9 +6081,9 @@
      "default": null,
      "label": "Rail Right",
      "pos": [
-      0.027,
+      0.031,
       0.007,
-      -0.075
+      -0.084
      ]
     }
    ],
@@ -6123,17 +6093,17 @@
    ],
    "bbox": {
     "min": [
-     -0.0296,
+     -0.0336,
      -0.0228,
      -0.152
     ],
     "max": [
-     0.0296,
+     0.0336,
      0.0375,
      0.005
     ]
    },
-   "tris": 9040,
+   "tris": 8628,
    "maps": {
     "ao": "parts/maps/carbine_hg_shield_ao.webp",
     "size": 1024
@@ -6321,16 +6291,16 @@
    "bbox": {
     "min": [
      -0.0287,
-     -0.1042,
+     -0.12,
      -0.0
     ],
     "max": [
      0.0405,
-     0.0732,
-     0.406
+     0.067,
+     0.438
     ]
    },
-   "tris": 15340,
+   "tris": 14876,
    "maps": {
     "ao": "parts/maps/carbine_receiver_bastion_ao.webp",
     "size": 1024
@@ -8103,7 +8073,7 @@
     "feed": "belt",
     "adsSpread": 0.14
    },
-   "desc": "Lightened machined-alloy assault receiver with a full-length top rail and a faster cyclic rate: quicker to shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.",
+   "desc": "Lightened machined-alloy assault receiver with a wedge-nosed feed cover and a faster cyclic rate: quicker to shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.",
    "file": "parts/lmg_receiver_raider.glb",
    "thumb": "parts/thumbs/lmg_receiver_raider.png",
    "sockets": [
@@ -8225,7 +8195,7 @@
    "bbox": {
     "min": [
      -0.0366,
-     -0.0794,
+     -0.0903,
      -0.0
     ],
     "max": [
@@ -8234,7 +8204,7 @@
      0.3
     ]
    },
-   "tris": 18094,
+   "tris": 18602,
    "maps": {
     "ao": "parts/maps/lmg_receiver_raider_ao.webp",
     "size": 1024
@@ -9091,7 +9061,7 @@
      -0.0
     ]
    },
-   "tris": 4236,
+   "tris": 4988,
    "maps": {
     "ao": "parts/maps/marksman_hg_walnut_ao.webp",
     "size": 1024
@@ -9132,7 +9102,7 @@
      0.0005
     ]
    },
-   "tris": 5164,
+   "tris": 5916,
    "maps": {
     "ao": "parts/maps/marksman_hg_vent_ao.webp",
     "size": 1024
@@ -9219,7 +9189,7 @@
      -0.0
     ]
    },
-   "tris": 6584,
+   "tris": 7456,
    "maps": {
     "ao": "parts/maps/marksman_hg_rail_ao.webp",
     "size": 1024
@@ -14659,17 +14629,17 @@
    ],
    "bbox": {
     "min": [
-     -0.0216,
+     -0.0206,
      -0.085,
-     -0.0015
+     -0.0105
     ],
     "max": [
      0.035,
-     0.0265,
+     0.0268,
      0.215
     ]
    },
-   "tris": 17274,
+   "tris": 13652,
    "maps": {
     "ao": "parts/maps/shotgun_receiver_gas_ao.webp",
     "size": 1024
@@ -17185,16 +17155,16 @@
    "bbox": {
     "min": [
      -0.026,
-     -0.065,
+     -0.07,
      -0.0
     ],
     "max": [
      0.0685,
      0.03,
-     0.25
+     0.2588
     ]
    },
-   "tris": 19980,
+   "tris": 21168,
    "maps": {
     "ao": "parts/maps/sniper_receiver_shrike_ao.webp",
     "size": 1024
@@ -18287,12 +18257,12 @@
      -0.0015
     ],
     "max": [
-     0.0207,
+     0.021,
      0.0638,
      0.225
     ]
    },
-   "tris": 17894,
+   "tris": 18236,
    "maps": {
     "ao": "parts/maps/trench_receiver_slug_ao.webp",
     "size": 1024

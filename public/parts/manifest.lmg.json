@@ -1095,7 +1095,7 @@
     "feed": "belt",
     "adsSpread": 0.14
    },
-   "desc": "Lightened machined-alloy assault receiver with a full-length top rail and a faster cyclic rate: quicker to shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.",
+   "desc": "Lightened machined-alloy assault receiver with a wedge-nosed feed cover and a faster cyclic rate: quicker to shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.",
    "file": "parts/lmg_receiver_raider.glb",
    "thumb": "parts/thumbs/lmg_receiver_raider.png",
    "sockets": [
@@ -1217,7 +1217,7 @@
    "bbox": {
     "min": [
      -0.0366,
-     -0.0794,
+     -0.0903,
      -0.0
     ],
     "max": [
@@ -1226,7 +1226,7 @@
      0.3
     ]
    },
-   "tris": 18094,
+   "tris": 18602,
    "maps": {
     "ao": "parts/maps/lmg_receiver_raider_ao.webp",
     "size": 1024

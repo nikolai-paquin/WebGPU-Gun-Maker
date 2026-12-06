@@ -884,11 +884,9 @@ def amr_receiver_bolt(b):
     b.cut(act, b.profile('port_sur', rrect(-0.210, -0.066, -0.0165, 0.0175, 0.007), 0.010, loc=(AR + 0.0037, 0, 0)))
     b.cut(act, b.profile('port_cut', rrect(-0.202, -0.074, -0.0120, 0.0135, 0.005), 0.040, loc=(0.030, 0, 0)))
     # bolt-handle raceway: from the locked position back through the rear bridge
-    A = 18.0
+    A = 6.0
     ca, sa = math.cos(math.radians(A)), math.sin(math.radians(A))
-    b.cut(act, b.box('race', (0.030, 0.132, 0.0150), (0.027 * ca, -0.328, -0.027 * sa), rot=(0, A, 0), bevel=0))
-    b.cut(act, b.box('race_lock', (0.030, 0.0150, 0.0240), (0.027 * ca, -0.2695, -0.027 * sa - 0.004), rot=(0, A, 0),
-                     bevel=0))
+    b.cut(act, b.box('race', (0.030, 0.136, 0.0130), (0.027 * ca, -0.330, -0.027 * sa), rot=(0, A, 0), bevel=0))
     # left flank: lightening flutes, gas relief holes, recessed trunnion panels
     b.cut(act, mslot(b, 'l_flutes', [(0.030, 0.0055, 0.004, (-AR, -0.286 - i * 0.030, 0.0)) for i in range(3)], segs=5))
     b.cut(act, mslot(b, 'r_flutes', [(0.022, 0.0050, 0.004, (AR, -0.232, 0.0), (90, 0, 0))]))
@@ -919,6 +917,9 @@ def amr_receiver_bolt(b):
                 0.0032, r=0.0012, x=-(AR + 0.0014), mat='metal', round=0.0009, n=2)
     b.cut(br_l, mbox(b, 'bs_ser', [((0.0016, 0.0012, 0.012), (-AR - 0.003, -0.243 - i * 0.0028, 0.0)) for i in range(4)]))
 
+    rf = b.profile('race_fr', rrect(-0.3975, -0.2560, -0.0125, 0.0060, 0.0040), 0.0026, loc=(0.0331, 0, 0),
+                   mat='metal', bevel=0.0004)
+    b.cut(rf, b.box('race_fr_c', (0.030, 0.136, 0.0130), (0.027 * ca, -0.330, -0.027 * sa), rot=(0, A, 0), bevel=0))
     # ---- bolt (animated): fluted body, head, extractor, long handle with knurled knob
     bolt = b.cyl('bolt', 0.0172, 0.236, (0, -0.172, 0), mat='bare', segs=32, bevel=0.0, node='anim_bolt')
     fl = []
@@ -928,9 +929,9 @@ def amr_receiver_bolt(b):
     b.cut(bolt, mslot(b, 'bolt_fl', fl, segs=5))
     b.cyl('bolt_head', 0.0130, 0.016, (0, -0.048, 0), mat='bare', segs=24, bevel=0, node='anim_bolt')
     b.box('extractor', (0.0030, 0.022, 0.0050), (0.0168, -0.066, 0.0), mat='metal', bevel=0.0004, node='anim_bolt')
-    b.cyl('bh_root', 0.0090, 0.012, (0.0180 * ca, -0.2695, -0.0180 * sa), axis='X', rot=(0, A, 0), mat='bare', segs=20,
+    b.cyl('bh_root', 0.0060, 0.012, (0.0180 * ca, -0.2695, -0.0180 * sa), axis='X', rot=(0, A, 0), mat='bare', segs=20,
           bevel=0, node='anim_bolt')
-    b.cyl('bh_stem', 0.0068, 0.046, (0.039 * ca, -0.2695, -0.039 * sa), axis='X', rot=(0, A, 0), r2=0.0052, mat='bare',
+    b.cyl('bh_stem', 0.0058, 0.046, (0.039 * ca, -0.2695, -0.039 * sa), axis='X', rot=(0, A, 0), r2=0.0048, mat='bare',
           segs=18, bevel=0, node='anim_bolt')
     knob = b.lathe('bh_knob', [(0.0, 0.0060), (0.0020, 0.0110), (0.0050, 0.0135), (0.0200, 0.0135), (0.0235, 0.0110),
                                (0.0255, 0.0060), (0.0260, 0.0001)], loc=(0, 0, 0), axis='X', mat='metal', segs=28,

@@ -1233,16 +1233,16 @@
    "bbox": {
     "min": [
      -0.026,
-     -0.065,
+     -0.07,
      -0.0
     ],
     "max": [
      0.0685,
      0.03,
-     0.25
+     0.2588
     ]
    },
-   "tris": 19980,
+   "tris": 21168,
    "maps": {
     "ao": "parts/maps/sniper_receiver_shrike_ao.webp",
     "size": 1024

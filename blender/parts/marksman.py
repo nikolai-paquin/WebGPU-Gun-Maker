@@ -946,6 +946,31 @@ def hg_arc(hw, top, rt, a, d=0.0):
     return (hw - rt + (rt - d) * math.sin(math.radians(a)), top - rt + (rt - d) * math.cos(math.radians(a)))
 
 
+HG_FL = dict(hw=0.0204, top=0.0164, rt=0.0152)     # the fluted barrel's slim walnut sleeve + 0.4 mm
+HG_RING = dict(hw=0.0207, top=0.0207, rt=0.0207)   # round opening over a barrel collar (r 20 mm)
+
+
+def hg_closure(b, name, L, inner, skirt, mat, y0=0.0090, notch=None):
+    """Closes a cover around ANY marksman barrel: a rear plate, a front end plate whose opening hugs the slim fluted
+    sleeve, and a lip along each lower edge reaching in to that sleeve. Over the fat jacket shroud everything inside the
+    shroud's outline is buried in its solid body, so only a thin sealing rim shows; over the slim sleeve the plates and
+    lips shut the air gap. `notch` (mslot list) is cut from the rear plate too."""
+    o = dict(hw=inner['hw'] + 0.0008, top=inner['top'] + 0.0008, rt=inner['rt'] + 0.0008)
+    pr = hg_shell(b, name + '_pr', 0.0003, 0.0030, o['hw'], o['top'], o['rt'], skirt + 0.0002, inner=HG_RING, mat=mat,
+                  bevel=0.0003)
+    if notch:
+        b.cut(pr, mslot(b, name + '_prn', notch))
+    hg_shell(b, name + '_pf', L - 0.0036, L - 0.0006, o['hw'], o['top'], o['rt'], skirt + 0.0002, inner=HG_FL, mat=mat,
+             bevel=0.0003)
+    z = skirt + 0.0008
+    zc = HG_FL['top'] - HG_FL['rt']
+    fx = HG_FL['hw'] if z <= zc else HG_FL['hw'] - HG_FL['rt'] + math.sqrt(max(0.0, HG_FL['rt'] ** 2 - (z - zc) ** 2))
+    x1 = inner['hw'] + 0.0004
+    for sx in (1, -1):
+        b.box('%s_lip%d' % (name, sx), (x1 - fx, L - 0.0040 - y0, 0.0012), (sx * (x1 + fx) / 2, (y0 + L - 0.0040) / 2, z),
+              mat=mat, bevel=0.0003)
+
+
 @part(id="marksman_hg_walnut", name="Walnut Upper Handguard", slot="handguard", fits=["marksman"], mods={},
       desc="Plain oiled-walnut upper handguard held by two steel ferrules, with finger grooves and vents over the jacket.")
 def marksman_hg_walnut(b):
@@ -968,6 +993,7 @@ def marksman_hg_walnut(b):
             x, z = hg_arc(HW + 0.0009, TOP + 0.0009, RT + 0.0009, 62, d=0.0004)
             b.lathe('%s_riv%d' % (nm, sx), sphere_pts(0.0016, 5), loc=(sx * x, (y0 + y1) / 2, z), axis='X',
                     rot=(0, -28 if sx > 0 else 208, 0), mat='bare', segs=12)
+    hg_closure(b, 'cl', L, HG_IN, SK, 'metal')
     # steel edge strips along both lower edges, riveted
     ex = hg_arc(HW, TOP, RT, 90)[0]
     for sx in (1, -1):
@@ -999,6 +1025,7 @@ def marksman_hg_vent(b):
     ex = hg_arc(HW, TOP, RT, 90)[0]
     for sx in (1, -1):
         b.cyl('bead%d' % sx, 0.0014, L - 0.0190, (sx * (ex - 0.0004), L / 2, SK + 0.0006), mat='metal', segs=12, bevel=0)
+    hg_closure(b, 'cl', L, IN, SK, 'metal')
     # spring clip and screw at the rear, screw at the front, stamped marking
     b.box('clip', (0.0150, 0.0110, 0.0020), (0, 0.0050, TOP + 0.0016), mat='bare', bevel=0.0005)
     b.screw('clip_sc', (0, 0.0050, TOP + 0.0026), axis='Z', r=0.0024, height=0.0009, kind='slot', mat='metal')
@@ -1035,6 +1062,7 @@ def marksman_hg_rail(b):
             b.screw('cl_sc%d_%d' % (sx, int(zz * 1e4 + 100)), (sx * (HW + 0.0010), 0.0060, zz), axis=ax, r=0.0024,
                     height=0.0011, kind='hex', mat='bare')
         b.screw('fr_sc%d' % sx, (sx * HW, L - 0.0100, 0.0080), axis=ax, r=0.0020, height=0.0009, kind='torx', mat='bare')
+    hg_closure(b, 'cl', L, IN, SK, 'primary', y0=0.0240, notch=notch)
     # top rail: teeth in phase with the receiver rail, top surface at z = 0.030
     b.box('rail_plinth', (0.0156, L - 0.0060, 0.0018), (0, L / 2, TOP + 0.0005), mat='metal', bevel=0.0004)
     mbox(b, 'rail_teeth', [((0.0212, 0.0052, 0.0044), (0, 0.0070 + i * 0.0100, 0.0278)) for i in range(21)],
