@@ -8,7 +8,7 @@ import { Sfx } from '../range/audio';
 import { createHands } from '../range/hands';
 import { Smoke, Spring } from '../range/smoke';
 import { createWorld, type Target } from '../range/world';
-import { go, h } from '../ui';
+import { fill, go, h, kind as heading, stat, watchSize, type Shell } from '../ui';
 
 const rad = THREE.MathUtils.degToRad;
 const lerp = THREE.MathUtils.lerp;
@@ -46,7 +46,8 @@ const SCOPES: Record<string, string> = {
   chevron: '<path d="M-5 6 0 0 5 6" fill="none" stroke="#ff2a1a" stroke-width=".9"/><path d="M0 8V40M-50 0H-14M14 0H50" stroke="#000" stroke-width=".5"/><path d="M-3 14H3M-4 20H4M-5 26H5" stroke="#000" stroke-width=".4"/>',
 };
 
-export function mountRange(el: HTMLElement): () => void {
+export function mountRange(shell: Shell): () => void {
+  const el = shell.stage;
   // ------------------------------------------------------------------ renderer / scenes
   const renderer = new THREE.WebGLRenderer({ antialias: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -244,18 +245,18 @@ export function mountRange(el: HTMLElement): () => void {
   const readout = h('div', { class: 'readout' });
   const toast = h('div', { class: 'toast' });
   const K = (k: string, t: string) => h('span', {}, h('kbd', {}, k), ' ', t);
-  const keys = h('div', { class: 'keys' }, K('LMB', 'fire'), K('Q', 'aim'), K('R', 'reload'), stats.modes.length > 1 ? K('V', 'fire mode') : null,
+  const keys = h('div', { class: 'hudkeys' }, K('LMB', 'fire'), K('Q', 'aim'), K('R', 'reload'), stats.modes.length > 1 ? K('V', 'fire mode') : null,
     lasers.length ? K('L', 'laser') : null, lights.length ? K('F', 'light') : null, K('I', 'inspect'), K('E', 'melee'), K('J', 'jam'), K('N', 'night'), K('G', 'gunsmith'));
   const hud = h('div', { class: 'hud' }, scope, cross, reticle, hitmark, keys, readout, toast, h('div', { class: 'ammo' }, ammoN, ammoSub));
   const gate = h('div', { class: 'gate' }, h('div', { class: 'card' },
-    h('div', { class: 'label' }, 'Firing range'), h('h2', {}, recv.name), h('p', {}, `${stats.partCount} parts · ${stats.magSize} rds · ${stats.fireRate} rpm${stats.suppressed ? ' · suppressed' : ''}`),
-    h('div', { class: 'grid' },
-      h('span', {}, h('kbd', {}, 'W A S D'), ' move'), h('span', {}, h('kbd', {}, 'Shift'), ' sprint'),
-      h('span', {}, h('kbd', {}, 'LMB'), ' fire'), h('span', {}, h('kbd', {}, 'Q'), ' aim (toggle) · ', h('kbd', {}, '⌥'), ' or ', h('kbd', {}, 'RMB'), ' hold'),
-      h('span', {}, h('kbd', {}, 'R'), ' reload'), h('span', {}, h('kbd', {}, 'V'), ' fire mode'),
-      h('span', {}, h('kbd', {}, 'L'), ' laser · ', h('kbd', {}, 'F'), ' light'), h('span', {}, h('kbd', {}, 'N'), ' night · ', h('kbd', {}, 'Esc'), ' pause'),
-      h('span', {}, h('kbd', {}, 'I'), ' inspect · ', h('kbd', {}, 'E'), ' melee'), h('span', {}, h('kbd', {}, 'J'), ' force a jam · ', h('kbd', {}, 'H'), ' hands')),
-    h('div', { class: 'row2' }, h('button', { class: 'btn', onclick: () => go('gunsmith') }, 'Back to gunsmith'), h('button', { class: 'btn primary', onclick: () => start() }, 'Enter range'))));
+    h('p', { class: 'cap' }, 'Firing range'), h('h2', {}, recv.name), h('p', {}, 'Move the mouse to look. If it runs out of room, hold it near the edge of the view or use the arrow keys to keep turning.'),
+    h('div', { class: 'actions' }, h('button', { class: 'button quiet', onclick: () => go('gunsmith') }, 'Back to gunsmith'), h('button', { class: 'button primary', onclick: () => start() }, 'Enter range'))));
+  const key = (k: string, t: string) => h('div', {}, h('dt', {}, k), h('dd', {}, t));
+  shell.list.append(heading('Controls'), h('dl', { class: 'keys' },
+    key('W A S D', 'move'), key('Shift', 'sprint'), key('LMB', 'fire'), key('← →', 'turn'), key('Q', 'aim (toggle)'), key('⌥ / RMB', 'aim (hold)'), key('R', 'reload'), key('V', 'fire mode'),
+    key('L', 'laser'), key('F', 'light'), key('N', 'night'), key('I', 'inspect'), key('E', 'melee'), key('J', 'force a jam'), key('H', 'hands'), key('G', 'holster'), key('P', 'post-processing'), key('Esc', 'pause')));
+  fill(shell.label, h('div', { class: 'title' }, h('h1', {}, recv.name), h('span', {}, 'Firing range')),
+    h('dl', { class: 'stats' }, stat('Parts', String(stats.partCount)), stat('Magazine', `${stats.magSize} rds`), stat('Rate', `${stats.fireRate} rpm`), stats.suppressed ? stat('Muzzle', 'suppressed') : null));
   el.append(hud, gate);
 
   let shots = 0, hits = 0, lastHit = '—';
@@ -300,7 +301,7 @@ export function mountRange(el: HTMLElement): () => void {
     active = on;
     gate.style.display = on ? 'none' : '';
     document.body.classList.toggle('immersed', on);
-    if (!on) { trigger = false; aiming = aimMouse = aimHold = aimToggle = false; keysDown.clear(); }
+    if (!on) { edgeX = edgeY = 0; vel.set(0, 0, 0); trigger = false; aiming = aimMouse = aimHold = aimToggle = false; keysDown.clear(); }
   }
   function start(): void {
     sfx.unlock();
@@ -321,13 +322,22 @@ export function mountRange(el: HTMLElement): () => void {
   let hadLock = false;
   const onLock = () => {
     const locked = document.pointerLockElement === canvas;
-    if (locked) hadLock = true;
+    if (locked) { hadLock = true; edgeX = edgeY = 0; }
     else if (hadLock) { hadLock = false; pause(); }   // Esc released the lock
   };
+  let edgeX = 0, edgeY = 0;
+  const onLeave = () => { edgeX = edgeY = 0; };
+  const vel = new THREE.Vector3();
   const onMouseMove = (e: MouseEvent) => {
     if (!active) return;
     const sens = 0.0022 * (camera.fov / BASE_FOV);
-    const dx = THREE.MathUtils.clamp(e.movementX, -80, 80), dy = THREE.MathUtils.clamp(e.movementY, -80, 80);   // ignore cursor jumps
+    const locked = document.pointerLockElement === canvas;
+    const cap = locked ? 400 : 80;   // a fast flick is real when the pointer is locked; without the lock a big step is the cursor jumping
+    const dx = THREE.MathUtils.clamp(e.movementX, -cap, cap), dy = THREE.MathUtils.clamp(e.movementY, -cap, cap);
+    // where the cursor is on the stage, -1..1: without the lock it runs out of room, so the edges keep the view turning (see the loop)
+    const r = el.getBoundingClientRect();
+    edgeX = locked ? 0 : THREE.MathUtils.clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+    edgeY = locked ? 0 : THREE.MathUtils.clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
     yaw -= dx * sens;
     pitch = THREE.MathUtils.clamp(pitch - dy * sens, -1.5, 1.5);
     // the weapon trails the view when you turn, then swings back
@@ -371,6 +381,7 @@ export function mountRange(el: HTMLElement): () => void {
   const onKeyUp = (e: KeyboardEvent) => { keysDown.delete(e.code); if (e.code === 'AltLeft' || e.code === 'AltRight') aimHold = false; };
   document.addEventListener('pointerlockchange', onLock);
   document.addEventListener('mousemove', onMouseMove);
+  document.documentElement.addEventListener('mouseleave', onLeave);
   document.addEventListener('mousedown', onMouseDown);
   document.addEventListener('mouseup', onMouseUp);
   canvas.addEventListener('contextmenu', onCtx);
@@ -665,7 +676,7 @@ export function mountRange(el: HTMLElement): () => void {
     camera.aspect = vmCam.aspect = w / hgt;
     camera.updateProjectionMatrix(); vmCam.updateProjectionMatrix();
   };
-  window.addEventListener('resize', resize);
+  const unwatch = watchSize(el, resize);
   resize();
 
   let raf = 0, last = performance.now(), time = 0;
@@ -682,21 +693,28 @@ export function mountRange(el: HTMLElement): () => void {
       if (keysDown.has('KeyW')) mz -= 1; if (keysDown.has('KeyS')) mz += 1;
       if (keysDown.has('KeyA')) mx -= 1; if (keysDown.has('KeyD')) mx += 1;
     }
-    if (active) {   // arrow keys also turn, for when the mouse runs out of room without pointer lock
-      const turn = 1.9 * dt * (camera.fov / BASE_FOV);
+    if (active) {   // turning without the mouse: the arrow keys, and (with no pointer lock) the outer part of the stage
+      const k = camera.fov / BASE_FOV;
+      const turn = 2.6 * dt * k;
       if (keysDown.has('ArrowLeft')) yaw += turn; if (keysDown.has('ArrowRight')) yaw -= turn;
       if (keysDown.has('ArrowUp')) pitch = Math.min(1.5, pitch + turn); if (keysDown.has('ArrowDown')) pitch = Math.max(-1.5, pitch - turn);
+      const push = (v: number, from: number) => Math.sign(v) * Math.max(0, (Math.abs(v) - from) / (1 - from)) ** 1.5;
+      yaw -= push(edgeX, 0.55) * 3.2 * dt * k;
+      pitch = THREE.MathUtils.clamp(pitch - push(edgeY, 0.7) * 1.6 * dt * k, -1.5, 1.5);
     }
     const moving = mx !== 0 || mz !== 0;
-    const sprint = moving && keysDown.has('ShiftLeft') && !aiming && mz < 0;
-    const speed = (sprint ? 6.4 : 4.0) * stats.mobility * (aiming ? 0.55 : 1);
-    if (moving) {
-      const l = Math.hypot(mx, mz);
-      fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); right.set(Math.cos(yaw), 0, -Math.sin(yaw));
-      pos.addScaledVector(fwd, (-mz / l) * speed * dt).addScaledVector(right, (mx / l) * speed * dt);
+    const sprint = moving && (keysDown.has('ShiftLeft') || keysDown.has('ShiftRight')) && !aiming && mz <= 0;
+    // (a heavy weapon slows you, but never to a crawl; the pace eases in and out instead of snapping)
+    const speed = (sprint ? 7.2 : 4.6) * Math.max(0.8, stats.mobility) * (aiming ? 0.6 : 1);
+    fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+    const l = Math.hypot(mx, mz) || 1;
+    const want = fwd.multiplyScalar((-mz / l) * speed).addScaledVector(right, (mx / l) * speed);
+    vel.lerp(want, Math.min(1, dt * (moving ? 12 : 9)));
+    if (vel.lengthSq() > 1e-4) {
+      pos.addScaledVector(vel, dt);
       pos.x = THREE.MathUtils.clamp(pos.x, -16.5, 16.5); pos.z = THREE.MathUtils.clamp(pos.z, -112, 11);
-      bobT += dt * (sprint ? 13 : 9);
     }
+    if (moving) bobT += dt * (sprint ? 13 : 9);
     moveAmt = lerp(moveAmt, moving ? (sprint ? 1.6 : 1) : 0, Math.min(1, dt * 8));
     vy -= 16 * dt; pos.y = Math.max(0, pos.y + vy * dt); if (pos.y === 0) vy = 0;
 
@@ -886,12 +904,13 @@ export function mountRange(el: HTMLElement): () => void {
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     document.body.classList.remove('immersed');
     document.removeEventListener('pointerlockchange', onLock);
+    document.documentElement.removeEventListener('mouseleave', onLeave);
     document.removeEventListener('mousemove', onMouseMove);
     document.removeEventListener('mousedown', onMouseDown);
     document.removeEventListener('mouseup', onMouseUp);
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
-    window.removeEventListener('resize', resize);
+    unwatch();
     delete (window as any).__range;
     weapon.dispose();
     smoke.dispose();

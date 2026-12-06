@@ -9,21 +9,21 @@ import { mountGunsmith } from './views/gunsmith';
 import { mountRange } from './views/range';
 import { mountParts } from './views/parts';
 import { mountHandsView } from './views/handsview';
-import { h } from './ui';
+import { h, type Shell } from './ui';
 
-type Mount = (el: HTMLElement) => () => void;
-const ROUTES: Record<string, { label: string; mount: Mount }> = {
+type Mount = (shell: Shell) => () => void;
+// (bare: a view with nothing to inspect, so the stage takes the inspector's room)
+const ROUTES: Record<string, { label: string; mount: Mount; bare?: boolean }> = {
   gunsmith: { label: 'Gunsmith', mount: mountGunsmith },
-  range: { label: 'Range', mount: mountRange },
+  range: { label: 'Range', mount: mountRange, bare: true },
   parts: { label: 'Parts', mount: mountParts },
   hands: { label: 'Hands', mount: mountHandsView },
 };
 
-const app = document.getElementById('app')!;
-const view = h('div', { id: 'view' });
-const nav = h('nav', { class: 'nav' });
-const topbar = h('div', { class: 'topbar' }, h('div', { class: 'brand' }, 'GUN', h('span', {}, 'SMITH')), nav);
-app.append(view, topbar);
+const $ = (id: string) => document.getElementById(id)!;
+const shell: Shell = { list: $('list'), stage: $('stage'), label: $('label'), panel: $('panel') };
+const views = $('views');
+$('sheet').addEventListener('click', () => $('sheet').setAttribute('aria-expanded', String(document.body.classList.toggle('sheet-open'))));
 
 let unmount: (() => void) | null = null;
 let ready = false;
@@ -33,16 +33,17 @@ function render(): void {
   const name = location.hash.replace(/^#\/?/, '').split('?')[0] || 'gunsmith';
   const route = ROUTES[name] ?? ROUTES.gunsmith;
   unmount?.();
-  view.replaceChildren();
+  for (const el of Object.values(shell)) el.replaceChildren();
   document.body.classList.remove('immersed');
-  nav.replaceChildren(...Object.entries(ROUTES).map(([k, r]) => h('a', { href: '#/' + k, class: r === route ? 'on' : '' }, r.label)));
-  unmount = route.mount(view);
+  document.body.classList.toggle('bare', !!route.bare);
+  views.replaceChildren(...Object.entries(ROUTES).map(([k, r]) => h('a', { href: '#/' + k, 'aria-current': r === route ? 'page' : null }, r.label)));
+  unmount = route.mount(shell);
 }
 
 async function boot(): Promise<void> {
-  const fill = h('div', { class: 'barfill' });
-  const loading = h('div', { class: 'loading' }, h('div', {}, 'Loading parts', h('div', { class: 'barwrap' }, fill)));
-  view.append(loading);
+  const fill = h('i', {});
+  const loading = h('p', { class: 'none' }, 'Loading parts', h('span', { class: 'bar' }, fill));
+  shell.stage.append(loading);
   try {
     await loadManifest();
     await preloadParts((d, t) => { fill.style.width = (100 * d / t) + '%'; });

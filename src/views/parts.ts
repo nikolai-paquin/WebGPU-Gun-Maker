@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { hasPart, instantiate, makeEnvironment } from '../core/assets';
 import { ALL, fits, PARTS, SLOT_LABEL } from '../core/manifest';
 import type { PartDef } from '../core/types';
-import { h } from '../ui';
+import { group, h, kind, stat, watchSize, type Shell } from '../ui';
 
 /** Static checks of every part against the contract. Returns issues per part id. */
 export function validateParts(): Map<string, string[]> {
@@ -47,9 +47,8 @@ export function validateParts(): Map<string, string[]> {
   return out;
 }
 
-export function mountParts(el: HTMLElement): () => void {
-  const stage = h('div', { class: 'stage' });
-  el.append(stage);
+export function mountParts(shell: Shell): () => void {
+  const stage = shell.stage;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -70,13 +69,11 @@ export function mountParts(el: HTMLElement): () => void {
 
   const issues = validateParts();
   const tags = h('div', {});
-  const left = h('div', { class: 'panel ph-left' });
-  const right = h('div', { class: 'panel ph-right' });
+  const topbar = h('div', { class: 'topbar' });
+  stage.append(tags, topbar);
   const warnCount = [...issues.values()].reduce((a, b) => a + b.length, 0);
-  const summary = h('div', { class: 'ph-summary' }, `${ALL.length} parts · ${ALL.reduce((a, p) => a + p.tris, 0).toLocaleString()} tris · `,
-    warnCount ? h('span', { style: { color: '#e8b04a' } }, `${warnCount} contract issues in ${issues.size} parts`) : h('span', { style: { color: 'var(--good)' } }, 'all contract checks pass'),
-    '  ·  grid 1 cm');
-  el.append(tags, left, right, summary);
+  const gPart = group('Part'), gSockets = group('Sockets'), gFx = group('Markers'), gMods = group('Stats and properties');
+  shell.panel.append(gPart.el, gSockets.el, gFx.el, gMods.el);
 
   let current: THREE.Object3D | null = null;
   let markers: { obj: THREE.Object3D; el: HTMLElement }[] = [];
@@ -84,11 +81,11 @@ export function mountParts(el: HTMLElement): () => void {
   let filter = '';
   let wire = false;
 
-  const search = h('input', { placeholder: 'Filter parts' });
+  const search = h('input', { class: 'filter', type: 'search', placeholder: 'Filter parts', 'aria-label': 'Filter parts', autocomplete: 'off', spellcheck: 'false' });
   search.addEventListener('input', () => { filter = search.value.toLowerCase(); renderList(); });
   search.addEventListener('keydown', e => e.stopPropagation());
-  const list = h('div', { class: 'ph-list' });
-  left.append(search, list);
+  const list = h('div', {});
+  shell.list.append(search, list);
 
   function renderList(): void {
     const bySlot = new Map<string, PartDef[]>();
@@ -97,10 +94,10 @@ export function mountParts(el: HTMLElement): () => void {
       (bySlot.get(p.slot) ?? bySlot.set(p.slot, []).get(p.slot)!).push(p);
     }
     list.replaceChildren(...[...bySlot.entries()].flatMap(([slot, ps]) => [
-      h('h4', { class: 'label' }, `${SLOT_LABEL[slot] ?? slot} · ${ps.length}`),
-      ...ps.map(p => h('button', { class: 'ph-item' + (p.id === selected ? ' on' : ''), onclick: () => show(p.id) }, p.name,
+      kind(SLOT_LABEL[slot] ?? slot, ps.length),
+      ...ps.map(p => h('button', { class: 'item part', 'aria-current': String(p.id === selected), title: p.name, onclick: () => show(p.id) }, h('b', {}, p.name),
         issues.has(p.id) ? h('span', { class: 'w' }, '! ' + issues.get(p.id)!.length) : h('span', {}, (p.tris / 1000).toFixed(1) + 'k'))),
-    ]));
+    ]), bySlot.size === 0 ? h('p', { class: 'empty' }, 'No part matches') : '');
   }
 
   function show(id: string): void {
@@ -117,7 +114,7 @@ export function mountParts(el: HTMLElement): () => void {
       current.traverse(o => {
         const isSock = o.name.startsWith('socket_'), isFx = o.name.startsWith('fx_');
         if (!isSock && !isFx) return;
-        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 12, 8), new THREE.MeshBasicMaterial({ color: isSock ? 0xff6a2a : 0x7cc4ff, depthTest: false }));
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 12, 8), new THREE.MeshBasicMaterial({ color: isSock ? 0xe0774a : 0x8fb4d9, depthTest: false }));
         ball.renderOrder = 10;
         o.add(ball);
         if (isSock) { const a = new THREE.AxesHelper(0.02); (a.material as THREE.Material).depthTest = false; a.renderOrder = 9; o.add(a); }
@@ -135,22 +132,23 @@ export function mountParts(el: HTMLElement): () => void {
     }
     renderList();
     const size = def.bbox.max.map((v, i) => ((v - def.bbox.min[i]) * 1000).toFixed(0));
-    const row = (k: string, v: string) => h('tr', {}, h('td', {}, k), h('td', {}, v));
+    const prop = (k: string, v: string) => h('div', {}, h('dt', {}, k), h('dd', {}, v));
+    const props = (...rows: (HTMLElement | HTMLElement[])[]) => h('dl', { class: 'props' }, ...rows);
     const iss = issues.get(id);
-    right.replaceChildren(
-      h('div', { class: 'label' }, SLOT_LABEL[def.slot] ?? def.slot), h('h2', {}, def.name),
-      ...(iss ? iss.map(i => h('div', { class: 'issue' }, '! ' + i)) : [h('div', { class: 'ok' }, 'contract checks pass')]),
-      h('table', {}, row('id', def.id), row('group', def.group), row('file', def.file), row('triangles', String(def.tris)),
-        row('size W×H×L mm', `${size[0]}×${size[1]}×${size[2]}`), row('fits', def.fits.join(', ') || 'universal'), row('nodes', def.nodes.join(', '))),
-      h('div', { class: 'label' }, 'Sockets'),
-      h('table', {}, def.sockets.length ? def.sockets.map(s => row(`${s.name} → ${s.slot}`, `${s.tags.join(',') || 'any'}${s.default ? ' · ' + s.default : ''}`)) : row('none', '')),
-      h('div', { class: 'label' }, 'FX markers'),
-      h('table', {}, def.fx.length ? def.fx.map(f => row(f.name, f.pos.map(v => v.toFixed(3)).join(', '))) : row('none', '')),
-      h('div', { class: 'label' }, 'Mods / props'),
-      h('table', {}, ...Object.entries(def.mods).map(([k, v]) => row(k, (v > 0 ? '+' : '') + Math.round(v * 100) + '%')),
-        ...Object.entries(def.props).map(([k, v]) => row(k, String(v))), def.base ? Object.entries(def.base).map(([k, v]) => row('base.' + k, String(v))) : []),
-      h('button', { class: 'btn' + (wire ? ' on' : ''), onclick: () => { wire = !wire; applyWire(); show(id); } }, 'Wireframe'),
-    );
+    gPart.body.replaceChildren(
+      ...(iss ? iss.map(i => h('p', { class: 'note warn' }, i)) : [h('p', { class: 'note good' }, 'Contract checks pass')]),
+      props(prop('Id', def.id), prop('Group', def.group), prop('File', def.file), prop('Triangles', def.tris.toLocaleString()),
+        prop('Size W×H×L', `${size[0]} × ${size[1]} × ${size[2]} mm`), prop('Fits', def.fits.join(', ') || 'universal'), prop('Nodes', def.nodes.join(', '))));
+    gSockets.body.replaceChildren(props(def.sockets.length ? def.sockets.map(s => prop(`${s.name} → ${s.slot}`, `${s.tags.join(', ') || 'any'}${s.default ? ' · ' + s.default : ''}`)) : prop('None', '')));
+    gFx.body.replaceChildren(props(def.fx.length ? def.fx.map(f => prop(f.name, f.pos.map(v => v.toFixed(3)).join(', '))) : prop('None', '')));
+    const mods = [...Object.entries(def.mods).map(([k, v]) => prop(k, (v > 0 ? '+' : '') + Math.round(v * 100) + '%')),
+      ...Object.entries(def.props).map(([k, v]) => prop(k, String(v))), ...(def.base ? Object.entries(def.base).map(([k, v]) => prop('base.' + k, String(v))) : [])];
+    gMods.body.replaceChildren(props(mods.length ? mods : prop('None', '')));
+    topbar.replaceChildren(h('button', { class: 'chip', 'aria-pressed': String(wire), onclick: () => { wire = !wire; applyWire(); show(id); } }, 'Wireframe'));
+    shell.label.replaceChildren(
+      h('div', { class: 'title' }, h('h1', {}, def.name), h('span', {}, SLOT_LABEL[def.slot] ?? def.slot)),
+      h('dl', { class: 'stats' }, stat('Catalogue', `${ALL.length} parts`), stat('Triangles', ALL.reduce((a, p) => a + p.tris, 0).toLocaleString()),
+        warnCount ? stat('Checks', `${warnCount} issues in ${issues.size} parts`, 'warn') : stat('Checks', 'all pass', 'good'), stat('Grid', '1 cm')));
   }
 
   const wireMat = new THREE.MeshBasicMaterial({ color: 0x9aa0a8, wireframe: true });
@@ -176,7 +174,7 @@ export function mountParts(el: HTMLElement): () => void {
     camera.aspect = stage.clientWidth / stage.clientHeight;
     camera.updateProjectionMatrix();
   };
-  window.addEventListener('resize', resize);
+  const unwatch = watchSize(stage, resize);
   resize();
   if (selected) show(selected);
 
@@ -197,7 +195,7 @@ export function mountParts(el: HTMLElement): () => void {
   return () => {
     cancelAnimationFrame(raf);
     window.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', resize);
+    unwatch();
     controls.dispose();
     renderer.dispose();
     renderer.forceContextLoss();   // release the GPU context now instead of whenever the browser collects it

@@ -9,7 +9,7 @@ import {
 } from '../core/store';
 import { Weapon } from '../core/weapon';
 import type { PartDef, Stats } from '../core/types';
-import { go, h, pct } from '../ui';
+import { fill, go, group, h, kind, pct, row, stat, watchSize, type Shell } from '../ui';
 
 const LOWER_BETTER = new Set(['recoil', 'spread', 'adsTime', 'loudness', 'cycleTime']);
 const MOD_LABEL: Record<string, string> = {
@@ -21,10 +21,15 @@ export function platformLabel(def: PartDef): string {
   return (def.props.platform as string) ?? def.id.split('_')[0].toUpperCase();
 }
 
-export function mountGunsmith(el: HTMLElement): () => void {
+/** The platform as the list names it: "AMR", "Battle". */
+export function platformName(def: PartDef): string {
+  const n = platformLabel(def);
+  return n.length <= 3 ? n : n[0] + n.slice(1).toLowerCase();
+}
+
+export function mountGunsmith(shell: Shell): () => void {
   // ------------------------------------------------------------------ three
-  const stage = h('div', { class: 'stage' });
-  el.append(stage);
+  const stage = shell.stage;
   const renderer = new THREE.WebGLRenderer({ antialias: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -36,8 +41,8 @@ export function mountGunsmith(el: HTMLElement): () => void {
   const scene = new THREE.Scene();
   scene.environment = makeEnvironment(renderer);
   scene.environmentIntensity = 0.62;
-  scene.background = new THREE.Color(0x101113);
-  scene.fog = new THREE.Fog(0x101113, 1.8, 5.5);
+  scene.background = new THREE.Color(0x0b0c0d);
+  scene.fog = new THREE.Fog(0x0b0c0d, 1.8, 5.5);
   const camera = new THREE.PerspectiveCamera(28, 1, 0.02, 50);
   camera.position.set(1.4, 0.35, 0.9);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -73,15 +78,16 @@ export function mountGunsmith(el: HTMLElement): () => void {
 
   // ------------------------------------------------------------------ dom
   const dots = h('div', {});
-  const left = h('div', { class: 'panel gs-left' });
-  const right = h('div', { class: 'panel gs-right' });
-  const statsEl = h('div', { class: 'panel gs-stats' });
-  const actions = h('div', { class: 'gs-actions' });
-  const pop = h('div', { class: 'panel pop' });
-  const hint = h('div', { class: 'hint' },
+  const topbar = h('div', { class: 'topbar' });
+  const pop = h('div', { class: 'popover', hidden: true });
+  const hint = h('p', { class: 'hint on' },
     h('span', {}, 'Click a part or ', h('kbd', {}, '+'), ' to swap'), h('span', {}, h('kbd', {}, 'X'), ' explode'),
     h('span', {}, h('kbd', {}, 'Del'), ' remove'), h('span', {}, h('kbd', {}, 'Enter'), ' test fire'));
-  el.append(dots, left, right, statsEl, actions, pop, hint);
+  stage.append(dots, topbar, pop, hint);
+  const platformsEl = h('div', {}), treeEl = h('div', {});
+  shell.list.append(platformsEl, treeEl);
+  const gFinish = group('Finish'), gPart = group('Part');
+  shell.panel.append(gFinish.el, gPart.el);
 
   // ------------------------------------------------------------------ state
   let weapon: Weapon | null = null;
@@ -114,13 +120,13 @@ export function mountGunsmith(el: HTMLElement): () => void {
     weapon.setExplode(explode);
     weapon.highlight(hover, selected);
     preview = null;
-    renderLeft(); renderRight(); renderStats(); renderActions(); renderDots();
+    renderLeft(); renderRight(); renderStats(); renderActions(); renderFinish(); renderDots();
   }
 
   function fit(box: THREE.Box3): void {
     const size = box.getSize(new THREE.Vector3());
-    const aspect = Math.max(0.6, (stage.clientWidth - 600) / stage.clientHeight);
-    const half = Math.max(size.z / 2 / aspect, size.y / 2 + 0.04) * 1.08;
+    const aspect = Math.max(0.6, stage.clientWidth / Math.max(1, stage.clientHeight));
+    const half = Math.max(size.z / 2 / aspect, size.y / 2 + 0.04) * 1.25;
     const dist = half / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) + size.x;
     focus.copy(center);
     controls.target.copy(center);
@@ -138,7 +144,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     if (hover === key) return;
     hover = key;
     weapon?.highlight(hover, selected);
-    left.querySelectorAll('.row').forEach(r => r.classList.toggle('hover', (r as HTMLElement).dataset.key === key));
+    treeEl.querySelectorAll('.item').forEach(r => r.classList.toggle('hover', (r as HTMLElement).dataset.key === key));
   }
 
   function mount(path: string[], partId: string | null): void {
@@ -148,20 +154,22 @@ export function mountGunsmith(el: HTMLElement): () => void {
   // ------------------------------------------------------------------ panels
   function renderLeft(): void {
     const rdef = PARTS.get(activeReceiver())!;
+    const plats = receivers().filter((r, i, all) => all.findIndex(o => platformLabel(o) === platformLabel(r)) === i);
+    platformsEl.replaceChildren(kind('Platform', plats.length), ...plats.map(r => h('button', {
+      class: 'item', 'aria-current': String(platformLabel(r) === platformLabel(rdef)), title: r.name,
+      onclick: () => { if (platformLabel(r) !== platformLabel(rdef)) selectReceiver(r.id); },
+    }, platformName(r))));
     const rows: HTMLElement[] = [];
     for (const v of visits.values()) {
       const label = v.socket ? v.socket.label : SLOT_LABEL.receiver;
       rows.push(h('button', {
-        class: 'row' + (v.key === selected ? ' on' : ''), 'data-key': v.key, style: { paddingLeft: 8 + Math.max(0, v.depth - 1) * 12 + 'px' },
+        class: 'item slot', 'aria-current': String(v.key === selected), 'data-key': v.key, title: `${label}: ${v.def ? v.def.name : 'empty'}`,
+        style: { paddingLeft: 8 + Math.max(0, v.depth - 1) * 8 + 'px' },
         onclick: () => select(v.key === selected ? null : v.key),
         onmouseenter: () => setHover(v.def ? v.key : null), onmouseleave: () => setHover(null),
-      }, h('span', { class: 'slot' }, label), h('span', { class: 'name' + (v.def ? '' : ' empty') }, v.def ? v.def.name : 'Empty')));
+      }, h('span', { class: 'k' }, label), h('span', { class: 'v' + (v.def ? '' : ' none') }, v.def ? v.def.name : 'Empty')));
     }
-    left.replaceChildren(
-      h('div', { class: 'platforms' }, receivers().filter((r, i, all) => all.findIndex(o => platformLabel(o) === platformLabel(r)) === i).map(r => h('button', { class: platformLabel(r) === platformLabel(rdef) ? 'on' : '', onclick: () => { if (platformLabel(r) !== platformLabel(rdef)) selectReceiver(r.id); } }, platformLabel(r)))),
-      h('div', { class: 'gs-title' }, h('div', { class: 'label' }, `${weapon?.stats.partCount ?? 0} parts`), h('h1', {}, rdef.name)),
-      h('div', { class: 'tree' }, rows),
-    );
+    treeEl.replaceChildren(kind('Build', weapon?.stats.partCount ?? 0), ...rows);
   }
 
   function chips(def: PartDef): HTMLElement {
@@ -173,84 +181,107 @@ export function mountGunsmith(el: HTMLElement): () => void {
     if (def.props.laserColor) out.push(h('span', { style: { color: def.props.laserColor } }, 'Laser'));
     const mods = Object.entries(def.mods).filter(([k, v]) => MOD_LABEL[k] && Math.abs(v) >= 0.005).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
     for (const [k, v] of mods) out.push(h('span', { class: (v < 0) === LOWER_BETTER.has(k) ? 'good' : 'bad' }, `${MOD_LABEL[k]} ${pct(v)}`));
-    return h('div', { class: 'chips' }, out);
+    return h('div', { class: 'tags' }, out);
   }
 
+  /** The inspector's Part group: what fits the selected slot. */
   function renderRight(): void {
     const v = selected !== null ? visits.get(selected) : undefined;
-    if (!v) { right.style.display = 'none'; return; }
-    right.style.display = '';
+    if (!v) {
+      gPart.summary.textContent = 'Part';
+      gPart.body.replaceChildren(h('p', { class: 'note' }, 'Click a part on the weapon, a row of the build, or a + marker to see what fits there.'));
+      return;
+    }
     const build = currentBuild();
+    const choice = (on: boolean, thumb: string | null, name: string, tags: HTMLElement, attrs: Record<string, any>) => h('button', { class: 'choice', role: 'radio', 'aria-checked': String(on), ...attrs },
+      h('div', { class: 'thumb' }, thumb ? h('img', { src: BASE + thumb, alt: '', loading: 'lazy' }) : '∅'), h('div', {}, h('b', {}, name), tags));
     if (!v.socket) {
-      right.replaceChildren(h('header', {}, h('div', { class: 'label' }, 'Receiver'), h('h2', {}, v.def!.name), h('p', {}, v.def!.desc || 'The core of the weapon. Every other part mounts to it.')),
-        h('div', { class: 'options' }, receivers().map(r => h('button', { class: 'opt' + (r.id === v.def!.id ? ' on' : ''), onclick: () => selectReceiver(r.id) },
-          h('div', { class: 'thumb' }, h('img', { src: BASE + r.thumb, alt: '' })), h('div', { class: 'meta' }, h('b', {}, r.name), h('div', { class: 'chips' }, h('span', {}, r.base?.caliber ?? ''), h('span', {}, `${r.base?.fireRate ?? ''} rpm`)))))));
+      gPart.summary.textContent = 'Receiver';
+      gPart.body.replaceChildren(h('h2', {}, v.def!.name), h('p', { class: 'note' }, v.def!.desc || 'The core of the weapon. Every other part mounts to it.'),
+        h('div', { class: 'choices', role: 'radiogroup' }, receivers().map(r => choice(r.id === v.def!.id, r.thumb, r.name,
+          h('div', { class: 'tags' }, h('span', {}, r.base?.caliber ?? ''), h('span', {}, `${r.base?.fireRate ?? ''} rpm`)), { onclick: () => selectReceiver(r.id) }))));
       return;
     }
     const opts = compatible(v.socket, v.ctx);
     const hoverPreview = (id: string | null) => () => { preview = computeStats(setPart(build, v.path, id)); renderStats(); };
     const clear = () => { preview = null; renderStats(); };
-    right.replaceChildren(
-      h('header', {}, h('div', { class: 'label' }, SLOT_LABEL[v.socket.slot] ?? v.socket.slot), h('h2', {}, v.socket.label),
-        v.def?.desc ? h('p', {}, v.def.desc) : null),
-      h('div', { class: 'options' },
-        h('button', { class: 'opt' + (!v.def ? ' on' : ''), onclick: () => mount(v.path, null), onmouseenter: hoverPreview(null), onmouseleave: clear },
-          h('div', { class: 'thumb none' }, '∅'), h('div', { class: 'meta' }, h('b', {}, 'None'), h('div', { class: 'chips' }, h('span', {}, 'Remove this part')))),
-        opts.map(p => h('button', { class: 'opt' + (v.def?.id === p.id ? ' on' : ''), onclick: () => mount(v.path, p.id), onmouseenter: hoverPreview(p.id), onmouseleave: clear },
-          h('div', { class: 'thumb' }, h('img', { src: BASE + p.thumb, alt: '', loading: 'lazy' })), h('div', { class: 'meta' }, h('b', {}, p.name), chips(p)))),
-        opts.length === 0 ? h('div', { class: 'chips', style: { padding: '8px' } }, 'No compatible parts') : null),
+    gPart.summary.textContent = v.socket.label;
+    fill(gPart.body,
+      v.def ? h('h2', {}, v.def.name) : null, v.def?.desc ? h('p', { class: 'note' }, v.def.desc) : null,
+      h('div', { class: 'choices', role: 'radiogroup' },
+        choice(!v.def, null, 'None', h('div', { class: 'tags' }, h('span', {}, 'Remove this part')), { onclick: () => mount(v.path, null), onmouseenter: hoverPreview(null), onmouseleave: clear }),
+        opts.map(p => choice(v.def?.id === p.id, p.thumb, p.name, chips(p), { onclick: () => mount(v.path, p.id), onmouseenter: hoverPreview(p.id), onmouseleave: clear }))),
+      opts.length === 0 ? h('p', { class: 'note' }, 'No compatible parts') : null,
     );
   }
 
+  /** The label under the stage: the weapon's name, its facts, and how it handles. */
   function renderStats(): void {
     const s = weapon!.stats;
     const p = preview;
+    const rdef = PARTS.get(activeReceiver())!;
     const rows = STAT_ROWS.map(r => {
       const a = Math.min(1, r.bar(s));
       const b = p ? Math.min(1, r.bar(p)) : a;
       const changed = p && Math.abs(b - a) > 0.002;
       const good = changed ? (b < a) === !!r.lowerBetter : false;
       const cls = changed ? (good ? 'good' : 'bad') : '';
-      return h('div', { class: 'stat' },
-        h('div', { class: 'top' }, h('span', { class: 'label' }, r.label), h('span', { class: 'val ' + cls }, r.fmt(p ?? s))),
+      return h('div', { class: 'meter' },
+        h('div', { class: 'top' }, h('span', {}, r.label), h('span', { class: 'val ' + cls }, r.fmt(p ?? s))),
         h('div', { class: 'track' },
           changed ? h('div', { class: 'ghost ' + cls, style: { left: Math.min(a, b) * 100 + '%', width: Math.abs(b - a) * 100 + '%' } }) : null,
           h('div', { class: 'fill', style: { width: Math.min(a, b) * 100 + '%' } })));
     });
     const t = p ?? s;
-    statsEl.replaceChildren(h('div', { class: 'statgrid' }, rows),
-      h('div', { class: 'statfoot' },
-        h('span', {}, `${t.magSize} rds`), h('span', {}, `${t.reloadTime.toFixed(1)} s reload`), h('span', {}, t.modes.join(' / ')),
-        h('span', {}, t.zoom > 1 ? `${t.zoom}× optic` : t.reticle === 'irons' ? 'iron sights' : '1× optic'),
-        t.suppressed ? h('span', {}, 'suppressed') : null,
-        t.notes.map(n => h('span', { class: 'warn' }, n))));
+    shell.label.replaceChildren(
+      h('div', { class: 'title' }, h('h1', {}, rdef.name), h('span', {}, platformName(rdef))),
+      h('dl', { class: 'stats' },
+        stat('Magazine', `${t.magSize} rds`), stat('Reload', `${t.reloadTime.toFixed(1)} s`), stat('Fire', t.modes.join(' / ')),
+        stat('Sight', t.zoom > 1 ? `${t.zoom}× optic` : t.reticle === 'irons' ? 'irons' : '1× optic'),
+        t.suppressed ? stat('Muzzle', 'suppressed') : null,
+        t.notes.map(n => h('div', { class: 'warn' }, n))),
+      h('div', { class: 'meters' }, rows));
   }
 
+  /** The chips over the stage. */
   function renderActions(): void {
-    actions.replaceChildren(
-      h('div', { class: 'swatches' }, FINISHES.map(f => h('button', { class: 'swatch' + (getFinish() === f.id ? ' on' : ''), title: f.name, style: { background: '#' + f.color.toString(16).padStart(6, '0') }, onclick: () => applyFinish(f.id) }))),
-      h('div', { class: 'swatches', title: 'Furniture: stock, grip and handguard' }, FURNITURES.map(f => h('button', { class: 'swatch sq' + (getFurniture() === f.id ? ' on' : ''), title: f.name, style: { background: '#' + f.color.toString(16).padStart(6, '0') }, onclick: () => applyFurniture(f.id) }))),
-      h('label', { class: 'cond', title: 'Condition: factory new to battle worn' }, h('span', { class: 'label' }, 'Wear'),
-        h('input', { type: 'range', min: '0', max: '1', step: '0.01', value: String(getWear()), oninput: (e: Event) => applyWear(parseFloat((e.target as HTMLInputElement).value)) })),
-      h('button', { class: 'btn' + (explodeTarget ? ' on' : ''), onclick: toggleExplode }, 'Exploded'),
-      h('button', { class: 'btn', onclick: () => { pop.classList.toggle('open'); renderPop(); } }, 'Builds'),
-      h('button', { class: 'btn', onclick: () => resetBuild() }, 'Reset'),
-      h('button', { class: 'btn primary', onclick: () => go('range') }, 'Test fire'),
+    topbar.replaceChildren(
+      h('button', { class: 'chip', 'aria-pressed': String(!!explodeTarget), onclick: toggleExplode }, 'Exploded', h('kbd', {}, 'X')),
+      h('button', { class: 'chip', 'aria-expanded': String(!pop.hidden), onclick: () => { pop.hidden = !pop.hidden; renderPop(); renderActions(); } }, 'Builds'),
+      h('button', { class: 'chip', onclick: () => resetBuild() }, 'Reset'),
+      h('button', { class: 'chip primary', onclick: () => go('range') }, 'Test fire', h('kbd', {}, '↵')),
+    );
+  }
+
+  /** The inspector's Finish group. */
+  function renderFinish(): void {
+    const hex = (c: number) => '#' + c.toString(16).padStart(6, '0');
+    const wear = h('input', { type: 'range', min: '0', max: '1', step: '0.01', value: String(getWear()), 'aria-label': 'Wear' });
+    const val = h('span', { class: 'val' });
+    const sync = () => { wear.style.setProperty('--p', parseFloat(wear.value) * 100 + '%'); val.textContent = Math.round(parseFloat(wear.value) * 100) + '%'; };
+    wear.addEventListener('input', () => { applyWear(parseFloat(wear.value)); sync(); });
+    sync();
+    gFinish.body.replaceChildren(
+      row('Metal', h('div', { class: 'swatches' }, FINISHES.map(f => h('button', { class: 'swatch', 'aria-pressed': String(getFinish() === f.id), title: f.name, 'aria-label': f.name, style: { background: hex(f.color) }, onclick: () => applyFinish(f.id) })))),
+      row('Furniture', h('div', { class: 'swatches', title: 'Stock, grip and handguard' }, FURNITURES.map(f => h('button', { class: 'swatch sq', 'aria-pressed': String(getFurniture() === f.id), title: f.name, 'aria-label': f.name, style: { background: hex(f.color) }, onclick: () => applyFurniture(f.id) })))),
+      h('div', { class: 'row', title: 'Condition: factory new to battle worn' }, h('label', {}, 'Wear'), h('div', { class: 'slider' }, wear, val)),
     );
   }
 
   function renderPop(): void {
-    const input = h('input', { placeholder: 'Name this build, press Enter', maxlength: 40 });
+    if (pop.hidden) return;
+    const input = h('input', { class: 'filter', placeholder: 'Name this build, press Enter', maxlength: 40, 'aria-label': 'Name this build' });
     input.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Enter' && input.value.trim()) { saveBuild(input.value.trim()); renderPop(); }
     });
-    pop.replaceChildren(input, h('div', { style: { marginTop: '8px' } },
-      savedBuilds().length === 0 ? h('div', { class: 'chips', style: { padding: '4px' } }, 'No saved builds yet') : null,
-      savedBuilds().map(s => h('div', { class: 'saved' },
-        h('button', { onclick: () => { loadSaved(s.name); pop.classList.remove('open'); } }, s.name, ' ', h('span', { class: 'label' }, platformLabel(PARTS.get(s.build.part)!))),
-        h('button', { class: 'x', title: 'Delete', onclick: () => { deleteSaved(s.name); renderPop(); } }, '×')))));
+    fill(pop, input,
+      savedBuilds().length === 0 ? h('p', { class: 'hint-text' }, 'No saved builds yet') : null,
+      h('div', {}, savedBuilds().map(s => h('div', { class: 'saved' },
+        h('button', { onclick: () => { loadSaved(s.name); closePop(); } }, s.name, h('small', {}, platformName(PARTS.get(s.build.part)!))),
+        h('button', { class: 'x', title: 'Delete', 'aria-label': 'Delete ' + s.name, onclick: () => { deleteSaved(s.name); renderPop(); } }, '×')))));
   }
+  function closePop(): void { if (!pop.hidden) { pop.hidden = true; renderActions(); } }
 
   const dotEls = new Map<string, HTMLElement>();
   function renderDots(): void {
@@ -258,7 +289,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     dotEls.clear();
     for (const sp of weapon!.sockets) {
       if (sp.filled) continue;
-      const d = h('button', { class: 'dot' + (sp.key === selected ? ' on' : ''), onclick: () => select(sp.key === selected ? null : sp.key) }, '+', h('span', { class: 'tip' }, sp.socket.label));
+      const d = h('button', { class: 'dot', 'aria-pressed': String(sp.key === selected), 'aria-label': sp.socket.label, onclick: () => select(sp.key === selected ? null : sp.key) }, '+', h('span', { class: 'tip' }, sp.socket.label));
       dots.append(d);
       dotEls.set(sp.key, d);
     }
@@ -284,7 +315,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     return hit ? hit.object.userData.partKey as string : null;
   }
   const onMove = (e: PointerEvent) => { if (e.buttons === 0) setHover(pick(e)); };
-  const onDown = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; pop.classList.remove('open'); };
+  const onDown = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; closePop(); };
   const onUp = (e: PointerEvent) => {
     if (!downAt) return;
     const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
@@ -300,7 +331,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).tagName === 'INPUT') return;
     if (e.key === 'x' || e.key === 'X') toggleExplode();
-    else if (e.key === 'Escape') { select(null); pop.classList.remove('open'); }
+    else if (e.key === 'Escape') { select(null); closePop(); }
     else if (e.key === 'Enter') go('range');
     else if ((e.key === 'Delete' || e.key === 'Backspace') && selected) {
       const v = visits.get(selected);
@@ -317,7 +348,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
     camera.aspect = w / hgt;
     camera.updateProjectionMatrix();
   };
-  window.addEventListener('resize', resize);
+  const unwatch = watchSize(stage, resize);
   resize();
 
   const off = onChange(rebuild);
@@ -360,7 +391,7 @@ export function mountGunsmith(el: HTMLElement): () => void {
   return () => {
     cancelAnimationFrame(raf);
     off();
-    window.removeEventListener('resize', resize);
+    unwatch();
     window.removeEventListener('keydown', onKey);
     controls.dispose();
     weapon?.dispose();

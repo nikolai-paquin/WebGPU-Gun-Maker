@@ -2,19 +2,18 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeEnvironment } from '../core/assets';
 import { createHands } from '../range/hands';
-import { h } from '../ui';
+import { group, h, kind, row, stat, watchSize, type Shell } from '../ui';
 
 /** Harness for the rigged hands: both hands gripping reference bars, with an open/close slider. */
-export function mountHandsView(el: HTMLElement): () => void {
-  const stage = h('div', { class: 'stage' });
-  el.append(stage);
+export function mountHandsView(shell: Shell): () => void {
+  const stage = shell.stage;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.3;
   stage.append(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x2a2c30);
+  scene.background = new THREE.Color(0x16171a);
   scene.environment = makeEnvironment(renderer);
   const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(0.5, 1, 0.8);
   scene.add(key);
@@ -34,12 +33,20 @@ export function mountHandsView(el: HTMLElement): () => void {
   hands.left.position.x = -0.1;
   scene.add(new THREE.AxesHelper(0.06));
   let open = parseFloat(params.get('open') ?? '0');
-  const slider = h('input', { type: 'range', min: '0', max: '1', step: '0.01', value: String(open), style: { position: 'absolute', left: '24px', top: '70px', zIndex: '9' },
-    oninput: (e: Event) => { open = parseFloat((e.target as HTMLInputElement).value); } });
-  el.append(slider);
+  const slider = h('input', { type: 'range', min: '0', max: '1', step: '0.01', value: String(open) });
+  const val = h('span', { class: 'val' });
+  const sync = () => { slider.style.setProperty('--p', open * 100 + '%'); val.textContent = Math.round(open * 100) + '%'; };
+  slider.addEventListener('input', () => { open = parseFloat(slider.value); sync(); });
+  sync();
+  const pose = group('Pose');
+  pose.body.append(row('Open', h('div', { class: 'slider' }, slider, val)));
+  shell.panel.append(pose.el);
+  shell.list.append(kind('Rig check'), h('p', { class: 'empty' }, 'Both hands grip a reference bar the size of a weapon grip. Drag to turn them.'));
+  shell.label.append(h('div', { class: 'title' }, h('h1', {}, 'Hands'), h('span', {}, 'Rig check')),
+    h('dl', { class: 'stats' }, stat('Grip', `${(a * 2000).toFixed(0)} × ${(b * 2000).toFixed(0)} mm`)));
 
   const resize = () => { renderer.setSize(stage.clientWidth, stage.clientHeight); camera.aspect = stage.clientWidth / stage.clientHeight; camera.updateProjectionMatrix(); };
-  window.addEventListener('resize', resize); resize();
+  const unwatch = watchSize(stage, resize); resize();
   let raf = 0;
   const tick = () => {
     raf = requestAnimationFrame(tick);
@@ -49,5 +56,5 @@ export function mountHandsView(el: HTMLElement): () => void {
     renderer.render(scene, camera);
   };
   tick();
-  return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); };
+  return () => { cancelAnimationFrame(raf); unwatch(); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); };
 }
