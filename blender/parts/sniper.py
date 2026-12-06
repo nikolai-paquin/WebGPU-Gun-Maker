@@ -679,3 +679,59 @@ def sniper_mag_10(b):
       desc="Long polymer 20-rounder with a smoked window. Snags on bags and slows handling.")
 def sniper_mag_20(b):
     box_mag(b, 20, 0.1400, poly=True, window=True)
+
+
+# ============================================================================ integrally suppressed barrel
+@part(id="sniper_barrel_sd", name="16\" Integrally Suppressed Barrel", slot="barrel", fits=["sniper"],
+      mods=dict(loudness=-0.50, velocity=-0.10, range=-0.15, recoil=-0.08, mobility=-0.04, adsTime=0.05),
+      props=dict(suppressed=True, flash=0.04),
+      desc="406 mm ported barrel inside a full-length expansion sleeve and a fluted reflex can. Hearing-safe out of "
+           "the box, at the cost of velocity, reach and a nose-heavy balance.")
+def sniper_barrel_sd(b):
+    L = 0.560
+    Y1 = 0.396          # the fat reflex can starts ahead of the longest forend (380 mm)
+    RS, RC = 0.0165, 0.0200
+    # breech, shank and the slim expansion sleeve that runs inside the forend (clears its 17.2 mm end ring)
+    pts = [(0.0, 0.0150), (0.0010, 0.0175), (0.0090, 0.0175), (0.0100, 0.0160), (0.0400, 0.0160), (0.0850, 0.0148),
+           (0.0950, 0.0148), (0.0965, RS)]
+    y = 0.1150
+    while y < Y1 - 0.030:
+        pts += [(y, RS), (y + 0.0008, RS - 0.0010), (y + 0.0032, RS - 0.0010), (y + 0.0040, RS)]
+        y += 0.0370
+    pts += [(Y1 - 0.0060, RS), (Y1 - 0.0050, RS - 0.0010), (Y1 + 0.0050, RS - 0.0010)]
+    b.lathe('barrel', pts, mat='metal', segs=36)
+    b.lathe('sleeve_nut', [(0.0950, 0.0158), (0.0958, 0.0172), (0.1040, 0.0172), (0.1048, 0.0158)], mat='metal', segs=36)
+    mbox(b, 'sleeve_flats', [((0.0050, 0.0070, 0.0030), (0.0166 * math.sin(math.radians(a)), 0.0999,
+                                                         0.0166 * math.cos(math.radians(a))), (0, a, 0))
+                             for a in (0, 90, 180, 270)], mat='metal', bevel=0.0003)
+    # knurled lock collar where the can screws onto the sleeve
+    b.lathe('lock_collar', [(Y1 - 0.0045, 0.0172), (Y1 - 0.0035, 0.0206), (Y1 + 0.0105, 0.0206), (Y1 + 0.0115, 0.0192)],
+            mat='primary', segs=40)
+    knurl_ring(b, 'collar_knurl', Y1 + 0.0035, 0.0206, 0.0110, n=40, mat='primary')
+    # reflex can: fluted body, groove ahead of the collar, front cap with spanner holes
+    can = b.lathe('can', [(Y1 + 0.0100, 0.0186), (Y1 + 0.0150, 0.0186), (Y1 + 0.0160, RC), (L - 0.0320, RC),
+                          (L - 0.0312, RC - 0.0010), (L - 0.0292, RC - 0.0010), (L - 0.0284, RC), (L - 0.0125, RC),
+                          (L - 0.0108, RC - 0.0012), (L - 0.0100, RC - 0.0025)], mat='metal', segs=48)
+    fy0, fy1 = Y1 + 0.0300, L - 0.0440
+    fl = []
+    for k in range(8):
+        a = k * 45 + 22.5
+        fl.append((fy1 - fy0, 0.0062, 0.0032, (RC * math.sin(math.radians(a)), (fy0 + fy1) / 2,
+                                               RC * math.cos(math.radians(a))), (0, a - 90, 0)))
+    b.cut(can, mslot(b, 'can_fl', fl, segs=5))
+    b.cut(can, mcyl(b, 'cap_holes', [(0.0017, 0.0060, (0.0135 * math.sin(math.radians(a)), L - 0.0100,
+                                                       0.0135 * math.cos(math.radians(a)))) for a in (0, 120, 240)],
+                    segs=10, axis_rot=(-90, 0, 0)))
+    # 18 mm threaded boss at the tip so muzzle devices seat as on any other barrel
+    tp = [(L - 0.0110, 0.0110), (L - 0.0096, 0.0110), (L - 0.0090, 0.0090)]
+    y = L - 0.0085
+    while y < L - 0.0020:
+        tp += [(y, 0.0085), (y + 0.0005, 0.0090)]
+        y += 0.0012
+    tp += [(L - 0.0012, 0.0090), (L - 0.0004, 0.0087), (L, 0.0080)]
+    tip = b.lathe('tip', tp, mat='bare', segs=32)
+    b.cut(tip, b.cyl('bore', 0.0039, 0.03, (0, L - 0.010, 0), segs=16))
+    b.text('t_sd', 'CORVANE  SD-7', 0.0026, (RC + 0.0001, Y1 + 0.0750, 0.0), side='right')
+    b.text('t_sd_l', '7.62  SUBSONIC', 0.0024, (-(RC + 0.0001), Y1 + 0.0750, 0.0), side='left')
+    b.socket('muzzle', (0, L, 0), slot='muzzle', tags=['thread'], default=None)
+    b.fx('muzzle', (0, L, 0))

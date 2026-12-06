@@ -2,6 +2,166 @@
  "version": 1,
  "parts": [
   {
+   "id": "pig_mini_reflex",
+   "name": "Wasp Piggyback Dot",
+   "slot": "piggyback",
+   "group": "addons",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.02,
+    "mobility": -0.005,
+    "spread": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Tiny open reflex dot on a low plate that rides the scope for snap shots up close.",
+   "file": "parts/pig_mini_reflex.glb",
+   "thumb": "parts/thumbs/pig_mini_reflex.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pig_mini_reflex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0119,
+     -0.0,
+     -0.015
+    ],
+    "max": [
+     0.0119,
+     0.0263,
+     0.015
+    ]
+   },
+   "tris": 4452,
+   "maps": {
+    "ao": "parts/maps/pig_mini_reflex_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pig_offset_irons",
+   "name": "Slant-45 Backup Irons",
+   "slot": "piggyback",
+   "group": "addons",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.015,
+    "mobility": -0.01,
+    "spread": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Folding aperture and post on a short rail stub canted 45 degrees: roll the rifle for a close shot.",
+   "file": "parts/pig_offset_irons.glb",
+   "thumb": "parts/thumbs/pig_offset_irons.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pig_offset_irons_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0119,
+     -0.0,
+     -0.025
+    ],
+    "max": [
+     0.0311,
+     0.0409,
+     0.025
+    ]
+   },
+   "tris": 8200,
+   "maps": {
+    "ao": "parts/maps/pig_offset_irons_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "cov_heat_wrap",
+   "name": "Kiln Heat Wrap",
+   "slot": "cover",
+   "group": "addons",
+   "fits": [
+    "supp_long"
+   ],
+   "mods": {
+    "loudness": -0.03,
+    "mobility": -0.01,
+    "adsTime": 0.015
+   },
+   "props": {},
+   "base": null,
+   "desc": "Padded fabric wrap, strapped and laced over the long can to kill mirage and muffle the ring.",
+   "file": "parts/cov_heat_wrap.glb",
+   "thumb": "parts/thumbs/cov_heat_wrap.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "cov_heat_wrap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0253,
+     -0.0253,
+     -0.1965
+    ],
+    "max": [
+     0.027,
+     0.0264,
+     -0.0395
+    ]
+   },
+   "tris": 17340,
+   "maps": {
+    "ao": "parts/maps/cov_heat_wrap_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "cov_mirage_cage",
+   "name": "Lattice Mirage Cage",
+   "slot": "cover",
+   "group": "addons",
+   "fits": [
+    "supp_long"
+   ],
+   "mods": {
+    "spread": -0.02,
+    "mobility": -0.015,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vented steel heat shield that stands off the long can so heat shimmer stays out of the sight line.",
+   "file": "parts/cov_mirage_cage.glb",
+   "thumb": "parts/thumbs/cov_mirage_cage.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "cov_mirage_cage_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0309,
+     -0.197
+    ],
+    "max": [
+     0.025,
+     0.0254,
+     -0.04
+    ]
+   },
+   "tris": 13096,
+   "maps": {
+    "ao": "parts/maps/cov_mirage_cage_ao.webp",
+    "size": 1024
+   }
+  },
+  {
    "id": "amr_receiver",
    "name": "Verdun HM-12 Receiver",
    "slot": "receiver",
@@ -1372,7 +1532,20 @@
    "desc": "Compact fixed 3x prism with an etched chevron. Works without battery.",
    "file": "parts/opt_prism_3x.glb",
    "thumb": "parts/thumbs/opt_prism_3x.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0565,
+      0.022
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -1398,7 +1571,7 @@
      0.0548
     ]
    },
-   "tris": 15704,
+   "tris": 17264,
    "maps": {
     "ao": "parts/maps/opt_prism_3x_ao.webp",
     "size": 512
@@ -1425,7 +1598,20 @@
    "desc": "Low-power variable scope (1-6x) in a one-piece cantilever mount.",
    "file": "parts/opt_lpvo.glb",
    "thumb": "parts/thumbs/opt_lpvo.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0605,
+      0.015
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -1451,7 +1637,7 @@
      0.1055
     ]
    },
-   "tris": 22708,
+   "tris": 23344,
    "maps": {
     "ao": "parts/maps/opt_lpvo_ao.webp",
     "size": 1024
@@ -1479,7 +1665,20 @@
    "desc": "Long-range scope with exposed target turrets, parallax wheel and sunshade.",
    "file": "parts/opt_scope_8x.glb",
    "thumb": "parts/thumbs/opt_scope_8x.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0605,
+      0.0525
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -1505,7 +1704,7 @@
      0.1735
     ]
    },
-   "tris": 27592,
+   "tris": 28228,
    "maps": {
     "ao": "parts/maps/opt_scope_8x_ao.webp",
     "size": 1024
@@ -1740,7 +1939,22 @@
    "desc": "200 mm full-size can with a knurled mounting collar. Very quiet, front heavy.",
    "file": "parts/mz_supp_long.glb",
    "thumb": "parts/thumbs/mz_supp_long.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "cover",
+     "slot": "cover",
+     "tags": [
+      "supp_long"
+     ],
+     "default": null,
+     "label": "Cover",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "muzzle",
@@ -5182,6 +5396,394 @@
    }
   },
   {
+   "id": "opt_thermal",
+   "name": "Thermal Sight 2.5x",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.22,
+    "mobility": -0.06,
+    "spread": 0.03
+   },
+   "props": {
+    "zoom": 2.5,
+    "reticle": "cross",
+    "eyeRelief": 0.05,
+    "thermal": true
+   },
+   "base": null,
+   "desc": "Boxy uncooled thermal weapon sight with a rubber eyecup. Sees heat through smoke, slow and heavy to bring up.",
+   "file": "parts/opt_thermal.glb",
+   "thumb": "parts/thumbs/opt_thermal.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.082
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_thermal_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0078,
+     -0.1075
+    ],
+    "max": [
+     0.0323,
+     0.0696,
+     0.123
+    ]
+   },
+   "tris": 20060,
+   "maps": {
+    "ao": "parts/maps/opt_thermal_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "opt_scope_12x",
+   "name": "Longshot 12x",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.36,
+    "mobility": -0.1,
+    "spread": 0.08
+   },
+   "props": {
+    "zoom": 12,
+    "reticle": "mildot",
+    "eyeRelief": 0.09
+   },
+   "base": null,
+   "desc": "Heavy 34 mm long-range scope with a 56 mm objective, side focus and a one-piece mount with a piggyback pad.",
+   "file": "parts/opt_scope_12x.glb",
+   "thumb": "parts/thumbs/opt_scope_12x.png",
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback Sight",
+     "pos": [
+      0.0,
+      0.069,
+      0.045
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.04,
+      0.176
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_scope_12x_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.0066,
+     -0.232
+    ],
+    "max": [
+     0.033,
+     0.076,
+     0.191
+    ]
+   },
+   "tris": 29320,
+   "maps": {
+    "ao": "parts/maps/opt_scope_12x_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "opt_holo_mag",
+   "name": "Holo + 3x Magnifier",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.13,
+    "mobility": -0.045,
+    "spread": 0.02
+   },
+   "props": {
+    "zoom": 3,
+    "reticle": "circle",
+    "eyeRelief": 0.06
+   },
+   "base": null,
+   "desc": "Holographic sight with a 3x flip magnifier on one shared base. Reach of a prism, bulk of two optics.",
+   "file": "parts/opt_holo_mag.glb",
+   "thumb": "parts/thumbs/opt_holo_mag.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0375,
+      0.091
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_holo_mag_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0078,
+     -0.078
+    ],
+    "max": [
+     0.0264,
+     0.0579,
+     0.104
+    ]
+   },
+   "tris": 24546,
+   "maps": {
+    "ao": "parts/maps/opt_holo_mag_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "mz_supp_hex",
+   "name": "Hex Modular Suppressor",
+   "slot": "muzzle",
+   "group": "extras",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "loudness": -0.6,
+    "recoil": -0.08,
+    "range": 0.02,
+    "adsTime": 0.08,
+    "mobility": -0.055
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.04
+   },
+   "base": null,
+   "desc": "Short, fat hexagonal can built from three stackable baffle modules. Quiet for its length, wide under the sights.",
+   "file": "parts/mz_supp_hex.glb",
+   "thumb": "parts/thumbs/mz_supp_hex.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.116
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_supp_hex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0233,
+     -0.115
+    ],
+    "max": [
+     0.0258,
+     0.0233,
+     0.0
+    ]
+   },
+   "tris": 8805,
+   "maps": {
+    "ao": "parts/maps/mz_supp_hex_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "mz_linear_comp",
+   "name": "Linear Compensator",
+   "slot": "muzzle",
+   "group": "extras",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.02,
+    "loudness": 0.06,
+    "range": 0.01,
+    "adsTime": 0.015,
+    "mobility": -0.012
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.9
+   },
+   "base": null,
+   "desc": "Forward-venting blast cone that throws noise and concussion downrange instead of sideways. Barely tames recoil.",
+   "file": "parts/mz_linear_comp.glb",
+   "thumb": "parts/thumbs/mz_linear_comp.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.068
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_linear_comp_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0162,
+     -0.0162,
+     -0.068
+    ],
+    "max": [
+     0.0162,
+     0.0162,
+     0.0
+    ]
+   },
+   "tris": 11717,
+   "maps": {
+    "ao": "parts/maps/mz_linear_comp_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "acc_laser_light",
+   "name": "Laser-Light Combo",
+   "slot": "accessory",
+   "group": "extras",
+   "fits": [],
+   "mods": {
+    "spread": -0.12,
+    "adsTime": 0.035,
+    "mobility": -0.025
+   },
+   "props": {
+    "laserColor": "#ff2020",
+    "lumens": 800
+   },
+   "base": null,
+   "desc": "One housing with an 800 lm weapon light and a red aiming laser above it. Two tools, one chunky box.",
+   "file": "parts/acc_laser_light.glb",
+   "thumb": "parts/thumbs/acc_laser_light.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.042,
+      -0.0275
+     ]
+    },
+    {
+     "name": "light",
+     "pos": [
+      0.0,
+      0.019,
+      -0.04
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_laser_light_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0078,
+     -0.044
+    ],
+    "max": [
+     0.025,
+     0.0506,
+     0.049
+    ]
+   },
+   "tris": 15700,
+   "maps": {
+    "ao": "parts/maps/acc_laser_light_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "acc_grip_pod",
+   "name": "Grip-Pod",
+   "slot": "accessory",
+   "group": "extras",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": -0.03,
+    "adsTime": 0.05,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vertical foregrip with two spring-out bipod legs in its base. A rest when prone, extra weight the rest of the time.",
+   "file": "parts/acc_grip_pod.glb",
+   "thumb": "parts/thumbs/acc_grip_pod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_grip_pod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0773,
+     -0.0066,
+     -0.0239
+    ],
+    "max": [
+     0.0773,
+     0.1778,
+     0.0206
+    ]
+   },
+   "tris": 16992,
+   "maps": {
+    "ao": "parts/maps/acc_grip_pod_ao.webp",
+    "size": 1024
+   }
+  },
+  {
    "id": "lmg_receiver",
    "name": "Vargr LM-9 Receiver",
    "slot": "receiver",
@@ -6148,6 +6750,103 @@
    }
   },
   {
+   "id": "lmg_hg_walnut",
+   "name": "Walnut Forend, Steel Heat Shield",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.02,
+    "mobility": -0.05,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Oiled walnut lower with finger grooves and steel M-LOK inlays under a slotted steel heat shield. Dense and steady in long bursts, the heaviest forend on the gun.",
+   "file": "parts/lmg_hg_walnut.glb",
+   "thumb": "parts/thumbs/lmg_hg_walnut.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_walnut_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.052,
+     -0.202
+    ],
+    "max": [
+     0.026,
+     0.024,
+     -0.0005
+    ]
+   },
+   "tris": 12948,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_walnut_ao.webp",
+    "size": 1024
+   }
+  },
+  {
    "id": "marksman_receiver",
    "name": "Valdra M86 Kestrel",
    "slot": "receiver",
@@ -6845,6 +7544,577 @@
    "tris": 13308,
    "maps": {
     "ao": "parts/maps/marksman_mag_12_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_stock_precision",
+   "name": "Adjustable Precision Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.06,
+    "adsTime": 0.06,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Alloy chassis stock with a cheek riser on locking posts, a butt plate on guide rods with a length-of-pull wheel and a rear monopod. Fits the shooter exactly and steadies the rifle, but it is heavy and slow to mount.",
+   "file": "parts/marksman_stock_precision.glb",
+   "thumb": "parts/thumbs/marksman_stock_precision.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_precision_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.148,
+     -0.0
+    ],
+    "max": [
+     0.0265,
+     0.0407,
+     0.338
+    ]
+   },
+   "tris": 25800,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_precision_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_mag_10_poly",
+   "name": "10-Round Polymer Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 3.1,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Polymer 10-round magazine with a round-count window, grip pockets and a rubber bumper base. Two more rounds than the steel eight for a little more bulk and a slower change.",
+   "file": "parts/marksman_mag_10_poly.glb",
+   "thumb": "parts/thumbs/marksman_mag_10_poly.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_10_poly_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.019,
+     -0.098,
+     -0.0463
+    ],
+    "max": [
+     0.019,
+     -0.0007,
+     0.0545
+    ]
+   },
+   "tris": 11056,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_10_poly_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_receiver",
+   "name": "Varga K5 Wasp Receiver",
+   "slot": "receiver",
+   "group": "pdw",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "PDW",
+    "boltTravel": 0.038
+   },
+   "base": {
+    "class": "smg",
+    "action": "auto",
+    "damage": 22,
+    "fireRate": 1100,
+    "recoil": 0.9,
+    "spread": 1.9,
+    "adsTime": 0.16,
+    "mobility": 1.08,
+    "range": 22,
+    "velocity": 370,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.1x27"
+   },
+   "desc": "Machine-pistol body with the magazine in a raked integral grip, a telescoped bolt cycling at 1100 rpm, a full-length top rail and an accessory slot under the forend.",
+   "file": "parts/pdw_receiver.glb",
+   "thumb": "parts/thumbs/pdw_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.168
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_stock_wire",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.27
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.15
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.05,
+      0.058
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.02,
+      0.006,
+      0.147
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.19
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08608,
+      0.17973
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.05,
+      0.058
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0305,
+     -0.1395,
+     -0.0
+    ],
+    "max": [
+     0.0224,
+     0.036,
+     0.27
+    ]
+   },
+   "tris": 17764,
+   "maps": {
+    "ao": "parts/maps/pdw_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_barrel_std",
+   "name": "K5 Stub Barrel",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "120 mm barrel that sits almost entirely inside the body, with a threaded 15 mm tip.",
+   "file": "parts/pdw_barrel_std.glb",
+   "thumb": "parts/thumbs/pdw_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.036
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.036
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.0132,
+     -0.036
+    ],
+    "max": [
+     0.0132,
+     0.0132,
+     0.002
+    ]
+   },
+   "tris": 1312,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_std_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_barrel_shroud",
+   "name": "K5 Shrouded Long Barrel",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "range": 0.16,
+    "velocity": 0.08,
+    "recoil": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.07,
+    "loudness": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Extended barrel inside a vented heat shroud: more velocity and reach, slower to swing.",
+   "file": "parts/pdw_barrel_shroud.glb",
+   "thumb": "parts/thumbs/pdw_barrel_shroud.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.112
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.112
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_shroud_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.0165,
+     -0.112
+    ],
+    "max": [
+     0.018,
+     0.0165,
+     0.002
+    ]
+   },
+   "tris": 7616,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_shroud_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_stock_wire",
+   "name": "K5 Telescoping Wire Stock",
+   "slot": "stock",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "recoil": -0.13,
+    "spread": -0.06,
+    "adsTime": 0.03,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Twin steel rods and an open shoulder loop, shown extended; steadies bursts for very little weight.",
+   "file": "parts/pdw_stock_wire.glb",
+   "thumb": "parts/thumbs/pdw_stock_wire.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_stock_wire_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0834,
+     -0.0
+    ],
+    "max": [
+     0.0191,
+     0.0295,
+     0.1687
+    ]
+   },
+   "tris": 6124,
+   "maps": {
+    "ao": "parts/maps/pdw_stock_wire_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_stock_brace",
+   "name": "K5 Arm Brace Cap",
+   "slot": "stock",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "recoil": 0.12,
+    "spread": 0.09,
+    "adsTime": -0.07,
+    "mobility": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless end cap with a short padded forearm brace and sling loop: quickest to handle, hardest to hold down.",
+   "file": "parts/pdw_stock_brace.glb",
+   "thumb": "parts/thumbs/pdw_stock_brace.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_stock_brace_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0182,
+     -0.05,
+     -0.0
+    ],
+    "max": [
+     0.0182,
+     0.0267,
+     0.093
+    ]
+   },
+   "tris": 4846,
+   "maps": {
+    "ao": "parts/maps/pdw_stock_brace_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_mag_20",
+   "name": "K5 20-Round Flush Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 20,
+    "reloadTime": 1.45,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Flush-fitting 20-round stick whose floor plate closes the grip; a second and a bit of fire at 1100 rpm.",
+   "file": "parts/pdw_mag_20.glb",
+   "thumb": "parts/thumbs/pdw_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0174,
+     -0.1363,
+     -0.0292
+    ],
+    "max": [
+     0.0174,
+     -0.0004,
+     0.0307
+    ]
+   },
+   "tris": 3888,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_mag_33",
+   "name": "K5 33-Round Extended Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.05,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 33,
+    "reloadTime": 1.75,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Extended 33-round stick that hangs below the grip: more trigger time, slower to swap and to point.",
+   "file": "parts/pdw_mag_33.glb",
+   "thumb": "parts/thumbs/pdw_mag_33.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_33_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0171,
+     -0.2,
+     -0.0289
+    ],
+    "max": [
+     0.0171,
+     -0.0004,
+     0.0304
+    ]
+   },
+   "tris": 5616,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_33_ao.webp",
     "size": 1024
    }
   },
@@ -7660,6 +8930,76 @@
    }
   },
   {
+   "id": "pistol_slide_comp",
+   "name": "Compensated Slide",
+   "slot": "slide",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.03,
+    "adsTime": 0.06,
+    "mobility": -0.03,
+    "loudness": 0.1
+   },
+   "props": {
+    "reciprocates": true,
+    "travel": 0.035
+   },
+   "base": null,
+   "desc": "+12 mm slide with an integral ported expansion chamber around the muzzle: flatter, louder, heavier.",
+   "file": "parts/pistol_slide_comp.glb",
+   "thumb": "parts/thumbs/pistol_slide_comp.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.011,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08275
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_slide_comp_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.015,
+     -0.012
+    ],
+    "max": [
+     0.0141,
+     0.0198,
+     0.1856
+    ]
+   },
+   "tris": 11936,
+   "maps": {
+    "ao": "parts/maps/pistol_slide_comp_ao.webp",
+    "size": 1024
+   }
+  },
+  {
    "id": "revolver_frame",
    "name": "Halberd R6 Frame",
    "slot": "receiver",
@@ -8424,6 +9764,111 @@
    "tris": 11952,
    "maps": {
     "ao": "parts/maps/revolver_grip_panel_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "revolver_barrel_6_ported",
+   "name": "6\" Ported Bull Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": 0.14,
+    "velocity": 0.05,
+    "spread": -0.08,
+    "recoil": -0.16,
+    "loudness": 0.14,
+    "adsTime": 0.1,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fluted 6-inch bull barrel with a swept underlug, solid sight rib and an integral six-port compensator.",
+   "file": "parts/revolver_barrel_6_ported.glb",
+   "thumb": "parts/thumbs/revolver_barrel_6_ported.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.15
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_6_ported_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.013,
+     -0.0254,
+     -0.15
+    ],
+    "max": [
+     0.013,
+     0.0228,
+     0.0
+    ]
+   },
+   "tris": 6184,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_6_ported_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "revolver_grip_birdshead",
+   "name": "Bird's-Head Walnut Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "adsTime": -0.07,
+    "mobility": 0.05,
+    "spread": 0.08,
+    "recoil": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim walnut bird's-head grip with a steel butt ferrule: rolls in the hand and points fast, vague on target.",
+   "file": "parts/revolver_grip_birdshead.glb",
+   "thumb": "parts/thumbs/revolver_grip_birdshead.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.025,
+      0.03682
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_birdshead_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0165,
+     -0.0806,
+     0.0
+    ],
+    "max": [
+     0.0173,
+     0.0188,
+     0.0586
+    ]
+   },
+   "tris": 9156,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_birdshead_ao.webp",
     "size": 512
    }
   },
@@ -11641,6 +13086,107 @@
    }
   },
   {
+   "id": "smg_hg_poly",
+   "name": "Strix Polymer Grip Handguard",
+   "slot": "handguard",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "mobility": 0.02,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "160 mm rounded polymer handguard with ribbed grip corners, alloy M-LOK inserts and a moulded hand stop.",
+   "file": "parts/smg_hg_poly.glb",
+   "thumb": "parts/thumbs/smg_hg_poly.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.08
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      0.0,
+      -0.08
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      0.0,
+      -0.08
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.088
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "smg_hg_poly_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0247,
+     -0.042,
+     -0.16
+    ],
+    "max": [
+     0.0247,
+     0.036,
+     -0.0
+    ]
+   },
+   "tris": 11042,
+   "maps": {
+    "ao": "parts/maps/smg_hg_poly_ao.webp",
+    "size": 1024
+   }
+  },
+  {
    "id": "sniper_receiver",
    "name": "Corvane CR-7 Heron",
    "slot": "receiver",
@@ -12644,6 +14190,77 @@
    "tris": 23276,
    "maps": {
     "ao": "parts/maps/sniper_mag_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "sniper_barrel_sd",
+   "name": "16\" Integrally Suppressed Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "loudness": -0.5,
+    "velocity": -0.1,
+    "range": -0.15,
+    "recoil": -0.08,
+    "mobility": -0.04,
+    "adsTime": 0.05
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.04
+   },
+   "base": null,
+   "desc": "406 mm ported barrel inside a full-length expansion sleeve and a fluted reflex can. Hearing-safe out of the box, at the cost of velocity, reach and a nose-heavy balance.",
+   "file": "parts/sniper_barrel_sd.glb",
+   "thumb": "parts/thumbs/sniper_barrel_sd.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_sd_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0211,
+     -0.0211,
+     -0.56
+    ],
+    "max": [
+     0.0211,
+     0.0211,
+     0.0
+    ]
+   },
+   "tris": 8114,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_sd_ao.webp",
     "size": 1024
    }
   },

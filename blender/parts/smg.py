@@ -777,3 +777,78 @@ def smg_mag_drum_50(b):
     _vloft(b, 'collar', [(-0.062, W + 0.016, D + 0.020, 0.008), (-0.052, W + 0.010, D + 0.012, 0.006),
                          (-0.046, W + 0.004, D + 0.006, 0.0045)], mat='secondary', bevel=0.0006, segs=4, interp=1)
     _stack(b, 3)
+
+
+# ---------------------------------------------------------------------------- polymer grip handguard (4th handguard)
+@part(id="smg_hg_poly", name="Strix Polymer Grip Handguard", slot="handguard", fits=["smg"],
+      mods=dict(recoil=-0.04, mobility=0.02, spread=0.05),
+      desc="160 mm rounded polymer handguard with ribbed grip corners, alloy M-LOK inserts and a moulded hand stop.")
+def smg_hg_poly(b):
+    L = 0.160
+    w, zb, zt = 0.046, -0.027, 0.0265
+    h = zt - zb
+    rt, rb = 0.008, 0.014
+    m = L / 2
+
+    def sec(y, dw=0.0, dh=0.0, drt=0.0, drb=0.0):
+        return S(y, w + dw, h + dh, 0.0, zt - (h + dh) / 2, rt=rt + drt, rb=rb + drb)
+
+    body = b.loft('hg', [sec(0.0085, -0.001, -0.001), sec(0.0180), sec(0.1240), sec(0.1370, -0.0025, -0.0025),
+                         sec(L - 0.0110, -0.0060, -0.0060)],
+                  mat='secondary', segs=5, interp=2)
+    collar = b.loft('hg_collar', [S(0.0, w + 0.0010, h + 0.0012, 0.0, zt - h / 2 - 0.0006, rt=rt + 0.0005, rb=rb + 0.0005),
+                                  S(0.0095, w + 0.0010, h + 0.0012, 0.0, zt - h / 2 - 0.0006, rt=rt + 0.0005, rb=rb + 0.0005)],
+                    bevel=0.0008, segs=5, interp=0)
+    nose = b.loft('hg_nose', [sec(L - 0.0120, -0.0046, -0.0046), sec(L - 0.0020, -0.0060, -0.0060),
+                              sec(L, -0.0090, -0.0090, 0.001, 0.001)], bevel=0.0007, segs=5, interp=1)
+    # alloy M-LOK insert plates on the flats (3, 6 and 9 o'clock)
+    pads = [_slots(b, 'pad_%d' % s, [(0.084, 0.018, 0.003, (s * 0.0225, m, 0.0), 'Y', 'X')], bevel=0.0006, segs=8)
+            for s in (1, -1)]
+    pads.append(_slots(b, 'pad_b', [(0.084, 0.016, 0.003, (0, m, zb + 0.0005), 'Y', 'Z')], bevel=0.0006, segs=8))
+    for tg in (body, collar, nose):
+        b.cut(tg, b.cyl('bore', 0.0175, L + 0.02, (0, L / 2, 0), segs=32))
+    for tg in [body] + pads:
+        b.cut(tg, _slots(b, 'mlok', [it for y in (m - 0.020, m + 0.020) for it in
+                                     ((0.028, 0.0074, 0.07, (0, y, 0.0), 'Y', 'X'),
+                                      (0.028, 0.0074, 0.016, (0, y, zb + 0.003), 'Y', 'Z'))]))
+    for i, y in enumerate((m - 0.0375, m + 0.0375)):
+        for s in (1, -1):
+            b.screw('pad_scr%d_%d' % (s, i), (s * 0.0239, y, 0.0), axis='X' if s > 0 else '-X', r=0.0019, height=0.0008,
+                    kind='torx')
+        b.screw('pad_scrb_%d' % i, (0, y, zb - 0.0009), axis='-Z', r=0.0019, height=0.0008, kind='torx')
+    # ribbed grip texture across the rounded lower corners, vent pockets along the top shoulders
+    k45 = math.sqrt(0.5)
+    ribs, vents, liner = [], [], []
+    for s in (1, -1):
+        xb, zbb = w / 2 - rb + rb * k45, zb + rb - rb * k45
+        xt, ztt = w / 2 - rt + rt * k45, zt - rt + rt * k45
+        for i in range(18):
+            ribs.append((0.0150, 0.0030, 0.0036, (s * xb, 0.0200 + i * 0.0060, zbb), 'Z', 'X', (0, 45 * s, 0)))
+        for i in range(6):
+            vents.append((0.0150, 0.0050, 0.0090, (s * xt, 0.0300 + i * 0.0180, ztt), 'Y', 'X', (0, -45 * s, 0)))
+            liner.append((0.0140, 0.0040, 0.0010, (s * (xt - 0.0040 * k45), 0.0300 + i * 0.0180, ztt - 0.0040 * k45), 'Y', 'X',
+                          (0, -45 * s, 0)))
+    b.cut(body, _slots(b, 'grip_ribs', ribs, segs=4))
+    # thumb channel along each flank between the vents and the insert plate
+    b.cut(body, _slots(b, 'thumb_ch', [(0.094, 0.0040, 0.0070, (s * w / 2, 0.0670, 0.0134), 'Y', 'X') for s in (1, -1)],
+                       segs=8))
+    # bright heat-shield liner showing at the bottom of the vents and the thumb channels
+    _slots(b, 'liner', liner + [(0.0920, 0.0030, 0.0010, (s * (w / 2 - 0.0032), 0.0670, 0.0134), 'Y', 'X') for s in (1, -1)],
+           mat='bare', segs=6)
+    b.cut(body, _slots(b, 'vents', vents))
+    # collar split + clamp screws, nose screws
+    b.cut(collar, b.box('split', (0.0016, 0.012, 0.010), (0, 0.0048, zb - 0.002)))
+    for s in (1, -1):
+        b.screw('clamp%d' % s, (s * 0.0050, 0.0048, zb - 0.0010), axis='-Z', r=0.0022, kind='hex')
+        b.screw('nose%d' % s, (s * (w / 2 - 0.0034), L - 0.0065, 0.0040), axis='X' if s > 0 else '-X', r=0.0018,
+                kind='torx')
+    # moulded hand stop under the nose
+    stop = [(L - 0.0265, zb + 0.0080), (L - 0.0225, zb - 0.0100), (L - 0.0185, zb - 0.0150), (L - 0.0080, zb - 0.0150),
+            (L - 0.0040, zb - 0.0090), (L - 0.0040, zb + 0.0080)]
+    hs = b.profile('hand_stop', _fillet(stop, [0, 0.004, 0.004, 0.004, 0.003, 0], 4), 0.0170, mat='secondary',
+                   round=0.0045, bevel=0.0006)
+    b.cut(hs, _slots(b, 'hs_gr', [(0.0120, 0.0016, 0.0030, (0, L - 0.0252 + i * 0.0011, zb - 0.0030 - i * 0.0030), 'X', 'Y')
+                                  for i in range(3)], segs=4))
+    b.rail('top_rail', L - 0.004, (0, 0.002, zt))
+    b.text('m_hg', "STRIX GRP", 0.0030, (w / 2, L - 0.0300, 0.0115), side='right')
+    _hg_sockets(b, L, 0.024, zb - 0.001)

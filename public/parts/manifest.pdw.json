@@ -1,0 +1,471 @@
+{
+ "group": "pdw",
+ "parts": [
+  {
+   "id": "pdw_receiver",
+   "name": "Varga K5 Wasp Receiver",
+   "slot": "receiver",
+   "group": "pdw",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "PDW",
+    "boltTravel": 0.038
+   },
+   "base": {
+    "class": "smg",
+    "action": "auto",
+    "damage": 22,
+    "fireRate": 1100,
+    "recoil": 0.9,
+    "spread": 1.9,
+    "adsTime": 0.16,
+    "mobility": 1.08,
+    "range": 22,
+    "velocity": 370,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.1x27"
+   },
+   "desc": "Machine-pistol body with the magazine in a raked integral grip, a telescoped bolt cycling at 1100 rpm, a full-length top rail and an accessory slot under the forend.",
+   "file": "parts/pdw_receiver.glb",
+   "thumb": "parts/thumbs/pdw_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.168
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_stock_wire",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.27
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.15
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.05,
+      0.058
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.02,
+      0.006,
+      0.147
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.19
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08608,
+      0.17973
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.05,
+      0.058
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0305,
+     -0.1395,
+     -0.0
+    ],
+    "max": [
+     0.0224,
+     0.036,
+     0.27
+    ]
+   },
+   "tris": 17764,
+   "maps": {
+    "ao": "parts/maps/pdw_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_barrel_std",
+   "name": "K5 Stub Barrel",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "120 mm barrel that sits almost entirely inside the body, with a threaded 15 mm tip.",
+   "file": "parts/pdw_barrel_std.glb",
+   "thumb": "parts/thumbs/pdw_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.036
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.036
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.0132,
+     -0.036
+    ],
+    "max": [
+     0.0132,
+     0.0132,
+     0.002
+    ]
+   },
+   "tris": 1312,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_std_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_barrel_shroud",
+   "name": "K5 Shrouded Long Barrel",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "range": 0.16,
+    "velocity": 0.08,
+    "recoil": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.07,
+    "loudness": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Extended barrel inside a vented heat shroud: more velocity and reach, slower to swing.",
+   "file": "parts/pdw_barrel_shroud.glb",
+   "thumb": "parts/thumbs/pdw_barrel_shroud.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.112
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.112
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_shroud_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.0165,
+     -0.112
+    ],
+    "max": [
+     0.018,
+     0.0165,
+     0.002
+    ]
+   },
+   "tris": 7616,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_shroud_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_stock_wire",
+   "name": "K5 Telescoping Wire Stock",
+   "slot": "stock",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "recoil": -0.13,
+    "spread": -0.06,
+    "adsTime": 0.03,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Twin steel rods and an open shoulder loop, shown extended; steadies bursts for very little weight.",
+   "file": "parts/pdw_stock_wire.glb",
+   "thumb": "parts/thumbs/pdw_stock_wire.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_stock_wire_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.0834,
+     -0.0
+    ],
+    "max": [
+     0.0191,
+     0.0295,
+     0.1687
+    ]
+   },
+   "tris": 6124,
+   "maps": {
+    "ao": "parts/maps/pdw_stock_wire_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_stock_brace",
+   "name": "K5 Arm Brace Cap",
+   "slot": "stock",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "recoil": 0.12,
+    "spread": 0.09,
+    "adsTime": -0.07,
+    "mobility": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stockless end cap with a short padded forearm brace and sling loop: quickest to handle, hardest to hold down.",
+   "file": "parts/pdw_stock_brace.glb",
+   "thumb": "parts/thumbs/pdw_stock_brace.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_stock_brace_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0182,
+     -0.05,
+     -0.0
+    ],
+    "max": [
+     0.0182,
+     0.0267,
+     0.093
+    ]
+   },
+   "tris": 4846,
+   "maps": {
+    "ao": "parts/maps/pdw_stock_brace_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pdw_mag_20",
+   "name": "K5 20-Round Flush Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 20,
+    "reloadTime": 1.45,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Flush-fitting 20-round stick whose floor plate closes the grip; a second and a bit of fire at 1100 rpm.",
+   "file": "parts/pdw_mag_20.glb",
+   "thumb": "parts/thumbs/pdw_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_20_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0174,
+     -0.1363,
+     -0.0292
+    ],
+    "max": [
+     0.0174,
+     -0.0004,
+     0.0307
+    ]
+   },
+   "tris": 3888,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_mag_33",
+   "name": "K5 33-Round Extended Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.05,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 33,
+    "reloadTime": 1.75,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Extended 33-round stick that hangs below the grip: more trigger time, slower to swap and to point.",
+   "file": "parts/pdw_mag_33.glb",
+   "thumb": "parts/thumbs/pdw_mag_33.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_33_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0171,
+     -0.2,
+     -0.0289
+    ],
+    "max": [
+     0.0171,
+     -0.0004,
+     0.0304
+    ]
+   },
+   "tris": 5616,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_33_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

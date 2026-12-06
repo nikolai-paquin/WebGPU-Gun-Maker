@@ -31,7 +31,7 @@ The full rules are in [harness/CONTRACT.md](harness/CONTRACT.md).
 
 ## Platforms
 
-Thirteen platforms, 213 parts: SMG, rifle, carbine, battle rifle, marksman rifle, pistol, revolver, pump shotgun, trench
+Fourteen platforms, 239 parts: SMG, PDW, rifle, carbine, battle rifle, marksman rifle, pistol, revolver, pump shotgun, trench
 and breaching shotguns, bolt-action sniper rifle, anti-materiel rifle and belt-fed LMG, plus shared attachments. A platform is one group file in `blender/parts/`; its receiver's `base` block
 declares how it behaves (`class`, `action`, `pellets`, `feed`, `cycleTime`), and the range reads that to drive pump and
 bolt cycling, round-by-round loading, cylinder rotation, sound and recoil scale. See "New weapon classes (v3)" in

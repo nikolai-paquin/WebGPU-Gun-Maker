@@ -230,6 +230,17 @@ def ring(b, name, y, AX, R, wy, base_z, mat='metal', stanchion=True, lighten=Tru
                                 (0, y, base_z + hgt * 0.42), long='Z', deep='X'))
 
 
+def pig_pad(b, y, top, bot, cut_r, AX, mat='metal', cut_y=None, L=0.031, w=0.024):
+    """Flat pad (30 x 22 mm clear) for a piggyback sight, saddled over a tube of radius cut_r around the optical
+    axis. Adds socket `piggyback` at its top centre. cut_y = (y0, y1) limits the saddle cut along Y."""
+    pad = b.loft('pig_pad', [B(y - L / 2, w - 0.002, bot, top - 0.0006, 0.0008), B(y - L / 2 + 0.0005, w, bot, top, 0.0010),
+                             B(y + L / 2 - 0.0005, w, bot, top, 0.0010), B(y + L / 2, w - 0.002, bot, top - 0.0006, 0.0008)],
+                 mat=mat, bevel=0.0004, interp=1)
+    y0, y1 = cut_y or (y - L / 2 - 0.005, y + L / 2 + 0.005)
+    cut(b, pad, b.cyl('pig_pad_c', cut_r, y1 - y0, (0, (y0 + y1) / 2, AX), segs=48))
+    b.socket("piggyback", (0, y, top), "piggyback")
+
+
 def lens(b, name, r, y, z, x=0.0):
     b.cyl(name, r, 0.0008, (x, y, z), axis='Y', mat='lens', segs=40, bevel=0)
 
@@ -512,6 +523,13 @@ def opt_prism_3x(b):
     lens(b, 'lens_f', 0.0150, 0.0575, AX)
     lens(b, 'lens_i', 0.0128, 0.024, AX)
     b.fx("sight", (0, -0.0525, AX))
+    # arched cowl over the eyepiece: carries the piggyback pad back from the housing instead of a bare shelf
+    cowl = b.tube('pig_cowl', 0.0207, 0.0183, 0.0210, (0, -0.0270, AX), mat='primary', segs=48, bevel=0.0006)
+    cut(b, cowl, b.box('pig_cowl_c', (0.06, 0.03, 0.03), (0, -0.0270, AX - 0.0190), bevel=0))
+    for s in (-1, 1):
+        b.screw('pig_cowl_s%d' % (s + 1), (s * 0.0206, -0.0235, AX + 0.0020), axis='X' if s > 0 else '-X', r=0.0018,
+                height=0.0008, kind='torx', mat='bare')
+    pig_pad(b, -0.0220, AX + 0.0205, AX + 0.0145, 0.0183, AX, mat='primary', cut_y=(-0.0600, -0.0200))
 
 
 def _throw_lever(b, name, y, AX, r0, a_deg, mat='metal'):
@@ -561,6 +579,7 @@ def opt_lpvo(b):
     lens(b, 'lens_f', 0.0176, Y0 + 0.1245, AX)
     lens(b, 'lens_i', 0.0130, Y0 + 0.050, AX)
     b.fx("sight", (0, Y0 - 0.1335, AX))
+    pig_pad(b, Y0 - 0.050, AX + 0.0205, AX + 0.0100, R + 0.0002, AX)
 
 
 @part(id="opt_scope_8x", name="Marksman 8x", slot="optic", fits=["pic"],
@@ -618,6 +637,7 @@ def opt_scope_8x(b):
     lens(b, 'lens_f', 0.0231, Y0 + 0.1385, AX)
     lens(b, 'lens_i', 0.0130, Y0 + 0.059, AX)
     b.fx("sight", (0, Y0 - 0.1785, AX))
+    pig_pad(b, -0.0525, AX + 0.0205, AX + 0.0100, R + 0.0002, AX)
 
 
 # =============================================================================== muzzle devices
@@ -760,6 +780,7 @@ def mz_supp_long(b):
     b.text('model', 'VX-200', 0.0045, (0.01952, 0.1100, 0.0), side='right')
     b.text('cal', 'CAL 7.62', 0.0030, (-0.01952, 0.1100, 0.0), side='left')
     b.fx("muzzle", (0, L + 0.001, 0))
+    b.socket("cover", (0, 0, 0), "cover", tags=["supp_long"])
 
 
 @part(id="mz_supp_box", name="Box Suppressor", slot="muzzle",

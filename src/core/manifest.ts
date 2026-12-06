@@ -4,6 +4,7 @@ export const SLOT_LABEL: Record<string, string> = {
   receiver: 'Receiver', slide: 'Slide', barrel: 'Barrel', muzzle: 'Muzzle', handguard: 'Handguard',
   stock: 'Stock', grip: 'Grip', magazine: 'Magazine', optic: 'Optic', rail: 'Rail', accessory: 'Accessory',
   choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel', jaw: 'Jaw', carrier: 'Shell carrier',
+  piggyback: 'Top sight', cover: 'Suppressor cover',
 };
 
 /** Where the site is served from: './' in a build, so it also works under a sub-path such as GitHub Pages. */
@@ -156,7 +157,7 @@ export function computeStats(root: BuildNode): Stats {
     damage: b.damage, fireRate: b.fireRate, recoil: b.recoil, spread: b.spread, adsTime: b.adsTime, mobility: b.mobility,
     range: b.range, velocity: b.velocity, loudness: b.loudness ?? 1,
     magSize: 1, reloadTime: 1.2, modes: b.modes?.length ? b.modes : ['semi'],
-    zoom: 1, reticle: 'irons', eyeRelief: 0.16, suppressed: false, flash: 1, canFire: true, notes: [], partCount: 0,
+    zoom: 1, reticle: 'irons', eyeRelief: 0.16, thermal: false, suppressed: false, flash: 1, canFire: true, notes: [], partCount: 0,
     weaponClass: b.class ?? (rdef.sockets.some(x => x.slot === 'slide') ? 'pistol' : rdef.id.startsWith('rifle') ? 'rifle' : 'smg'),
     action: b.action ?? 'auto', cycleTime: b.cycleTime ?? 0.6, pellets: b.pellets ?? 1, feed: b.feed ?? 'mag', adsSpread: b.adsSpread ?? 0.1,
   };
@@ -184,10 +185,12 @@ export function computeStats(root: BuildNode): Stats {
     if (d.slot === 'optic' && v.depth < bestOpticDepth) {
       bestOpticDepth = v.depth;
       s.zoom = d.props.zoom ?? 1;
+      s.thermal = !!d.props.thermal;
       s.reticle = d.props.reticle ?? 'dot';
       s.eyeRelief = d.props.eyeRelief ?? 0.16;
     }
-    if (d.slot === 'muzzle' || d.slot === 'muzzle_heavy' || d.slot === 'choke') {
+    // (a barrel counts too: an integrally suppressed one carries the same flags as a suppressor)
+    if (d.slot === 'muzzle' || d.slot === 'muzzle_heavy' || d.slot === 'choke' || d.slot === 'barrel') {
       if (d.props.suppressed) s.suppressed = true;
       if (typeof d.props.flash === 'number') s.flash = d.props.flash;
     }

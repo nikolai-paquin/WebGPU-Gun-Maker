@@ -1,0 +1,165 @@
+{
+ "group": "addons",
+ "parts": [
+  {
+   "id": "pig_mini_reflex",
+   "name": "Wasp Piggyback Dot",
+   "slot": "piggyback",
+   "group": "addons",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.02,
+    "mobility": -0.005,
+    "spread": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Tiny open reflex dot on a low plate that rides the scope for snap shots up close.",
+   "file": "parts/pig_mini_reflex.glb",
+   "thumb": "parts/thumbs/pig_mini_reflex.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pig_mini_reflex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0119,
+     -0.0,
+     -0.015
+    ],
+    "max": [
+     0.0119,
+     0.0263,
+     0.015
+    ]
+   },
+   "tris": 4452,
+   "maps": {
+    "ao": "parts/maps/pig_mini_reflex_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "pig_offset_irons",
+   "name": "Slant-45 Backup Irons",
+   "slot": "piggyback",
+   "group": "addons",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.015,
+    "mobility": -0.01,
+    "spread": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Folding aperture and post on a short rail stub canted 45 degrees: roll the rifle for a close shot.",
+   "file": "parts/pig_offset_irons.glb",
+   "thumb": "parts/thumbs/pig_offset_irons.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pig_offset_irons_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0119,
+     -0.0,
+     -0.025
+    ],
+    "max": [
+     0.0311,
+     0.0409,
+     0.025
+    ]
+   },
+   "tris": 8200,
+   "maps": {
+    "ao": "parts/maps/pig_offset_irons_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "cov_heat_wrap",
+   "name": "Kiln Heat Wrap",
+   "slot": "cover",
+   "group": "addons",
+   "fits": [
+    "supp_long"
+   ],
+   "mods": {
+    "loudness": -0.03,
+    "mobility": -0.01,
+    "adsTime": 0.015
+   },
+   "props": {},
+   "base": null,
+   "desc": "Padded fabric wrap, strapped and laced over the long can to kill mirage and muffle the ring.",
+   "file": "parts/cov_heat_wrap.glb",
+   "thumb": "parts/thumbs/cov_heat_wrap.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "cov_heat_wrap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0253,
+     -0.0253,
+     -0.1965
+    ],
+    "max": [
+     0.027,
+     0.0264,
+     -0.0395
+    ]
+   },
+   "tris": 17340,
+   "maps": {
+    "ao": "parts/maps/cov_heat_wrap_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "cov_mirage_cage",
+   "name": "Lattice Mirage Cage",
+   "slot": "cover",
+   "group": "addons",
+   "fits": [
+    "supp_long"
+   ],
+   "mods": {
+    "spread": -0.02,
+    "mobility": -0.015,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vented steel heat shield that stands off the long can so heat shimmer stays out of the sight line.",
+   "file": "parts/cov_mirage_cage.glb",
+   "thumb": "parts/thumbs/cov_mirage_cage.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "cov_mirage_cage_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0309,
+     -0.197
+    ],
+    "max": [
+     0.025,
+     0.0254,
+     -0.04
+    ]
+   },
+   "tris": 13096,
+   "maps": {
+    "ao": "parts/maps/cov_mirage_cage_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

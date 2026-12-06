@@ -45,7 +45,7 @@ export interface Stats {
   damage: number; fireRate: number; recoil: number; spread: number; adsTime: number;
   mobility: number; range: number; velocity: number; loudness: number;
   magSize: number; reloadTime: number; modes: string[];
-  zoom: number; reticle: string; eyeRelief: number;
+  zoom: number; reticle: string; eyeRelief: number; thermal: boolean;
   suppressed: boolean; flash: number;
   canFire: boolean; notes: string[];
   weaponClass: string; action: string; cycleTime: number; pellets: number; feed: string; adsSpread: number;

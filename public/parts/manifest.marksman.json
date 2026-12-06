@@ -701,6 +701,111 @@
     "ao": "parts/maps/marksman_mag_12_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "marksman_stock_precision",
+   "name": "Adjustable Precision Stock",
+   "slot": "stock",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.06,
+    "adsTime": 0.06,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Alloy chassis stock with a cheek riser on locking posts, a butt plate on guide rods with a length-of-pull wheel and a rear monopod. Fits the shooter exactly and steadies the rifle, but it is heavy and slow to mount.",
+   "file": "parts/marksman_stock_precision.glb",
+   "thumb": "parts/thumbs/marksman_stock_precision.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0839,
+      0.0468
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_stock_precision_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.148,
+     -0.0
+    ],
+    "max": [
+     0.0265,
+     0.0407,
+     0.338
+    ]
+   },
+   "tris": 25800,
+   "maps": {
+    "ao": "parts/maps/marksman_stock_precision_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_mag_10_poly",
+   "name": "10-Round Polymer Magazine",
+   "slot": "magazine",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 3.1,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Polymer 10-round magazine with a round-count window, grip pockets and a rubber bumper base. Two more rounds than the steel eight for a little more bulk and a slower change.",
+   "file": "parts/marksman_mag_10_poly.glb",
+   "thumb": "parts/thumbs/marksman_mag_10_poly.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_mag_10_poly_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.019,
+     -0.098,
+     -0.0463
+    ],
+    "max": [
+     0.019,
+     -0.0007,
+     0.0545
+    ]
+   },
+   "tris": 11056,
+   "maps": {
+    "ao": "parts/maps/marksman_mag_10_poly_ao.webp",
+    "size": 512
+   }
   }
  ]
 }

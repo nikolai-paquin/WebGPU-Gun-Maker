@@ -756,3 +756,154 @@ def marksman_mag_8(b):
       desc="Extended steel 12-round box. Fewer reloads, snags on rests and slows the rifle.")
 def marksman_mag_12(b):
     box_mag(b, 12, 0.1020)
+
+
+# ============================================================================ additional stock / magazine
+def knurl(b, name, c, r, length, n=24, axis='X', mat='metal', node=None):
+    """Ring of small ribs around a knob edge. c = knob centre, axis = the knob's axis ('X', 'Y' or 'Z')."""
+    bx = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        s, co, d = r * math.sin(a), r * math.cos(a), math.degrees(a)
+        if axis == 'X':
+            bx.append(((length, 0.0012, 0.0010), (c[0], c[1] + s, c[2] + co), (-d, 0, 0)))
+        elif axis == 'Y':
+            bx.append(((0.0012, length, 0.0010), (c[0] + s, c[1], c[2] + co), (0, d, 0)))
+        else:
+            bx.append(((0.0012, 0.0010, length), (c[0] + s, c[1] + co, c[2]), (0, 0, -d)))
+    return mbox(b, name, bx, mat=mat, bevel=0, node=node)
+
+
+@part(id="marksman_stock_precision", name="Adjustable Precision Stock", slot="stock", fits=["marksman"],
+      mods=dict(recoil=-0.08, spread=-0.06, adsTime=0.06, mobility=-0.05),
+      desc="Alloy chassis stock with a cheek riser on locking posts, a butt plate on guide rods with a length-of-pull "
+           "wheel and a rear monopod. Fits the shooter exactly and steadies the rifle, but it is heavy and slow to mount.")
+def marksman_stock_precision(b):
+    cap_band(b)
+    body = b.loft('butt', [TB(*s) for s in [(-0.2900, 0.0070, -0.1040, 0.0350, 0.0080, 0.0080),
+                                            (-0.2850, 0.0090, -0.1060, 0.0380, 0.0100, 0.0100),
+                                            (-0.2300, 0.0090, -0.0990, 0.0380, 0.0100, 0.0100),
+                                            (-0.1700, 0.0080, -0.0870, 0.0370, 0.0100, 0.0100),
+                                            (-0.1380, 0.0010, -0.0790, 0.0345, 0.0100, 0.0100),
+                                            (-0.1150, -0.0120, -0.0730, 0.0320, 0.0090, 0.0100),
+                                            (-0.0700, -0.0130, -0.0620, 0.0305, 0.0080, 0.0100),
+                                            (-0.0300, -0.0130, -0.0500, 0.0330, 0.0060, 0.0090),
+                                            (-0.0080, -0.0128, -0.0425, 0.0375, 0.0045, 0.0080)]],
+                  mat='primary', bevel=0.0, interp=2, segs=6)
+    # machined side pockets with three raked lightening slots through the web
+    PKX = 0.0165
+    for sx in (1, -1):
+        b.cut(body, b.profile('pk%d' % sx, fillet([(-0.1500, -0.0240), (-0.2720, -0.0240), (-0.2720, -0.0900),
+                                                   (-0.1500, -0.0700)], 0.008), 0.0060, loc=(sx * (PKX + 0.0030), 0, 0)))
+    b.cut(body, mslot(b, 'web_sl', [(0.0300, 0.0100, 0.060, (0, -0.2000 - i * 0.0260, -0.0590), (60, 0, 0))
+                                    for i in range(3)]))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for yy, zz in ((-0.0600, -0.0300), (-0.1000, -0.0420)):
+            b.screw('ch_sc%d_%d' % (sx, int(-yy * 1e4)), (sx * 0.0146, yy, zz), axis=ax, r=0.0024, height=0.0016,
+                    kind='hex', mat='bare')
+    b.text('t_pr', 'VALDRA  PRC', 0.0030, (PKX + 0.0001, -0.2050, -0.0330), side='right')
+    wood_grip(b, mat='secondary', cap_mat='metal')
+    # cheek riser on two locking posts
+    b.loft('cheek', [S(-0.2760, 0.0260, 0.0120, 0.0320, rt=0.0060, rb=0.0030),
+                     S(-0.2650, 0.0350, 0.0180, 0.0315, rt=0.0110, rb=0.0040),
+                     S(-0.1650, 0.0350, 0.0180, 0.0310, rt=0.0110, rb=0.0040),
+                     S(-0.1450, 0.0300, 0.0130, 0.0285, rt=0.0080, rb=0.0030),
+                     S(-0.1350, 0.0220, 0.0070, 0.0255, rt=0.0030, rb=0.0030)], mat='secondary', interp=2)
+    for k, py in enumerate((-0.1850, -0.2500)):
+        b.cyl('post%d' % k, 0.0045, 0.0230, (0, py, 0.0135), axis='Z', mat='bare', segs=16)
+        b.tube('post_col%d' % k, 0.0078, 0.0044, 0.0050, (0, py, 0.0105), axis='Z', mat='metal', segs=20)
+        for sx, ax in ((1, 'X'), (-1, '-X')):
+            b.screw('cr_sc%d_%d' % (sx, k), (sx * 0.0173, py, 0.0265), axis=ax, r=0.0022, height=0.0010, kind='hex',
+                    mat='bare')
+    KC = (0.0215, -0.2175, -0.0110)
+    b.cyl('riser_knob', 0.0080, 0.0070, KC, axis='X', mat='metal', segs=24, bevel=0.0005)
+    knurl(b, 'riser_knurl', KC, 0.0080, 0.0056, n=16, axis='X')
+    b.cyl('riser_knob_cap', 0.0036, 0.0020, (0.0255, KC[1], KC[2]), axis='X', mat='bare', segs=16)
+    b.cyl('qd', 0.0062, 0.0030, (-0.0185, -0.2175, -0.0110), axis='X', mat='metal', segs=20, bevel=0.0004)
+    b.cyl('qd_in', 0.0030, 0.0034, (-0.0188, -0.2175, -0.0110), axis='X', mat='secondary', segs=12)
+    # butt plate on two guide rods, length-of-pull wheel on a centre screw
+    for k, zz in enumerate((-0.0120, -0.0860)):
+        b.cyl('rod%d' % k, 0.0040, 0.0320, (0, -0.3000, zz), mat='bare', segs=16)
+        b.cyl('rod_boss%d' % k, 0.0070, 0.0050, (0, -0.3100, zz), mat='metal', segs=20, bevel=0.0005)
+        b.cyl('rod_bush%d' % k, 0.0064, 0.0040, (0, -0.2905, zz), mat='metal', segs=20, bevel=0.0005)
+    b.cyl('lop_screw', 0.0030, 0.0320, (0, -0.3000, -0.0490), mat='metal', segs=14)
+    WC = (0, -0.3010, -0.0490)
+    b.cyl('lop_wheel', 0.0130, 0.0064, WC, mat='metal', segs=28, bevel=0.0005)
+    knurl(b, 'lop_knurl', WC, 0.0130, 0.0052, n=22, axis='Y')
+    side(b, 'bplate', [(-0.3120, 0.0220), (-0.3200, 0.0220), (-0.3200, -0.1100), (-0.3120, -0.1100)], 0.0380,
+         r=0.003, mat='metal', round=0.0050)
+    pad = side(b, 'pad', [(-0.3200, 0.0215), (-0.3360, 0.0225, 0.006), (-0.3380, -0.1050, 0.006),
+                          (-0.3280, -0.1120, 0.004), (-0.3200, -0.1095)], 0.0400, r=0.003, mat='rubber', round=0.0060)
+    b.cut(pad, mbox(b, 'pad_gr', [((0.05, 0.0030, 0.0018), (0, -0.3380, 0.0120 - i * 0.0110)) for i in range(11)]))
+    # rear monopod (retracted): housing, knurled lock ring, leg and rubber foot
+    MY = -0.2640
+    b.lathe('mono_house', [(0.0, 0.0090), (0.0170, 0.0090), (0.0190, 0.0075)], loc=(0, MY, -0.1020), axis='Z',
+            rot=(180, 0, 0), mat='primary', segs=24)
+    b.cyl('mono_ring', 0.0112, 0.0054, (0, MY, -0.1240), axis='Z', mat='metal', segs=24, bevel=0.0005)
+    knurl(b, 'mono_knurl', (0, MY, -0.1240), 0.0112, 0.0042, n=18, axis='Z')
+    b.cyl('mono_leg', 0.0050, 0.0160, (0, MY, -0.1340), axis='Z', mat='bare', segs=16)
+    b.lathe('mono_foot', [(0.0, 0.0060), (0.0020, 0.0092), (0.0060, 0.0092), (0.0080, 0.0070)], loc=(0, MY, -0.1400),
+            axis='Z', rot=(180, 0, 0), mat='rubber', segs=24)
+
+
+def poly_mag(b, n, L):
+    """Polymer double-stack magazine: slim upper body inside the magwell, thicker over-moulded lower body with a
+    stop shoulder, grip pockets, a round-count window on the right and a rubber bumper base."""
+    LW, LD = MW + 0.0030, 2 * MD + 0.0020        # lower body (below the magwell mouth)
+    body = zloft(b, 'body', [dict(z=-L, w=LW - 0.0010, d=LD - 0.0010, r=0.0050),
+                             dict(z=-L + 0.0030, w=LW, d=LD, r=0.0055),
+                             dict(z=-0.0445, w=LW, d=LD, r=0.0055),
+                             dict(z=-0.0415, w=MW, d=2 * MD, r=0.0040),
+                             dict(z=-0.0040, w=MW, d=2 * MD, r=0.0040)], yc=0.0, mat='secondary', bevel=0.0006, interp=0)
+    b.cut(body, b.box('hollow', (MW - 0.0030, 2 * MD - 0.0040, L), (0, 0, -L / 2 + 0.0035)))
+    b.cut(body, b.box('catch', (0.0120, 0.0040, 0.0050), (0, -MD, -0.0300), bevel=0))
+    for sx in (1, -1):
+        side(b, 'lip%d' % sx, [(0.0220, -0.0090), (0.0220, -0.0040, 0.002), (0.0140, -0.0012, 0.003), (-0.0380, -0.0012, 0.001),
+                               (-0.0400, -0.0090)], 0.0028, r=0.001, x=sx * 0.0122, mat='metal', round=0.0009, n=2)
+    # grip pockets on the lower body (right side leaves room for the window)
+    zs = []
+    z = -0.0530
+    while z > -L + 0.0100:
+        zs.append(z)
+        z -= 0.0105
+    pk = []
+    for z in zs:
+        pk += [(0.0125, 0.0070, 0.0020, (-LW / 2, y, z)) for y in (-0.0300, -0.0150, 0.0, 0.0150, 0.0300)]
+        pk += [(0.0125, 0.0070, 0.0020, (LW / 2, y, z)) for y in (-0.0080, 0.0070, 0.0220)]
+    b.cut(body, mslot(b, 'pockets', pk, segs=4))
+    # round-count window (right, over the case heads) with a smoked pane and index ticks
+    WZ0, WZ1 = -0.0480, -L + 0.0100
+    wz, wl = (WZ0 + WZ1) / 2, WZ0 - WZ1
+    b.cut(body, mslot(b, 'wcut', [(wl, 0.0070, 0.0100, (LW / 2, -0.0290, wz), (90, 0, 0))]))
+    mslot(b, 'window', [(wl + 0.0010, 0.0080, 0.0010, (LW / 2 - 0.0020, -0.0290, wz), (90, 0, 0))], mat='window')
+    mbox(b, 'ticks', [((0.0006, 0.0030, 0.0008), (LW / 2 + 0.0002, -0.0225, WZ0 - 0.0040 - k * 0.0116))
+                      for k in range(int((wl - 0.006) / 0.0116) + 1)], mat='mark', bevel=0)
+    # front and rear spines, stop shoulder ribs
+    side(b, 'spine_f', rrect(LD / 2 - 0.0012, LD / 2 + 0.0012, -L + 0.0080, -0.0480, 0.001), 0.0120, mat='secondary',
+         round=0.0012, n=2)
+    side(b, 'spine_r', rrect(-LD / 2 - 0.0012, -LD / 2 + 0.0012, -L + 0.0080, -0.0480, 0.001), 0.0120, mat='secondary',
+         round=0.0012, n=2)
+    # rubber bumper base, steel lock plate with a release button, pull tab
+    bp = side(b, 'base', [(-MD - 0.0040, -L + 0.0020), (MD + 0.0040, -L + 0.0020), (MD + 0.0045, -L - 0.0090, 0.004),
+                          (-MD - 0.0040, -L - 0.0090, 0.004)], LW + 0.0050, r=0.002, mat='rubber', round=0.0030)
+    b.cut(bp, mbox(b, 'base_gr', [((LW + 0.010, 0.0016, 0.0035), (0, -0.032 + i * 0.008, -L - 0.0090)) for i in range(9)]))
+    b.loft('lock_plate', [dict(y=-MD - 0.0030, w=LW + 0.0020, h=0.0026, z=-L + 0.0030, r=0.0010),
+                          dict(y=MD + 0.0030, w=LW + 0.0020, h=0.0026, z=-L + 0.0030, r=0.0010)], mat='metal',
+           bevel=0.0004, interp=0)
+    b.cyl('base_btn', 0.0030, 0.0016, (0, 0.0, -L - 0.0092), axis='Z', mat='bare', segs=14)
+    side(b, 'pull', [(-MD - 0.0020, -L - 0.0020), (-MD - 0.0120, -L - 0.0010, 0.003), (-MD - 0.0130, -L - 0.0085, 0.003),
+                     (-MD - 0.0020, -L - 0.0085)], MW - 0.0040, r=0.002, mat='rubber', round=0.0020)
+    b.text('t_cnt', str(n), 0.0050, (LW / 2 + 0.0003, 0.0330, -0.0500), side='right')
+    b.text('t_mcal', '8.6 LR', 0.0024, (-(MW / 2 + 0.0003), 0.0150, -0.0340), side='left')
+    for i in range(n):
+        x = 0.0054 if i % 2 == 0 else -0.0054
+        z = -0.0072 - i * 0.0058
+        cartridge(b, i, (x, -RND_LEN / 2, z), segs=12 if i < 4 else 10)
+
+
+@part(id="marksman_mag_10_poly", name="10-Round Polymer Magazine", slot="magazine", fits=["marksman"],
+      mods=dict(mobility=-0.04, adsTime=0.04), props=dict(magSize=10, reloadTime=3.1, visibleRounds=10),
+      desc="Polymer 10-round magazine with a round-count window, grip pockets and a rubber bumper base. Two more "
+           "rounds than the steel eight for a little more bulk and a slower change.")
+def marksman_mag_10_poly(b):
+    poly_mag(b, 10, 0.0880)

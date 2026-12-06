@@ -1,0 +1,393 @@
+{
+ "group": "extras",
+ "parts": [
+  {
+   "id": "opt_thermal",
+   "name": "Thermal Sight 2.5x",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.22,
+    "mobility": -0.06,
+    "spread": 0.03
+   },
+   "props": {
+    "zoom": 2.5,
+    "reticle": "cross",
+    "eyeRelief": 0.05,
+    "thermal": true
+   },
+   "base": null,
+   "desc": "Boxy uncooled thermal weapon sight with a rubber eyecup. Sees heat through smoke, slow and heavy to bring up.",
+   "file": "parts/opt_thermal.glb",
+   "thumb": "parts/thumbs/opt_thermal.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.082
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_thermal_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0078,
+     -0.1075
+    ],
+    "max": [
+     0.0323,
+     0.0696,
+     0.123
+    ]
+   },
+   "tris": 20060,
+   "maps": {
+    "ao": "parts/maps/opt_thermal_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "opt_scope_12x",
+   "name": "Longshot 12x",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.36,
+    "mobility": -0.1,
+    "spread": 0.08
+   },
+   "props": {
+    "zoom": 12,
+    "reticle": "mildot",
+    "eyeRelief": 0.09
+   },
+   "base": null,
+   "desc": "Heavy 34 mm long-range scope with a 56 mm objective, side focus and a one-piece mount with a piggyback pad.",
+   "file": "parts/opt_scope_12x.glb",
+   "thumb": "parts/thumbs/opt_scope_12x.png",
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback Sight",
+     "pos": [
+      0.0,
+      0.069,
+      0.045
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.04,
+      0.176
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_scope_12x_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.0066,
+     -0.232
+    ],
+    "max": [
+     0.033,
+     0.076,
+     0.191
+    ]
+   },
+   "tris": 29320,
+   "maps": {
+    "ao": "parts/maps/opt_scope_12x_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "opt_holo_mag",
+   "name": "Holo + 3x Magnifier",
+   "slot": "optic",
+   "group": "extras",
+   "fits": [
+    "pic"
+   ],
+   "mods": {
+    "adsTime": 0.13,
+    "mobility": -0.045,
+    "spread": 0.02
+   },
+   "props": {
+    "zoom": 3,
+    "reticle": "circle",
+    "eyeRelief": 0.06
+   },
+   "base": null,
+   "desc": "Holographic sight with a 3x flip magnifier on one shared base. Reach of a prism, bulk of two optics.",
+   "file": "parts/opt_holo_mag.glb",
+   "thumb": "parts/thumbs/opt_holo_mag.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0375,
+      0.091
+     ]
+    }
+   ],
+   "nodes": [
+    "opt_holo_mag_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.0078,
+     -0.078
+    ],
+    "max": [
+     0.0264,
+     0.0579,
+     0.104
+    ]
+   },
+   "tris": 24546,
+   "maps": {
+    "ao": "parts/maps/opt_holo_mag_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "mz_supp_hex",
+   "name": "Hex Modular Suppressor",
+   "slot": "muzzle",
+   "group": "extras",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "loudness": -0.6,
+    "recoil": -0.08,
+    "range": 0.02,
+    "adsTime": 0.08,
+    "mobility": -0.055
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.04
+   },
+   "base": null,
+   "desc": "Short, fat hexagonal can built from three stackable baffle modules. Quiet for its length, wide under the sights.",
+   "file": "parts/mz_supp_hex.glb",
+   "thumb": "parts/thumbs/mz_supp_hex.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.116
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_supp_hex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0233,
+     -0.115
+    ],
+    "max": [
+     0.0258,
+     0.0233,
+     0.0
+    ]
+   },
+   "tris": 8805,
+   "maps": {
+    "ao": "parts/maps/mz_supp_hex_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "mz_linear_comp",
+   "name": "Linear Compensator",
+   "slot": "muzzle",
+   "group": "extras",
+   "fits": [
+    "thread"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.02,
+    "loudness": 0.06,
+    "range": 0.01,
+    "adsTime": 0.015,
+    "mobility": -0.012
+   },
+   "props": {
+    "suppressed": false,
+    "flash": 0.9
+   },
+   "base": null,
+   "desc": "Forward-venting blast cone that throws noise and concussion downrange instead of sideways. Barely tames recoil.",
+   "file": "parts/mz_linear_comp.glb",
+   "thumb": "parts/thumbs/mz_linear_comp.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.068
+     ]
+    }
+   ],
+   "nodes": [
+    "mz_linear_comp_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0162,
+     -0.0162,
+     -0.068
+    ],
+    "max": [
+     0.0162,
+     0.0162,
+     0.0
+    ]
+   },
+   "tris": 11717,
+   "maps": {
+    "ao": "parts/maps/mz_linear_comp_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "acc_laser_light",
+   "name": "Laser-Light Combo",
+   "slot": "accessory",
+   "group": "extras",
+   "fits": [],
+   "mods": {
+    "spread": -0.12,
+    "adsTime": 0.035,
+    "mobility": -0.025
+   },
+   "props": {
+    "laserColor": "#ff2020",
+    "lumens": 800
+   },
+   "base": null,
+   "desc": "One housing with an 800 lm weapon light and a red aiming laser above it. Two tools, one chunky box.",
+   "file": "parts/acc_laser_light.glb",
+   "thumb": "parts/thumbs/acc_laser_light.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "emit",
+     "pos": [
+      0.0,
+      0.042,
+      -0.0275
+     ]
+    },
+    {
+     "name": "light",
+     "pos": [
+      0.0,
+      0.019,
+      -0.04
+     ]
+    }
+   ],
+   "nodes": [
+    "acc_laser_light_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0078,
+     -0.044
+    ],
+    "max": [
+     0.025,
+     0.0506,
+     0.049
+    ]
+   },
+   "tris": 15700,
+   "maps": {
+    "ao": "parts/maps/acc_laser_light_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "acc_grip_pod",
+   "name": "Grip-Pod",
+   "slot": "accessory",
+   "group": "extras",
+   "fits": [
+    "bottom"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": -0.03,
+    "adsTime": 0.05,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vertical foregrip with two spring-out bipod legs in its base. A rest when prone, extra weight the rest of the time.",
+   "file": "parts/acc_grip_pod.glb",
+   "thumb": "parts/thumbs/acc_grip_pod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "acc_grip_pod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0773,
+     -0.0066,
+     -0.0239
+    ],
+    "max": [
+     0.0773,
+     0.1778,
+     0.0206
+    ]
+   },
+   "tris": 16992,
+   "maps": {
+    "ao": "parts/maps/acc_grip_pod_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

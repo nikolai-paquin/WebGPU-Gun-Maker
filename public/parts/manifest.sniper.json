@@ -1007,6 +1007,77 @@
     "ao": "parts/maps/sniper_mag_20_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "sniper_barrel_sd",
+   "name": "16\" Integrally Suppressed Barrel",
+   "slot": "barrel",
+   "group": "sniper",
+   "fits": [
+    "sniper"
+   ],
+   "mods": {
+    "loudness": -0.5,
+    "velocity": -0.1,
+    "range": -0.15,
+    "recoil": -0.08,
+    "mobility": -0.04,
+    "adsTime": 0.05
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.04
+   },
+   "base": null,
+   "desc": "406 mm ported barrel inside a full-length expansion sleeve and a fluted reflex can. Hearing-safe out of the box, at the cost of velocity, reach and a nose-heavy balance.",
+   "file": "parts/sniper_barrel_sd.glb",
+   "thumb": "parts/thumbs/sniper_barrel_sd.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.56
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_barrel_sd_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0211,
+     -0.0211,
+     -0.56
+    ],
+    "max": [
+     0.0211,
+     0.0211,
+     0.0
+    ]
+   },
+   "tris": 8114,
+   "maps": {
+    "ao": "parts/maps/sniper_barrel_sd_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

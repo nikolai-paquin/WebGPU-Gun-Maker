@@ -31,6 +31,7 @@ const EXPLODE: Record<string, [number, number, number]> = {
   grip: [0, -0.06, 0.01], magazine: [0, -0.10, 0], optic: [0, 0.07, 0], rail: [0, 0.035, 0],
   accessory: [0, 0.045, 0], slide: [0, 0.055, 0],
   choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09], underbarrel: [0, -0.08, -0.02], jaw: [0.09, 0, 0], carrier: [-0.06, 0, 0],
+  piggyback: [0, 0.05, 0], cover: [0, -0.05, 0],
 };
 
 export class Weapon {

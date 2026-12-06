@@ -286,7 +286,20 @@
    "desc": "Compact fixed 3x prism with an etched chevron. Works without battery.",
    "file": "parts/opt_prism_3x.glb",
    "thumb": "parts/thumbs/opt_prism_3x.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0565,
+      0.022
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -312,7 +325,7 @@
      0.0548
     ]
    },
-   "tris": 15704,
+   "tris": 17264,
    "maps": {
     "ao": "parts/maps/opt_prism_3x_ao.webp",
     "size": 512
@@ -339,7 +352,20 @@
    "desc": "Low-power variable scope (1-6x) in a one-piece cantilever mount.",
    "file": "parts/opt_lpvo.glb",
    "thumb": "parts/thumbs/opt_lpvo.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0605,
+      0.015
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -365,7 +391,7 @@
      0.1055
     ]
    },
-   "tris": 22708,
+   "tris": 23344,
    "maps": {
     "ao": "parts/maps/opt_lpvo_ao.webp",
     "size": 1024
@@ -393,7 +419,20 @@
    "desc": "Long-range scope with exposed target turrets, parallax wheel and sunshade.",
    "file": "parts/opt_scope_8x.glb",
    "thumb": "parts/thumbs/opt_scope_8x.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "piggyback",
+     "slot": "piggyback",
+     "tags": [],
+     "default": null,
+     "label": "Piggyback",
+     "pos": [
+      0.0,
+      0.0605,
+      0.0525
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -419,7 +458,7 @@
      0.1735
     ]
    },
-   "tris": 27592,
+   "tris": 28228,
    "maps": {
     "ao": "parts/maps/opt_scope_8x_ao.webp",
     "size": 1024
@@ -654,7 +693,22 @@
    "desc": "200 mm full-size can with a knurled mounting collar. Very quiet, front heavy.",
    "file": "parts/mz_supp_long.glb",
    "thumb": "parts/thumbs/mz_supp_long.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "cover",
+     "slot": "cover",
+     "tags": [
+      "supp_long"
+     ],
+     "default": null,
+     "label": "Cover",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "muzzle",

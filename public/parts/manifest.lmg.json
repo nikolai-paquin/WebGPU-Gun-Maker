@@ -966,6 +966,103 @@
     "ao": "parts/maps/lmg_belt_60_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "lmg_hg_walnut",
+   "name": "Walnut Forend, Steel Heat Shield",
+   "slot": "handguard",
+   "group": "lmg",
+   "fits": [
+    "lmg"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.02,
+    "mobility": -0.05,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Oiled walnut lower with finger grooves and steel M-LOK inlays under a slotted steel heat shield. Dense and steady in long bursts, the heaviest forend on the gun.",
+   "file": "parts/lmg_hg_walnut.glb",
+   "thumb": "parts/thumbs/lmg_hg_walnut.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.095
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      -0.009,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      -0.009,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_hg_walnut_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.052,
+     -0.202
+    ],
+    "max": [
+     0.026,
+     0.024,
+     -0.0005
+    ]
+   },
+   "tris": 12948,
+   "maps": {
+    "ao": "parts/maps/lmg_hg_walnut_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

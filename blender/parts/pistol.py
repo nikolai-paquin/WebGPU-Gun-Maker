@@ -724,3 +724,29 @@ def pistol_mag_drum_50(b):
                           dict(y=L + 0.002, w=0.0270, h=0.0420, z=0.0, rt=0.009, rb=0.006),
                           dict(y=L + 0.010, w=0.0300, h=0.0520, z=cy, rt=0.012, rb=0.010)],
            rot=MAG_ROT, mat='secondary', segs=5, interp=2, bevel=0.0)
+
+
+# ============================================================================ COMPENSATED SLIDE (4th slide)
+@part(id="pistol_slide_comp", name="Compensated Slide", slot="slide", fits=["pistol"], props=SLIDE_PROPS,
+      mods=dict(recoil=-0.12, spread=-0.03, adsTime=0.06, mobility=-0.03, loudness=0.10),
+      desc="+12 mm slide with an integral ported expansion chamber around the muzzle: flatter, louder, heavier.")
+def pistol_slide_comp(b):
+    # the nose stops 3 mm behind the threaded barrel's tip (+15 mm) so a mounted muzzle device sits clear of it
+    F, W, T = 0.012, SLIDE_W, SLIDE_TOP
+    n0 = len(b.objs)
+    _slide(b, front=F, mark="WARDEN P9 CX")
+    body = b.objs[n0]                      # the slide forging is the first primitive _slide creates
+    # expansion chamber around / ahead of a flush muzzle, vented by a V of chamfer ports and one top port
+    # (cutters that meet inside the chamber are cut one by one, never merged)
+    b.cut(body, b.cyl("exp_chamber", 0.0085, 0.0160, (0, 0.0015, 0), segs=20, bevel=0))
+    for sx in (1, -1):
+        b.cut(body, prisms(b, "comp_ports_%d" % sx, [(stad_pts(0.0042, 0.0034, 4), 0.016, (sx * 0.0104, y, 0.0112), (0, -45 * sx, 0))
+                                                     for y in (0.0010, 0.0066)]))
+    b.cut(body, prisms(b, "comp_port_top", [(stad_pts(0.0100, 0.0036, 4), 0.014, (0, -0.0042, 0.0100), (0, 90, 90))]))
+    # anti-glare serrations along the top flat between the ejection port and the comp
+    b.cut(body, boxes(b, "glare", [((0.0124, 0.0011, 0.0010), (0, -0.0590 + k * 0.0044, T)) for k in range(11)]))
+    # flank relief pockets with a row of lightening holes down to the barrel
+    b.cut(body, prisms(b, "flank_pockets", [(rrect_pts(0.0320, 0.0060, 0.0020, 3), 0.0016, (sx * W / 2, -0.0440, 0.0040), (0, 0, 0))
+                                            for sx in (1, -1)]))
+    b.cut(body, cyls(b, "flank_holes", [(0.0017, 0.0160, (sx * 0.0105, -0.0530 + k * 0.0090, 0.0040), 'X')
+                                        for sx in (1, -1) for k in range(3)], segs=8))

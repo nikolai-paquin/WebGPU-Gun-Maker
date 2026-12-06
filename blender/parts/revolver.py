@@ -772,3 +772,111 @@ def revolver_grip_panel(b):
         b.cyl("medal_%d" % sx, 0.0045, 0.0010, (sx * 0.0141, y, z), axis='X', mat='metal', segs=24, bevel=0.0003)
     b.screw("panel_scr", (0.0146, y, z), axis='X', r=0.0026, height=0.0007, kind='slot', mat='bare')
     _hand(b, PANEL_CORE)
+
+
+# ============================================================================ PORTED BULL BARREL (4th barrel)
+@part(id="revolver_barrel_6_ported", name="6\" Ported Bull Barrel", slot="barrel", fits=["revolver"],
+      mods=dict(range=0.14, velocity=0.05, spread=-0.08, recoil=-0.16, loudness=0.14, adsTime=0.10, mobility=-0.06),
+      desc="Fluted 6-inch bull barrel with a swept underlug, solid sight rib and an integral six-port compensator.")
+def revolver_barrel_6_ported(b):
+    L = 0.1500
+    C0 = L - 0.0320                     # start of the compensator
+    RBULL, RC = 0.0118, 0.0130
+    tube = b.lathe("tube", [(0.0, 0.0108), (0.0035, 0.0108), (0.0050, RBULL), (C0 + 0.002, RBULL)], mat='primary', segs=32)
+    for k, a in enumerate((22.0, -22.0, 158.0, 202.0)):
+        ra = math.radians(a)
+        rad = RBULL + 0.0010
+        b.cut(tube, capsule(b, "flute%d" % k, 0.0024, 0.0800, (rad * math.cos(ra), 0.0620, rad * math.sin(ra))))
+    # underlug: full height over the ejector rod, then swept up into the barrel
+    lug = b.loft("lug", [dict(y=0.0, w=0.0180, h=0.0245, z=-0.0128, rt=0.003, rb=0.0080),
+                         dict(y=0.0460, w=0.0180, h=0.0245, z=-0.0128, rt=0.003, rb=0.0080),
+                         dict(y=0.0750, w=0.0172, h=0.0190, z=-0.0100, rt=0.003, rb=0.0076),
+                         dict(y=0.1000, w=0.0150, h=0.0125, z=-0.0068, rt=0.003, rb=0.0066),
+                         dict(y=C0 - 0.0020, w=0.0100, h=0.0060, z=-0.0040, rt=0.002, rb=0.0030)],
+                 mat='primary', segs=5, interp=3)
+    b.cut(lug, prisms(b, "lug_flute", [(stad_pts(0.0400, 0.0042), 0.0014, (sx * 0.0090, 0.0280, -0.0185), (0, 0, 0))
+                                       for sx in (1, -1)]))
+    for sx in (1, -1):
+        b.screw("lug_scr_%d" % sx, (sx * 0.0089, 0.0560, -0.0150), axis='X' if sx > 0 else '-X', r=0.0015,
+                height=0.0006, kind='hex')
+    # solid sight rib, ramped down into the compensator, with grooved flanks
+    rib = b.loft("rib", [dict(y=0.0, w=0.0112, h=0.0085, z=0.01325, rt=0.0016, rb=0.001),
+                         dict(y=C0 - 0.0140, w=0.0112, h=0.0085, z=0.01325, rt=0.0016, rb=0.001),
+                         dict(y=C0 - 0.0040, w=0.0104, h=0.0060, z=0.0120, rt=0.0014, rb=0.001),
+                         dict(y=C0 + 0.0050, w=0.0090, h=0.0030, z=0.0111, rt=0.0010, rb=0.001)],
+                 mat='primary', segs=3, interp=1)
+    b.cut(rib, boxes(b, "rib_serr", [((0.0090, 0.0006, 0.0008), (0, 0.004 + k * 0.0026, TS_TOP)) for k in range(37)]))
+    b.cut(rib, prisms(b, "rib_grv", [(stad_pts(C0 - 0.0300, 0.0018), 0.0012, (sx * 0.0056, (C0 - 0.0160) / 2 + 0.002, 0.0142), (0, 0, 0))
+                                     for sx in (1, -1)]))
+    # compensator: flat-sided block, expansion chamber, V of three ports each side of the sight
+    comp = b.lathe("comp", [(C0, RBULL - 0.0004), (C0 + 0.0025, RC), (L - 0.0016, RC), (L, RC - 0.0014), (L, 0.0074)],
+                   mat='primary', segs=40)
+    b.cut(comp, boxes(b, "comp_flats", [((0.0040, 0.0240, 0.0200), (sx * (RC + 0.0008), C0 + 0.0170, 0)) for sx in (1, -1)]))
+    b.cut(comp, b.cyl("chamber", 0.0080, 0.0220, (0, L - 0.0160, 0), segs=24, bevel=0))
+    b.cut(comp, b.lathe("bore", [(C0 - 0.002, 0.0056), (L - 0.0012, 0.0056), (L + 0.001, 0.0074)], segs=20))
+    ports = []
+    for sx in (1, -1):
+        a = sx * 40.0
+        ra = math.radians(a)
+        for k in range(3):
+            ports.append((stad_pts(0.0085, 0.0032), 0.0120, (RC * math.sin(ra), L - 0.0235 + k * 0.0070, RC * math.cos(ra)),
+                          (90, a - 90, 0)))
+    b.cut(comp, prisms(b, "ports", ports))
+    b.screw("comp_scr", (0, C0 + 0.0080, -RC + 0.0002), axis='-Z', r=0.0018, height=0.0008, kind='hex')
+    _front_sight(b, L - 0.0060, RC, top=0.0228, w=0.0034)
+    b.text("mark", "HALBERD R6  MATCH", 0.0020, (-0.0091, 0.0270, -0.0095), side='left')
+    b.text("mark_r", "PORTED", 0.0020, (RC - 0.0012, C0 + 0.0170, 0.0), side='right')
+    b.fx("muzzle", (0, L, 0))
+
+
+# ============================================================================ BIRD'S-HEAD GRIP (4th grip)
+BIRD_KEYS = [
+    (0.000, 0.0190, -0.0210, 0.0300, 0.004, 0.009),
+    (0.012, 0.0186, -0.0226, 0.0316, 0.006, 0.011),
+    (0.028, 0.0168, -0.0222, 0.0322, 0.008, 0.012),
+    (0.044, 0.0176, -0.0198, 0.0318, 0.009, 0.012),
+    (0.058, 0.0212, -0.0165, 0.0308, 0.010, 0.013),
+    (0.069, 0.0256, -0.0075, 0.0290, 0.011, 0.013),
+    (0.077, 0.0280, 0.0030, 0.0250, 0.010, 0.011),
+    (0.082, 0.0276, 0.0115, 0.0200, 0.007, 0.007),
+]
+
+
+@part(id="revolver_grip_birdshead", name="Bird's-Head Walnut Grip", slot="grip", fits=["revolver"],
+      mods=dict(adsTime=-0.07, mobility=0.05, spread=0.08, recoil=0.03),
+      desc="Slim walnut bird's-head grip with a steel butt ferrule: rolls in the hand and points fast, vague on target.")
+def revolver_grip_birdshead(b):
+    K = BIRD_KEYS
+    g = _grip_loft(b, "grip", K, 'wood', segs=6, interp=4)
+    # chequered panel with a cut border line above and below
+    _stipple(b, K, 0.0150, 0.0560, -0.0120, 0.0100, "chequer", step=0.0021, avoid=((0.0300, -0.0020, 0.0058),), mat='wood')
+    for i, t in enumerate((0.0115, 0.0600)):
+        _side_grooves(b, g, K, t, t, 1.0, -0.0135, 0.0115, "border%d" % i, width=0.0018, depth=0.0044)
+    # brass wire inlaid in the border grooves so the panel outline reads against the walnut
+    inlay = []
+    for t in (0.0115, 0.0600):
+        f, r, w, rf, rr = key_sec(K, t)
+        a, c = max(-0.0135, r + rr + 0.001), min(0.0115, f - rf - 0.001)
+        x = _grip_x(K, t, (a + c) / 2)
+        y, z = GL(t, (a + c) / 2)
+        for sx in (1, -1):
+            inlay.append((stad_pts(c - a - 0.0006, 0.0012), 0.0010, (sx * (x - 0.0012), y, z), (-28.0, 0, 0)))
+    prisms(b, "inlay", inlay, mat='brass')
+    # medallion + grip screw
+    y, z = GL(0.0300, -0.0020)
+    x = _grip_x(K, 0.0300, -0.0020)
+    for sx in (1, -1):
+        b.cyl("medal_%d" % sx, 0.0042, 0.0010, (sx * (x - 0.0001), y, z), axis='X', mat='metal', segs=24, bevel=0.0003)
+    b.screw("grip_scr", (x + 0.0004, y, z), axis='X', r=0.0024, height=0.0008, kind='slot', mat='bare')
+    # steel butt ferrule wrapping the beak, with a lanyard ring
+    cap = []
+    for t in (0.0735, 0.0770, 0.0805):
+        f, r, w, rf, rr = key_sec(K, t)
+        cap.append((t, f + 0.0007, r - 0.0007, w + 0.0014, rf + 0.0007, rr + 0.0007))
+    f, r, w, rf, rr = key_sec(K, 0.0820)
+    cap.append((0.0832, f + 0.0002, r - 0.0002, w + 0.0004, rf + 0.0006, rr + 0.0006))
+    cap.append((0.0850, f - 0.0022, r + 0.0022, w - 0.0050, rf, rr))
+    _grip_loft(b, "ferrule", cap, 'metal', segs=6, interp=2)
+    y, z = GL(0.0862, (f + r) / 2)
+    b.tube("lanyard", 0.0042, 0.0028, 0.0022, (0, y, z), axis='X', mat='bare', segs=20)
+    _hand(b, K)

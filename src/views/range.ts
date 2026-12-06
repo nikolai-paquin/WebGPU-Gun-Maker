@@ -138,7 +138,7 @@ export function mountRange(shell: Shell): () => void {
     const l = new THREE.SpotLight(0xfff2dc, 0, 90, 0.34, 0.55, 1.1);
     l.userData.power = e.part.def.props.lumens as number;
     scene.add(l, l.target);
-    return { obj: e.obj, light: l };
+    return { obj: e.part.fx.get('light') ?? e.obj, light: l };   // a combined unit has its lamp below the laser
   });
   let laserOn = true, lightOn = false, night = false;
 
@@ -325,7 +325,7 @@ export function mountRange(shell: Shell): () => void {
     if (locked) { hadLock = true; edgeX = edgeY = 0; }
     else if (hadLock) { hadLock = false; pause(); }   // Esc released the lock
   };
-  let edgeX = 0, edgeY = 0;
+  let edgeX = 0, edgeY = 0, thermalOn = false;
   const onLeave = () => { edgeX = edgeY = 0; };
   const vel = new THREE.Vector3();
   const onMouseMove = (e: MouseEvent) => {
@@ -874,6 +874,9 @@ export function mountRange(shell: Shell): () => void {
     cross.style.opacity = String((1 - smooth(0.3, 0.8, ads)) * (sprint ? 0.3 : 1));
     const scopeA = scoped ? smooth(0.8, 1, ads) : 0;
     scope.style.opacity = String(scopeA);
+    // a thermal sight shows the scene white-hot while you look through it
+    const hot = stats.thermal && ads > 0.8;
+    if (hot !== thermalOn) { thermalOn = hot; canvas.style.filter = hot ? 'grayscale(1) contrast(1.7) brightness(1.25)' : ''; }
     if (!scoped && reticle.firstChild) {
       tmpV.copy(S).setZ(S.z - 60);
       vmRoot.localToWorld(tmpV).project(vmCam);

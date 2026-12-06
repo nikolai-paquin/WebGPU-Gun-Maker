@@ -848,3 +848,64 @@ def lmg_belt_60(b):
     b.text('t_cnt', '60', 0.0070, (x0 + W + 0.0035, 0.0, DZ - 0.026), side='right')
     belt_spout(b, ztop=-0.0020, zbot=-0.0220)
     belt_rounds(b, 8)
+
+
+# ============================================================================ walnut forend with steel heat shield
+@part(id="lmg_hg_walnut", name="Walnut Forend, Steel Heat Shield", slot="handguard", fits=["lmg"],
+      mods={"recoil": -0.05, "spread": -0.02, "mobility": -0.05, "adsTime": 0.04},
+      desc="Oiled walnut lower with finger grooves and steel M-LOK inlays under a slotted steel heat shield. "
+           "Dense and steady in long bursts, the heaviest forend on the gun.")
+def lmg_hg_walnut(b):
+    L = 0.200
+    ZS = 0.0030                                   # split line between the walnut lower and the steel shield
+    body = hg_shell(b, L, 'wood', rt=0.0100, rb=0.0140, flare=False)
+    b.cut(body, b.box('top_off', (0.060, L + 0.02, 0.040), (0, L / 2, ZS + 0.020), bevel=0))
+    # finger grooves along both sides, pockets for the steel inlays, M-LOK slots
+    b.cut(body, mslot(b, 'fgr', [(0.150, 0.0075, 0.0050, (sx * HG_HW, 0.100, -0.0265)) for sx in (1, -1)]))
+    for sx in (1, -1):
+        b.cut(body, b.profile('ipk%d' % sx, rrect(0.0440, 0.1360, -0.0170, -0.0010, 0.0040), 0.0024,
+                              loc=(sx * HG_HW, 0, 0)))
+    b.cut(body, b.stadium('ipk_b', 0.1000, 0.0170, 0.0024, (0, 0.0950, HG_BOT), long='Y', deep='Z'))
+    b.cut(body, mslot(b, 'mlok', mlok_slots([0.070, 0.110], [0.075, 0.115])))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        pl = b.profile('inlay%d' % sx, rrect(0.0443, 0.1357, -0.0167, -0.0013, 0.0037), 0.0012,
+                       loc=(sx * (HG_HW - 0.0006), 0, 0), mat='metal', bevel=0.0003)
+        b.cut(pl, mslot(b, 'inlay_sl%d' % sx, [(0.032, 0.0070, 0.016, (sx * HG_HW, yc, -0.0090)) for yc in (0.070, 0.110)]))
+        for yy in (0.0490, 0.1310):
+            b.screw('in_sc%d_%d' % (sx, int(yy * 1e4)), (sx * (HG_HW - 0.0002), yy, -0.0090), axis=ax, r=0.0021,
+                    height=0.0009, kind='slot', mat='bare')
+    pb = b.stadium('inlay_b', 0.0994, 0.0164, 0.0012, (0, 0.0950, HG_BOT + 0.0006), long='Y', deep='Z', mat='metal',
+                   bevel=0.0003)
+    b.cut(pb, mslot(b, 'inlay_b_sl', [(0.032, 0.0070, 0.016, (0, yc, HG_BOT), (0, 90, 0)) for yc in (0.075, 0.115)]))
+    for yy in (0.0520, 0.1380):
+        b.screw('inb_sc%d' % int(yy * 1e4), (0, yy, HG_BOT + 0.0002), axis='-Z', r=0.0021, height=0.0009, kind='slot',
+                mat='bare')
+    # steel ferrule at the rear and nose cap at the front of the walnut
+    wsec = dict(w=2 * HG_HW + 0.0020, h=ZS - HG_BOT + 0.0010, z=(ZS + HG_BOT - 0.0010) / 2, rt=0.0008, rb=0.0150)
+    for nm, y0, y1 in (('ferrule', 0.0005, 0.0080), ('nose', L - 0.0100, L + 0.0008)):
+        bd = b.loft(nm, [dict(wsec, y=y0), dict(wsec, y=y1)], mat='metal', bevel=0.0006, interp=0)
+        b.cut(bd, b.cyl(nm + '_bore', 0.0183, 0.03, (0, (y0 + y1) / 2, 0), segs=32))
+        b.cut(bd, b.box(nm + '_gas', (0.0206, 0.03, 0.0266), (0, (y0 + y1) / 2, -0.0170), bevel=0))
+    b.tube('sling', 0.0070, 0.0048, 0.0030, (0, L - 0.0050, HG_BOT - 0.0070), axis='X', mat='bare', segs=20)
+    b.cyl('sling_stud', 0.0028, 0.0050, (0, L - 0.0050, HG_BOT - 0.0020), axis='Z', mat='metal', segs=12)
+    # slotted steel heat shield over the barrel, rolled beads at both ends
+    SW, ST = 2 * HG_HW + 0.0020, HG_TOP + 0.0010
+    ssec = dict(w=SW, h=ST - ZS, z=(ST + ZS) / 2, rt=0.0100, rb=0.0008)
+    bead = dict(w=SW + 0.0020, h=ST - ZS + 0.0010, z=(ST + ZS) / 2 + 0.0005, rt=0.0100, rb=0.0008)
+    sh = b.loft('shield', [dict(ssec, y=0.0110), dict(ssec, y=L - 0.0110)], mat='metal', bevel=0.0005, interp=0)
+    inner = dict(w=SW - 0.0040, h=ST - 0.0020 - (ZS - 0.0060), z=(ST - 0.0020 + ZS - 0.0060) / 2, rt=0.0082, rb=0.0008)
+    b.cut(sh, b.loft('sh_in', [dict(inner, y=0.0), dict(inner, y=L)], bevel=0, interp=0))
+    vents = [(0.0170, 0.0055, 0.014, (0, 0.030 + i * 0.028, ST), (0, 90, 0)) for i in range(6)]
+    vents += [(0.0170, 0.0055, 0.030, (sx * 0.0220, 0.044 + i * 0.028, 0.0200), (0, -sx * 45, 0))
+              for i in range(5) for sx in (1, -1)]
+    b.cut(sh, mslot(b, 'sh_vents', vents))
+    for nm, y0, y1 in (('bead_r', 0.0030, 0.0110), ('bead_f', L - 0.0110, L - 0.0030)):
+        bd = b.loft(nm, [dict(bead, y=y0), dict(bead, y=y1)], mat='metal', bevel=0.0008, interp=0)
+        b.cut(bd, b.loft(nm + '_in', [dict(inner, y=y0 - 0.01), dict(inner, y=y1 + 0.01)], bevel=0, interp=0))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for yy in (0.0220, 0.1000, 0.1780):
+            b.screw('sh_sc%d_%d' % (sx, int(yy * 1e4)), (sx * (SW / 2 - 0.0002), yy, 0.0080), axis=ax, r=0.0022,
+                    height=0.0010, kind='slot', mat='bare')
+    b.text('t_hg', 'VARGR', 0.0028, (SW / 2 + 0.0001, 0.0600, 0.0080), side='right')
+    hg_sockets(b, 0.090, 0.095)
+    b.fx('hand_l', (0, 0.110, HG_BOT))

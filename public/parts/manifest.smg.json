@@ -1024,6 +1024,107 @@
     "ao": "parts/maps/smg_mag_drum_50_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "smg_hg_poly",
+   "name": "Strix Polymer Grip Handguard",
+   "slot": "handguard",
+   "group": "smg",
+   "fits": [
+    "smg"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "mobility": 0.02,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "160 mm rounded polymer handguard with ribbed grip corners, alloy M-LOK inserts and a moulded hand stop.",
+   "file": "parts/smg_hg_poly.glb",
+   "thumb": "parts/thumbs/smg_hg_poly.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.028,
+      -0.08
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      0.0,
+      -0.08
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      0.0,
+      -0.08
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.088
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "smg_hg_poly_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0247,
+     -0.042,
+     -0.16
+    ],
+    "max": [
+     0.0247,
+     0.036,
+     -0.0
+    ]
+   },
+   "tris": 11042,
+   "maps": {
+    "ao": "parts/maps/smg_hg_poly_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

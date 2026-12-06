@@ -768,6 +768,111 @@
     "ao": "parts/maps/revolver_grip_panel_ao.webp",
     "size": 512
    }
+  },
+  {
+   "id": "revolver_barrel_6_ported",
+   "name": "6\" Ported Bull Barrel",
+   "slot": "barrel",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "range": 0.14,
+    "velocity": 0.05,
+    "spread": -0.08,
+    "recoil": -0.16,
+    "loudness": 0.14,
+    "adsTime": 0.1,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fluted 6-inch bull barrel with a swept underlug, solid sight rib and an integral six-port compensator.",
+   "file": "parts/revolver_barrel_6_ported.glb",
+   "thumb": "parts/thumbs/revolver_barrel_6_ported.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.15
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_barrel_6_ported_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.013,
+     -0.0254,
+     -0.15
+    ],
+    "max": [
+     0.013,
+     0.0228,
+     0.0
+    ]
+   },
+   "tris": 6184,
+   "maps": {
+    "ao": "parts/maps/revolver_barrel_6_ported_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "revolver_grip_birdshead",
+   "name": "Bird's-Head Walnut Grip",
+   "slot": "grip",
+   "group": "revolver",
+   "fits": [
+    "revolver"
+   ],
+   "mods": {
+    "adsTime": -0.07,
+    "mobility": 0.05,
+    "spread": 0.08,
+    "recoil": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim walnut bird's-head grip with a steel butt ferrule: rolls in the hand and points fast, vague on target.",
+   "file": "parts/revolver_grip_birdshead.glb",
+   "thumb": "parts/thumbs/revolver_grip_birdshead.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.025,
+      0.03682
+     ]
+    }
+   ],
+   "nodes": [
+    "revolver_grip_birdshead_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0165,
+     -0.0806,
+     0.0
+    ],
+    "max": [
+     0.0173,
+     0.0188,
+     0.0586
+    ]
+   },
+   "tris": 9156,
+   "maps": {
+    "ao": "parts/maps/revolver_grip_birdshead_ao.webp",
+    "size": 512
+   }
   }
  ]
 }

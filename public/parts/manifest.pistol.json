@@ -811,6 +811,76 @@
     "ao": "parts/maps/pistol_mag_drum_50_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "pistol_slide_comp",
+   "name": "Compensated Slide",
+   "slot": "slide",
+   "group": "pistol",
+   "fits": [
+    "pistol"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.03,
+    "adsTime": 0.06,
+    "mobility": -0.03,
+    "loudness": 0.1
+   },
+   "props": {
+    "reciprocates": true,
+    "travel": 0.035
+   },
+   "base": null,
+   "desc": "+12 mm slide with an integral ported expansion chamber around the muzzle: flatter, louder, heavier.",
+   "file": "parts/pistol_slide_comp.glb",
+   "thumb": "parts/thumbs/pistol_slide_comp.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.011,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0185,
+      0.08275
+     ]
+    }
+   ],
+   "nodes": [
+    "pistol_slide_comp_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.015,
+     -0.012
+    ],
+    "max": [
+     0.0141,
+     0.0198,
+     0.1856
+    ]
+   },
+   "tris": 11936,
+   "maps": {
+    "ao": "parts/maps/pistol_slide_comp_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }
