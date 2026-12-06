@@ -77,7 +77,7 @@ canvas { display: block; outline: none; }
 main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
 .stage { position: relative; min-height: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .stage > canvas { position: absolute; left: 0; top: 0; }
-.stage .none { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; margin: 0; padding: 24px; color: var(--muted); text-align: center; }
+.stage .none { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; align-content: center; gap: 12px; margin: 0; padding: 24px; color: var(--muted); text-align: center; }
 .stage .none .bar { width: 160px; height: 2px; border-radius: 1px; background: var(--line-strong); overflow: hidden; }
 .stage .none .bar i { display: block; width: 0; height: 100%; background: var(--muted); transition: width 0.15s; }
 

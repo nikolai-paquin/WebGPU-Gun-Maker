@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { FINISHES, FURNITURES, getFinish, getFurniture, getWear, makeEnvironment } from '../core/assets';
+import { FINISHES, FURNITURES, hasPart, getFinish, getFurniture, getWear, makeEnvironment } from '../core/assets';
 import { addFinish, aoPass, bloomPass, makeComposer, RenderPass } from '../core/post';
 import { BASE, compatible, computeStats, PARTS, receivers, setPart, SLOT_LABEL, STAT_ROWS, walk, type Visit } from '../core/manifest';
 import {
@@ -83,7 +83,8 @@ export function mountGunsmith(shell: Shell): () => void {
   const hint = h('p', { class: 'hint on' },
     h('span', {}, 'Click a part or ', h('kbd', {}, '+'), ' to swap'), h('span', {}, h('kbd', {}, 'X'), ' explode'),
     h('span', {}, h('kbd', {}, 'Del'), ' remove'), h('span', {}, h('kbd', {}, 'Enter'), ' test fire'));
-  stage.append(dots, topbar, pop, hint);
+  const lost = h('p', { class: 'none', hidden: true }, 'Some parts did not load. Reload the page to try again.');
+  stage.append(dots, topbar, pop, hint, lost);
   const platformsEl = h('div', {}), treeEl = h('div', {});
   shell.list.append(platformsEl, treeEl);
   const gFinish = group('Finish'), gPart = group('Part');
@@ -110,6 +111,8 @@ export function mountGunsmith(shell: Shell): () => void {
     if (selected !== null && !visits.has(selected)) selected = null;
     weapon.setExplode(0);
     const box = weapon.bounds();
+    if (box.isEmpty()) box.set(new THREE.Vector3(-0.05, -0.1, -0.3), new THREE.Vector3(0.05, 0.1, 0.3));   // nothing loaded: keep the camera sane
+    lost.hidden = weapon.parts.size > 0 && box.max.z - box.min.z > 0 && [...visits.values()].every(v => !v.def || hasPart(v.def.id));
     box.getCenter(center);
     floor.position.y = box.min.y - 0.09;
     if (lastReceiver !== build.part) {

@@ -140,7 +140,9 @@ const mapLoader = new THREE.TextureLoader();
 const partMats = new Map<string, { role: string; mat: THREE.MeshStandardMaterial }>();
 const USE_NORMAL = !location.search.includes('nonormal') && !location.hash.includes('nonormal');
 function bakedMap(url: string): THREE.Texture {
-  const t = mapLoader.load(BASE + url);
+  // (a busy host sometimes refuses a file once; ask again rather than leave the part without its map)
+  const again = (n: number) => () => { if (n < 4) setTimeout(() => mapLoader.load(BASE + url, r => { t.image = r.image; t.needsUpdate = true; }, undefined, again(n + 1)), 500 * n); };
+  const t = mapLoader.load(BASE + url, undefined, undefined, again(1));
   t.flipY = false;                       // glTF UV convention
   t.colorSpace = THREE.NoColorSpace;
   t.anisotropy = 4;
@@ -215,20 +217,29 @@ function prepare(scene: THREE.Object3D, def: PartDef): void {
 }
 
 export async function preloadParts(onProgress?: (done: number, total: number) => void): Promise<void> {
-  let done = 0;
-  await Promise.all(ALL.map(async p => {
-    if (!cache.has(p.id)) {
+  // A few at a time, and a failed file is asked for again: hundreds of requests at once make a static host (GitHub Pages)
+  // answer some with 503, and a gun missing its receiver draws nothing at all.
+  let done = 0, next = 0;
+  const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+  const one = async (p: PartDef) => {
+    for (let attempt = 1; !cache.has(p.id); attempt++) {
       try {
-        const gltf = await loader.loadAsync(BASE + p.file + '?v=5-' + p.tris);
+        const gltf = await loader.loadAsync(BASE + p.file + '?v=5-' + p.tris + (attempt > 1 ? '&r=' + attempt : ''));
         prepare(gltf.scene, p);
         cache.set(p.id, gltf.scene);
       } catch (e) {
-        console.warn('failed to load part', p.id, e);
+        if (attempt >= 4) { console.warn('failed to load part', p.id, e); break; }
+        await wait(400 * attempt);
       }
     }
     onProgress?.(++done, ALL.length);
-  }));
+  };
+  const worker = async () => { while (next < ALL.length) await one(ALL[next++]); };
+  await Promise.all(Array.from({ length: 12 }, worker));
 }
+
+/** Parts of the catalogue that could not be fetched. */
+export function missingParts(): string[] { return ALL.filter(p => !cache.has(p.id)).map(p => p.id); }
 
 export function hasPart(id: string): boolean { return cache.has(id); }
 
