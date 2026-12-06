@@ -937,6 +937,167 @@
     "ao": "parts/maps/trench_carrier_6_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "trench_receiver_slug",
+   "name": "Hollis Vane HS-12 Stalker Receiver",
+   "slot": "receiver",
+   "group": "trench",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "TRENCH",
+    "boltTravel": 0.09
+   },
+   "base": {
+    "damage": 17,
+    "fireRate": 65,
+    "recoil": 3.5,
+    "spread": 1.8,
+    "adsTime": 0.31,
+    "mobility": 0.86,
+    "range": 28,
+    "velocity": 450,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12 GA MAG",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.58,
+    "pellets": 6,
+    "feed": "tube",
+    "adsSpread": 0.5
+   },
+   "desc": "Heavy flat-backed magnum pump receiver with bolted steel bolsters, a long rail, a hooded aperture and a tang safety: six heavy pellets in a tight pattern that carry twice as far.",
+   "file": "parts/trench_receiver_slug.glb",
+   "thumb": "parts/thumbs/trench_receiver_slug.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_barrel_185",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_fe_grooved",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.095
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.019,
+      0.225
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0435,
+      0.118
+     ]
+    },
+    {
+     "name": "side",
+     "slot": "carrier",
+     "tags": [
+      "trench"
+     ],
+     "default": "trench_carrier_3",
+     "label": "Shell Carrier",
+     "pos": [
+      -0.018,
+      -0.016,
+      0.098
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.0015,
+      0.07
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.052,
+      0.163
+     ]
+    }
+   ],
+   "nodes": [
+    "trench_receiver_slug_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0218,
+     -0.081,
+     -0.0015
+    ],
+    "max": [
+     0.0207,
+     0.0638,
+     0.225
+    ]
+   },
+   "tris": 17894,
+   "maps": {
+    "ao": "parts/maps/trench_receiver_slug_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

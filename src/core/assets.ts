@@ -4,7 +4,7 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { ALL, BASE } from './manifest';
 import type { PartDef } from './types';
 import { makeStudioEnvironment } from './environment';
-import { adoptWearAttribute, applyDetail, assignScan, cloneDetailed, FURNITURE_WOOD, WEAR } from './surface';
+import { adoptWearAttribute, applyDetail, assignScan, CAMO, cloneDetailed, FURNITURE_WOOD, WEAR } from './surface';
 
 // ----------------------------------------------------------------------------- materials (shared, by role name)
 
@@ -40,7 +40,7 @@ export const MATERIALS: Record<string, THREE.MeshStandardMaterial> = {
 for (const [k, m] of Object.entries(MATERIALS)) m.name = k;
 
 // surface detail per material type: grain size/height, and what shows through when the finish wears
-applyDetail(MATERIALS.primary, { grain: 85, bump: 0.000028, wearable: 1, wearColor: 0xb4b6bb, wearMetal: 1, wearRough: 0.3, variation: 1, streak: 0.12, scan: 'primary', scanK: [0.55, 0.7], grime: 1 });      // anodised / cerakote over aluminium
+applyDetail(MATERIALS.primary, { grain: 85, bump: 0.000028, wearable: 1, wearColor: 0xb4b6bb, wearMetal: 1, wearRough: 0.3, variation: 1, streak: 0.12, scan: 'primary', scanK: [0.55, 0.7], grime: 1 , camo: true});      // anodised / cerakote over aluminium
 applyDetail(MATERIALS.secondary, { grain: 42, bump: 0.00004, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2, scan: 'polymer', scanK: [0.8, 0.7], grime: 0.8 }); // moulded polymer, scuffs shiny
 applyDetail(MATERIALS.metal, { grain: 110, bump: 0.000022, wearable: 0.9, wearColor: 0x8e9095, wearMetal: 1, wearRough: 0.26, variation: 1.3, streak: 0.2, scan: 'steel', scanK: [0.5, 0.65], grime: 1 });   // phosphated steel
 applyDetail(MATERIALS.bare, { grain: 140, bump: 0.000012, wearable: 0, wearColor: 0x9a9da3, wearMetal: 1, wearRough: 0.3, variation: 1.6, streak: 0.4, scan: 'bare', scanK: [0.45, 0.6], grime: 0.9 });
@@ -53,7 +53,7 @@ applyDetail(MATERIALS.mark, { grain: 85, bump: 0.00001, wearable: 1, wearColor: 
 // furniture = the polymer of stocks, grips and handguards; it has its own finish so guns can be two-tone or wood
 MATERIALS.furniture = MATERIALS.secondary.clone();
 MATERIALS.furniture.name = 'furniture';
-applyDetail(MATERIALS.furniture, { grain: 42, bump: 0.00007, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2, furniture: true, scan: 'furniture', scanK: [0.8, 0.7], grime: 0.7 });
+applyDetail(MATERIALS.furniture, { grain: 42, bump: 0.00007, wearable: 0.5, wearColor: 0x202123, wearMetal: 0, wearRough: 0.3, variation: 1.2, furniture: true, scan: 'furniture', scanK: [0.8, 0.7], grime: 0.7 , camo: true});
 // scanned CC0 surfaces behind each material role (tiles per metre)
 assignScan('primary', 'Metal027', 6);
 assignScan('steel', 'Metal009', 5);
@@ -90,6 +90,24 @@ export const getFurniture = () => currentFurniture;
 /** Weapon condition: 0 = factory new, 1 = battle worn. Updates every material live. */
 export function setWear(v: number): void { WEAR.value = Math.min(1, Math.max(0, v)); }
 export const getWear = () => WEAR.value;
+
+/** Camouflage painted over the metal finish and the polymer furniture (wood stays wood). */
+export const PATTERNS: { id: string; name: string; type: number; colors: [number, number, number, number] }[] = [
+  { id: 'none', name: 'No pattern', type: 0, colors: [0, 0, 0, 0] },
+  { id: 'woodland', name: 'Woodland', type: 1, colors: [0x6b5d3f, 0x33421f, 0x3b2817, 0x0e0f0c] },
+  { id: 'desert', name: 'Desert', type: 1, colors: [0xa08a63, 0x7c6644, 0xc2ae88, 0x54432c] },
+  { id: 'arctic', name: 'Arctic', type: 1, colors: [0xd4d7da, 0x8f969d, 0xeef0f1, 0x4b5057] },
+  { id: 'digital', name: 'Urban digital', type: 2, colors: [0x6c7075, 0x3f4347, 0x9a9ea3, 0x17181a] },
+  { id: 'tiger', name: 'Tiger stripe', type: 3, colors: [0x5e5a34, 0x14150f, 0x3c4a26, 0x14150f] },
+];
+let currentPattern = 'none';
+export function setPattern(id: string): void {
+  const p = PATTERNS.find(x => x.id === id) ?? PATTERNS[0];
+  currentPattern = p.id;
+  CAMO.type.value = p.type;
+  CAMO.a.value.setHex(p.colors[0]); CAMO.b.value.setHex(p.colors[1]); CAMO.c.value.setHex(p.colors[2]); CAMO.d.value.setHex(p.colors[3]);
+}
+export const getPattern = () => currentPattern;
 
 let currentFinish = 'black';
 export function setFinish(id: string): void {
@@ -216,26 +234,48 @@ function prepare(scene: THREE.Object3D, def: PartDef): void {
   });
 }
 
-export async function preloadParts(onProgress?: (done: number, total: number) => void): Promise<void> {
-  // A few at a time, and a failed file is asked for again: hundreds of requests at once make a static host (GitHub Pages)
-  // answer some with 503, and a gun missing its receiver draws nothing at all.
-  let done = 0, next = 0;
-  const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
-  const one = async (p: PartDef) => {
-    for (let attempt = 1; !cache.has(p.id); attempt++) {
-      try {
-        const gltf = await loader.loadAsync(BASE + p.file + '?v=5-' + p.tris + (attempt > 1 ? '&r=' + attempt : ''));
-        prepare(gltf.scene, p);
-        cache.set(p.id, gltf.scene);
-      } catch (e) {
-        if (attempt >= 4) { console.warn('failed to load part', p.id, e); break; }
-        await wait(400 * attempt);
+// Parts are fetched when a build needs them, a few at a time, and a failed file is asked for again: hundreds of requests
+// at once make a static host (GitHub Pages) answer some with 503, and a gun missing its receiver draws nothing at all.
+const inflight = new Map<string, Promise<void>>();
+const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+let active = 0;
+const queue: (() => void)[] = [];
+async function slot<T>(fn: () => Promise<T>): Promise<T> {
+  if (active >= 10) await new Promise<void>(r => queue.push(r));
+  active++;
+  try { return await fn(); } finally { active--; queue.shift()?.(); }
+}
+function loadPart(p: PartDef): Promise<void> {
+  if (cache.has(p.id)) return Promise.resolve();
+  let job = inflight.get(p.id);
+  if (!job) {
+    job = slot(async () => {
+      for (let attempt = 1; !cache.has(p.id); attempt++) {
+        try {
+          const gltf = await loader.loadAsync(BASE + p.file + '?v=5-' + p.tris + (attempt > 1 ? '&r=' + attempt : ''));
+          prepare(gltf.scene, p);
+          cache.set(p.id, gltf.scene);
+        } catch (e) {
+          if (attempt >= 4) { console.warn('failed to load part', p.id, e); break; }
+          await wait(400 * attempt);
+        }
       }
-    }
-    onProgress?.(++done, ALL.length);
-  };
-  const worker = async () => { while (next < ALL.length) await one(ALL[next++]); };
-  await Promise.all(Array.from({ length: 12 }, worker));
+    }).finally(() => inflight.delete(p.id));
+    inflight.set(p.id, job);
+  }
+  return job;
+}
+
+/** Fetch these parts if they are not here yet (the parts of a build, a part about to be shown). */
+export async function ensureParts(ids: Iterable<string>, onProgress?: (done: number, total: number) => void): Promise<void> {
+  const defs = [...new Set(ids)].map(id => ALL.find(p => p.id === id)).filter((p): p is PartDef => !!p && !cache.has(p.id));
+  let done = 0;
+  await Promise.all(defs.map(p => loadPart(p).then(() => onProgress?.(++done, defs.length))));
+}
+
+/** Fetch the whole catalogue (the parts view checks every part). */
+export function preloadParts(onProgress?: (done: number, total: number) => void): Promise<void> {
+  return ensureParts(ALL.map(p => p.id), onProgress);
 }
 
 /** Parts of the catalogue that could not be fetched. */

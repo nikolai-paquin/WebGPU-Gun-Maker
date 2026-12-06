@@ -1063,6 +1063,174 @@
     "ao": "parts/maps/lmg_hg_walnut_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "lmg_receiver_raider",
+   "name": "Vargr LM-7 Raider Receiver",
+   "slot": "receiver",
+   "group": "lmg",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LMG",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 30,
+    "fireRate": 880,
+    "recoil": 1.3,
+    "spread": 2.6,
+    "adsTime": 0.33,
+    "mobility": 0.84,
+    "range": 65,
+    "velocity": 860,
+    "loudness": 1.2,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.56x45",
+    "class": "lmg",
+    "action": "auto",
+    "feed": "belt",
+    "adsSpread": 0.14
+   },
+   "desc": "Lightened machined-alloy assault receiver with a full-length top rail and a faster cyclic rate: quicker to shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.",
+   "file": "parts/lmg_receiver_raider.glb",
+   "thumb": "parts/thumbs/lmg_receiver_raider.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_hg_heatshield",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_stock_polymer",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.004,
+      0.3
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.046,
+      0.245
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "lmg"
+     ],
+     "default": "lmg_belt_100",
+     "label": "Belt",
+     "pos": [
+      0.0,
+      -0.032,
+      0.11
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.026,
+      -0.02,
+      0.112
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0515,
+      0.125
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.085,
+      0.2805
+     ]
+    }
+   ],
+   "nodes": [
+    "lmg_receiver_raider_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0366,
+     -0.0794,
+     -0.0
+    ],
+    "max": [
+     0.0428,
+     0.0515,
+     0.3
+    ]
+   },
+   "tris": 18094,
+   "maps": {
+    "ao": "parts/maps/lmg_receiver_raider_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

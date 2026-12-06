@@ -84,6 +84,10 @@ export async function loadSurfaceTextures(): Promise<void> {
   } catch (e) { console.warn('overlay textures failed', e); }
 }
 
+/** The camouflage pattern painted over the finish: type 0 none, 1 blobs, 2 digital, 3 stripes; four colours. Shared by every material. */
+export const CAMO = { type: { value: 0 }, a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, c: { value: new THREE.Color() }, d: { value: new THREE.Color() } };
+const NO_CAMO = { value: 0 };
+
 export interface DetailParams {
   grain: number;       // triplanar scale of the fine grain, tiles per metre
   bump: number;        // grain height in metres
@@ -98,6 +102,7 @@ export interface DetailParams {
   scan?: string;       // scan key (see assignScan) supplying tiling normal + roughness
   scanK?: [number, number];   // strength of the scanned normal and roughness
   grime?: number;      // fingerprints, scratches and smears (0 = none)
+  camo?: boolean;      // takes the camouflage pattern when one is chosen
 }
 
 // ---- tiling noise: R fine grain, G medium blotches, B scratches + scuffs, A large-scale variation
@@ -160,6 +165,7 @@ uniform sampler2D uDetail, uScanN, uScanR, uScanC, uOverlay;
 uniform float uScanScale, uGrime; uniform vec2 uScanK; varying mat3 vObjToView;
 uniform float uWear, uGrain, uBump, uWearable, uWearMetal, uWearRough, uVar, uStreak, uWood;
 uniform vec3 uWearColor;
+uniform float uCamo; uniform vec3 uCamoA, uCamoB, uCamoC, uCamoD;
 varying vec3 vObjPos; varying vec3 vObjN; varying vec4 vWear;
 vec4 triD2(sampler2D t, vec3 p, vec3 w, float s) {
   return texture2D(t, p.yz * s) * w.x + texture2D(t, p.xz * s) * w.y + texture2D(t, p.xy * s) * w.z;
@@ -203,6 +209,23 @@ const FRAG_MAIN = /* glsl */`
     diffuseColor.rgb = mix(vec3(0.045, 0.02, 0.011), vec3(0.2, 0.092, 0.038), smoothstep(0.25, 0.85, grain));
     roughnessFactor = 0.36 + 0.3 * g2;
     metalnessFactor = 0.0;
+  }
+
+  // camouflage paint: a pattern in the part's own space, under the wear so edges still chip to metal
+  if (uCamo > 0.5 && uWood < 0.5) {
+    vec3 cp = vObjPos + vWear.b * 0.9;
+    float n1, n2;
+    if (uCamo < 1.5) { n1 = triD(cp, tw, 7.0).a; n2 = triD(cp.zxy + 0.41, tw, 8.6).a; }
+    else if (uCamo < 2.5) { vec3 cq = floor(cp * 260.0) / 260.0; n1 = triD(cq, tw, 8.0).a; n2 = triD(cq.zxy + 0.41, tw, 9.6).a; }
+    else { float wv = triD(cp, tw, 1.3).a; n1 = 0.5 + 0.5 * sin((cp.y * 1.0 + cp.x * 0.6 + cp.z * 0.22) * 170.0 + wv * 14.0) * (0.55 + 0.9 * triD(cp + 0.2, tw, 2.4).a); n2 = triD(cp + 0.41, tw, 2.0).a; }
+    float e = uCamo > 1.5 && uCamo < 2.5 ? 0.001 : 0.012;
+    vec3 cc = uCamoA;
+    cc = mix(cc, uCamoB, smoothstep(0.5 - e, 0.5 + e, n1));
+    cc = mix(cc, uCamoC, smoothstep(0.57 - e, 0.57 + e, n2));
+    cc = mix(cc, uCamoD, smoothstep(0.6 - e, 0.6 + e, n1) * smoothstep(0.45 - e, 0.45 + e, n2));
+    diffuseColor.rgb = cc;
+    metalnessFactor = 0.0;
+    roughnessFactor = max(roughnessFactor, 0.58);
   }
 
   // finish worn through on edges first, then scuffs and scratches across flats
@@ -266,6 +289,7 @@ export function applyDetail<T extends THREE.MeshStandardMaterial>(mat: T, p: Det
       uWearColor: { value: new THREE.Color(p.wearColor) }, uWearMetal: { value: p.wearMetal }, uWearRough: { value: p.wearRough },
       uScanN: scan(p.scan ?? 'none').n, uScanR: scan(p.scan ?? 'none').r, uScanC: scan(p.scan ?? 'none').c, uScanScale: scan(p.scan ?? 'none').scale,
       uScanK: { value: new THREE.Vector2(...(p.scan ? p.scanK ?? [0.6, 0.6] : [0, 0])) }, uOverlay: OVERLAY, uGrime: { value: p.grime ?? 0 },
+      uCamo: p.camo ? CAMO.type : NO_CAMO, uCamoA: CAMO.a, uCamoB: CAMO.b, uCamoC: CAMO.c, uCamoD: CAMO.d,
       uVar: { value: p.variation }, uStreak: { value: p.streak ?? 0 }, uWood: p.wood ? { value: 1 } : p.furniture ? FURNITURE_WOOD : { value: 0 },
     });
     shader.vertexShader = shader.vertexShader
@@ -275,7 +299,7 @@ export function applyDetail<T extends THREE.MeshStandardMaterial>(mat: T, p: Det
       .replace('#include <common>', '#include <common>\n' + FRAG_DECL)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_MAIN);
   };
-  mat.customProgramCacheKey = () => 'weapon-detail-v5';
+  mat.customProgramCacheKey = () => 'weapon-detail-v6';
   mat.needsUpdate = true;
   return mat;
 }

@@ -310,6 +310,7 @@ def marksman_receiver(b):
 
     # ---------------------------------------------------------------- sockets / fx
     b.socket('barrel', (0, 0, 0), slot='barrel', tags=['marksman'], default='marksman_barrel_jacket')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['marksman'], default='marksman_hg_walnut')
     b.socket('stock', (0, RX_Y0, 0), slot='stock', tags=['marksman'], default='marksman_stock_wood')
     b.socket('magazine', (0, MAG_Y, MAG_Z), slot='magazine', tags=['marksman'], default='marksman_mag_5')
     b.socket('optic', (0, OPT_Y, 0.030), slot='optic', tags=['pic'], default='opt_scope_8x')
@@ -907,3 +908,285 @@ def poly_mag(b, n, L):
            "rounds than the steel eight for a little more bulk and a slower change.")
 def marksman_mag_10_poly(b):
     poly_mag(b, 10, 0.0880)
+
+
+# ============================================================================ handguards (upper covers)
+# The barrels carry their own forend (jacket shroud 48 x 50 mm, y 0 .. 0.215, or the fluted barrel's walnut sleeve), the
+# support-hand marker and the bottom rail. A marksman `handguard` is therefore an UPPER cover: it sits on the receiver's
+# front face (socket at the bore axis, y = 0), arches over the shroud and stays open underneath. It must end before the
+# first clamp band (y 0.226) and keep the inner envelope below clear.
+HG_IN = dict(hw=0.0246, top=0.0246, rt=0.0172)     # clears the shroud (hw 24, top 24, corner r 17) by 0.6 mm
+HG_VENT_Y = [0.045 + i * 0.030 for i in range(5)]  # the shroud's own top vents; covers repeat them so they stay open
+
+
+def hg_sec(y, hw, top, rt, bot):
+    return dict(y=y, w=2 * hw, h=top - bot, z=(top + bot) / 2, rt=rt, rb=0.0010)
+
+
+def hg_shell(b, name, y0, y1, hw, top, rt, skirt, inner=None, mat='primary', bevel=0.0006, nose=0.0, segs=10):
+    """Arched cover from y0 to y1: rounded-rectangle outer section (half-width hw, top z, corner radius rt), hollowed to
+    the `inner` envelope and cut off flat at z = skirt, so it is open underneath."""
+    inner = inner or HG_IN
+    bot = skirt - 0.012
+    if nose > 0:
+        secs = [hg_sec(y0, hw - nose, top - nose, rt, bot), hg_sec(y0 + nose * 1.5, hw, top, rt, bot),
+                hg_sec(y1 - nose * 1.5, hw, top, rt, bot), hg_sec(y1, hw - nose, top - nose, rt, bot)]
+    else:
+        secs = [hg_sec(y0, hw, top, rt, bot), hg_sec(y1, hw, top, rt, bot)]
+    sh = b.loft(name, secs, mat=mat, bevel=bevel, interp=0, segs=segs)
+    b.cut(sh, b.loft(name + '_in', [hg_sec(y0 - 0.010, inner['hw'], inner['top'], inner['rt'], bot - 0.010),
+                                    hg_sec(y1 + 0.010, inner['hw'], inner['top'], inner['rt'], bot - 0.010)],
+                     interp=0, segs=segs))
+    b.cut(sh, b.box(name + '_bot', (0.200, y1 - y0 + 0.040, 0.050), (0, (y0 + y1) / 2, skirt - 0.025), bevel=0))
+    return sh
+
+
+def hg_arc(hw, top, rt, a, d=0.0):
+    """(x, z) on the cover's corner arc, `a` degrees from straight up, d metres inside the outer surface."""
+    return (hw - rt + (rt - d) * math.sin(math.radians(a)), top - rt + (rt - d) * math.cos(math.radians(a)))
+
+
+@part(id="marksman_hg_walnut", name="Walnut Upper Handguard", slot="handguard", fits=["marksman"], mods={},
+      desc="Plain oiled-walnut upper handguard held by two steel ferrules, with finger grooves and vents over the jacket.")
+def marksman_hg_walnut(b):
+    L = 0.212
+    HW, TOP, RT, SK = 0.0282, 0.0284, 0.0205, 0.0118
+    wood = hg_shell(b, 'upper', 0.0030, L - 0.0030, HW, TOP, RT, SK, mat='wood', bevel=0.0005, nose=0.0010)
+    b.cut(wood, mslot(b, 'vents', [(0.0220, 0.0060, 0.0140, (0, y, TOP - 0.0020), (0, 90, 0)) for y in HG_VENT_Y]))
+    gr = []
+    for sx in (1, -1):
+        x, z = hg_arc(HW, TOP, RT, 60)
+        gr.append((0.1300, 0.0068, 0.0034, (sx * x, L / 2, z), (0, sx * 60 - 90, 0)))
+    b.cut(wood, mslot(b, 'grooves', gr, segs=6))
+    # steel ferrules at both ends, each with a retaining screw; a spring tab on the front one
+    FI = dict(hw=0.0243, top=0.0243, rt=0.0170)
+    for nm, y0, y1 in (('fer_r', 0.0, 0.0110), ('fer_f', L - 0.0120, L)):
+        hg_shell(b, nm, y0, y1, HW + 0.0009, TOP + 0.0009, RT + 0.0009, SK - 0.0009, inner=FI, mat='metal',
+                 bevel=0.0005, nose=0.0006)
+        b.screw(nm + '_sc', (0, (y0 + y1) / 2, TOP + 0.0008), axis='Z', r=0.0026, height=0.0008, kind='slot', mat='bare')
+        for sx in (1, -1):
+            x, z = hg_arc(HW + 0.0009, TOP + 0.0009, RT + 0.0009, 62, d=0.0004)
+            b.lathe('%s_riv%d' % (nm, sx), sphere_pts(0.0016, 5), loc=(sx * x, (y0 + y1) / 2, z), axis='X',
+                    rot=(0, -28 if sx > 0 else 208, 0), mat='bare', segs=12)
+    # steel edge strips along both lower edges, riveted
+    ex = hg_arc(HW, TOP, RT, 90)[0]
+    for sx in (1, -1):
+        b.box('strip%d' % sx, (0.0016, L - 0.0260, 0.0030), (sx * (ex - 0.0002), L / 2, SK + 0.0019), mat='metal',
+              bevel=0.0004)
+    mcyl(b, 'strip_riv', [(0.0011, 0.0012, (sx * (ex + 0.0008), 0.030 + i * 0.038, SK + 0.0019))
+                          for sx in (1, -1) for i in range(5)], mat='bare', segs=10)
+
+
+@part(id="marksman_hg_vent", name="Ventilated Steel Heat Shield", slot="handguard", fits=["marksman"],
+      mods=dict(spread=-0.03, mobility=-0.02, adsTime=0.02),
+      desc="Perforated pressed-steel top cover that keeps barrel mirage out of the sight line for a slightly steadier "
+           "string, at the cost of a little weight up front.")
+def marksman_hg_vent(b):
+    L = 0.214
+    HW, TOP, RT, SK = 0.0262, 0.0262, 0.0186, 0.0115
+    IN = dict(hw=0.0248, top=0.0248, rt=0.0172)
+    sh = hg_shell(b, 'shield', 0.0, L, HW, TOP, RT, SK, inner=IN, mat='metal', bevel=0.0004)
+    sl = [(0.0220, 0.0056, 0.0100, (0, y, TOP - 0.0007), (0, 90, 0)) for y in HG_VENT_Y]
+    for sx in (1, -1):
+        x, z = hg_arc(HW, TOP, RT, 45, d=0.0007)
+        sl += [(0.0170, 0.0050, 0.0080, (sx * x, 0.030 + i * 0.030, z), (0, sx * 45 - 90, 0)) for i in range(6)]
+    b.cut(sh, mslot(b, 'vents', sl))
+    # pressed end bands, rolled beads along the lower edges
+    BI = dict(hw=0.0247, top=0.0247, rt=0.0171)
+    for nm, y0, y1 in (('band_r', 0.0, 0.0090), ('band_f', L - 0.0090, L)):
+        hg_shell(b, nm, y0, y1, HW + 0.0008, TOP + 0.0008, RT + 0.0008, SK - 0.0006, inner=BI, mat='metal',
+                 bevel=0.0004, nose=0.0005)
+    ex = hg_arc(HW, TOP, RT, 90)[0]
+    for sx in (1, -1):
+        b.cyl('bead%d' % sx, 0.0014, L - 0.0190, (sx * (ex - 0.0004), L / 2, SK + 0.0006), mat='metal', segs=12, bevel=0)
+    # spring clip and screw at the rear, screw at the front, stamped marking
+    b.box('clip', (0.0150, 0.0110, 0.0020), (0, 0.0050, TOP + 0.0016), mat='bare', bevel=0.0005)
+    b.screw('clip_sc', (0, 0.0050, TOP + 0.0026), axis='Z', r=0.0024, height=0.0009, kind='slot', mat='metal')
+    b.screw('front_sc', (0, L - 0.0045, TOP + 0.0008), axis='Z', r=0.0024, height=0.0009, kind='slot', mat='bare')
+    b.text('t_hs', 'VALDRA', 0.0026, (0, 0.1960, TOP + 0.0001), side='top')
+
+
+@part(id="marksman_hg_rail", name="Railed Alloy Handguard", slot="handguard", fits=["marksman"],
+      mods=dict(recoil=-0.03, spread=-0.02, mobility=-0.04, adsTime=0.04),
+      desc="Machined alloy saddle over the jacket with a top rail level with the receiver's and M-LOK slots on both "
+           "flanks for lights and lasers; steadier but heavier at the front.")
+def marksman_hg_rail(b):
+    L = 0.218
+    HW, TOP, RT, SK = 0.0286, 0.0262, 0.0120, -0.0165
+    IN = dict(hw=0.0266, top=0.0246, rt=0.0105)     # also clears the walnut side panels and their screws (26.2 mm)
+    ZS = -0.0010
+    ys = [0.030 + i * 0.040 for i in range(5)]
+    sl = []
+    for y in ys:
+        sl += [(0.0320, 0.0070, 0.0120, (HW, y, ZS)), (0.0320, 0.0070, 0.0120, (-HW, y, ZS))]
+    for sx in (1, -1):
+        x, z = hg_arc(HW, TOP, RT, 45, d=0.0010)
+        sl += [(0.0180, 0.0046, 0.0080, (sx * x, y + 0.020, z), (0, sx * 45 - 90, 0)) for y in ys[:-1]]
+    notch = [(0.0440, 0.0140, 0.0800, (0, 0.0, SK))]          # leaves the shroud's rear QD cup reachable
+    sh = hg_shell(b, 'hg', 0.0, L, HW, TOP, RT, SK, inner=IN, mat='primary', bevel=0.0007, nose=0.0008, segs=7)
+    b.cut(sh, mslot(b, 'slots', sl))
+    b.cut(sh, mslot(b, 'notch', notch))
+    # rear clamp collar with two cap screws per side
+    col = hg_shell(b, 'collar', 0.0, 0.0120, HW + 0.0010, TOP, RT + 0.0010, SK, inner=IN, mat='primary',
+                   bevel=0.0006, nose=0.0006, segs=7)
+    b.cut(col, mslot(b, 'notch2', notch))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for zz in (0.0090, -0.0020):
+            b.screw('cl_sc%d_%d' % (sx, int(zz * 1e4 + 100)), (sx * (HW + 0.0010), 0.0060, zz), axis=ax, r=0.0024,
+                    height=0.0011, kind='hex', mat='bare')
+        b.screw('fr_sc%d' % sx, (sx * HW, L - 0.0100, 0.0080), axis=ax, r=0.0020, height=0.0009, kind='torx', mat='bare')
+    # top rail: teeth in phase with the receiver rail, top surface at z = 0.030
+    b.box('rail_plinth', (0.0156, L - 0.0060, 0.0018), (0, L / 2, TOP + 0.0005), mat='metal', bevel=0.0004)
+    mbox(b, 'rail_teeth', [((0.0212, 0.0052, 0.0044), (0, 0.0070 + i * 0.0100, 0.0278)) for i in range(21)],
+         mat='metal', bevel=0.0005)
+    b.text('t_hg', 'M-RAIL', 0.0026, (HW + 0.0001, 0.1900, 0.0085), side='right')
+    b.socket('optic_front', (0, 0.1670, 0.0300), slot='optic', tags=['pic'])
+    b.socket('rail_left', (-HW, ys[2], ZS), slot='rail', tags=['mlok', 'side'], rot=(0, -90, 0))
+    b.socket('rail_right', (HW, ys[2], ZS), slot='rail', tags=['mlok', 'side'], rot=(0, 90, 0))
+
+
+# ============================================================================ second receiver: self-loading variant
+@part(id="marksman_receiver_harrier", name="Valdra M88 Harrier", slot="receiver",
+      base={"damage": 84, "fireRate": 240, "recoil": 2.9, "spread": 2.8, "adsTime": 0.37, "mobility": 0.84,
+            "range": 290, "velocity": 850, "loudness": 1.45, "modes": ["semi"], "caliber": "8.6 LR",
+            "class": "sniper", "action": "auto", "pellets": 1, "feed": "mag", "adsSpread": 0.03},
+      props=dict(platform="MARKSMAN", boltTravel=0.075),
+      desc="Self-loading battle variant of the M86: a flat-topped gas-operated receiver with a left-side charging "
+           "handle, steel trunnion block and hinged port cover that trades the bolt gun's reach and punch for fast "
+           "follow-up shots.")
+def marksman_receiver_harrier(b):
+    W, TOP = RX_W, 0.0205
+    ZC, H = (TOP + RX_BOT) / 2, TOP - RX_BOT
+    FY = -0.0330                                    # rear of the steel trunnion block
+    # ================================================================ upper: flat-topped, slab-sided
+    rx = b.loft('rx', [S(RX_Y0, W - 0.0030, H - 0.0030, ZC, rt=0.0045, rb=0.0035),
+                       S(RX_Y0 + 0.0025, W, H, ZC, rt=0.0060, rb=0.0040),
+                       S(FY - 0.0020, W, H, ZC, rt=0.0060, rb=0.0040),
+                       S(FY + 0.0040, W - 0.0010, H - 0.0010, ZC, rt=0.0055, rb=0.0038)], mat='primary', interp=0, segs=8)
+    # ejection port (right) with a machined bezel
+    b.cut(rx, b.profile('ep_bezel', rrect(-0.1225, -0.0395, -0.0080, 0.0165, 0.0040), 0.0040, loc=(W / 2 + 0.0010, 0, 0)))
+    b.cut(rx, b.profile('ep_cut', rrect(-0.1180, -0.0440, -0.0045, 0.0130, 0.0030), 0.0240, loc=(0.0150, 0, 0)))
+    # charging-handle track (left): shallow bezel, then the slot itself
+    b.cut(rx, mslot(b, 'ch_bezel', [(0.1130, 0.0120, 0.0024, (-W / 2, -0.1075, 0.0060))]))
+    b.cut(rx, mslot(b, 'ch_slot', [(0.1050, 0.0070, 0.0270, (-W / 2, -0.1075, 0.0060))]))    # breaks into the raceway
+    # carrier raceway (closed at the rear), magazine opening, panel line between upper and lower
+    b.cut(rx, b.cyl('rx_bore', 0.0108, 0.1980, (0, -0.1310, 0), segs=32))
+    b.cut(rx, b.box('rx_mw', (MW_IN_W, MW_IN_D, 0.0300), (0, MAG_Y, -0.0330)))
+    b.cut(rx, mbox(b, 'seam', [((0.0020, 0.1900, 0.0009), (sx * W / 2, -0.1350, -0.0128)) for sx in (1, -1)], bevel=0))
+    # raised stiffening ribs on the rear flanks
+    mbox(b, 'ribs_r', [((0.0016, 0.0400, 0.0032), (W / 2, -0.1740, zz)) for zz in (0.0045, -0.0030)], mat='primary',
+         bevel=0.0006)
+    mbox(b, 'ribs_l', [((0.0016, 0.0520, 0.0032), (-W / 2, -0.1990, zz)) for zz in (0.0110, 0.0040, -0.0030)],
+         mat='primary', bevel=0.0006)
+    # lower frame, a slightly proud layer carrying the trigger group and magwell
+    lf = b.loft('lframe', [S(RX_Y0 + 0.0010, W + 0.0015, 0.0190, -0.0260, rt=0.0010, rb=0.0035),
+                           S(RX_Y0 + 0.0030, W + 0.0030, 0.0210, -0.0260, rt=0.0012, rb=0.0040),
+                           S(FY - 0.0050, W + 0.0030, 0.0210, -0.0260, rt=0.0012, rb=0.0040),
+                           S(FY - 0.0020, W + 0.0015, 0.0190, -0.0260, rt=0.0010, rb=0.0035)], mat='primary', interp=0)
+    b.cut(lf, b.box('lf_mw', (MW_IN_W, MW_IN_D, 0.0300), (0, MAG_Y, -0.0330)))
+    # steel trunnion block at the front with two cross pins and a barrel nut ring
+    b.loft('trunnion', [TB(FY, TOP - 0.0006, RX_BOT - 0.0008, 0.0445, 0.0050, 0.0040),
+                        TB(FY + 0.0020, TOP, RX_BOT - 0.0020, 0.0465, 0.0055, 0.0045),
+                        TB(-0.0035, TOP, RX_BOT - 0.0020, 0.0465, 0.0055, 0.0045),
+                        TB(-0.0005, TOP - 0.0015, RX_BOT - 0.0005, 0.0435, 0.0045, 0.0035)], mat='metal', interp=0, segs=8)
+    mcyl(b, 'tr_pins', [(0.0032, 0.0485, (0, -0.0170, 0.0080)), (0.0032, 0.0485, (0, -0.0170, -0.0200))], mat='bare',
+         segs=16)
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        b.screw('tr_sc%d' % sx, (sx * 0.02325, -0.0170, -0.0060), axis=ax, r=0.0026, height=0.0011, kind='hex', mat='bare')
+    b.lathe('nut', [(-0.0020, 0.0170), (-0.0015, 0.0205), (-0.0008, 0.0205), (0.0, 0.0195)], mat='bare', segs=40)
+    # top rail directly on the flat receiver top
+    b.rail('top_rail', 0.214, (0, -0.220, 0.0205))
+    for k, yy in enumerate((-0.2040, -0.1440, -0.0740, -0.0140)):
+        b.screw('rail_sc%d' % k, (0, yy, 0.0260), axis='Z', r=0.0018, height=0.0008, kind='torx', mat='bare')
+    # hinged port cover hanging open below the port, brass deflector behind it
+    DX = W / 2 + 0.0015
+    b.cyl('dc_hinge', 0.0020, 0.0800, (DX + 0.0006, -0.0830, -0.0090), mat='metal', segs=12)
+    side(b, 'dust_cover', [(-0.1200, -0.0095), (-0.0460, -0.0095), (-0.0460, -0.0265, 0.003), (-0.1200, -0.0265, 0.003)],
+         0.0022, r=0.001, x=DX + 0.0016, mat='metal', round=0.0007, n=2)
+    side(b, 'dc_rib', rrect(-0.1120, -0.0540, -0.0235, -0.0205, 0.0012), 0.0012, x=DX + 0.0030, mat='metal',
+         round=0.0004, n=2)
+    b.box('dc_latch', (0.0022, 0.0080, 0.0030), (DX + 0.0030, -0.0830, -0.0258), mat='bare', bevel=0.0005)
+    b.loft('deflector', [dict(y=-0.1470, w=0.0030, h=0.0120, z=0.0045, x=W / 2 - 0.0002, r=0.0010),
+                         dict(y=-0.1300, w=0.0110, h=0.0150, z=0.0045, x=W / 2 + 0.0026, r=0.0022),
+                         dict(y=-0.1262, w=0.0100, h=0.0140, z=0.0045, x=W / 2 + 0.0022, r=0.0022)],
+           mat='primary', bevel=0.0004, interp=1)
+    # rear end cap with the recoil-spring plug
+    b.loft('endcap', [TB(RX_Y0 - 0.0125, 0.0160, -0.0080, 0.0290, 0.0060, 0.0040),
+                      TB(RX_Y0 - 0.0100, 0.0180, -0.0100, 0.0340, 0.0070, 0.0050),
+                      TB(RX_Y0 + 0.0008, 0.0185, -0.0105, 0.0360, 0.0070, 0.0050)], mat='metal', interp=1, segs=8)
+    b.cyl('spring_plug', 0.0055, 0.0030, (0, RX_Y0 - 0.0135, 0.0040), mat='bare', segs=20, bevel=0.0005)
+    b.cyl('plug_dot', 0.0018, 0.0010, (0, RX_Y0 - 0.0153, 0.0040), mat='accent', segs=12, bevel=0)
+    # selector (right rear) and its markings, bolt catch (left, above the magwell)
+    b.cyl('sel_boss', 0.0045, 0.0014, (W / 2 + 0.0004, -0.2240, -0.0050), axis='X', mat='metal', segs=20)
+    side(b, 'selector', [(-0.2265, -0.0025), (-0.2080, -0.0010, 0.002), (-0.2075, -0.0055, 0.002), (-0.2265, -0.0080)],
+         0.0022, r=0.001, x=W / 2 + 0.0018, mat='bare', round=0.0007, n=2)
+    b.text('t_s', 'S', 0.0018, (W / 2 + 0.0001, -0.2030, 0.0000), side='right')
+    b.text('t_f', '1', 0.0018, (W / 2 + 0.0001, -0.2030, -0.0090), side='right')
+    side(b, 'bolt_catch', [(-0.1520, -0.0010), (-0.1340, -0.0010, 0.002), (-0.1340, -0.0125, 0.002), (-0.1480, -0.0125, 0.003),
+                           (-0.1520, -0.0080)], 0.0030, r=0.001, x=-(W / 2 + 0.0012), mat='bare', round=0.0009, n=2)
+    mbox(b, 'bc_gr', [((0.0008, 0.0120, 0.0010), (-(W / 2 + 0.0028), -0.1425, -0.0035 - k * 0.0025)) for k in range(3)],
+         mat='metal', bevel=0)
+    # side screws and pins on the lower frame, markings
+    LX = (W + 0.0030) / 2
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for yy in (-0.2240, -0.0405):
+            b.screw('lf_sc%d_%d' % (sx, int(-yy * 1e4)), (sx * LX, yy, -0.0270), axis=ax, r=0.0024, height=0.0010,
+                    kind='hex', mat='metal')
+    mcyl(b, 'pins', [(0.0018, 2 * LX + 0.0014, (0, -0.1980, -0.0265)), (0.0018, 2 * LX + 0.0014, (0, -0.1720, -0.0265))],
+         mat='bare', segs=12)
+    b.text('t_model', 'VALDRA  M88', 0.0034, (-(LX + 0.0001), -0.1000, -0.0262), side='left')
+    b.text('t_cal', '8.6 LR', 0.0026, (-(LX + 0.0001), -0.0530, -0.0262), side='left')
+    b.text('t_name', 'HARRIER', 0.0030, (DX + 0.0028, -0.0830, -0.0150), side='right')
+    b.text('t_ser', 'VH-11873', 0.0022, (W / 2 + 0.0001, -0.1700, 0.0120), side='right')
+
+    # ================================================================ magwell (same interface), squared guard, trigger
+    mw = zloft(b, 'magwell', [dict(z=-0.0565, w=0.0420, d=0.0990, r=0.0040),
+                              dict(z=-0.0535, w=0.0405, d=0.0970, r=0.0038),
+                              dict(z=-0.0470, w=0.0390, d=0.0950, r=0.0035),
+                              dict(z=-0.0300, w=0.0390, d=0.0950, r=0.0035)], yc=MAG_Y, bevel=0.0008)
+    b.cut(mw, b.box('mw_in', (MW_IN_W, MW_IN_D, 0.0500), (0, MAG_Y, -0.0400)))
+    b.cut(mw, zloft(b, 'mw_funnel', [dict(z=-0.0620, w=0.0375, d=0.0930, r=0.004),
+                                     dict(z=-0.0570, w=0.0345, d=0.0900, r=0.003),
+                                     dict(z=-0.0500, w=MW_IN_W, d=MW_IN_D, r=0.001)], yc=MAG_Y, bevel=0, interp=1))
+    b.cut(mw, mbox(b, 'mw_gr', [((0.0030, 0.0700, 0.0016), (sx * 0.0200, MAG_Y, -0.0392 - k * 0.0033))
+                                for sx in (1, -1) for k in range(3)], bevel=0))
+    side(b, 'mw_fence', [(-0.0425, -0.0370), (-0.0395, -0.0370, 0.001), (-0.0380, -0.0560, 0.002), (-0.0425, -0.0560)],
+         0.0200, r=0.001, mat='primary', round=0.0020, n=2)
+    side(b, 'mag_paddle', [(-0.1380, -0.0370), (-0.1440, -0.0370), (-0.1432, -0.0500, 0.002), (-0.1388, -0.0512, 0.002)],
+         0.0200, r=0.001, mat='metal', round=0.0015, n=2)
+    b.loft('trig_house', [S(-0.2200, 0.0170, 0.0060, RX_BOT - 0.0020, r=0.0020),
+                          S(-0.1470, 0.0170, 0.0060, RX_BOT - 0.0020, r=0.0020)], mat='metal', bevel=0.0004, interp=0)
+    side(b, 'guard', [(-0.1460, -0.0360, 0.001), (-0.1460, -0.0670, 0.003), (-0.2110, -0.0670, 0.006),
+                      (-0.2180, -0.0600, 0.004), (-0.2180, -0.0340, 0.0), (-0.2130, -0.0340, 0.0),
+                      (-0.2130, -0.0585, 0.003), (-0.2090, -0.0620, 0.003), (-0.1525, -0.0620, 0.002),
+                      (-0.1525, -0.0360, 0.001)], 0.0140, mat='primary', round=0.0030, bevel=0.0006)
+    b.screw('guard_sc', (0, -0.1495, -0.0670), axis='-Z', r=0.0022, height=0.0008, kind='hex')
+    side(b, 'trigger', [(-0.1840, -0.0370), (-0.1855, -0.0430), (-0.1865, -0.0490), (-0.1857, -0.0530),
+                        (-0.1837, -0.0550, 0.0008), (-0.1880, -0.0556, 0.0008), (-0.1907, -0.0522),
+                        (-0.1915, -0.0462), (-0.1910, -0.0405), (-0.1903, -0.0370)],
+         0.0060, r=0.0012, mat='bare', round=0.0012, n=2)
+
+    # ================================================================ bolt carrier + charging handle (animated)
+    BN = 'anim_bolt'
+    car = b.cyl('carrier', 0.0100, 0.1180, (0, -0.0920, 0), mat='bare', segs=28, bevel=0.0004, node=BN)
+    fl = []
+    for a in (50, 90, 130):
+        fl.append((0.0500, 0.0036, 0.0030, (0.0100 * math.sin(math.radians(a)), -0.0810,
+                                           0.0100 * math.cos(math.radians(a))), (0, a - 90, 0)))
+    b.cut(car, mslot(b, 'car_fl', fl, segs=5))
+    b.box('extractor', (0.0020, 0.0160, 0.0040), (0.0094, -0.0520, 0.0030), mat='metal', bevel=0.0003, node=BN)
+    HY = -0.0680
+    b.box('ch_stem', (0.0150, 0.0100, 0.0048), (-(W / 2 + 0.0010), HY, 0.0060), mat='metal', bevel=0.0006, node=BN)
+    b.lathe('ch_knob', [(0.0, 0.0034), (0.0010, 0.0052), (0.0040, 0.0052), (0.0046, 0.0043), (0.0064, 0.0043),
+                        (0.0070, 0.0052), (0.0100, 0.0052), (0.0106, 0.0043), (0.0124, 0.0043), (0.0130, 0.0052),
+                        (0.0150, 0.0052), (0.0160, 0.0036)], loc=(-(W / 2 + 0.0070), HY, 0.0060), axis='X',
+            rot=(0, 180, 0), mat='metal', segs=20, node=BN)
+
+    # ---------------------------------------------------------------- sockets / fx (identical to marksman_receiver)
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['marksman'], default='marksman_barrel_jacket')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['marksman'], default='marksman_hg_walnut')
+    b.socket('stock', (0, RX_Y0, 0), slot='stock', tags=['marksman'], default='marksman_stock_wood')
+    b.socket('magazine', (0, MAG_Y, MAG_Z), slot='magazine', tags=['marksman'], default='marksman_mag_5')
+    b.socket('optic', (0, OPT_Y, 0.030), slot='optic', tags=['pic'], default='opt_scope_8x')
+    b.fx('eject', (RX_W / 2, -0.0825, 0.0050))
+    b.fx('sight', (0, OPT_Y, 0.030))

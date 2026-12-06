@@ -466,6 +466,450 @@
     "ao": "parts/maps/pdw_mag_33_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "pdw_receiver_hornet",
+   "name": "Varga K5-C Hornet Carbine Receiver",
+   "slot": "receiver",
+   "group": "pdw",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "PDW",
+    "boltTravel": 0.04
+   },
+   "base": {
+    "class": "smg",
+    "action": "auto",
+    "damage": 24,
+    "fireRate": 760,
+    "recoil": 0.68,
+    "spread": 1.35,
+    "adsTime": 0.21,
+    "mobility": 0.98,
+    "range": 34,
+    "velocity": 405,
+    "loudness": 1.0,
+    "modes": [
+     "semi",
+     "auto"
+    ],
+    "caliber": "5.1x27"
+   },
+   "desc": "Closed-bolt carbine body with a longer slab-sided upper, a forward cocking handle and a railed forend: slower and far steadier than the Wasp, a little heavier in the hand.",
+   "file": "parts/pdw_receiver_hornet.glb",
+   "thumb": "parts/thumbs/pdw_receiver_hornet.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.208
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "pdw"
+     ],
+     "default": "pdw_stock_wire",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.31
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.18
+     ]
+    },
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.044,
+      0.083
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.02,
+      0.006,
+      0.187
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.225
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08608,
+      0.21973
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.044,
+      0.083
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_receiver_hornet_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0365,
+     -0.1395,
+     -0.0
+    ],
+    "max": [
+     0.023,
+     0.036,
+     0.31
+    ]
+   },
+   "tris": 16984,
+   "maps": {
+    "ao": "parts/maps/pdw_receiver_hornet_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_barrel_sd",
+   "name": "K5-SD Hush Integral Barrel",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "loudness": -0.45,
+    "velocity": -0.07,
+    "range": -0.06,
+    "recoil": -0.08,
+    "mobility": -0.06,
+    "adsTime": 0.08
+   },
+   "props": {
+    "suppressed": true,
+    "flash": 0.15
+   },
+   "base": null,
+   "desc": "Ported barrel sealed inside a fluted expansion can: very quiet and soft-shooting, but it bleeds velocity and adds length.",
+   "file": "parts/pdw_barrel_sd.glb",
+   "thumb": "parts/thumbs/pdw_barrel_sd.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.152
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.152
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_sd_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0176,
+     -0.0181,
+     -0.152
+    ],
+    "max": [
+     0.0176,
+     0.0181,
+     0.002
+    ]
+   },
+   "tris": 5604,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_sd_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_barrel_match",
+   "name": "K5 Match Barrel with Integral Compensator",
+   "slot": "barrel",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "range": 0.24,
+    "velocity": 0.11,
+    "recoil": -0.11,
+    "spread": -0.08,
+    "mobility": -0.08,
+    "adsTime": 0.1,
+    "loudness": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long fluted heavy barrel with gas ports and a compensator sleeve machined into the tip: flattest and farthest-reaching, loud and nose-heavy.",
+   "file": "parts/pdw_barrel_match.glb",
+   "thumb": "parts/thumbs/pdw_barrel_match.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.17
+     ]
+    }
+   ],
+   "nodes": [
+    "pdw_barrel_match_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0134,
+     -0.0142,
+     -0.17
+    ],
+    "max": [
+     0.0134,
+     0.0134,
+     0.002
+    ]
+   },
+   "tris": 4036,
+   "maps": {
+    "ao": "parts/maps/pdw_barrel_match_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_stock_fold",
+   "name": "K5 Side-Folding Polymer Stock",
+   "slot": "stock",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "recoil": -0.19,
+    "spread": -0.1,
+    "adsTime": 0.06,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full-length skeleton stock on a steel side hinge with a rubber butt pad: the steadiest shoulder the K5 takes, at the cost of bulk.",
+   "file": "parts/pdw_stock_fold.glb",
+   "thumb": "parts/thumbs/pdw_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0197,
+     -0.0918,
+     -0.0
+    ],
+    "max": [
+     0.0204,
+     0.0282,
+     0.219
+    ]
+   },
+   "tris": 5586,
+   "maps": {
+    "ao": "parts/maps/pdw_stock_fold_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_mag_drum",
+   "name": "K5 50-Round Drum Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "mobility": -0.1,
+    "adsTime": 0.12,
+    "recoil": -0.05
+   },
+   "props": {
+    "magSize": 50,
+    "reloadTime": 2.7,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Spring-wound 50-round drum on a stick tower: long bursts without a reload, but heavy, slow to seat and awkward under the grip.",
+   "file": "parts/pdw_mag_drum.glb",
+   "thumb": "parts/thumbs/pdw_mag_drum.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_drum_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.034,
+     -0.2252,
+     -0.0518
+    ],
+    "max": [
+     0.0264,
+     -0.0004,
+     0.0458
+    ]
+   },
+   "tris": 8028,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_drum_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "pdw_mag_28c",
+   "name": "K5 28-Round Clear-Base Magazine",
+   "slot": "magazine",
+   "group": "pdw",
+   "fits": [
+    "pdw"
+   ],
+   "mods": {
+    "mobility": -0.02,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 28,
+    "reloadTime": 1.6,
+    "visibleRounds": 9
+   },
+   "base": null,
+   "desc": "28-round stick whose exposed lower half is smoked clear polymer, so the remaining stack shows at a glance; a touch more to swing than the flush magazine.",
+   "file": "parts/pdw_mag_28c.glb",
+   "thumb": "parts/thumbs/pdw_mag_28c.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "pdw_mag_28c_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8"
+   ],
+   "bbox": {
+    "min": [
+     -0.0171,
+     -0.182,
+     -0.0289
+    ],
+    "max": [
+     0.0171,
+     -0.0004,
+     0.0304
+    ]
+   },
+   "tris": 6844,
+   "maps": {
+    "ao": "parts/maps/pdw_mag_28c_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

@@ -52,6 +52,20 @@
      ]
     },
     {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_hg_walnut",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
      "name": "stock",
      "slot": "stock",
      "tags": [
@@ -805,6 +819,317 @@
    "maps": {
     "ao": "parts/maps/marksman_mag_10_poly_ao.webp",
     "size": 512
+   }
+  },
+  {
+   "id": "marksman_hg_walnut",
+   "name": "Walnut Upper Handguard",
+   "slot": "handguard",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Plain oiled-walnut upper handguard held by two steel ferrules, with finger grooves and vents over the jacket.",
+   "file": "parts/marksman_hg_walnut.glb",
+   "thumb": "parts/thumbs/marksman_hg_walnut.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_hg_walnut_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0296,
+     0.0109,
+     -0.212
+    ],
+    "max": [
+     0.0296,
+     0.03,
+     -0.0
+    ]
+   },
+   "tris": 4236,
+   "maps": {
+    "ao": "parts/maps/marksman_hg_walnut_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_hg_vent",
+   "name": "Ventilated Steel Heat Shield",
+   "slot": "handguard",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "spread": -0.03,
+    "mobility": -0.02,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Perforated pressed-steel top cover that keeps barrel mirage out of the sight line for a slightly steadier string, at the cost of a little weight up front.",
+   "file": "parts/marksman_hg_vent.glb",
+   "thumb": "parts/thumbs/marksman_hg_vent.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "marksman_hg_vent_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0272,
+     0.0107,
+     -0.214
+    ],
+    "max": [
+     0.0272,
+     0.0297,
+     0.0005
+    ]
+   },
+   "tris": 5164,
+   "maps": {
+    "ao": "parts/maps/marksman_hg_vent_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_hg_rail",
+   "name": "Railed Alloy Handguard",
+   "slot": "handguard",
+   "group": "marksman",
+   "fits": [
+    "marksman"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.02,
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy saddle over the jacket with a top rail level with the receiver's and M-LOK slots on both flanks for lights and lasers; steadier but heavier at the front.",
+   "file": "parts/marksman_hg_rail.glb",
+   "thumb": "parts/thumbs/marksman_hg_rail.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.03,
+      -0.167
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0286,
+      -0.001,
+      -0.11
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0286,
+      -0.001,
+      -0.11
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "marksman_hg_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0307,
+     -0.0165,
+     -0.218
+    ],
+    "max": [
+     0.0307,
+     0.03,
+     -0.0
+    ]
+   },
+   "tris": 6584,
+   "maps": {
+    "ao": "parts/maps/marksman_hg_rail_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "marksman_receiver_harrier",
+   "name": "Valdra M88 Harrier",
+   "slot": "receiver",
+   "group": "marksman",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "MARKSMAN",
+    "boltTravel": 0.075
+   },
+   "base": {
+    "damage": 84,
+    "fireRate": 240,
+    "recoil": 2.9,
+    "spread": 2.8,
+    "adsTime": 0.37,
+    "mobility": 0.84,
+    "range": 290,
+    "velocity": 850,
+    "loudness": 1.45,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "8.6 LR",
+    "class": "sniper",
+    "action": "auto",
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.03
+   },
+   "desc": "Self-loading battle variant of the M86: a flat-topped gas-operated receiver with a left-side charging handle, steel trunnion block and hinged port cover that trades the bolt gun's reach and punch for fast follow-up shots.",
+   "file": "parts/marksman_receiver_harrier.glb",
+   "thumb": "parts/thumbs/marksman_receiver_harrier.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_barrel_jacket",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_hg_walnut",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.235
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "marksman"
+     ],
+     "default": "marksman_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.018,
+      0.09
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.021,
+      0.005,
+      0.0825
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "marksman_receiver_harrier_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.0678,
+     -0.0
+    ],
+    "max": [
+     0.0291,
+     0.03,
+     0.2508
+    ]
+   },
+   "tris": 17598,
+   "maps": {
+    "ao": "parts/maps/marksman_receiver_harrier_ao.webp",
+    "size": 1024
    }
   }
  ]

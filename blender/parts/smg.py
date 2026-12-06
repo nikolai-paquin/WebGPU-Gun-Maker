@@ -852,3 +852,134 @@ def smg_hg_poly(b):
     b.rail('top_rail', L - 0.004, (0, 0.002, zt))
     b.text('m_hg', "STRIX GRP", 0.0030, (w / 2, L - 0.0300, 0.0115), side='right')
     _hg_sockets(b, L, 0.024, zb - 0.001)
+
+
+# ---------------------------------------------------------------------------- second receiver: tube-gun variant
+@part(id="smg_receiver_hornet", name="Strix 9R Hornet Receiver", slot="receiver",
+      base=dict(damage=22, fireRate=1150, recoil=0.92, spread=1.9, adsTime=0.18, mobility=1.06, range=26,
+                velocity=370, loudness=1.05, modes=["auto", "semi"], caliber="9mm"),
+      desc="Lightweight tube receiver with a bridged rail, vented jacket and a light bolt on a polymer grip frame: "
+           "a very high rate of fire that is harder to hold on target.")
+def smg_receiver_hornet(b):
+    TR = 0.0165                                   # tube radius (bore axis = tube axis)
+    # ================= upper: steel tube between a front trunnion block and a rear cap, rail on pedestals
+    tube = b.tube('tube', TR, TR - 0.0022, 0.216, (0, -0.134, 0), axis='Y', mat='primary', segs=40, bevel=0.0)
+    # cooling / lightening holes through the rear half, a smaller upper row, the port and the bolt-handle track
+    b.cut(tube, _cyls(b, 'vent', [(0.0038, 0.05, (0, -0.2240 + i * 0.0165, 0.0030)) for i in range(7)], segs=14))
+    b.cut(tube, _cyls(b, 'vent2', [(0.0022, 0.05, (0, -0.2158 + i * 0.0165, 0.0112)) for i in range(6)], segs=10))
+    b.cut(tube, b.profile('port', _fillet([(-0.0870, -0.0060), (-0.0380, -0.0060), (-0.0380, 0.0095),
+                                           (-0.0870, 0.0095)], 0.0028), 0.016, loc=(0.0150, 0, 0), bevel=0))
+    b.cut(tube, _slots(b, 'ch_slot', [(0.0800, 0.0056, 0.012, (-0.0160, -0.0700, 0.0045), 'Y', 'X')]))
+    # reinforcing bands shrunk onto the tube
+    for k, y in enumerate((-0.1030, -0.1960)):
+        b.tube('band%d' % k, TR + 0.0011, TR - 0.0002, 0.0070, (0, y, 0), axis='Y', mat='metal', segs=40, bevel=0.0)
+    # front trunnion block (handguard seat) and rear cap (stock seat)
+    col = b.loft('trunnion', [S(-0.0380, 0.0330, 0.0400, 0.0100, 0.0050, rt=0.0080), S(-0.0340, 0.0362, 0.0425, 0.0060, 0.00525),
+                              S(0.0, 0.0362, 0.0425, 0.0060, 0.00525)], bevel=0.0008, segs=4, interp=1)
+    b.cut(col, _slots(b, 'col_sl', [(0.0200, 0.0050, 0.006, (s * 0.0181, -0.0170, 0.0165), 'Y', 'X') for s in (1, -1)]))
+    for s in (1, -1):
+        for y in (-0.0270, -0.0075):
+            b.screw('tr_scr%d%d' % (s, int(-y * 1000)), (s * 0.0181, y, -0.0040), axis='X' if s > 0 else '-X',
+                    r=0.0026, kind='hex')
+    cap = b.loft('rear_cap', [S(-0.2500, 0.0320, 0.0590, 0.0060, -0.0030, rt=0.0120), S(-0.2480, 0.0340, 0.0605, 0.0060, -0.00375, rt=0.0120),
+                              S(-0.2400, 0.0340, 0.0605, 0.0060, -0.00375, rt=0.0120),
+                              S(-0.2360, 0.0320, 0.0570, 0.0060, -0.0040, rt=0.0120)], mat='metal', bevel=0.0007, segs=4, interp=1)
+    b.cut(cap, _slots(b, 'cap_gr', [(0.0300, 0.0016, 0.004, (s * 0.0170, -0.2440, 0.0020), 'Z', 'X') for s in (1, -1)]))
+    _cyls(b, 'cap_pin', [(0.0024, 0.0352, (0, -0.2440, -0.0245))], mat='bare', segs=12)
+    # rail spine carried on three raked pedestals: daylight between the tube and the rail
+    b.loft('spine', [S(-0.2400, 0.0170, 0.0042, 0.0012, 0.0246), S(-0.0340, 0.0170, 0.0042, 0.0012, 0.0246)],
+           mat='metal', bevel=0.0004, segs=2, interp=0)
+    for k, (y0, y1) in enumerate(((-0.2380, -0.2120), (-0.1720, -0.1400), (-0.0960, -0.0340))):
+        b.profile('ped%d' % k, _fillet([(y0 - 0.0060, 0.0128), (y1 + 0.0060, 0.0128), (y1, 0.0240), (y0, 0.0240)],
+                                       [0.0, 0.0, 0.002, 0.002], 2), 0.0205, round=0.0030, bevel=0.0005)
+        ym = (y0 + y1) / 2
+        _cyls(b, 'ped_pin%d' % k, [(0.0019, 0.0217, (0, ym, 0.0186))], mat='bare', segs=12)
+    b.rail('top_rail', 0.245, (0, -0.2475, 0.0265))
+    # brass deflector tab behind the port
+    b.loft('deflector', [S(-0.1010, 0.0020, 0.0120, 0.0008, 0.0030, x=0.0158), S(-0.0945, 0.0052, 0.0150, 0.0018, 0.0030, x=0.0172),
+                         S(-0.0895, 0.0052, 0.0150, 0.0018, 0.0030, x=0.0172)], bevel=0.0005, segs=3, interp=1)
+
+    # ================= inside the tube: light bolt (animated, handle on the left) and the recoil spring
+    BN = 'anim_bolt'
+    bolt = b.cyl('bolt', 0.0139, 0.112, (0, -0.094, 0), axis='Y', mat='bare', segs=28, bevel=0.0006, node=BN)
+    b.cut(bolt, _slots(b, 'bolt_fl', [(0.0340, 0.0040, 0.004, (0.0139, -0.0650, -0.0020), 'Y', 'X'),
+                                      (0.0340, 0.0040, 0.004, (0.0139, -0.0650, 0.0060), 'Y', 'X')]))
+    b.box('extractor', (0.0018, 0.012, 0.003), (0.0128, -0.0445, 0.0020), mat='metal', bevel=0.0004, node=BN)
+    b.cyl('ch_stem', 0.0026, 0.0130, (-0.0185, -0.0500, 0.0045), axis='X', mat='metal', segs=14, node=BN)
+    b.lathe('ch_knob', [(0.0, 0.0030), (0.0010, 0.0052), (0.0030, 0.0058), (0.0040, 0.0050), (0.0050, 0.0058), (0.0060, 0.0050),
+                        (0.0070, 0.0058), (0.0085, 0.0052), (0.0095, 0.0036), (0.0098, 0.0001)],
+            loc=(-0.0240, -0.0500, 0.0045), axis='X', rot=(0, 0, 180), mat='metal', segs=20, node=BN)
+    spring = [(-0.2400, 0.0040)]
+    y = -0.2360
+    while y < -0.1520:
+        spring += [(y, 0.0078), (y + 0.0011, 0.0096), (y + 0.0022, 0.0078)]
+        y += 0.0058
+    spring += [(-0.1500, 0.0040)]
+    b.lathe('spring', spring, mat='bare', segs=12)
+
+    # ================= polymer grip frame: skeleton tail, straight magwell with a front hook, strap guard
+    lo_pts = [(-0.010, -0.0060), (-0.243, -0.0060), (-0.243, -0.028), (-0.236, -0.034), (-0.084, -0.034),
+              (-0.084, -0.042), (-0.030, -0.042), (-0.018, -0.027), (-0.010, -0.019)]
+    lo = b.profile('lower', _fillet(lo_pts, [0, 0, 0.003, 0.004, 0, 0, 0, 0.006, 0.003]), 0.032, mat='secondary',
+                   round=0.0035, bevel=0.0008)
+    _prof_cut(b, lo, [(-0.2300, -0.0290), (-0.2030, -0.0290), (-0.2090, -0.0195), (-0.2300, -0.0195)], 0.05, r=0.0025)
+    for sx in (1, -1):
+        b.cut(lo, b.profile('lo_panel', _fillet([(-0.1960, -0.0305), (-0.1560, -0.0305), (-0.1560, -0.0150),
+                                                 (-0.1960, -0.0150)], 0.002, 3), 0.002, loc=(sx * 0.0160, 0, 0), bevel=0))
+    b.cut(lo, _slots(b, 'lo_gr', [(0.0500, 0.0022, 0.003, (s * 0.0160, -0.0570, -0.0110), 'Y', 'X') for s in (1, -1)]))
+    mw = _vloft(b, 'magwell', [(-0.0625, 0.0340, 0.0540, 0.0030), (-0.0580, 0.0340, 0.0540, 0.0030),
+                               (-0.0560, 0.0314, 0.0506, 0.0026), (-0.0170, 0.0314, 0.0506, 0.0026)],
+                loc=(0, -0.056, 0), mat='secondary', bevel=0.0008, segs=3, interp=1)
+    for tg in (mw, lo):
+        b.cut(tg, b.box('mw_cav', (0.0245, 0.0375, 0.058), (0, -0.056, -0.035)))
+    b.cut(mw, _vloft(b, 'mw_flare', [(-0.0660, 0.0300, 0.0450, 0.004), (-0.0575, 0.0245, 0.0375, 0.002),
+                                     (-0.0520, 0.0245, 0.0375, 0.002)], loc=(0, -0.056, 0), segs=3, interp=1))
+    # vertical flutes on the magwell flanks, hooked hand stop on its front
+    b.cut(mw, _boxes(b, 'mw_flute', [((0.003, 0.0032, 0.0190), (s * 0.0157, -0.0695 + i * 0.0090, -0.0435))
+                                     for s in (1, -1) for i in range(4)]))
+    b.profile('hook', _fillet([(-0.0320, -0.0400), (-0.0225, -0.0470), (-0.0135, -0.0600), (-0.0150, -0.0660),
+                               (-0.0320, -0.0625)], [0.0, 0.006, 0.003, 0.003, 0.0], 4), 0.0250, mat='secondary',
+              round=0.0050, bevel=0.0006)
+    # steel strap trigger guard, squared
+    guard = b.profile('guard', _fillet([(-0.0800, -0.0400), (-0.0800, -0.0670), (-0.1460, -0.0670), (-0.1500, -0.0630),
+                                        (-0.1500, -0.0330), (-0.0800, -0.0330)], [0, 0.004, 0.003, 0.003, 0, 0]), 0.0120,
+                      mat='metal', round=0.0022, bevel=0.0005)
+    _prof_cut(b, guard, [(-0.0850, -0.0200), (-0.0850, -0.0630), (-0.1455, -0.0630), (-0.1455, -0.0200)], 0.03, r=0.0022)
+    # straight trigger blade, paddle magazine release hanging behind the magwell
+    b.profile('trigger', _fillet([(-0.1085, -0.0335), (-0.1160, -0.0335), (-0.1182, -0.0560), (-0.1140, -0.0580),
+                                  (-0.1120, -0.0450)], 0.0010, 2), 0.0058, mat='metal', round=0.0010, bevel=0.0004)
+    b.profile('mag_paddle', _fillet([(-0.0835, -0.0400), (-0.0875, -0.0400), (-0.0935, -0.0590), (-0.0905, -0.0612),
+                                     (-0.0850, -0.0560)], 0.0012, 2), 0.0160, mat='metal', bevel=0.0005)
+    _cyls(b, 'paddle_pin', [(0.0016, 0.0190, (0, -0.0858, -0.0440))], mat='bare', segs=10)
+    # push-through cross-bolt safety above the grip, takedown pins
+    for s in (1, -1):
+        b.tube('sf_fence%d' % s, 0.0060, 0.0044, 0.0022, (s * 0.0166, -0.1420, -0.0180), axis='X', mat='secondary', segs=14, bevel=0.0003)
+        b.cyl('sf_btn%d' % s, 0.0040, 0.0040 if s > 0 else 0.0016, (s * 0.0170, -0.1420, -0.0180), axis='X',
+              mat='accent' if s < 0 else 'metal', segs=18, bevel=0.0005)
+    for (y, z, r) in ((-0.0170, -0.0165, 0.0026), (-0.2365, -0.0130, 0.0026), (-0.1100, -0.0240, 0.0018),
+                      (-0.1280, -0.0240, 0.0018)):
+        _cyls(b, 'boss', [(r + 0.0020, 0.0010, (s * 0.0160, y, z)) for s in (1, -1)], mat='secondary', segs=18)
+        _cyls(b, 'pin', [(r, 0.0340, (0, y, z))], mat='bare', segs=14, bevel=0.0003)
+    # bolt catch (left)
+    b.profile('bolt_catch', _fillet([(-0.0880, -0.0270), (-0.1010, -0.0270), (-0.1010, -0.0150), (-0.0880, -0.0190)],
+                                    0.0018, 2), 0.0026, loc=(-0.0170, 0, 0), mat='metal', bevel=0.0005)
+    # markings
+    b.text('m_model', "STRIX 9R", 0.0040, (0.0151, -0.1760, -0.0205), side='right')
+    b.text('m_name', "HORNET", 0.0024, (0.0151, -0.1760, -0.0272), side='right')
+    b.text('m_cal', "9x19", 0.0030, (0.0158, -0.0560, -0.0280), side='right')
+    b.text('m_serial', "SR2291", 0.0028, (-0.0151, -0.1760, -0.0272), side='left')
+    b.text('m_safe', "S", 0.0026, (0.0161, -0.1420, -0.0275), side='right')
+    # raised rails along the frame: thumb shelf over the trigger and a rib tying the magwell to the trunnion
+    for s in (1, -1):
+        b.loft('shelf%d' % s, [S(-0.1560, 0.0022, 0.0030, 0.0010, -0.0100, x=s * 0.0162), S(-0.0900, 0.0022, 0.0030, 0.0010, -0.0100, x=s * 0.0162)],
+               mat='secondary', bevel=0.0003, segs=2, interp=0)
+
+    # ---- sockets & fx
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['smg'], default='smg_barrel_std')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['smg'], default='smg_hg_mlok')
+    b.socket('stock', (0, -0.250, 0.0), slot='stock', tags=['smg'], default='smg_stock_fold')
+    b.socket('grip', (0, -0.150, -0.034), slot='grip', tags=['ar_grip'], default='grip_std')
+    b.socket('magazine', (0, -0.056, -0.026), slot='magazine', tags=['smg'], default='smg_mag_32')
+    b.socket('optic', (0, -0.140, 0.036), slot='optic', tags=['pic'], default='opt_reflex')
+    b.fx('eject', (0.019, -0.062, 0.004))
+    b.fx('sight', (0, -0.170, 0.050))

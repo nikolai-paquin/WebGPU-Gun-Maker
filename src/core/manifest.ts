@@ -4,7 +4,7 @@ export const SLOT_LABEL: Record<string, string> = {
   receiver: 'Receiver', slide: 'Slide', barrel: 'Barrel', muzzle: 'Muzzle', handguard: 'Handguard',
   stock: 'Stock', grip: 'Grip', magazine: 'Magazine', optic: 'Optic', rail: 'Rail', accessory: 'Accessory',
   choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel', jaw: 'Jaw', carrier: 'Shell carrier',
-  piggyback: 'Top sight', cover: 'Suppressor cover',
+  piggyback: 'Top sight', cover: 'Suppressor cover', offset: 'Side sight',
 };
 
 /** Where the site is served from: './' in a build, so it also works under a sub-path such as GitHub Pages. */

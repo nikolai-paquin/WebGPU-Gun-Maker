@@ -857,3 +857,147 @@ def amr_mag_5(b):
       desc="Staggered steel 10-round box with witness slots.")
 def amr_mag_10(b):
     box_mag(b, 10, 0.157, '10')
+
+
+# ============================================================================ second receiver: manual bolt action
+@part(id="amr_receiver_bolt", name="Verdun BR-7 Bolt Receiver", slot="receiver",
+      base=dict(damage=215, fireRate=45, recoil=5.6, spread=2.6, adsTime=0.46, mobility=0.74, range=750, velocity=940,
+                loudness=1.6, modes=["semi"], caliber="12.7x99", **{"class": "amr"}, action="bolt", cycleTime=1.3,
+                adsSpread=0.006, feed="mag"),
+      props=dict(platform="AMR", boltTravel=0.12),
+      desc="Manually operated 12.7 mm bolt action: an octagonal steel action tube on a skeletonised chassis that hits "
+           "harder and reaches further than the semi-auto, one slow bolt throw per shot.")
+def amr_receiver_bolt(b):
+    AR = 0.032                      # action tube: 64 mm across the flats
+    CW = 0.056                      # chassis width
+    blk_r = dict(w=RW, h=0.074, z=0.001, rt=0.013, rb=0.004)
+    blk_f = dict(w=RW + 0.005, h=0.077, z=0.0005, rt=0.014, rb=0.005)
+    tube = dict(w=2 * AR, h=2 * AR, z=0.0, rt=0.022, rb=0.022)
+    act = b.loft('action', [
+        dict(y=REAR, w=RW - 0.006, h=0.068, z=0.001, rt=0.014, rb=0.005),
+        dict(blk_r, y=REAR + 0.005), dict(blk_r, y=-0.368),
+        dict(tube, y=-0.356), dict(tube, y=-0.210), dict(tube, y=-0.074),
+        dict(blk_f, y=-0.062), dict(blk_f, y=-0.004),
+        dict(y=0.0, w=RW + 0.001, h=0.074, z=0.001, rt=0.013, rb=0.004)], bevel=0.0008, interp=1)
+    b.cut(act, b.cyl('act_bore', 0.0185, 0.352, (0, -0.216, 0), segs=32, bevel=0))
+    # loading / ejection port (right) with a machined surround
+    b.cut(act, b.profile('port_sur', rrect(-0.210, -0.066, -0.0165, 0.0175, 0.007), 0.010, loc=(AR + 0.0037, 0, 0)))
+    b.cut(act, b.profile('port_cut', rrect(-0.202, -0.074, -0.0120, 0.0135, 0.005), 0.040, loc=(0.030, 0, 0)))
+    # bolt-handle raceway: from the locked position back through the rear bridge
+    A = 18.0
+    ca, sa = math.cos(math.radians(A)), math.sin(math.radians(A))
+    b.cut(act, b.box('race', (0.030, 0.132, 0.0150), (0.027 * ca, -0.328, -0.027 * sa), rot=(0, A, 0), bevel=0))
+    b.cut(act, b.box('race_lock', (0.030, 0.0150, 0.0240), (0.027 * ca, -0.2695, -0.027 * sa - 0.004), rot=(0, A, 0),
+                     bevel=0))
+    # left flank: lightening flutes, gas relief holes, recessed trunnion panels
+    b.cut(act, mslot(b, 'l_flutes', [(0.030, 0.0055, 0.004, (-AR, -0.286 - i * 0.030, 0.0)) for i in range(3)], segs=5))
+    b.cut(act, mslot(b, 'r_flutes', [(0.022, 0.0050, 0.004, (AR, -0.232, 0.0), (90, 0, 0))]))
+    b.cut(act, mcyl(b, 'gas_holes', [(0.0028, 0.012, (-AR, -0.092 - i * 0.016, 0.004)) for i in range(2)], segs=8))
+    BX = (RW + 0.005) / 2
+    for sx in (1, -1):
+        b.cut(act, b.profile('tr_pk%d' % sx, rrect(-0.054, -0.010, -0.027, 0.027, 0.006), 0.010,
+                             loc=(sx * (BX + 0.0035), 0, 0)))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for z in (0.016, -0.016):
+            b.screw('tb%d_%d' % (sx, int(z * 1e4)), (sx * (BX - 0.0015), -0.032, z), axis=ax, r=0.0039, height=0.0020,
+                    kind='torx')
+    # ---- rail bridge on pillars, full-length top rail
+    br = b.loft('bridge', [dict(y=-0.372, w=0.030, h=0.013, z=0.0320, r=0.003),
+                           dict(y=-0.058, w=0.030, h=0.013, z=0.0320, r=0.003)], mat='metal', bevel=0.0, interp=0)
+    b.cut(br, mslot(b, 'br_win', [(0.030, 0.0050, 0.050, (0, -0.330 + i * 0.045, 0.0345)) for i in range(6)]))
+    b.rail('top_rail', 0.300, (0, -0.395, UZ1))
+    lite_rail(b, 'top_rail_f', 0.090, (0, -0.095, UZ1))
+    mcyl(b, 'br_pins', [(0.0018, 0.0316, (0, yy, 0.0292)) for yy in (-0.352, -0.262, -0.172, -0.082)], mat='bare', segs=8)
+    # ---- rear bridge: takedown pin, safety lever (left), bolt release
+    mcyl(b, 'rear_pin', [(0.0046, RW + 0.002, (0, -0.384, -0.027))], mat='bare', segs=16)
+    mcyl(b, 'rear_pin_hd', [(0.0066, RW + 0.0008, (0, -0.384, -0.027))], mat='metal', segs=20)
+    b.cyl('saf_boss', 0.0070, 0.0030, (-RW / 2 - 0.0010, -0.384, 0.018), axis='X', mat='metal', segs=20, bevel=0.0005)
+    side(b, 'saf_lever', [(-0.3890, 0.0215), (-0.3690, 0.0200, 0.002), (-0.3680, 0.0160, 0.002), (-0.3890, 0.0145)],
+         0.0034, r=0.0014, x=-(RW / 2 + 0.0038), mat='metal', round=0.0010, n=2)
+    b.cyl('fire_dot', 0.0015, 0.0008, (-RW / 2 - 0.0003, -0.3740, 0.0060), axis='X', mat='accent', segs=12, bevel=0)
+    br_l = side(b, 'bolt_stop', [(-0.262, 0.0060), (-0.238, 0.0050, 0.002), (-0.238, -0.0040, 0.002), (-0.262, -0.0060)],
+                0.0032, r=0.0012, x=-(AR + 0.0014), mat='metal', round=0.0009, n=2)
+    b.cut(br_l, mbox(b, 'bs_ser', [((0.0016, 0.0012, 0.012), (-AR - 0.003, -0.243 - i * 0.0028, 0.0)) for i in range(4)]))
+
+    # ---- bolt (animated): fluted body, head, extractor, long handle with knurled knob
+    bolt = b.cyl('bolt', 0.0172, 0.236, (0, -0.172, 0), mat='bare', segs=32, bevel=0.0, node='anim_bolt')
+    fl = []
+    for k in range(6):
+        a = math.radians(k * 60)
+        fl.append((0.120, 0.0056, 0.0044, (0.0172 * math.cos(a), -0.136, 0.0172 * math.sin(a)), (0, -k * 60, 0)))
+    b.cut(bolt, mslot(b, 'bolt_fl', fl, segs=5))
+    b.cyl('bolt_head', 0.0130, 0.016, (0, -0.048, 0), mat='bare', segs=24, bevel=0, node='anim_bolt')
+    b.box('extractor', (0.0030, 0.022, 0.0050), (0.0168, -0.066, 0.0), mat='metal', bevel=0.0004, node='anim_bolt')
+    b.cyl('bh_root', 0.0090, 0.012, (0.0180 * ca, -0.2695, -0.0180 * sa), axis='X', rot=(0, A, 0), mat='bare', segs=20,
+          bevel=0, node='anim_bolt')
+    b.cyl('bh_stem', 0.0068, 0.046, (0.039 * ca, -0.2695, -0.039 * sa), axis='X', rot=(0, A, 0), r2=0.0052, mat='bare',
+          segs=18, bevel=0, node='anim_bolt')
+    knob = b.lathe('bh_knob', [(0.0, 0.0060), (0.0020, 0.0110), (0.0050, 0.0135), (0.0200, 0.0135), (0.0235, 0.0110),
+                               (0.0255, 0.0060), (0.0260, 0.0001)], loc=(0, 0, 0), axis='X', mat='metal', segs=28,
+                   node='anim_bolt')
+    b.cut(knob, mrad_x(b, 'bh_kn', 0.0135, (0.0125, 0, 0), 18))
+    knob.matrix_basis = _xf((0.060 * ca, -0.2695, -0.060 * sa), (0, A, 0))
+
+    # ================================================================ chassis: bedding block, magwell, trigger group
+    ch = side(b, 'chassis', [(-0.004, -0.019, 0.0), (-0.398, -0.019, 0.0), (-0.398, -0.042, 0.005),
+                             (-0.384, -0.056, 0.008), (-0.208, -0.056, 0.0), (-0.208, -0.0715, 0.004),
+                             (-0.040, -0.0715, 0.006), (-0.016, -0.047, 0.010), (-0.004, -0.047, 0.004)],
+              CW, mat='metal', round=0.004, bevel=0.0008)
+    b.cut(ch, b.box('mw_cut', (0.042, 0.154, 0.080), (0, MAG_Y, -0.070)))
+    b.cut(ch, zloft(b, 'mw_funnel', [dict(z=-0.0800, w=0.0500, d=0.1700, r=0.005),
+                                     dict(z=-0.0730, w=0.0480, d=0.1660, r=0.004),
+                                     dict(z=-0.0640, w=0.0420, d=0.1540, r=0.001)], yc=MAG_Y, bevel=0, interp=1))
+    for sx in (1, -1):
+        b.cut(ch, b.profile('mw_pk%d' % sx, rrect(-0.192, -0.056, -0.066, -0.044, 0.004), 0.010,
+                            loc=(sx * (CW / 2 + 0.0035), 0, 0)))
+        b.cut(ch, b.profile('rr_pk%d' % sx, fillet([(-0.386, -0.026), (-0.292, -0.026), (-0.292, -0.050),
+                                                    (-0.378, -0.050), (-0.390, -0.040)], 0.004), 0.010,
+                            loc=(sx * (CW / 2 + 0.0035), 0, 0)))
+    b.cut(ch, mslot(b, 'ch_sl', [(0.018, 0.0050, 0.008, (sx * (CW / 2 - 0.0015), -0.368 + i * 0.022, -0.038), (-32, 0, 0))
+                                 for i in range(3) for sx in (1, -1)], segs=5))
+    b.cut(ch, mslot(b, 'fl_sl', [(0.026, 0.0070, 0.006, (sx * CW / 2, -0.166 + i * 0.042, -0.0350))
+                                 for i in range(3) for sx in (1, -1)], segs=5))
+    b.cut(ch, mbox(b, 'mw_ser', [((0.046, 0.0030, 0.0014), (0, -0.0395 + i * 0.0036, -0.068 + i * 0.0038), (-44, 0, 0))
+                                 for i in range(5)]))
+    # action screws / cross bolts
+    mcyl(b, 'as_boss', [(0.0056, CW + 0.0016, (0, yy, zz)) for yy, zz in ((-0.200, -0.034), (-0.290, -0.032))],
+         mat='metal', segs=18)
+    mcyl(b, 'as_bolt', [(0.0034, CW + 0.0034, (0, yy, zz)) for yy, zz in ((-0.200, -0.034), (-0.290, -0.032))],
+         mat='bare', segs=6)
+    # flared magwell collar and bedding ribs where the action sits in the chassis
+    mwc = zloft(b, 'mw_collar', [dict(z=-0.0725, w=0.0600, d=0.1760, r=0.0070), dict(z=-0.0690, w=0.0620, d=0.1790, r=0.0075),
+                                 dict(z=-0.0610, w=0.0600, d=0.1760, r=0.0070), dict(z=-0.0570, w=0.0550, d=0.1700, r=0.0050)],
+                yc=MAG_Y, mat='metal', bevel=0.0, interp=1)
+    b.cut(mwc, b.box('mwc_cut', (0.0440, 0.1560, 0.080), (0, MAG_Y, -0.070), bevel=0))
+    for sx in (1, -1):
+        b.loft('bed%d' % sx, [dict(y=-0.364, w=0.0045, h=0.0060, x=sx * (CW / 2 + 0.0004), z=-0.0245, r=0.0020),
+                              dict(y=-0.070, w=0.0045, h=0.0060, x=sx * (CW / 2 + 0.0004), z=-0.0245, r=0.0020)],
+               mat='metal', bevel=0.0, interp=0)
+    mcyl(b, 'fc_pins', [(0.0028, CW + 0.0020, (0, -0.226, -0.040)), (0.0028, CW + 0.0020, (0, -0.250, -0.038))],
+         mat='bare', segs=14)
+    # squared winter trigger guard, straight match trigger, ambidextrous magazine paddle
+    side(b, 'guard', [(-0.206, -0.066, 0.001), (-0.206, -0.093, 0.005), (-0.262, -0.093, 0.011),
+                      (-0.2725, -0.080, 0.005), (-0.2725, -0.054, 0.0), (-0.2655, -0.054, 0.0),
+                      (-0.2655, -0.078, 0.003), (-0.2580, -0.0865, 0.006), (-0.2125, -0.0865, 0.003),
+                      (-0.2125, -0.066, 0.001)], 0.016, mat='metal', round=0.0035, bevel=0.0006)
+    side(b, 'trigger', [(-0.2350, -0.0550), (-0.2368, -0.0680), (-0.2374, -0.0775, 0.0012), (-0.2420, -0.0782, 0.0012),
+                        (-0.2428, -0.0680), (-0.2424, -0.0550)], 0.0065, r=0.0010, mat='bare', round=0.0014, n=2)
+    side(b, 'mag_paddle', [(-0.2135, -0.0570), (-0.2135, -0.0790, 0.002), (-0.2185, -0.0815, 0.002),
+                           (-0.2235, -0.0600)], 0.022, r=0.0015, mat='primary', round=0.0030, n=2)
+    b.cyl('qd_l', 0.0070, 0.0040, (-CW / 2 - 0.0005, -0.240, -0.030), axis='X', mat='primary', segs=14, bevel=0.0005)
+    b.cyl('qd_l_in', 0.0034, 0.0044, (-CW / 2 - 0.0010, -0.240, -0.030), axis='X', mat='secondary', segs=12, bevel=0)
+    # markings
+    b.text('t_model', 'VERDUN BR-7', 0.0048, (-AR, -0.170, 0.0035), side='left')
+    b.text('t_cal', 'CAL 12.7x99', 0.0028, (-AR, -0.170, -0.0045), side='left')
+    b.text('t_serial', 'VD-B7-0158', 0.0028, (CW / 2 - 0.0013, -0.124, -0.055), side='right')
+    b.text('t_safe', 'S', 0.0030, (-RW / 2, -0.3930, 0.0060), side='left')
+    b.text('t_fire', 'F', 0.0030, (-RW / 2, -0.3800, 0.0060), side='left')
+    # ---------------------------------------------------------------- sockets / fx (identical to amr_receiver)
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['amr'], default='amr_barrel_29_fluted')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['amr'], default='amr_hg_vented')
+    b.socket('stock', (0, REAR, 0), slot='stock', tags=['amr'], default='amr_stock_fixed')
+    b.socket('grip', (0, -0.275, -0.056), slot='grip', tags=['ar_grip'], default='grip_std')
+    b.socket('magazine', (0, MAG_Y, MAG_Z), slot='magazine', tags=['amr'], default='amr_mag_10')
+    b.socket('optic', (0, -0.310, UZ1 + 0.0095), slot='optic', tags=['pic'], default='opt_scope_8x')
+    b.fx('eject', (0.030, -0.140, 0.004))
+    b.fx('sight', (0, -0.310, UZ1 + 0.0095))

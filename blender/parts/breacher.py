@@ -944,3 +944,128 @@ def breacher_cap_wire(b):
     b.cyl('cross', 0.0034, 0.0260, (0, -0.120, -0.008), axis='X', mat='bare', segs=12)
     for sx in (1, -1):
         sweep(b, 'strut%d' % sx, [(sx * 0.0120, -0.120, 0.0275), (sx * 0.0120, -0.120, -0.045)], 0.0030, mat='bare', segs=10)
+
+
+# ============================================================================ second receiver: lightened fast pump
+# billet receiver stations, straight facets between them: (y, top, bottom, width, r_top, r_bottom)
+RXL_S = [(-0.210, 0.0260, -0.0640, 0.0490, 0.0120, 0.0120),
+         (-0.197, 0.0366, -0.0820, 0.0540, 0.0070, 0.0075),
+         (-0.188, 0.0440, -0.0820, 0.0540, 0.0060, 0.0070),
+         (-0.048, 0.0440, -0.0820, 0.0540, 0.0060, 0.0070),
+         (-0.006, 0.0375, -0.0820, 0.0570, 0.0080, 0.0100),
+         (0.000, 0.0370, -0.0800, 0.0570, 0.0090, 0.0110)]
+
+
+@part(id="breacher_receiver_lite", name="Oskard LB-10 Wasp Receiver", slot="receiver",
+      base={"damage": 13, "fireRate": 85, "recoil": 4.5, "spread": 4.6, "adsSpread": 0.8, "adsTime": 0.17,
+            "mobility": 1.08, "range": 10, "velocity": 365, "loudness": 1.4, "modes": ["semi"], "caliber": "10 GA 64mm",
+            "class": "shotgun", "action": "pump", "cycleTime": 0.42, "pellets": 9, "feed": "tube"},
+      props=dict(platform="BREACHER", boltTravel=0.06),
+      desc="Skeletonised flat-top billet receiver for the twin-tube 10-gauge: pocketed sides over steel liners, a slick "
+           "short-stroke pump and a lever safety. Faster in the hands, harder on the wrists.")
+def breacher_receiver_lite(b):
+    XS = 0.0270                                  # half width of the straight mid-section
+    DECK = RAIL_TOP - 0.0095                     # flat top deck = rail base
+    secs = [dict(y=y, w=w, h=t - bt, z=(t + bt) / 2, rt=rt, rb=rb) for (y, t, bt, w, rt, rb) in RXL_S]
+    body = b.loft('body', secs, bevel=0.0008, interp=0, segs=6)
+    # ejection port: machined surround, then the port pocket (right side)
+    cut_each(b, body, [b.profile('port_sur', rrect(-0.1220, -0.0460, -0.0140, 0.0300, 0.0060), 0.010,
+                                 loc=(XS + 0.005 - 0.0012, 0, 0))])
+    cut_each(b, body, [b.profile('port_cut', rrect(-0.1180, -0.0500, -0.0100, 0.0260, 0.0040), 0.030, loc=(0.028, 0, 0))])
+    # loading port underneath
+    cut_each(b, body, [b.stadium('lport', 0.0780, 0.0320, 0.080, loc=(0, -0.047, RX_BOT), long='Y', deep='Z')])
+    cut_each(b, body, [b.stadium('lport_ch', 0.0850, 0.0380, 0.006, loc=(0, -0.047, RX_BOT), long='Y', deep='Z')])
+    # raked lightening pockets in the upper sides, each floored with a steel liner plate
+    def para(y0, ln, zb=-0.0060, zt=0.0300, sk=0.0120):
+        return fillet([(y0, zb), (y0 + ln, zb), (y0 + ln + sk, zt), (y0 + sk, zt)], 0.0035)
+    D = 0.0030
+    POCK = {1: [para(-0.1880, 0.0360), para(-0.0400, 0.0160, zt=0.0260, sk=0.0100)],
+            -1: [para(-0.1880, 0.0360), para(-0.1380, 0.0360), para(-0.0880, 0.0360), para(-0.0400, 0.0160, zt=0.0260, sk=0.0100)]}
+    for sx in (1, -1):
+        for k, pts in enumerate(POCK[sx]):
+            cut_each(b, body, [b.profile('pk%d_%d' % (sx, k), pts, 0.010, loc=(sx * (XS + 0.005 - D), 0, 0), bevel=0)])
+            b.profile('liner%d_%d' % (sx, k), pts, 0.0010, loc=(sx * (XS - D + 0.0002), 0, 0), mat='metal', bevel=0.0)
+            cy = sum(p[0] for p in pts) / len(pts)
+            b.screw('lsc%d_%d' % (sx, k), (sx * (XS - D + 0.0007), cy, 0.0120), axis='X' if sx > 0 else '-X', r=0.0024,
+                    height=0.0009, kind='hex')
+    # parting line under the pockets and a row of lightening holes low at the front (both sides)
+    cut_each(b, body, [mslot(b, 'part%d' % sx, [(0.1600, 0.0018, 0.0024, (sx * XS, -0.1050, -0.0180))]) for sx in (1, -1)])
+    lp = para(-0.0760, 0.0520, zb=-0.0690, zt=-0.0510, sk=0.0060)
+    for sx in (1, -1):
+        cut_each(b, body, [b.profile('lpk%d' % sx, lp, 0.010, loc=(sx * (XS + 0.005 - D), 0, 0), bevel=0)])
+        ln = b.profile('lliner%d' % sx, lp, 0.0010, loc=(sx * (XS - D + 0.0002), 0, 0), mat='metal', bevel=0.0)
+        cut_each(b, ln, [mslot(b, 'lholes%d' % sx, [(0.0076, 0.0076, 0.0060, (sx * (XS - D), yy, -0.0600))
+                                                    for yy in (-0.0640, -0.0520, -0.0400, -0.0280)], segs=8)])
+    # front face: flange round the shroud, ring round the mag tube, hose bosses
+    b.loft('flange', [dict(y=-0.003, w=0.0585, h=0.0660, z=0.0020, rt=0.0090, rb=0.0130),
+                      dict(y=0.0025, w=0.0585, h=0.0660, z=0.0020, rt=0.0090, rb=0.0130)], mat='metal', bevel=0.0007, interp=0)
+    b.tube('mag_ring', TUBE_R + 0.0035, TUBE_R + 0.0002, 0.0050, (0, 0.0020, TUBE_Z), mat='metal', segs=40, bevel=0.0005)
+    for sx in (1, -1):
+        b.cyl('hboss%d' % sx, 0.0058, 0.0040, (sx * 0.0255, 0.0010, TUBE_Z + 0.022), mat='metal', segs=20, bevel=0.0006)
+        b.cyl('pboss%d' % sx, 0.0034, 0.0030, (sx * 0.0072, 0.0010, TUBE_Z + 0.0255), mat='metal', segs=16, bevel=0.0005)
+    # top rail standing proud on the flat deck, rail screws
+    b.rail('rail', 0.096, (0, -0.148, DECK))
+    for yy in (-0.1382, -0.0618):
+        b.screw('rsc%d' % int(-yy * 1000), (0.0, yy, DECK + 0.0055), axis='Z', r=0.0016, height=0.0006, kind='hex')
+    # low winged rear notch sight
+    rs = b.loft('rs_blk', [dict(y=-0.190, w=0.030, h=0.014, z=SIGHT_Z - 0.004, rt=0.002, rb=0.001),
+                           dict(y=-0.186, w=0.034, h=0.018, z=SIGHT_Z - 0.004, rt=0.003, rb=0.001),
+                           dict(y=-0.172, w=0.034, h=0.018, z=SIGHT_Z - 0.004, rt=0.003, rb=0.001),
+                           dict(y=-0.164, w=0.026, h=0.010, z=SIGHT_Z - 0.008, rt=0.002, rb=0.001)], mat='metal', bevel=0.0005, interp=0)
+    cut_each(b, rs, [b.box('notch', (0.0180, 0.040, 0.012), (0, -0.178, SIGHT_Z + 0.006), bevel=0)])
+    b.box('rs_leaf', (0.0140, 0.0020, 0.0050), (0, -0.1780, SIGHT_Z - 0.0010), mat='metal', bevel=0.0003)
+    cut_each(b, b.objs[-1], [b.box('rs_u', (0.0044, 0.010, 0.0040), (0, -0.1780, SIGHT_Z + 0.0020), bevel=0)])
+    b.box('rs_dot_l', (0.0016, 0.0008, 0.0016), (-0.0045, -0.1792, SIGHT_Z - 0.0002), mat='accent', bevel=0)
+    b.box('rs_dot_r', (0.0016, 0.0008, 0.0016), (0.0045, -0.1792, SIGHT_Z - 0.0002), mat='accent', bevel=0)
+    b.screw('rs_sc', (0.0170, -0.178, SIGHT_Z - 0.0070), axis='X', r=0.0018, height=0.0008, kind='slot')
+    # bolt (animated), seen through the port: fluted and drilled
+    bolt = b.box('bolt', (0.0140, 0.0740, 0.0300), (0.0130, -0.0840, 0.0080), mat='bare', bevel=0.0010, node='anim_bolt')
+    cut_each(b, bolt, [mslot(b, 'bolt_gr', [(0.0080, 0.0080, 0.0040, (0.0200, -0.1080 + k * 0.0125, 0.0080)) for k in range(4)], segs=8)])
+    b.box('extractor', (0.0016, 0.0140, 0.0040), (0.0204, -0.0545, 0.0170), mat='metal', bevel=0.0003, node='anim_bolt')
+    b.cyl('ext_pin', 0.0012, 0.0022, (0.0206, -0.0590, 0.0170), axis='X', mat='bare', segs=8, node='anim_bolt')
+    mbox(b, 'bolt_rails', [((0.0012, 0.0600, 0.0022), (0.0203, -0.0900, zz)) for zz in (0.0195, -0.0035)], mat='metal',
+         bevel=0.0003, node='anim_bolt')
+    # shell lifter + latches inside the loading port
+    lift = b.box('lifter', (0.0280, 0.0720, 0.0016), (0, -0.0480, -0.0430), mat='metal', bevel=0.0003)
+    cut_each(b, lift, [b.stadium('lift_sl', 0.040, 0.0080, 0.01, loc=(0, -0.0560, -0.0430), long='Y', deep='Z')])
+    mbox(b, 'latches', [((0.0024, 0.0100, 0.0060), (sx * 0.0150, -0.0140, -0.0480)) for sx in (1, -1)], mat='bare')
+    # angular steel trigger guard and a drilled flat trigger
+    guard = side(b, 'guard', [(-0.0860, -0.0790, 0.0), (-0.0860, -0.0990, 0.004), (-0.0990, -0.1170, 0.008),
+                              (-0.1490, -0.1170, 0.008), (-0.1490, -0.0790, 0.0)], 0.0110, mat='metal', round=0.0025)
+    cut_each(b, guard, [b.profile('guard_in', fillet([(-0.0925, -0.0830), (-0.0925, -0.0975), (-0.1015, -0.1110),
+                                                      (-0.1430, -0.1110), (-0.1430, -0.0830)], 0.0040), 0.04)])
+    trig = side(b, 'trigger', [(-0.1160, -0.0820), (-0.1175, -0.1040, 0.0012), (-0.1225, -0.1065, 0.0012),
+                               (-0.1265, -0.0940), (-0.1270, -0.0820)], 0.0070, r=0.0014, mat='bare', round=0.0014, n=2)
+    cut_each(b, trig, [mslot(b, 'trig_h', [(0.0042, 0.0042, 0.02, (0, -0.1218, -0.0900 - k * 0.0065)) for k in range(2)], segs=6)])
+    # lever safety (left) on a through-axle, action-release button through the frame ahead of the guard
+    b.cyl('saf_axle', 0.0040, 2 * XS + 0.0030, (0, -0.1700, -0.0520), axis='X', mat='metal', segs=20, bevel=0.0005)
+    b.cyl('saf_disc', 0.0064, 0.0026, (-(XS + 0.0013), -0.1700, -0.0520), axis='X', mat='metal', segs=24, bevel=0.0006)
+    mbox(b, 'saf_lev', [((0.0024, 0.0180, 0.0054), (-(XS + 0.0034), -0.1630, -0.0492, ), (22, 0, 0))], mat='metal', bevel=0.0008)
+    b.text('t_s', 'S', 0.0026, (-(XS + 0.0001), -0.1490, -0.0440), side='left')
+    b.text('t_f', 'F', 0.0026, (-(XS + 0.0001), -0.1500, -0.0570), side='left', mat='accent')
+    b.cyl('act_rel', 0.0044, 2 * XS + 0.0040, (0, -0.0860, -0.0690), axis='X', mat='bare', segs=20, bevel=0.0006)
+    mcyl(b, 'act_ring', [(0.0058, 0.0010, (sx * (XS + 0.0004), -0.0860, -0.0690)) for sx in (1, -1)], mat='accent', segs=24)
+    # trigger-group pins
+    PINS = [(-0.1010, -0.0730), (-0.1720, -0.0720)]
+    mcyl(b, 'pin_boss', [(0.0042, 2 * XS + 0.0008, (0, y, z)) for (y, z) in PINS], mat='primary', segs=18)
+    mcyl(b, 'pins', [(0.0024, 2 * XS + 0.0018, (0, y, z)) for (y, z) in PINS], mat='bare', segs=14)
+    # flat rear interface plate (the integral cap face the rear-cap parts mount on)
+    b.loft('rear_plate', [dict(y=-0.2130, w=0.0470, h=0.0870, z=STOCK_Z, r=0.0140),
+                          dict(y=-0.2085, w=0.0490, h=0.0890, z=STOCK_Z, r=0.0150)], mat='metal', bevel=0.0006, interp=0)
+    # markings and one small hazard mark per side
+    b.text('t_model', 'OSKARD  LB-10', 0.0046, (-(XS + 0.0001), -0.1050, -0.0300), side='left')
+    b.text('t_cal', '10 GA  64 mm  PUMP', 0.0024, (-(XS + 0.0001), -0.1050, -0.0400), side='left')
+    b.text('t_wasp', 'WASP', 0.0040, (XS + 0.0001, -0.0840, -0.0300), side='right')
+    b.text('t_serial', 'LB-01893', 0.0024, (XS + 0.0001, -0.0840, -0.0400), side='right')
+    warn_tri(b, 'warn1', (-0.1600, -0.0310), 0.010, 1, XS)
+    warn_tri(b, 'warn-1', (-0.1640, -0.0300), 0.010, -1, XS)
+    # ---------------------------------------------------------------- sockets / fx (identical to breacher_receiver)
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['breacher'], default='breacher_barrel_std')
+    b.socket('magazine', (0, 0, TUBE_Z), slot='magazine', tags=['breacher'], rot=(90, 0, 0), default='breacher_mag_5',
+             label='Magazine Tube')
+    b.socket('handguard', (0, FE_Y, 0), slot='handguard', tags=['breacher'], default='breacher_fe_ribbed', label='Forend')
+    b.socket('grip', (0, GRIP_Y, RX_BOT), slot='grip', tags=['breacher'], default='breacher_grip_sculpt')
+    b.socket('stock', (0, RX_Y0, STOCK_Z), slot='stock', tags=['breacher'], default='breacher_cap_round', label='Rear Cap')
+    b.socket('optic', (0, -0.100, RAIL_TOP), slot='optic', tags=['pic'], default=None)
+    b.fx('eject', (0.0220, -0.0840, 0.0080))
+    b.fx('sight', (0, -0.1780, SIGHT_Z))

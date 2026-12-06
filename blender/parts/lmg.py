@@ -909,3 +909,156 @@ def lmg_hg_walnut(b):
     b.text('t_hg', 'VARGR', 0.0028, (SW / 2 + 0.0001, 0.0600, 0.0080), side='right')
     hg_sockets(b, 0.090, 0.095)
     b.fx('hand_l', (0, 0.110, HG_BOT))
+
+
+# ============================================================================ second receiver: lightened assault variant
+@part(id="lmg_receiver_raider", name="Vargr LM-7 Raider Receiver", slot="receiver",
+      base={"damage": 30, "fireRate": 880, "recoil": 1.3, "spread": 2.6, "adsTime": 0.33, "mobility": 0.84,
+            "range": 65, "velocity": 860, "loudness": 1.2, "modes": ["auto", "semi"], "caliber": "5.56x45",
+            "class": "lmg", "action": "auto", "feed": "belt", "adsSpread": 0.14},
+      props={"platform": "LMG", "boltTravel": 0.06},
+      desc="Lightened machined-alloy assault receiver with a full-length top rail and a faster cyclic rate: quicker to "
+           "shoulder and move with than the LM-9, but it climbs and scatters more in long bursts.")
+def lmg_receiver_raider(b):
+    HW = RX_W / 2
+    ZC, H = (RX_TOP + RX_BOT) / 2, RX_TOP - RX_BOT
+    sec = dict(w=RX_W, h=H, z=ZC, rt=0.0090, rb=0.0040)
+    body = b.loft('body', [dict(y=-0.3000, w=0.0440, h=H - 0.008, z=ZC, rt=0.0080, rb=0.0030),
+                           dict(y=-0.2965, w=0.0480, h=H - 0.004, z=ZC, rt=0.0090, rb=0.0040),
+                           dict(sec, y=-0.2050), dict(sec, y=-0.1000), dict(sec, y=-0.0035),
+                           dict(y=0.0000, w=RX_W - 0.003, h=H - 0.003, z=ZC, rt=0.0085, rb=0.0035)], bevel=0.0008,
+                  interp=1)
+    FX = 0.0225                                   # floor of the milled rear pockets (body tapers behind y = -0.205)
+    # ---------------- left: feed port (same pocket as the LM-9, the belt containers depend on it)
+    b.cut(body, b.box('feed_pk', (0.034, 0.067, 0.030), (-0.014, -0.1095, 0.013), bevel=0))
+    # ---------------- right: link exit port, ejection port, high rear charging slot
+    b.cut(body, b.profile('link_pk', rrect(-0.1300, -0.0960, 0.0040, 0.0220, 0.0040), 0.020, loc=(HW, 0, 0)))
+    b.cut(body, b.profile('ej_pk', rrect(-0.1380, -0.0880, -0.0290, -0.0110, 0.0030), 0.016, loc=(HW, 0, 0)))
+    b.cut(body, mslot(b, 'ch_slot', [(0.088, 0.0070, 0.012, (HW, -0.1920, 0.0120))]))
+    # ---------------- milled lightening pockets: rear flanks (both sides) and front right
+    for sx in (1, -1):
+        b.cut(body, b.profile('pk_r%d' % sx, fillet([(-0.2900, -0.0240), (-0.1600, -0.0240), (-0.1760, 0.0020),
+                                                     (-0.2900, 0.0020)], 0.0040), 0.010, loc=(sx * (FX + 0.005), 0, 0)))
+    b.cut(body, mslot(b, 'pk_sl', [(0.026, 0.0055, 0.006, (sx * FX, -0.2700 + i * 0.0340, -0.0160))
+                                   for i in range(3) for sx in (1, -1)], segs=5))
+    b.cut(body, b.profile('pk_f', rrect(-0.0800, -0.0300, -0.0200, 0.0170, 0.0040), 0.010, loc=(HW + 0.0035, 0, 0)))
+    b.cut(body, b.profile('pk_fl', rrect(-0.0660, -0.0300, -0.0260, -0.0120, 0.0035), 0.010, loc=(-HW - 0.0035, 0, 0)))
+    # ---------------- feed tray, guides and belt guide lip (interface, as on the LM-9)
+    b.box('tray', (0.033, 0.064, 0.0050), (-0.0140, -0.1095, 0.0005), mat='metal', bevel=0.0004)
+    mbox(b, 'tray_guides', [((0.030, 0.0030, 0.0050), (-0.0150, -0.1400, 0.0045)),
+                            ((0.030, 0.0030, 0.0050), (-0.0150, -0.0790, 0.0045))], mat='metal', bevel=0.0003)
+    side(b, 'feed_lip', [(-0.1440, -0.0060), (-0.0750, -0.0060), (-0.0750, -0.0020), (-0.1440, -0.0020)], 0.0040,
+         r=0.0010, x=-HW - 0.0005, mat='metal', round=0.0012)
+    # ---------------- feed cover: faceted, cross-slotted shoulders, rail on top
+    cz = 0.033
+    cov = b.loft('cover', [dict(y=-0.2070, w=0.0500, h=0.0150, z=cz - 0.0005, rt=0.0060, rb=0.0010),
+                           dict(y=-0.2030, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
+                           dict(y=-0.0540, w=0.0560, h=0.0180, z=cz, rt=0.0080, rb=0.0010),
+                           dict(y=-0.0430, w=0.0460, h=0.0130, z=cz - 0.0015, rt=0.0050, rb=0.0010)], bevel=0.0008,
+                 interp=1)
+    b.cut(cov, mslot(b, 'cov_sl', [(0.014, 0.0040, 0.008, (sx * 0.0255, -0.1800 + i * 0.0340, 0.0385), (0, -sx * 45, 0))
+                                   for i in range(4) for sx in (1, -1)], segs=4))
+    side(b, 'cov_skirt', [(-0.1500, 0.0300), (-0.0700, 0.0300), (-0.0760, 0.0180, 0.004), (-0.1440, 0.0180, 0.004)],
+         0.0030, r=0.0015, x=-0.0290, mat='primary', round=0.0010)
+    b.rail('rail', 0.150, (0, -0.2000, 0.0420))
+    b.cyl('hinge_pin', 0.0030, 0.0600, (0, -0.0470, 0.0300), axis='X', mat='bare', segs=14)
+    for sx in (1, -1):
+        b.box('hinge_k%d' % sx, (0.0080, 0.0120, 0.0110), (sx * 0.0225, -0.0465, 0.0285), mat='primary', bevel=0.0020)
+        b.cyl('latch%d' % sx, 0.0039, 0.0050, (sx * 0.0290, -0.1990, 0.0310), axis='X', mat='bare', segs=14, bevel=0.0006)
+    # ---------------- fixed rear bridge carrying the rail on to the back of the receiver
+    brg = b.loft('bridge', [dict(y=-0.2965, w=0.0300, h=0.0160, z=0.0320, r=0.0040),
+                            dict(y=-0.2920, w=0.0360, h=0.0200, z=0.0320, r=0.0050),
+                            dict(y=-0.2130, w=0.0360, h=0.0200, z=0.0320, r=0.0050),
+                            dict(y=-0.2095, w=0.0320, h=0.0180, z=0.0320, r=0.0040)], bevel=0.0006, interp=0)
+    b.cut(brg, mslot(b, 'brg_win', [(0.026, 0.0060, 0.060, (0, yy, 0.0330)) for yy in (-0.2720, -0.2350)]))
+    b.rail('rail_rear', 0.080, (0, -0.2900, 0.0420))
+    mcyl(b, 'brg_pin', [(0.0020, 0.0376, (0, -0.2535, 0.0330))], mat='bare', segs=8)
+    # ---------------- steel trunnion collar with cross bolts, rotary barrel latch (left)
+    tsec = dict(w=RX_W + 0.003, h=H + 0.003, z=ZC, rt=0.0130, rb=0.0090)
+    tr = b.loft('trunnion', [dict(y=-0.0240, w=RX_W + 0.0005, h=H + 0.0005, z=ZC, rt=0.0115, rb=0.0075),
+                             dict(tsec, y=-0.0220), dict(tsec, y=-0.0020),
+                             dict(y=0.0000, w=RX_W, h=H, z=ZC, rt=0.0115, rb=0.0075)], mat='metal', bevel=0.0,
+                interp=0)
+    b.cut(tr, mbox(b, 'tr_fl', [((0.0044, 0.0036, 0.0280), (sx * (HW + 0.0015), -0.0185 + k * 0.0065, 0.0040))
+                                for k in range(3) for sx in (1, -1)], bevel=0))
+    b.cut(tr, mbox(b, 'tr_fl_t', [((0.0240, 0.0036, 0.0044), (0, -0.0185 + k * 0.0065, RX_TOP + 0.0015))
+                                  for k in range(3)], bevel=0))
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        b.screw('tr_sc%d' % sx, (sx * (HW + 0.0014), -0.0120, -0.0190), axis=ax, r=0.0030, height=0.0014, kind='torx',
+                mat='bare')
+    b.lathe('qc_knob', [(0.0, 0.0085), (0.0010, 0.0095), (0.0050, 0.0095), (0.0062, 0.0080), (0.0066, 0.0001)],
+            loc=(-HW - 0.0012, -0.0450, 0.0060), axis='X', rot=(0, 0, 180), mat='metal', segs=20)
+    side(b, 'qc_lever', [(-0.0490, 0.0100), (-0.0410, 0.0100), (-0.0395, -0.0140, 0.002), (-0.0505, -0.0140, 0.002)],
+         0.0036, r=0.0015, x=-HW - 0.0088, mat='bare', round=0.0012)
+    # ---------------- raised frames: link port deflector, ejection port lip, charging-slot guide
+    fr = b.profile('link_fr', rrect(-0.1350, -0.0910, 0.0000, 0.0240, 0.0050), 0.0030, loc=(HW + 0.0008, 0, 0),
+                   mat='metal', bevel=0.0005)
+    b.cut(fr, b.profile('link_fr_c', rrect(-0.1300, -0.0960, 0.0040, 0.0220, 0.0040), 0.010, loc=(HW, 0, 0)))
+    side(b, 'deflector', [(-0.1520, -0.0300), (-0.1400, -0.0300), (-0.1400, -0.0100), (-0.1470, -0.0100, 0.003)],
+         0.0070, r=0.0012, x=HW + 0.0020, mat='metal', round=0.0025)
+    gp = b.profile('ch_guide', rrect(-0.2420, -0.1440, 0.0060, 0.0180, 0.0050), 0.0020, loc=(HW + 0.0003, 0, 0),
+                   mat='metal', bevel=0.0004)
+    b.cut(gp, mslot(b, 'ch_guide_c', [(0.088, 0.0070, 0.012, (HW, -0.1920, 0.0120))]))
+    # ---------------- belt container mount rails + front latch (interface, as on the LM-9)
+    mbox(b, 'mount_rails', [((0.0050, 0.110, 0.0060), (sx * 0.0190, -0.1100, RX_BOT - 0.0020)) for sx in (1, -1)],
+         mat='metal', bevel=0.0008)
+    b.box('mount_latch', (0.020, 0.0100, 0.0080), (0, -0.0560, RX_BOT - 0.0020), mat='metal', bevel=0.0010)
+    # ---------------- front sling lug bridging the step down to the handguard
+    lug = side(b, 'front_lug', [(-0.0470, -0.0300, 0.0), (-0.0020, -0.0300, 0.0), (-0.0020, -0.0390, 0.003),
+                                (-0.0300, -0.0390, 0.004), (-0.0470, -0.0335, 0.002)], 0.0300, mat='primary',
+               round=0.0030, bevel=0.0006)
+    b.cut(lug, mslot(b, 'lug_sl', [(0.0160, 0.0036, 0.050, (0, -0.0170, -0.0352))], segs=5))
+    # ---------------- body cross bolts (machined construction, no rivets)
+    mcyl(b, 'xbolts', [(0.0024, RX_W + 0.0014, (0, y, z)) for y, z in ((-0.1500, 0.0200), (-0.0620, 0.0210),
+                                                                     (-0.1850, -0.0270), (-0.0700, -0.0270))],
+         mat='bare', segs=6)
+    # ---------------- polymer trigger housing, squared guard, trigger, three-position selector
+    LW = 0.036
+    th = side(b, 'trig_house', [(-0.1760, -0.0280, 0.0), (-0.2990, -0.0280, 0.0), (-0.2990, -0.0390, 0.0040),
+                                (-0.2930, -0.0460, 0.0030), (-0.1860, -0.0460, 0.0030), (-0.1760, -0.0400, 0.0040)],
+              LW, mat='secondary', round=0.0030, bevel=0.0008)
+    b.cut(th, mbox(b, 'th_gr', [((0.0030, 0.0026, 0.0120), (sx * LW / 2, -0.2560 - i * 0.0080, -0.0385))
+                                for i in range(3) for sx in (1, -1)], bevel=0))
+    side(b, 'guard', [(-0.1800, -0.0440, 0.001), (-0.1800, -0.0740, 0.005), (-0.2270, -0.0800, 0.009),
+                      (-0.2375, -0.0690, 0.005), (-0.2375, -0.0450, 0.0), (-0.2320, -0.0450, 0.0),
+                      (-0.2320, -0.0670, 0.003), (-0.2250, -0.0745, 0.005), (-0.1855, -0.0690, 0.003),
+                      (-0.1855, -0.0440, 0.001)], 0.0140, mat='secondary', round=0.0030, bevel=0.0006)
+    side(b, 'trigger', [(-0.2000, -0.0450), (-0.2015, -0.0540), (-0.2022, -0.0640, 0.0010), (-0.2068, -0.0646, 0.0010),
+                        (-0.2076, -0.0540), (-0.2070, -0.0450)], 0.0060, r=0.0010, mat='bare', round=0.0012, n=2)
+    mcyl(b, 'sel_boss', [(0.0039, LW + 0.0050, (0, -0.2180, -0.0370))], mat='metal', segs=14)
+    for sx in (1, -1):
+        side(b, 'sel%d' % sx, [(-0.2200, -0.0345), (-0.2050, -0.0358, 0.0015), (-0.2050, -0.0382, 0.0015),
+                               (-0.2200, -0.0395)], 0.0026, r=0.0012, x=sx * (LW / 2 + 0.0030), mat='metal',
+             round=0.0008, n=2)
+    mcyl(b, 'th_pins', [(0.0022, LW + 0.0010, (0, -0.1840, -0.0360)), (0.0022, LW + 0.0010, (0, -0.2900, -0.0350))],
+         mat='bare', segs=12)
+    # ---------------- sling loop (rear left), markings
+    b.tube('sling', 0.0058, 0.0034, 0.0030, (-0.0255, -0.2830, 0.0110), axis='X', mat='bare', segs=14, bevel=0)
+    b.text('t_model', 'VARGR LM-7', 0.0036, (HW - 0.0015, -0.0550, 0.0060), side='right')
+    b.text('t_name', 'RAIDER', 0.0026, (HW - 0.0015, -0.0550, -0.0020), side='right')
+    b.text('t_cal', '5.56 BELT', 0.0020, (HW - 0.0015, -0.0550, -0.0110), side='right')
+    b.text('t_ser', 'VG 07-2260', 0.0026, (-FX, -0.2400, -0.0050), side='left')
+    b.text('t_sel', 'S', 0.0026, (-LW / 2 - 0.0001, -0.2290, -0.0370), side='left')
+    b.text('t_sel1', '1', 0.0026, (-LW / 2 - 0.0001, -0.2010, -0.0325), side='left')
+    b.text('t_selA', 'A', 0.0026, (-LW / 2 - 0.0001, -0.2010, -0.0420), side='left', mat='accent')
+    # ---------------- anim_bolt: bolt carrier (seen through the ejection port) + folding charging paddle
+    bolt = b.box('bolt', (0.0200, 0.0800, 0.0160), (0.0098, -0.1120, -0.0200), mat='bare', bevel=0.0010, node='anim_bolt')
+    b.cut(bolt, mbox(b, 'bolt_gr', [((0.0030, 0.0022, 0.0200), (0.0198, -0.1340 + i * 0.0050, -0.0200)) for i in range(5)],
+                     bevel=0))
+    b.box('extractor', (0.0030, 0.0120, 0.0040), (0.0200, -0.0800, -0.0160), mat='metal', bevel=0.0004, node='anim_bolt')
+    b.cyl('ch_stem', 0.0030, 0.0160, (HW + 0.0030, -0.1580, 0.0120), axis='X', mat='metal', segs=14, node='anim_bolt')
+    b.loft('ch_paddle', [dict(y=-0.1800, w=0.0036, h=0.0100, x=HW + 0.0100, z=0.0120, r=0.0016),
+                         dict(y=-0.1720, w=0.0044, h=0.0170, x=HW + 0.0102, z=0.0120, r=0.0020),
+                         dict(y=-0.1560, w=0.0050, h=0.0170, x=HW + 0.0105, z=0.0120, r=0.0022),
+                         dict(y=-0.1500, w=0.0090, h=0.0130, x=HW + 0.0125, z=0.0120, r=0.0030)],
+           mat='metal', bevel=0.0004, node='anim_bolt', interp=2)
+    # ---------------- sockets / fx (identical to lmg_receiver)
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['lmg'], default='lmg_barrel_std')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['lmg'], default='lmg_hg_heatshield')
+    b.socket('stock', (0, -0.300, -0.004), slot='stock', tags=['lmg'], default='lmg_stock_polymer')
+    b.socket('grip', (0, -0.245, -0.046), slot='grip', tags=['ar_grip'], default='grip_std')
+    b.socket('magazine', (0, -0.110, RX_BOT), slot='magazine', tags=['lmg'], default='lmg_belt_100', label='Belt')
+    b.socket('optic', (0, -0.125, 0.0515), slot='optic', tags=['pic'], default='opt_holo')
+    b.fx('eject', (HW, -0.112, -0.020))
+    b.fx('sight', (0, -0.125, 0.0515))
+    b.fx('hand_r', (0, -0.2805, -0.085), rot=(-18, 0, 0))

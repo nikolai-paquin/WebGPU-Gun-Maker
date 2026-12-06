@@ -919,3 +919,163 @@ def rifle_mag_drum_60(b):
                          dict(y=DY + 0.024, w=0.046, h=0.010, z=DZ - R + 0.003, r=0.0035)], mat='secondary',
            bevel=0.0010, interp=0)
     mag_rounds(b, c, 2)
+
+
+# ============================================================================ second receiver: heavy support variant
+def bar(b, name, y0, y1, z0, z1, x, w, mat='primary', r=None, bevel=0.0004):
+    """Cheap raised bar / pad on a side face: a short loft from y0 to y1 spanning z0..z1, w thick, centred at x."""
+    h = z1 - z0
+    r = min(w, h) * 0.42 if r is None else r
+    sec = dict(w=w, h=h, x=x, z=(z0 + z1) / 2, r=r)
+    return b.loft(name, [dict(sec, y=y0), dict(sec, y=y1)], mat=mat, bevel=bevel, segs=2, interp=0)
+
+
+@part(id="rifle_receiver_bulwark", name="Kestrel SR-5H Bulwark Receiver", slot="receiver",
+      base=dict(damage=35, fireRate=600, recoil=0.95, spread=0.9, adsTime=0.32, mobility=0.92, range=80,
+                velocity=890, loudness=1.0, modes=["auto", "semi"], caliber="5.56x45"),
+      desc="Heavy-profile support receiver with a bolted trunnion, braced magwell and a bolt-mounted charging "
+           "handle: slower, steadier fire at the cost of weight.")
+def rifle_receiver_bulwark(b):
+    # ================================================================ upper: square-shouldered, full length to the
+    # buffer face (no rear charging handle), heavy bolted trunnion block at the front
+    ZC, H = 0.00425, 0.0325                     # z -0.012 .. +0.0205 (rail base)
+    UX = 0.0156                                 # half width of the main section
+    up = b.loft('upper', [
+        dict(y=-0.2000, w=0.0292, h=H, z=ZC, rt=0.0052, rb=0.0015),
+        dict(y=-0.1960, w=0.0312, h=H, z=ZC, rt=0.0036, rb=0.0015),
+        dict(y=-0.1200, w=0.0312, h=H, z=ZC, rt=0.0036, rb=0.0015),
+        dict(y=-0.0520, w=0.0312, h=H, z=ZC, rt=0.0036, rb=0.0015),
+        dict(y=-0.0470, w=0.0342, h=H, z=ZC, rt=0.0046, rb=0.0016),
+        dict(y=0.0000, w=0.0342, h=H, z=ZC, rt=0.0046, rb=0.0016)], bevel=0.0007)
+    # long ejection port with a machined surround (right)
+    b.cut(up, b.profile('port_sur', fillet([(-0.1150, -0.0100), (-0.0470, -0.0100), (-0.0470, 0.0128),
+                                            (-0.1080, 0.0128), (-0.1150, 0.0060)], 0.0030), 0.010, loc=(0.0200, 0, 0)))
+    b.cut(up, b.profile('port_cut', fillet([(-0.1110, -0.0068), (-0.0505, -0.0068), (-0.0505, 0.0100),
+                                            (-0.1060, 0.0100), (-0.1110, 0.0050)], 0.0022), 0.016, loc=(0.0140, 0, 0)))
+    # milled lightening pockets (left: one long panel; right: rear panel behind the deflector)
+    b.cut(up, b.profile('pk_l', fillet([(-0.1880, -0.0070), (-0.0600, -0.0070), (-0.0540, -0.0010), (-0.0540, 0.0085),
+                                        (-0.1880, 0.0085)], 0.0028), 0.010, loc=(-0.0191, 0, 0)))
+    b.cut(up, b.profile('pk_r', fillet([(-0.1880, -0.0070), (-0.1400, -0.0070), (-0.1340, -0.0010), (-0.1340, 0.0085),
+                                        (-0.1880, 0.0085)], 0.0028), 0.010, loc=(0.0191, 0, 0)))
+    b.cut(up, mbox(b, 'pk_vents', [((0.0030, 0.0024, 0.0100), (-0.0142, -0.1790 + i * 0.0068, 0.0008), (-28, 0, 0))
+                                   for i in range(3)]))
+    # raised stiffening ribs under the rail (both sides) and along the left pocket
+    for sx in (1, -1):
+        bar(b, 'rib_t%d' % sx, -0.1920, -0.0540, 0.0118, 0.0162, sx * (UX + 0.0004), 0.0026)
+    bar(b, 'rib_l', -0.1500, -0.0700, -0.0030, 0.0010, -(UX - 0.0010), 0.0022)
+    b.rail('top_rail', 0.196, (0, -0.198, 0.0205))
+    # trunnion block: four cross bolts per side and a witness groove
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        for (y, z) in ((-0.0370, 0.0100), (-0.0115, -0.0050)):
+            b.screw('tr_sc%d_%d' % (sx, int(-y * 1e4)), (sx * 0.0170, y, z), axis=ax, r=0.0030, height=0.0012)
+        mcyl(b, 'tr_pin%d' % sx, [(0.0022, 0.0010, (sx * 0.0173, y, z)) for (y, z) in ((-0.0370, -0.0050), (-0.0115, 0.0100))],
+             mat='bare', segs=12)
+    b.cut(up, mslot(b, 'tr_groove', [(0.0200, 0.0014, 0.0016, (sx * 0.0171, -0.0242, 0.0025), (90, 0, 0)) for sx in (1, -1)]))
+    # blocky brass deflector behind the port and a shell guide ledge under it
+    side(b, 'deflector', [(-0.1130, -0.0060), (-0.1130, 0.0118), (-0.1250, 0.0118, 0.004), (-0.1330, 0.0040, 0.004),
+                          (-0.1330, -0.0060)], 0.0080, r=0.0015, x=0.0160, mat='primary', round=0.0020, n=2)
+    bar(b, 'port_ledge', -0.1100, -0.0510, -0.0098, -0.0078, 0.0160, 0.0036, mat='metal', r=0.0007)
+    # bolt carrier with the charging handle riding in the port (all animated)
+    car = b.box('carrier', (0.019, 0.090, 0.014), (0.0015, -0.107, 0.002), mat='bare', bevel=0.0010, node='anim_bolt')
+    b.cut(car, mslot(b, 'car_cut', [(0.030, 0.0036, 0.0030, (0.0110, -0.1000, -0.0015)),
+                                     (0.030, 0.0036, 0.0030, (0.0110, -0.1000, 0.0055))]))
+    b.cyl('bolt_head', 0.0062, 0.020, (0.0040, -0.052, 0.002), mat='bare', segs=18, node='anim_bolt')
+    b.box('extractor', (0.0020, 0.012, 0.0030), (0.0095, -0.0500, 0.0060), mat='metal', bevel=0.0003, node='anim_bolt')
+    b.cyl('ch_stem', 0.0034, 0.0150, (0.0165, -0.0720, 0.0020), axis='X', mat='metal', segs=16, node='anim_bolt')
+    knob = [(0.0, 0.0036), (0.0012, 0.0050), (0.0030, 0.0058)]
+    s = 0.0036
+    while s < 0.0100:
+        knob += [(s, 0.0060), (s + 0.0005, 0.0064), (s + 0.0013, 0.0064), (s + 0.0018, 0.0060)]
+        s += 0.0022
+    knob += [(0.0108, 0.0058), (0.0122, 0.0044), (0.0128, 0.0001)]
+    b.lathe('ch_knob', knob, loc=(0.0225, -0.0720, 0.0020), axis='X', mat='metal', segs=24, node='anim_bolt')
+    # rear bridge: sling plate (left), take-down latch on top of the buffer face
+    b.cyl('qd_l', 0.0062, 0.0030, (-0.0152, -0.1905, 0.0030), axis='X', mat='metal', segs=20, bevel=0.0005)
+    b.cyl('qd_l_in', 0.0030, 0.0034, (-0.0156, -0.1905, 0.0030), axis='X', mat='secondary', segs=12)
+    b.screw('br_sc', (0.0150, -0.1905, 0.0030), axis='X', r=0.0030, height=0.0012, kind='torx')
+    # inspection plate in the right rear pocket (carries the name), riveted at both ends
+    bar(b, 'insp_plate', -0.1800, -0.1400, -0.0052, 0.0068, 0.0150, 0.0016, r=0.0007)
+    mcyl(b, 'insp_riv', [(0.0013, 0.0008, (0.0160, y, 0.0008)) for y in (-0.1770, -0.1430)], mat='bare', segs=10)
+
+    # ================================================================ lower: billet, magwell braced to the trunnion
+    LW = 0.029
+    lower = side(b, 'lower', [(-0.004, -0.012, 0.0), (-0.200, -0.012, 0.0), (-0.200, -0.0190, 0.0030),
+                              (-0.212, -0.0235, 0.0030), (-0.212, -0.030, 0.0012), (-0.100, -0.030, 0.0),
+                              (-0.100, -0.044, 0.0), (-0.034, -0.044, 0.0), (-0.0075, -0.0200, 0.0040),
+                              (-0.004, -0.0165, 0.0020)],
+                 LW, round=0.0025, bevel=0.0008)
+    mw = side(b, 'magwell', [(-0.1040, -0.0150, 0.0015), (-0.1040, -0.0500, 0.0030), (-0.0995, -0.0555, 0.0030),
+                             (-0.0290, -0.0555, 0.0040), (-0.0245, -0.0490, 0.0040), (-0.0060, -0.0215, 0.0040),
+                             (-0.0060, -0.0150, 0.0015)], 0.0336, round=0.0030, bevel=0.0008)
+    for tg in (lower, mw):
+        b.cut(tg, b.box('mw_cut', (0.0234, 0.062, 0.060), (0, -0.066, -0.040)))
+        # open triangle between the magwell front wall and the brace strut
+        b.cut(tg, b.profile('brace_win', fillet([(-0.0295, -0.0265), (-0.0295, -0.0445), (-0.0188, -0.0265)], 0.0022),
+                            0.06))
+    b.cut(mw, zloft(b, 'mw_funnel', [dict(z=-0.0620, w=0.0300, d=0.0700, r=0.004),
+                                     dict(z=-0.0560, w=0.0286, d=0.0680, r=0.003),
+                                     dict(z=-0.0490, w=0.0234, d=0.0620, r=0.001)], yc=-0.066, bevel=0, interp=1))
+    # raised lip around the magwell mouth and a rib along the brace strut
+    lip = bar(b, 'mw_lip', -0.1052, -0.0272, -0.0568, -0.0518, 0.0, 0.0362, r=0.0016, bevel=0.0005)
+    b.cut(lip, b.box('lip_cut', (0.0286, 0.0680, 0.02), (0, -0.066, -0.055)))
+    for sx in (1, -1):
+        b.loft('brace_rib%d' % sx, [dict(y=0.0, w=0.0020, h=0.0030, x=sx * 0.0170, r=0.0009),
+                                    dict(y=0.0240, w=0.0020, h=0.0030, x=sx * 0.0170, r=0.0009)],
+               loc=(0, -0.0262, -0.0468), rot=(56.0, 0, 0), bevel=0.0003, segs=2, interp=0)
+    # raked grip grooves on the magwell flanks
+    for sx in (1, -1):   # recessed flank panels (markings) above a row of raked grip cuts
+        b.cut(mw, b.profile('mw_pk%d' % sx, fillet([(-0.0990, -0.0290), (-0.0370, -0.0290), (-0.0370, -0.0190),
+                                                   (-0.0990, -0.0190)], 0.0025, 2), 0.012, loc=(sx * 0.0212, 0, 0)))
+    b.cut(mw, mbox(b, 'mw_gr', [((0.0044, 0.0034, 0.0170), (sx * 0.0168, -0.0900 + i * 0.0130, -0.0415), (-31, 0, 0))
+                                for i in range(4) for sx in (1, -1)]))
+    # serrated front strap on the brace
+    b.cut(mw, mbox(b, 'brace_ser', [((0.0220, 0.0030, 0.0012), (0, -0.0228 + i * 0.0030, -0.0468 + i * 0.0050), (-31, 0, 0))
+                                    for i in range(5)]))
+    # winter trigger guard: squared, deep, flat-bottomed
+    side(b, 'guard', [(-0.1000, -0.0460, 0.0), (-0.1000, -0.0665, 0.0040), (-0.1440, -0.0665, 0.0070),
+                      (-0.1535, -0.0540, 0.0050), (-0.1535, -0.0295, 0.0), (-0.1485, -0.0295, 0.0),
+                      (-0.1485, -0.0520, 0.0040), (-0.1420, -0.0615, 0.0050), (-0.1050, -0.0615, 0.0030),
+                      (-0.1050, -0.0460, 0.0)], 0.0130, mat='primary', round=0.0028, bevel=0.0006)
+    # straight flat-faced trigger
+    side(b, 'trigger', [(-0.1140, -0.0285), (-0.1156, -0.0370), (-0.1166, -0.0440), (-0.1152, -0.0500, 0.0008),
+                        (-0.1140, -0.0528, 0.0008), (-0.1186, -0.0532, 0.0010), (-0.1226, -0.0480), (-0.1238, -0.0400),
+                        (-0.1236, -0.0285)], 0.0068, r=0.0012, mat='metal', round=0.0014, n=2)
+    # pins: big hex-headed take-down bolts front and rear, small fire-control pins
+    for sx, ax in ((1, 'X'), (-1, '-X')):
+        b.screw('td_f%d' % sx, (sx * 0.0168, -0.0170, -0.0215), axis=ax, r=0.0034, height=0.0012, mat='bare')
+        b.screw('td_r%d' % sx, (sx * LW / 2, -0.1880, -0.0190), axis=ax, r=0.0038, height=0.0014, mat='bare')
+    PINS = [(-0.1230, -0.0220, 0.0024, 0.0042), (-0.1370, -0.0195, 0.0024, 0.0042)]
+    mcyl(b, 'pin_boss', [(rb, LW + 0.0008, (0, y, z)) for (y, z, rp, rb) in PINS], mat='primary', segs=18)
+    mcyl(b, 'pins', [(rp, LW + 0.0020, (0, y, z)) for (y, z, rp, rb) in PINS], mat='bare', segs=14)
+    # selector: long 3-position lever on the left, stub on the right
+    mcyl(b, 'sel_boss', [(0.0052, LW + 0.0018, (0, -0.1560, -0.0200))], mat='metal', segs=20)
+    side(b, 'sel_l', [(-0.1570, -0.0165), (-0.1360, -0.0182, 0.0018), (-0.1350, -0.0210, 0.0018), (-0.1570, -0.0235)],
+         0.0028, r=0.0012, x=-0.0166, mat='metal', round=0.0008, n=2)
+    side(b, 'sel_r', [(-0.1548, -0.0178), (-0.1660, -0.0186, 0.0012), (-0.1665, -0.0214, 0.0012), (-0.1548, -0.0222)],
+         0.0024, r=0.0010, x=0.0164, mat='metal', round=0.0008, n=2)
+    mcyl(b, 'sel_dots', [(0.0009, 0.0006, (-LW / 2 - 0.0002, y, z)) for (y, z) in ((-0.1300, -0.0150), (-0.1290, -0.0200),
+                                                                               (-0.1310, -0.0250))], mat='accent', segs=8)
+    # magazine release (right): rectangular serrated pad in a fence
+    bar(b, 'mr_fence', -0.1195, -0.1045, -0.0285, -0.0165, 0.0150, 0.0022, r=0.0010)
+    mr = side(b, 'mag_rel', rrect(-0.1175, -0.1065, -0.0268, -0.0182, 0.0016), 0.0030, x=0.0162, mat='metal', round=0.0008, n=2)
+    b.cut(mr, mbox(b, 'mr_ser', [((0.0014, 0.0008, 0.0100), (0.0178, -0.1158 + k * 0.0019, -0.0225)) for k in range(5)]))
+    # bolt catch (left): big paddle
+    bar(b, 'bc_boss', -0.0990, -0.0850, -0.0215, -0.0130, -0.0160, 0.0024, r=0.0010)
+    bc = side(b, 'bolt_catch', [(-0.0975, -0.0140), (-0.0860, -0.0140, 0.002), (-0.0850, -0.0285, 0.004), (-0.0985, -0.0285, 0.004)],
+              0.0028, r=0.0010, x=-0.0182, mat='metal', round=0.0008, n=2)
+    b.cut(bc, mbox(b, 'bc_ser', [((0.0012, 0.0110, 0.0007), (-0.0197, -0.0917, -0.0205 - i * 0.0020)) for i in range(4)]))
+    # markings
+    b.text('t_model', 'KESTREL SR-5H', 0.0027, (0.0154, -0.0680, -0.0240), side='right')
+    b.text('t_name', 'BULWARK', 0.0026, (0.0158, -0.1600, 0.0010), side='right')
+    b.text('t_cal', 'CAL 5.56x45', 0.0021, (-0.0154, -0.0680, -0.0240), side='left')
+    b.text('t_serial', 'KB-22061', 0.0024, (-0.0146, -0.1200, 0.0055), side='left')
+    b.text('t_auto', 'S  1  A', 0.0018, (-LW / 2 - 0.0001, -0.1180, -0.0200), side='left')
+    # ---------------------------------------------------------------- sockets / fx
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['rifle'], default='rifle_barrel_145')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['rifle'], default='rifle_hg_13')
+    b.socket('stock', (0, -0.200, 0), slot='stock', tags=['rifle'], default='rifle_stock_collapsible')
+    b.socket('grip', (0, -0.160, -0.030), slot='grip', tags=['ar_grip'], default='grip_std')
+    b.socket('magazine', (0, -0.066, -0.012), slot='magazine', tags=['rifle'], default='rifle_mag_30')
+    b.socket('optic', (0, -0.090, 0.030), slot='optic', tags=['pic'], default='opt_holo')
+    b.fx('eject', (0.016, -0.078, 0.002))
+    b.fx('sight', (0, -0.090, 0.030))

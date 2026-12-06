@@ -1078,6 +1078,175 @@
     "ao": "parts/maps/sniper_barrel_sd_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "sniper_receiver_shrike",
+   "name": "Corvane CR-5 Shrike",
+   "slot": "receiver",
+   "group": "sniper",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SNIPER",
+    "boltTravel": 0.085
+   },
+   "base": {
+    "damage": 88,
+    "fireRate": 80,
+    "recoil": 3.3,
+    "spread": 2.3,
+    "adsTime": 0.32,
+    "mobility": 0.96,
+    "range": 270,
+    "velocity": 840,
+    "loudness": 1.35,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "7.62x51",
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 0.62,
+    "pellets": 1,
+    "feed": "mag",
+    "adsSpread": 0.012
+   },
+   "desc": "Lightweight straight-pull action with flat fluted flanks and a skeleton rail in a slotted alloy chassis: much faster to cycle and carry than the CR-7, but it hits a little softer and kicks harder.",
+   "file": "parts/sniper_receiver_shrike.glb",
+   "thumb": "parts/thumbs/sniper_receiver_shrike.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_barrel_24",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_fe_mlok",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.034,
+      0.188
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "sniper"
+     ],
+     "default": "sniper_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.081
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.006,
+      0.076
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.13
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.0728,
+      0.2234
+     ]
+    }
+   ],
+   "nodes": [
+    "sniper_receiver_shrike_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.065,
+     -0.0
+    ],
+    "max": [
+     0.0685,
+     0.03,
+     0.25
+    ]
+   },
+   "tris": 19980,
+   "maps": {
+    "ao": "parts/maps/sniper_receiver_shrike_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

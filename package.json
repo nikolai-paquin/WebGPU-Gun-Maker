@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "parts": "for g in addons amr attachments battle breacher carbine extras lmg marksman pdw pistol revolver rifle shotgun smg sniper trench; do bash blender/run.sh --group $g --bake || exit 1; done",
+    "parts": "for g in addons amr attachments battle breacher carbine extras grips lmg marksman offsets pdw pistol revolver rifle shotgun smg sniper trench; do bash blender/run.sh --group $g --bake || exit 1; done",
     "textures": "node harness/compress-textures.mjs",
     "task": "node harness/run.mjs"
   },

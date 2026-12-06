@@ -31,7 +31,7 @@ const EXPLODE: Record<string, [number, number, number]> = {
   grip: [0, -0.06, 0.01], magazine: [0, -0.10, 0], optic: [0, 0.07, 0], rail: [0, 0.035, 0],
   accessory: [0, 0.045, 0], slide: [0, 0.055, 0],
   choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09], underbarrel: [0, -0.08, -0.02], jaw: [0.09, 0, 0], carrier: [-0.06, 0, 0],
-  piggyback: [0, 0.05, 0], cover: [0, -0.05, 0],
+  piggyback: [0, 0.05, 0], cover: [0, -0.05, 0], offset: [0.06, 0.03, 0],
 };
 
 export class Weapon {
@@ -123,6 +123,19 @@ export class Weapon {
     if (best) return best;
     for (const p of this.parts.values()) if (p.def.slot === 'slide' && p.fx.get('sight')) return p.fx.get('sight')!;
     return this.parts.get('')!.fx.get('sight') ?? this.root;
+  }
+
+  /** A 1x sight on an offset mount beside the main optic: where it is, how far it leans (radians, + = to the right) and its reticle. */
+  sideSight(): { pos: THREE.Vector3; roll: number; reticle: string } | null {
+    for (const p of this.parts.values()) {
+      const m = p.def.slot === 'offset' ? p.fx.get('sight') : undefined;
+      if (!m) continue;
+      this.root.updateWorldMatrix(true, true);
+      const q = this.root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(m.getWorldQuaternion(new THREE.Quaternion()));
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+      return { pos: this.local(m), roll: Math.atan2(up.x, up.y), reticle: (p.def.props.reticle as string) ?? 'dot' };
+    }
+    return null;
   }
 
   sightLocal(): THREE.Vector3 {

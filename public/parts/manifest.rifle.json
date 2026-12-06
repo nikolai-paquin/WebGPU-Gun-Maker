@@ -1133,6 +1133,159 @@
     "ao": "parts/maps/rifle_mag_drum_60_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "rifle_receiver_bulwark",
+   "name": "Kestrel SR-5H Bulwark Receiver",
+   "slot": "receiver",
+   "group": "rifle",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 35,
+    "fireRate": 600,
+    "recoil": 0.95,
+    "spread": 0.9,
+    "adsTime": 0.32,
+    "mobility": 0.92,
+    "range": 80,
+    "velocity": 890,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.56x45"
+   },
+   "desc": "Heavy-profile support receiver with a bolted trunnion, braced magwell and a bolt-mounted charging handle: slower, steadier fire at the cost of weight.",
+   "file": "parts/rifle_receiver_bulwark.glb",
+   "thumb": "parts/thumbs/rifle_receiver_bulwark.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_barrel_145",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_hg_13",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_stock_collapsible",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.2
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.03,
+      0.16
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "rifle"
+     ],
+     "default": "rifle_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.066
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.016,
+      0.002,
+      0.078
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.09
+     ]
+    }
+   ],
+   "nodes": [
+    "rifle_receiver_bulwark_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0196,
+     -0.0665,
+     -0.0
+    ],
+    "max": [
+     0.0353,
+     0.03,
+     0.212
+    ]
+   },
+   "tris": 20176,
+   "maps": {
+    "ao": "parts/maps/rifle_receiver_bulwark_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

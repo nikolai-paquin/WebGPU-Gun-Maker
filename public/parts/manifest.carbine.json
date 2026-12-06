@@ -134,6 +134,20 @@
       -0.011,
       0.095
      ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_hg_cap",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
     }
    ],
    "fx": [
@@ -901,6 +915,430 @@
    "tris": 2052,
    "maps": {
     "ao": "parts/maps/carbine_ub_rail_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_hg_cap",
+   "name": "Nose Cap",
+   "slot": "handguard",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Short polymer cap that closes off the shroud's nose. The baseline.",
+   "file": "parts/carbine_hg_cap.glb",
+   "thumb": "parts/thumbs/carbine_hg_cap.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "carbine_hg_cap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0305,
+     -0.0229,
+     -0.0365
+    ],
+    "max": [
+     0.029,
+     0.0355,
+     0.005
+    ]
+   },
+   "tris": 2968,
+   "maps": {
+    "ao": "parts/maps/carbine_hg_cap_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "carbine_hg_vent",
+   "name": "Vented Shroud Extension",
+   "slot": "handguard",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.03,
+    "mobility": -0.02,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slotted alloy extension that carries the top rail forward and adds three accessory faces.",
+   "file": "parts/carbine_hg_vent.glb",
+   "thumb": "parts/thumbs/carbine_hg_vent.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0228,
+      -0.076
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.027,
+      0.0035,
+      -0.062
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.027,
+      0.0035,
+      -0.062
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Front Sight",
+     "pos": [
+      0.0,
+      0.046,
+      -0.063
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "carbine_hg_vent_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0296,
+     -0.0228,
+     -0.128
+    ],
+    "max": [
+     0.0296,
+     0.046,
+     0.005
+    ]
+   },
+   "tris": 6796,
+   "maps": {
+    "ao": "parts/maps/carbine_hg_vent_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_hg_shield",
+   "name": "Perforated Heat Shield",
+   "slot": "handguard",
+   "group": "carbine",
+   "fits": [
+    "carbine"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.04,
+    "mobility": -0.05,
+    "adsTime": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long box-section heat shield, drilled all over. Front-heavy and steady.",
+   "file": "parts/carbine_hg_shield.glb",
+   "thumb": "parts/thumbs/carbine_hg_shield.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0228,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.027,
+      0.007,
+      -0.075
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.027,
+      0.007,
+      -0.075
+     ]
+    }
+   ],
+   "fx": [],
+   "nodes": [
+    "carbine_hg_shield_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0296,
+     -0.0228,
+     -0.152
+    ],
+    "max": [
+     0.0296,
+     0.0375,
+     0.005
+    ]
+   },
+   "tris": 9040,
+   "maps": {
+    "ao": "parts/maps/carbine_hg_shield_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "carbine_receiver_bastion",
+   "name": "Cinder ARC-7H Bastion Receiver",
+   "slot": "receiver",
+   "group": "carbine",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "CARBINE",
+    "boltTravel": 0.035
+   },
+   "base": {
+    "damage": 35,
+    "fireRate": 600,
+    "recoil": 0.85,
+    "spread": 1.0,
+    "adsTime": 0.3,
+    "mobility": 0.88,
+    "range": 68,
+    "velocity": 860,
+    "loudness": 1.05,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "6.8 CL",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag"
+   },
+   "desc": "Support variant with a finned heat-sink shroud and a closed, side-charged action: slower, steadier fire.",
+   "file": "parts/carbine_receiver_bastion.glb",
+   "thumb": "parts/thumbs/carbine_receiver_bastion.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_barrel_short",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_stock_thumbhole",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.052,
+      0.205
+     ]
+    },
+    {
+     "name": "underbarrel",
+     "slot": "underbarrel",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_ub_launcher",
+     "label": "Under-barrel",
+     "pos": [
+      0.0,
+      -0.026,
+      0.07
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_tube_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.046,
+      0.215
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0273,
+      -0.011,
+      0.095
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0273,
+      -0.011,
+      0.095
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "carbine"
+     ],
+     "default": "carbine_hg_cap",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.024,
+      0.01,
+      0.205
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0625,
+      0.376
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.054,
+      0.07
+     ]
+    }
+   ],
+   "nodes": [
+    "carbine_receiver_bastion_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0287,
+     -0.1042,
+     -0.0
+    ],
+    "max": [
+     0.0405,
+     0.0732,
+     0.406
+    ]
+   },
+   "tris": 15340,
+   "maps": {
+    "ao": "parts/maps/carbine_receiver_bastion_ao.webp",
     "size": 1024
    }
   }

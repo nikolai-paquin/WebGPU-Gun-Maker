@@ -24,7 +24,20 @@
    "desc": "Boxy uncooled thermal weapon sight with a rubber eyecup. Sees heat through smoke, slow and heavy to bring up.",
    "file": "parts/opt_thermal.glb",
    "thumb": "parts/thumbs/opt_thermal.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.037,
+      0.02,
+      -0.008
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -45,12 +58,12 @@
      -0.1075
     ],
     "max": [
-     0.0323,
+     0.0442,
      0.0696,
      0.123
     ]
    },
-   "tris": 20060,
+   "tris": 20228,
    "maps": {
     "ao": "parts/maps/opt_thermal_ao.webp",
     "size": 1024
@@ -90,6 +103,18 @@
       0.069,
       0.045
      ]
+    },
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.027,
+      0.0205,
+      0.045
+     ]
     }
    ],
    "fx": [
@@ -112,12 +137,12 @@
      -0.232
     ],
     "max": [
-     0.033,
+     0.0342,
      0.076,
      0.191
     ]
    },
-   "tris": 29320,
+   "tris": 29480,
    "maps": {
     "ao": "parts/maps/opt_scope_12x_ao.webp",
     "size": 1024
@@ -145,7 +170,20 @@
    "desc": "Holographic sight with a 3x flip magnifier on one shared base. Reach of a prism, bulk of two optics.",
    "file": "parts/opt_holo_mag.glb",
    "thumb": "parts/thumbs/opt_holo_mag.png",
-   "sockets": [],
+   "sockets": [
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.03,
+      0.014,
+      0.017
+     ]
+    }
+   ],
    "fx": [
     {
      "name": "sight",
@@ -166,12 +204,12 @@
      -0.078
     ],
     "max": [
-     0.0264,
+     0.0372,
      0.0579,
      0.104
     ]
    },
-   "tris": 24546,
+   "tris": 24706,
    "maps": {
     "ao": "parts/maps/opt_holo_mag_ao.webp",
     "size": 1024

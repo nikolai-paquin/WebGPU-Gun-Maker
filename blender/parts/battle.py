@@ -763,3 +763,136 @@ def battle_mag_20(b):
       desc="Long steel 30-rounder. More to shoot, heavier and slower to change.")
 def battle_mag_30(b):
     box_mag(b, 30, 0.1380)
+
+
+# ============================================================================ second receiver: designated-marksman variant
+@part(id="battle_receiver_longwatch", name="Vane DM-52 Longwatch", slot="receiver",
+      base=dict(damage=54, fireRate=360, recoil=2.1, spread=0.9, adsTime=0.34, mobility=0.84, range=145,
+                velocity=890, loudness=1.2, modes=["semi"], caliber="7.7 LR",
+                **{"class": "rifle"}, action="auto", feed="mag", pellets=1, adsSpread=0.05),
+      props=dict(platform="BATTLE", boltTravel=0.075),
+      desc="Closed-top milled marksman action with a full-length scope rail, side ejection and a drum rear sight: "
+           "semi-automatic only, harder hitting and more precise, slower to handle.")
+def battle_receiver_longwatch(b):
+    TOP = 0.0180                                   # milled body top; the ribbed cover carries the rail base up to RAIL_Z
+    # ================================================================ milled body, square shouldered, closed top
+    body = b.loft('rcv', [S(-0.2500, 0.0230, 0.0230, 0.006, 0.0040),
+                          S(-0.2440, 0.0290, 0.0290, 0.005, 0.0035, rt=0.006, rb=0.003),
+                          S(-0.2300, 0.0300, 0.0300, 0.004, 0.0030, rt=0.0045, rb=0.003),
+                          S(-0.0500, 0.0300, 0.0300, 0.004, 0.0030, rt=0.0045, rb=0.003),
+                          S(-0.0460, 0.0300, 0.0300, 0.004, 0.0030, rt=0.0045, rb=0.003)], mat='primary', bevel=0.0008,
+                  interp=1)
+    # side ejection port (right): deep pocket the bolt carrier runs in
+    cut_each(b, body, [b.profile('port', fillet([(-0.1790, 0.0000), (-0.0780, 0.0000), (-0.0780, 0.0135),
+                                                 (-0.1730, 0.0135), (-0.1790, 0.0080)], 0.0028), 0.0170, loc=(0.0118, 0, 0))])
+    # milled panels: long one on the left for the markings, short one behind the port on the right
+    cut_each(b, body, [b.profile('pk_l', fillet([(-0.2360, -0.0030), (-0.0700, -0.0030), (-0.0640, 0.0030), (-0.0640, 0.0125),
+                                                 (-0.2360, 0.0125)], 0.0030), 0.010, loc=(-0.0188, 0, 0))])
+    cut_each(b, body, [b.profile('pk_r', fillet([(-0.2360, -0.0030), (-0.1980, -0.0030), (-0.1930, 0.0030), (-0.1930, 0.0125),
+                                                 (-0.2360, 0.0125)], 0.0030), 0.010, loc=(0.0188, 0, 0))])
+    # barrel trunnion: rounded-square block with a clamp slot and cross bolts
+    tr = b.loft('trunnion', [S(-0.0480, 0.0300, 0.0300, 0.006, 0.0030, rt=0.008), S(-0.0440, 0.0336, 0.0340, 0.008, 0.0030, rt=0.012),
+                             S(-0.0030, 0.0336, 0.0340, 0.008, 0.0030, rt=0.012), S(0.0000, 0.0316, 0.0320, 0.008, 0.0030, rt=0.012)],
+                mat='primary', bevel=0.0006, interp=1)
+    cut_each(b, tr, [mslot(b, 'tr_slot', [(0.0200, 0.0016, 0.0030, (-0.0168, -0.0230, 0.0120))])])
+    screws(b, 'tr_s', [(0.0166, -0.0350, 0.0120), (0.0166, -0.0110, 0.0120)], axis='X', r=0.0024, kind='hex', mat='bare', height=0.0012)
+    screws(b, 'tr_sl', [(-0.0168, -0.0350, 0.0070)], axis='-X', r=0.0026, kind='hex', mat='bare', height=0.0012)
+    # two shrunk-on bands and a flat sighting rib on top of the trunnion
+    for k, y in enumerate((-0.0420, -0.0080)):
+        b.loft('tr_band%d' % k, [S(y - 0.0030, 0.0350, 0.0354, 0.0085, 0.0030, rt=0.0125), S(y + 0.0030, 0.0350, 0.0354, 0.0085, 0.0030, rt=0.0125)],
+               mat='metal', bevel=0.0004, interp=0, segs=5)
+    b.loft('tr_rib', [S(-0.0390, 0.0090, 0.0024, 0.0010, 0.0204), S(-0.0110, 0.0090, 0.0024, 0.0010, 0.0204)],
+           mat='metal', bevel=0.0003, interp=0, segs=2)
+    # ribbed top cover with the full-length rail
+    cov = b.loft('cover', [S(-0.2060, 0.0240, 0.0060, 0.002, 0.0200, rt=0.0050), S(-0.2000, 0.0270, 0.0080, 0.002, 0.0200, rt=0.0070),
+                           S(-0.0540, 0.0270, 0.0080, 0.002, 0.0200, rt=0.0070), S(-0.0480, 0.0240, 0.0060, 0.002, 0.0200, rt=0.0050)],
+                 mat='metal', bevel=0.0005, interp=1)
+    cut_each(b, cov, [mbox(b, 'cov_gr', [((0.0400, 0.0030, 0.0030), (0, -0.1900 + i * 0.0145, 0.0235)) for i in range(10)], bevel=0)])
+    b.rail('rail', 0.150, (0, -0.2020, RAIL_Z))
+    screws(b, 'cov_s', [(0.0135, -0.1950, 0.0205), (0.0135, -0.0590, 0.0205)], axis='X', r=0.0018, kind='slot', height=0.0008)
+    screws(b, 'cov_sl', [(-0.0135, -0.1950, 0.0205), (-0.0135, -0.0590, 0.0205)], axis='-X', r=0.0018, kind='slot', height=0.0008)
+    # case deflector behind the port
+    side(b, 'deflector', [(-0.1810, 0.0010), (-0.1810, 0.0130), (-0.1880, 0.0120, 0.003), (-0.1910, 0.0050, 0.003), (-0.1895, 0.0010)],
+         0.0060, x=0.0160, mat='primary', round=0.0015, r=0.0012, n=2)
+    # fixed gas tube stub along the right of the trunnion (fills the forend's relief), with its bracket
+    b.cyl('gas_tube', 0.0036, 0.0700, (0.0190, -0.0100, 0.0020), mat='metal', segs=18, bevel=0.0003)
+    b.cyl('gas_tip', 0.0042, 0.0080, (0.0190, 0.0240, 0.0020), mat='bare', segs=18, bevel=0.0004)
+    gd = b.loft('gas_brkt', [S(-0.0460, 0.0100, 0.0120, 0.0030, 0.0020, x=0.0180), S(-0.0340, 0.0100, 0.0120, 0.0030, 0.0020, x=0.0180)],
+                mat='primary', bevel=0.0004, interp=0)
+    # bolt hold-open (left) and rotary safety (right rear) with its markings
+    side(b, 'hold_open', [(-0.0640, 0.0060), (-0.0500, 0.0080, 0.002), (-0.0490, 0.0020, 0.002), (-0.0640, 0.0000)],
+         0.0024, x=-0.0162, mat='metal', round=0.0007, r=0.0010)
+    b.cyl('sf_hub', 0.0050, 0.0024, (0.0156, -0.2200, 0.0050), axis='X', mat='metal', segs=20, bevel=0.0004)
+    side(b, 'sf_lever', [(-0.2215, 0.0025), (-0.2185, 0.0025), (-0.2020, 0.0075, 0.0015), (-0.2030, 0.0105, 0.0015),
+                         (-0.2215, 0.0075)], 0.0022, x=0.0176, mat='metal', round=0.0007, r=0.0008, n=2)
+    b.cyl('sf_dot', 0.0010, 0.0006, (0.0146, -0.1990, 0.0020), axis='X', mat='accent', segs=10, bevel=0)
+
+    # ================================================================ rear sight: hooded rotary drum on the heel
+    YS = -0.2220
+    b.loft('rs_base', [S(YS - 0.0170, 0.0230, 0.0050, 0.0018, TOP + 0.0015), S(YS + 0.0140, 0.0230, 0.0050, 0.0018, TOP + 0.0015)],
+           mat='metal', bevel=0.0005, interp=0)
+    drum = b.cyl('rs_drum', 0.0080, 0.0230, (0, YS, 0.0325), axis='Z', mat='metal', segs=28, bevel=0.0006)
+    cut_each(b, drum, [b.cyl('rs_hole', 0.0019, 0.03, (0, YS, SIGHT_Z), segs=16, bevel=0)])
+    cut_each(b, drum, [mbox(b, 'rs_notch', [((0.0050, 0.0030, 0.0040), (0.0, YS - 0.0080 * math.cos(a), SIGHT_Z + 0.0060))
+                                            for a in (0, math.pi)], bevel=0)])
+    b.tube('rs_knurl', 0.0092, 0.0078, 0.0040, (0, YS, 0.0250), axis='Z', mat='bare', segs=28, bevel=0.0003)
+    b.cyl('rs_cap', 0.0066, 0.0016, (0, YS, 0.0448), axis='Z', mat='bare', segs=24, bevel=0.0004)
+    b.cyl('rs_wind', 0.0048, 0.0050, (0.0148, YS + 0.0050, 0.0255), axis='X', mat='bare', segs=20, bevel=0.0004)
+    mbox(b, 'rs_wind_k', [((0.0050, 0.0010, 0.0010), (0.0148, YS + 0.0050 + 0.0048 * math.sin(a * math.pi / 5),
+                                                       0.0255 + 0.0048 * math.cos(a * math.pi / 5)), (-a * 36, 0, 0))
+                          for a in range(10)], mat='bare', bevel=0)
+    mbox(b, 'rs_knurl_k', [((0.0012, 0.0012, 0.0040), (0.0092 * math.sin(a * math.pi / 8), YS + 0.0092 * math.cos(a * math.pi / 8), 0.0250),
+                            (0, 0, -a * 22.5)) for a in range(16)], mat='bare', bevel=0)
+    for sx in (1, -1):
+        side(b, 'rs_wing%d' % sx, [(YS - 0.0160, TOP + 0.0030), (YS + 0.0130, TOP + 0.0030), (YS + 0.0100, 0.0300, 0.002),
+                                  (YS - 0.0020, 0.0335, 0.003), (YS - 0.0120, 0.0335, 0.003)], 0.0022, x=sx * 0.0112, mat='metal',
+             round=0.0007, r=0.0012)
+
+    # ================================================================ floorplate, flared magwell, squared guard, controls
+    plate = b.loft('floor', [S(-0.2240, 0.0240, 0.0050, 0.0020, (PLATE_Z0 + PLATE_Z1) / 2),
+                             S(-0.2180, 0.0300, 0.0050, 0.0022, (PLATE_Z0 + PLATE_Z1) / 2),
+                             S(-0.0620, 0.0320, 0.0050, 0.0022, (PLATE_Z0 + PLATE_Z1) / 2),
+                             S(-0.0560, 0.0260, 0.0050, 0.0020, (PLATE_Z0 + PLATE_Z1) / 2)], mat='metal', bevel=0.0005, interp=0)
+    cut_each(b, plate, [b.box('mw_cut', (0.0272, MW_Y1 - MW_Y0, 0.03), (0, (MW_Y0 + MW_Y1) / 2, -0.044), bevel=0)])
+    fun = vloft(b, 'mw_funnel', [(0.0000, 0.0340, MW_Y1 - MW_Y0 + 0.0090, 0.0030), (0.0060, 0.0350, MW_Y1 - MW_Y0 + 0.0100, 0.0032),
+                                 (0.0120, 0.0390, MW_Y1 - MW_Y0 + 0.0150, 0.0040)], (0, (MW_Y0 + MW_Y1) / 2, -0.0445),
+                mat='primary', bevel=0.0006, segs=4, interp=1)
+    cut_each(b, fun, [b.box('mw_cut2', (0.0272, MW_Y1 - MW_Y0, 0.04), (0, (MW_Y0 + MW_Y1) / 2, -0.050), bevel=0)])
+    cut_each(b, fun, [b.box('lug_cut', (0.0140, 0.0080, 0.03), (0, MW_Y0 - 0.0030, -0.052), bevel=0)])
+    side(b, 'guard', [(-0.2140, -0.0440), (-0.2140, -0.0780, 0.007), (-0.1590, -0.0780, 0.005), (-0.1540, -0.0650, 0.004),
+                      (-0.1540, -0.0440), (-0.1600, -0.0440), (-0.1600, -0.0640, 0.003), (-0.1630, -0.0725, 0.004),
+                      (-0.2085, -0.0725, 0.005), (-0.2085, -0.0440)], 0.0120, mat='metal', round=0.0028, r=0.001, n=3)
+    b.cyl('guard_pin', 0.0020, 0.0140, (0, -0.2110, -0.0460), axis='X', mat='bare', segs=12)
+    # straight match trigger with a set screw
+    side(b, 'trigger', [(-0.1725, -0.0430), (-0.1730, -0.0640, 0.0008), (-0.1755, -0.0672, 0.0012), (-0.1795, -0.0655, 0.0012),
+                        (-0.1790, -0.0430)], 0.0064, r=0.0008, mat='bare', round=0.0012, n=2)
+    # long paddle magazine release between the magwell and the guard
+    pad = side(b, 'mag_catch', [(-0.1525, -0.0465), (-0.1480, -0.0465), (-0.1455, -0.0700, 0.002), (-0.1505, -0.0715, 0.002)],
+               0.0150, mat='bare', round=0.0012, r=0.0008, n=2)
+
+    # ================================================================ markings
+    b.text('t_name', 'VANE  DM-52', 0.0032, (-0.0140, -0.1400, 0.0075), side='left')
+    b.text('t_sub', 'LONGWATCH', 0.0022, (-0.0140, -0.1400, 0.0015), side='left')
+    b.text('t_cal', '7.7 LR', 0.0024, (-0.0170, -0.0180, 0.0030), side='left')
+    b.text('t_sn', 'No 11362', 0.0020, (-0.0140, -0.2150, 0.0045), side='left')
+    b.text('t_sf', 'S   F', 0.0018, (0.0140, -0.2100, -0.0005), side='right')
+
+    # ================================================================ bolt carrier with a paddle handle (animated)
+    BN = 'anim_bolt'
+    car = b.cyl('carrier', 0.0084, 0.0940, (0.0018, -0.1250, 0.0068), mat='bare', segs=28, bevel=0.0004, node=BN)
+    cut_each(b, car, [mslot(b, 'car_fl', [(0.0500, 0.0030, 0.004, (0.0102, -0.1350, 0.0068))])])
+    b.cyl('bolt_head', 0.0070, 0.0100, (0.0018, -0.0810, 0.0068), mat='bare', segs=24, node=BN)
+    b.box('extractor', (0.0020, 0.0120, 0.0030), (0.0088, -0.0840, 0.0105), mat='metal', bevel=0.0003, node=BN)
+    b.cyl('handle', 0.0032, 0.0140, (0.0165, -0.0900, 0.0068), axis='X', mat='bare', segs=16, node=BN)
+    hk = side(b, 'handle_pad', [(-0.1010, 0.0018), (-0.0850, 0.0018, 0.002), (-0.0820, 0.0068, 0.003), (-0.0850, 0.0118, 0.002),
+                                (-0.1010, 0.0118)], 0.0140, x=0.0290, mat='bare', round=0.0026, r=0.0018, node=BN)
+    cut_each(b, hk, [mbox(b, 'hk_ser', [((0.0200, 0.0014, 0.0014), (0.0290, -0.0985 + i * 0.0030, 0.0118)) for i in range(4)], bevel=0)])
+
+    # ---------------------------------------------------------------- sockets / fx
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['battle'], default='battle_barrel_std')
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['battle'], default='battle_fe_wood', label='Forend')
+    b.socket('stock', (0, -0.250, 0), slot='stock', tags=['battle'], default='battle_stock_wood')
+    b.socket('magazine', (0, MAG_Y, MAG_Z), slot='magazine', tags=['battle'], default='battle_mag_20')
+    b.socket('optic', (0, -0.130, RAIL_Z + 0.0095), slot='optic', tags=['pic'], default=None)
+    b.fx('eject', (0.0100, -0.0950, 0.0160))
+    b.fx('sight', (0, YS, SIGHT_Z))

@@ -241,6 +241,19 @@ def pig_pad(b, y, top, bot, cut_r, AX, mat='metal', cut_y=None, L=0.031, w=0.024
     b.socket("piggyback", (0, y, top), "piggyback")
 
 
+def off_pad(b, y, px, pz, root, L=0.030, w=0.021, th=0.0036, mat='metal'):
+    """Flat pad (30 x 21 mm) for an offset sight on the shooter's right, canted 45 degrees: face centre (px, y, pz),
+    face normal (+0.707, 0, +0.707). root = [(x, z), ...] closes the bracket section inboard, listed from under the
+    pad round to above it. Adds socket `offset`, rolled 45 degrees so the sight's +Z is the face normal."""
+    k = math.sqrt(0.5)
+    c, d = (px - w / 2 * k, pz + w / 2 * k), (px + w / 2 * k, pz - w / 2 * k)
+    br = xsec(b, 'off_pad', [c, d, (d[0] - th * k, d[1] - th * k)] + list(root), L, y=y, mat=mat, bevel=0.0006)
+    for j, dy in enumerate((-1, 1)):  # index notches across the face ends
+        cut(b, br, b.box('off_pad_n%d' % j, (w * 0.5, 0.0012, 0.0010), (px, y + dy * (L / 2 - 0.0022), pz), rot=(0, 45, 0),
+                         bevel=0))
+    b.socket("offset", (px, y, pz), "offset", rot=(0, 45, 0), label="Offset Sight")
+
+
 def lens(b, name, r, y, z, x=0.0):
     b.cyl(name, r, 0.0008, (x, y, z), axis='Y', mat='lens', segs=40, bevel=0)
 
@@ -530,6 +543,7 @@ def opt_prism_3x(b):
         b.screw('pig_cowl_s%d' % (s + 1), (s * 0.0206, -0.0235, AX + 0.0020), axis='X' if s > 0 else '-X', r=0.0018,
                 height=0.0008, kind='torx', mat='bare')
     pig_pad(b, -0.0220, AX + 0.0205, AX + 0.0145, 0.0183, AX, mat='primary', cut_y=(-0.0600, -0.0200))
+    off_pad(b, -0.0100, 0.0300, 0.0140, [(0.0210, 0.0052), (0.0100, 0.0052), (0.0100, 0.0200)])
 
 
 def _throw_lever(b, name, y, AX, r0, a_deg, mat='metal'):
@@ -580,6 +594,7 @@ def opt_lpvo(b):
     lens(b, 'lens_i', 0.0130, Y0 + 0.050, AX)
     b.fx("sight", (0, Y0 - 0.1335, AX))
     pig_pad(b, Y0 - 0.050, AX + 0.0205, AX + 0.0100, R + 0.0002, AX)
+    off_pad(b, -0.0115, 0.0260, 0.0220, [(0.0160, 0.0075), (0.0095, 0.0090), (0.0095, 0.0240)])
 
 
 @part(id="opt_scope_8x", name="Marksman 8x", slot="optic", fits=["pic"],
@@ -638,6 +653,7 @@ def opt_scope_8x(b):
     lens(b, 'lens_i', 0.0130, Y0 + 0.059, AX)
     b.fx("sight", (0, Y0 - 0.1785, AX))
     pig_pad(b, -0.0525, AX + 0.0205, AX + 0.0100, R + 0.0002, AX)
+    off_pad(b, -0.0525, 0.0260, 0.0220, [(0.0160, 0.0075), (0.0070, 0.0090), (0.0070, 0.0235)])
 
 
 # =============================================================================== muzzle devices

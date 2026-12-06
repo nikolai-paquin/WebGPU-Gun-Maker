@@ -1,10 +1,10 @@
 import './style.css';
-import { loadManifest, ALL } from './core/manifest';
-import { preloadParts } from './core/assets';
+import { loadManifest, ALL, walk } from './core/manifest';
+import { ensureParts, hasPart } from './core/assets';
 import { loadHDRIs } from './core/environment';
 import { loadSurfaceTextures } from './core/surface';
 import { loadHands } from './range/hands';
-import { initStore } from './core/store';
+import { currentBuild, initStore } from './core/store';
 import { mountGunsmith } from './views/gunsmith';
 import { mountRange } from './views/range';
 import { mountParts } from './views/parts';
@@ -28,15 +28,33 @@ $('sheet').addEventListener('click', () => $('sheet').setAttribute('aria-expande
 let unmount: (() => void) | null = null;
 let ready = false;
 
-function render(): void {
+/** The parts of the weapon being built: all a view needs before it can draw. */
+function buildParts(): string[] {
+  const ids: string[] = [];
+  walk(currentBuild(), v => { if (v.def) ids.push(v.def.id); });
+  return ids;
+}
+
+let turn = 0;
+async function render(): Promise<void> {
   if (!ready) return;
   const name = location.hash.replace(/^#\/?/, '').split('?')[0] || 'gunsmith';
   const route = ROUTES[name] ?? ROUTES.gunsmith;
-  unmount?.();
+  const mine = ++turn;
+  unmount?.(); unmount = null;
   for (const el of Object.values(shell)) el.replaceChildren();
   document.body.classList.remove('immersed');
   document.body.classList.toggle('bare', !!route.bare);
   views.replaceChildren(...Object.entries(ROUTES).map(([k, r]) => h('a', { href: '#/' + k, 'aria-current': r === route ? 'page' : null }, r.label)));
+  // fetch what this view draws: the current build, or the whole catalogue for the parts view
+  const ids = route === ROUTES.parts ? ALL.map(p => p.id) : buildParts();
+  if (ids.some(id => !hasPart(id))) {
+    const fill = h('i', {});
+    shell.stage.append(h('p', { class: 'none' }, 'Loading parts', h('span', { class: 'bar' }, fill)));
+    await ensureParts(ids, (d, t) => { fill.style.width = (100 * d / t) + '%'; });
+    if (mine !== turn) return;   // the user moved on while it loaded
+    shell.stage.replaceChildren();
+  }
   unmount = route.mount(shell);
 }
 
@@ -46,7 +64,6 @@ async function boot(): Promise<void> {
   shell.stage.append(loading);
   try {
     await loadManifest();
-    await preloadParts((d, t) => { fill.style.width = (100 * d / t) + '%'; });
     await loadHands().catch(e => console.warn('hands failed to load', e));
     await loadHDRIs();
     void loadSurfaceTextures();   // surfaces sharpen in when they arrive; the shader has flat fallbacks
@@ -57,9 +74,10 @@ async function boot(): Promise<void> {
   }
   if (ALL.length === 0) { loading.textContent = 'No parts found. Run: npm run parts'; return; }
   initStore();
+  await ensureParts(buildParts(), (d, t) => { fill.style.width = (100 * d / t) + '%'; });
   ready = true;
-  render();
+  void render();
 }
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => void render());
 boot();

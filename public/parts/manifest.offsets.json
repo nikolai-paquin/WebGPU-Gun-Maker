@@ -1,0 +1,158 @@
+{
+ "group": "offsets",
+ "parts": [
+  {
+   "id": "off_micro_dot",
+   "name": "Sidecar Micro Dot",
+   "slot": "offset",
+   "group": "offsets",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.02,
+    "mobility": -0.008
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "dot",
+    "eyeRelief": 0.18
+   },
+   "base": null,
+   "desc": "Sealed micro red dot on a low plate for the 45-degree pad: roll the rifle and the dot is already there.",
+   "file": "parts/off_micro_dot.glb",
+   "thumb": "parts/thumbs/off_micro_dot.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.025,
+      0.014
+     ]
+    }
+   ],
+   "nodes": [
+    "off_micro_dot_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0108,
+     -0.0,
+     -0.0174
+    ],
+    "max": [
+     0.0152,
+     0.0396,
+     0.0174
+    ]
+   },
+   "tris": 9040,
+   "maps": {
+    "ao": "parts/maps/off_micro_dot_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "off_reflex",
+   "name": "Sidecar Open Reflex",
+   "slot": "offset",
+   "group": "offsets",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.015,
+    "mobility": -0.006
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "circle",
+    "eyeRelief": 0.18
+   },
+   "base": null,
+   "desc": "Open-window mini reflex on a slotted riser for the 45-degree pad; wide circle-dot view for close work.",
+   "file": "parts/off_reflex.glb",
+   "thumb": "parts/thumbs/off_reflex.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0245,
+      -0.01
+     ]
+    }
+   ],
+   "nodes": [
+    "off_reflex_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0113,
+     -0.0,
+     -0.014
+    ],
+    "max": [
+     0.0113,
+     0.0348,
+     0.014
+    ]
+   },
+   "tris": 6032,
+   "maps": {
+    "ao": "parts/maps/off_reflex_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "off_irons",
+   "name": "Sidecar Fixed Irons",
+   "slot": "offset",
+   "group": "offsets",
+   "fits": [],
+   "mods": {
+    "adsTime": 0.01,
+    "mobility": -0.004
+   },
+   "props": {
+    "zoom": 1,
+    "reticle": "irons",
+    "eyeRelief": 0.2
+   },
+   "base": null,
+   "desc": "Fixed rear aperture and winged front post on one short bridge for the 45-degree pad; nothing to switch on.",
+   "file": "parts/off_irons.glb",
+   "thumb": "parts/thumbs/off_irons.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.024,
+      0.018
+     ]
+    }
+   ],
+   "nodes": [
+    "off_irons_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0099,
+     -0.0,
+     -0.025
+    ],
+    "max": [
+     0.0131,
+     0.0312,
+     0.025
+    ]
+   },
+   "tris": 6444,
+   "maps": {
+    "ao": "parts/maps/off_irons_ao.webp",
+    "size": 512
+   }
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "group": "grips",
+ "parts": [
+  {
+   "id": "grip_vertical",
+   "name": "Plumb Compact Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim, near-vertical grip that keeps the wrist straight on short weapons: quick to point, less leverage against recoil.",
+   "file": "parts/grip_vertical.glb",
+   "thumb": "parts/thumbs/grip_vertical.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_vertical_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.015,
+     -0.1011,
+     -0.0
+    ],
+    "max": [
+     0.015,
+     0.0,
+     0.0514
+    ]
+   },
+   "tris": 7180,
+   "maps": {
+    "ao": "parts/maps/grip_vertical_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "grip_target",
+   "name": "Meridian Target Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.05,
+    "adsTime": 0.06,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Oversized match grip with an adjustable palm shelf and thumb rest: locks the hand in place at the cost of handling speed.",
+   "file": "parts/grip_target.glb",
+   "thumb": "parts/thumbs/grip_target.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_target_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0269,
+     -0.1031,
+     -0.0
+    ],
+    "max": [
+     0.0329,
+     0.0,
+     0.0934
+    ]
+   },
+   "tris": 13162,
+   "maps": {
+    "ao": "parts/maps/grip_target_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "grip_rubber",
+   "name": "Tacklite Overmould Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "adsTime": 0.03,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Soft rubber over-moulded grip with deep finger grooves and a flared base: soaks up recoil, a touch slower to shift in the hand.",
+   "file": "parts/grip_rubber.glb",
+   "thumb": "parts/thumbs/grip_rubber.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_rubber_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0207,
+     -0.1049,
+     -0.0
+    ],
+    "max": [
+     0.0207,
+     0.0,
+     0.0848
+    ]
+   },
+   "tris": 7788,
+   "maps": {
+    "ao": "parts/maps/grip_rubber_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "grip_wood",
+   "name": "Heritage Walnut Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "spread": -0.03,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Hand-checkered walnut grip with a blued steel collar and butt cap: dense and steady, heavier in the swing.",
+   "file": "parts/grip_wood.glb",
+   "thumb": "parts/thumbs/grip_wood.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_wood_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0186,
+     -0.0986,
+     -0.0
+    ],
+    "max": [
+     0.0186,
+     0.0,
+     0.0801
+    ]
+   },
+   "tris": 10516,
+   "maps": {
+    "ao": "parts/maps/grip_wood_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "grip_storage",
+   "name": "Cache Utility Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "recoil": -0.03,
+    "adsTime": 0.02,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Square-shouldered polymer grip with a hinged base door over a spare-cell compartment: useful weight low in the hand.",
+   "file": "parts/grip_storage.glb",
+   "thumb": "parts/thumbs/grip_storage.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_storage_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0165,
+     -0.0996,
+     -0.0
+    ],
+    "max": [
+     0.0165,
+     0.0,
+     0.082
+    ]
+   },
+   "tris": 11348,
+   "maps": {
+    "ao": "parts/maps/grip_storage_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "grip_aluminium",
+   "name": "Vector Billet Grip",
+   "slot": "grip",
+   "group": "grips",
+   "fits": [
+    "ar_grip"
+   ],
+   "mods": {
+    "adsTime": -0.02,
+    "spread": -0.03,
+    "recoil": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy skeleton frame with slim bolted side panels: rigid and light, but it passes every bit of recoil to the hand.",
+   "file": "parts/grip_aluminium.glb",
+   "thumb": "parts/thumbs/grip_aluminium.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "grip_aluminium_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0166,
+     -0.0951,
+     -0.0
+    ],
+    "max": [
+     0.0166,
+     0.0,
+     0.0758
+    ]
+   },
+   "tris": 3786,
+   "maps": {
+    "ao": "parts/maps/grip_aluminium_ao.webp",
+    "size": 512
+   }
+  }
+ ]
+}

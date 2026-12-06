@@ -949,6 +949,152 @@
     "ao": "parts/maps/battle_mag_30_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "battle_receiver_longwatch",
+   "name": "Vane DM-52 Longwatch",
+   "slot": "receiver",
+   "group": "battle",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BATTLE",
+    "boltTravel": 0.075
+   },
+   "base": {
+    "damage": 54,
+    "fireRate": 360,
+    "recoil": 2.1,
+    "spread": 0.9,
+    "adsTime": 0.34,
+    "mobility": 0.84,
+    "range": 145,
+    "velocity": 890,
+    "loudness": 1.2,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "7.7 LR",
+    "class": "rifle",
+    "action": "auto",
+    "feed": "mag",
+    "pellets": 1,
+    "adsSpread": 0.05
+   },
+   "desc": "Closed-top milled marksman action with a full-length scope rail, side ejection and a drum rear sight: semi-automatic only, harder hitting and more precise, slower to handle.",
+   "file": "parts/battle_receiver_longwatch.glb",
+   "thumb": "parts/thumbs/battle_receiver_longwatch.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_fe_wood",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_stock_wood",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "battle"
+     ],
+     "default": "battle_mag_20",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.008,
+      0.105
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0335,
+      0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.01,
+      0.016,
+      0.095
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.038,
+      0.222
+     ]
+    }
+   ],
+   "nodes": [
+    "battle_receiver_longwatch_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0193,
+     -0.078,
+     -0.028
+    ],
+    "max": [
+     0.036,
+     0.0456,
+     0.25
+    ]
+   },
+   "tris": 17344,
+   "maps": {
+    "ao": "parts/maps/battle_receiver_longwatch_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

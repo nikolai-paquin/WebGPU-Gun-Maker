@@ -103,6 +103,11 @@ export function mountRange(shell: Shell): () => void {
   const hipPos = new THREE.Vector3(isPistol ? 0.07 : 0.085, isPistol ? -0.075 : -0.082, isPistol ? -0.38 : -0.27).sub(S);   // closer and larger in view
   const adsPos = new THREE.Vector3(0, 0, -eyeD).sub(S);
   const scoped = stats.zoom >= 1.5;
+  // a side sight on an offset mount: C rolls the weapon over to look through it instead of the main optic
+  const side = weapon.sideSight();
+  const sideRot = side ? new THREE.Vector3(side.pos.x, side.pos.y, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), side.roll) : null;
+  const adsSide = side && sideRot ? new THREE.Vector3(-sideRot.x, -sideRot.y, -0.15 - side.pos.z) : adsPos;
+  let canted = false, cantE = 0;
   const zoomEff = scoped ? stats.zoom : 1.25;
   const fireInterval = manual ? 0.05 : 60 / stats.fireRate;
   let mode = stats.modes[0];
@@ -237,7 +242,9 @@ export function mountRange(shell: Shell): () => void {
   const cross = h('div', { class: 'cross' }, h('i', { class: 'l' }), h('i', { class: 'r' }), h('i', { class: 'u' }), h('i', { class: 'd' }), h('i', { class: 'c' }));
   const hitmark = h('div', { class: 'hitmark' });
   const reticle = h('div', { class: 'reticle' });
-  reticle.innerHTML = RETICLES[stats.reticle] ?? (stats.reticle === 'irons' ? '' : RETICLES.dot);
+  const retFor = (r: string) => RETICLES[r] ?? (r === 'irons' ? '' : RETICLES.dot);
+  let reticleSide = false;
+  reticle.innerHTML = retFor(stats.reticle);
   const scope = h('div', { class: 'scope' });
   scope.innerHTML = `<svg viewBox="-50 -50 100 100">${SCOPES[stats.reticle] ?? SCOPES.cross}</svg>`;
   const ammoN = h('div', { class: 'n' });
@@ -253,7 +260,7 @@ export function mountRange(shell: Shell): () => void {
     h('div', { class: 'actions' }, h('button', { class: 'button quiet', onclick: () => go('gunsmith') }, 'Back to gunsmith'), h('button', { class: 'button primary', onclick: () => start() }, 'Enter range'))));
   const key = (k: string, t: string) => h('div', {}, h('dt', {}, k), h('dd', {}, t));
   shell.list.append(heading('Controls'), h('dl', { class: 'keys' },
-    key('W A S D', 'move'), key('Shift', 'sprint'), key('LMB', 'fire'), key('← →', 'turn'), key('Q', 'aim (toggle)'), key('⌥ / RMB', 'aim (hold)'), key('R', 'reload'), key('V', 'fire mode'),
+    key('W A S D', 'move'), key('Shift', 'sprint'), key('LMB', 'fire'), key('← →', 'turn'), key('Q', 'aim (toggle)'), key('⌥ / RMB', 'aim (hold)'), side ? key('C', 'side sight') : null, key('R', 'reload'), key('V', 'fire mode'),
     key('L', 'laser'), key('F', 'light'), key('N', 'night'), key('I', 'inspect'), key('E', 'melee'), key('J', 'force a jam'), key('H', 'hands'), key('G', 'holster'), key('P', 'post-processing'), key('Esc', 'pause')));
   fill(shell.label, h('div', { class: 'title' }, h('h1', {}, recv.name), h('span', {}, 'Firing range')),
     h('dl', { class: 'stats' }, stat('Parts', String(stats.partCount)), stat('Magazine', `${stats.magSize} rds`), stat('Rate', `${stats.fireRate} rpm`), stats.suppressed ? stat('Muzzle', 'suppressed') : null));
@@ -363,6 +370,7 @@ export function mountRange(shell: Shell): () => void {
     if (e.code === 'Escape') { pause(); return; }
     keysDown.add(e.code);
     if (e.code === 'KeyQ') { aimToggle = !aimToggle; return; }
+    if (e.code === 'KeyC' && side) { canted = !canted; say(canted ? 'side sight' : 'main sight'); return; }
     if (e.code === 'AltLeft' || e.code === 'AltRight') { aimHold = true; e.preventDefault(); return; }
     if (e.code === 'ShiftLeft') aimToggle = false;   // sprinting drops the sights
     if (e.code === 'KeyR') reload();
@@ -756,7 +764,8 @@ export function mountRange(shell: Shell): () => void {
     strafeT = lerp(strafeT, active ? mx : 0, Math.min(1, dt * 7)); fwdT = lerp(fwdT, active ? -mz : 0, Math.min(1, dt * 7));
     camera.position.set(pos.x, pos.y + 1.65 + Math.sin(bobT * 2) * 0.014 * moveAmt + sCamDip.x, pos.z);
     camera.rotation.set(pitch + recoilP + sCamPunch.x, yaw + recoilY, sCamRoll.x - strafeT * 0.008 + Math.sin(bobT) * 0.0025 * moveAmt);
-    const fov = lerp(BASE_FOV, BASE_FOV / zoomEff, adsE) + sFov.x * (camera.fov / BASE_FOV);
+    cantE = lerp(cantE, canted && aiming ? 1 : 0, Math.min(1, dt * 9));
+    const fov = lerp(BASE_FOV, BASE_FOV / lerp(zoomEff, 1.25, cantE), adsE) + sFov.x * (camera.fov / BASE_FOV);
     if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
     world.update(dt, time);
@@ -772,14 +781,14 @@ export function mountRange(shell: Shell): () => void {
     const idleY = (Math.sin(time * 1.7) * 0.0016 + Math.sin(time * 0.63 + 1.3) * 0.0009) * calm;
     const idleRx = (Math.sin(time * 1.15) * 0.0042 + Math.sin(time * 2.3 + 0.7) * 0.0012) * calm;
     const idleRy = Math.sin(time * 0.83 + 2.1) * 0.0034 * calm;
-    vmRoot.position.lerpVectors(hipPos, adsPos, adsE);
+    vmRoot.position.lerpVectors(hipPos, tmpV.lerpVectors(adsPos, adsSide, cantE), adsE);
     vmRoot.position.x += sLookX.x * 0.13 * lookK + Math.sin(bobT) * 0.0075 * bobA - strafeT * 0.009 * calm + anim.get('px') + sp.px * sprintT;
     vmRoot.position.y += -sLookY.x * 0.1 * lookK + Math.sin(bobT * 2) * 0.0052 * bobA + sGunY.x + sHop.x * 0.05 + anim.get('py') + sp.py * sprintT - landKick + idleY;
     vmRoot.position.z += kickZ + sGunZ.x + fwdT * 0.007 * calm + anim.get('pz');
     vmRoot.rotation.set(
       kickR + sGunPitch.x + sLookY.x * lookK + sHop.x * 0.13 + Math.cos(bobT * 2) * 0.006 * bobA + anim.get('rx') + sp.rx * sprintT + idleRx - landKick * 1.5,
       (1 - adsE) * 0.035 + sGunYaw.x + sLookX.x * lookK + idleRy + anim.get('ry') + sp.ry * sprintT,
-      sGunRoll.x + sLookX.x * 0.75 * lookK - strafeT * 0.055 * calm + Math.sin(bobT) * 0.016 * bobA + anim.get('rz') + sp.rz * sprintT);
+      (side ? side.roll * cantE * adsE : 0) + sGunRoll.x + sLookX.x * 0.75 * lookK - strafeT * 0.055 * calm + Math.sin(bobT) * 0.016 * bobA + anim.get('rz') + sp.rz * sprintT);
     vmRoot.updateMatrixWorld(true);
 
     // --- hands
@@ -872,17 +881,20 @@ export function mountRange(shell: Shell): () => void {
     const [cl, cr, cu, cd] = cross.children as unknown as HTMLElement[];
     cl.style.left = -gap - 7 + 'px'; cr.style.left = gap + 'px'; cu.style.top = -gap - 7 + 'px'; cd.style.top = gap + 'px';
     cross.style.opacity = String((1 - smooth(0.3, 0.8, ads)) * (sprint ? 0.3 : 1));
-    const scopeA = scoped ? smooth(0.8, 1, ads) : 0;
+    const scopeA = scoped ? smooth(0.8, 1, ads) * (1 - smooth(0.2, 0.6, cantE)) : 0;
     scope.style.opacity = String(scopeA);
     // a thermal sight shows the scene white-hot while you look through it
-    const hot = stats.thermal && ads > 0.8;
+    const hot = stats.thermal && ads > 0.8 && cantE < 0.5;
     if (hot !== thermalOn) { thermalOn = hot; canvas.style.filter = hot ? 'grayscale(1) contrast(1.7) brightness(1.25)' : ''; }
-    if (!scoped && reticle.firstChild) {
-      tmpV.copy(S).setZ(S.z - 60);
+    const onSide = !!side && cantE > 0.5;
+    if (onSide !== reticleSide) { reticleSide = onSide; reticle.innerHTML = retFor(onSide ? side!.reticle : stats.reticle); }
+    if (scoped && !onSide) reticle.style.opacity = '0';
+    if ((!scoped || onSide) && reticle.firstChild) {
+      if (onSide) tmpV.copy(side!.pos).setZ(side!.pos.z - 60); else tmpV.copy(S).setZ(S.z - 60);
       vmRoot.localToWorld(tmpV).project(vmCam);
       reticle.style.left = ((tmpV.x + 1) / 2) * el.clientWidth + 'px';
       reticle.style.top = ((1 - tmpV.y) / 2) * hgt + 'px';
-      reticle.style.opacity = String(smooth(0.8, 1, ads) * (blocked() ? 0 : 1));
+      reticle.style.opacity = String(smooth(0.8, 1, ads) * (onSide ? smooth(0.7, 1, cantE) : 1) * (blocked() ? 0 : 1));
     }
     hitT = Math.max(0, hitT - dt);
     hitmark.style.opacity = String(Math.min(1, hitT / 0.1));

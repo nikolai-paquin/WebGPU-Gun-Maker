@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { FINISHES, FURNITURES, hasPart, getFinish, getFurniture, getWear, makeEnvironment } from '../core/assets';
+import { ensureParts, FINISHES, FURNITURES, PATTERNS, hasPart, getFinish, getPattern, getFurniture, getWear, makeEnvironment } from '../core/assets';
 import { addFinish, aoPass, bloomPass, makeComposer, RenderPass } from '../core/post';
 import { BASE, compatible, computeStats, PARTS, receivers, setPart, SLOT_LABEL, STAT_ROWS, walk, type Visit } from '../core/manifest';
 import {
-  activeReceiver, applyFinish, applyFurniture, applyWear, currentBuild, deleteSaved, loadSaved, onChange, resetBuild, saveBuild, savedBuilds,
+  activeReceiver, applyFinish, applyFurniture, applyPattern, applyWear, currentBuild, deleteSaved, loadSaved, onChange, resetBuild, saveBuild, savedBuilds,
   selectReceiver, setBuild,
 } from '../core/store';
 import { Weapon } from '../core/weapon';
@@ -91,6 +91,7 @@ export function mountGunsmith(shell: Shell): () => void {
   shell.panel.append(gFinish.el, gPart.el);
 
   // ------------------------------------------------------------------ state
+  let alive = true;
   let weapon: Weapon | null = null;
   let selected: string | null = null;
   let hover: string | null = null;
@@ -101,8 +102,16 @@ export function mountGunsmith(shell: Shell): () => void {
   const focus = new THREE.Vector3();
   const center = new THREE.Vector3();
 
+  let fetching = '';
   function rebuild(): void {
     const build = currentBuild();
+    // a part just chosen may not be here yet: fetch it, then draw again
+    const need: string[] = [];
+    walk(build, v => { if (v.def && !hasPart(v.def.id)) need.push(v.def.id); });
+    if (need.length && fetching !== need.join()) {
+      const key = fetching = need.join();
+      void ensureParts(need).then(() => { if (alive && fetching === key) rebuild(); });
+    }
     weapon?.dispose();
     weapon = new Weapon(build);
     scene.add(weapon.root);
@@ -268,6 +277,8 @@ export function mountGunsmith(shell: Shell): () => void {
     gFinish.body.replaceChildren(
       row('Metal', h('div', { class: 'swatches' }, FINISHES.map(f => h('button', { class: 'swatch', 'aria-pressed': String(getFinish() === f.id), title: f.name, 'aria-label': f.name, style: { background: hex(f.color) }, onclick: () => applyFinish(f.id) })))),
       row('Furniture', h('div', { class: 'swatches', title: 'Stock, grip and handguard' }, FURNITURES.map(f => h('button', { class: 'swatch sq', 'aria-pressed': String(getFurniture() === f.id), title: f.name, 'aria-label': f.name, style: { background: hex(f.color) }, onclick: () => applyFurniture(f.id) })))),
+      row('Pattern', h('div', { class: 'swatches', title: 'Camouflage over the metal and polymer' }, PATTERNS.map(p => h('button', { class: 'swatch sq', 'aria-pressed': String(getPattern() === p.id), title: p.name, 'aria-label': p.name,
+        style: { background: p.type ? `conic-gradient(${hex(p.colors[0])} 0 30%, ${hex(p.colors[1])} 0 55%, ${hex(p.colors[2])} 0 80%, ${hex(p.colors[3])} 0)` : 'none' }, onclick: () => applyPattern(p.id) })))),
       h('div', { class: 'row', title: 'Condition: factory new to battle worn' }, h('label', {}, 'Wear'), h('div', { class: 'slider' }, wear, val)),
     );
   }
@@ -393,6 +404,7 @@ export function mountGunsmith(shell: Shell): () => void {
   raf = requestAnimationFrame(tick);
 
   return () => {
+    alive = false;
     cancelAnimationFrame(raf);
     off();
     unwatch();

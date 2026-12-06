@@ -298,6 +298,18 @@
       0.0565,
       0.022
      ]
+    },
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.03,
+      0.014,
+      0.01
+     ]
     }
    ],
    "fx": [
@@ -320,12 +332,12 @@
      -0.06
     ],
     "max": [
-     0.0254,
+     0.0372,
      0.0614,
      0.0548
     ]
    },
-   "tris": 17264,
+   "tris": 17424,
    "maps": {
     "ao": "parts/maps/opt_prism_3x_ao.webp",
     "size": 512
@@ -364,6 +376,18 @@
       0.0605,
       0.015
      ]
+    },
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.026,
+      0.022,
+      0.0115
+     ]
     }
    ],
    "fx": [
@@ -386,12 +410,12 @@
      -0.163
     ],
     "max": [
-     0.0293,
+     0.0332,
      0.0691,
      0.1055
     ]
    },
-   "tris": 23344,
+   "tris": 23508,
    "maps": {
     "ao": "parts/maps/opt_lpvo_ao.webp",
     "size": 1024
@@ -431,6 +455,18 @@
       0.0605,
       0.0525
      ]
+    },
+    {
+     "name": "offset",
+     "slot": "offset",
+     "tags": [],
+     "default": null,
+     "label": "Offset Sight",
+     "pos": [
+      0.026,
+      0.022,
+      0.0525
+     ]
     }
    ],
    "fx": [
@@ -458,7 +494,7 @@
      0.1735
     ]
    },
-   "tris": 28228,
+   "tris": 28388,
    "maps": {
     "ao": "parts/maps/opt_scope_8x_ao.webp",
     "size": 1024

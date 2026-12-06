@@ -946,6 +946,167 @@
     "ao": "parts/maps/breacher_cap_wire_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "breacher_receiver_lite",
+   "name": "Oskard LB-10 Wasp Receiver",
+   "slot": "receiver",
+   "group": "breacher",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BREACHER",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "damage": 13,
+    "fireRate": 85,
+    "recoil": 4.5,
+    "spread": 4.6,
+    "adsSpread": 0.8,
+    "adsTime": 0.17,
+    "mobility": 1.08,
+    "range": 10,
+    "velocity": 365,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "10 GA 64mm",
+    "class": "shotgun",
+    "action": "pump",
+    "cycleTime": 0.42,
+    "pellets": 9,
+    "feed": "tube"
+   },
+   "desc": "Skeletonised flat-top billet receiver for the twin-tube 10-gauge: pocketed sides over steel liners, a slick short-stroke pump and a lever safety. Faster in the hands, harder on the wrists.",
+   "file": "parts/breacher_receiver_lite.glb",
+   "thumb": "parts/thumbs/breacher_receiver_lite.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_mag_5",
+     "label": "Magazine Tube",
+     "pos": [
+      0.0,
+      -0.0565,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_fe_ribbed",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.165
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_grip_sculpt",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.082,
+      0.15
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "breacher"
+     ],
+     "default": "breacher_cap_round",
+     "label": "Rear Cap",
+     "pos": [
+      0.0,
+      -0.019,
+      0.21
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0535,
+      0.1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.022,
+      0.008,
+      0.084
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.055,
+      0.178
+     ]
+    }
+   ],
+   "nodes": [
+    "breacher_receiver_lite_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0316,
+     -0.117,
+     -0.0045
+    ],
+    "max": [
+     0.0313,
+     0.06,
+     0.213
+    ]
+   },
+   "tris": 14782,
+   "maps": {
+    "ao": "parts/maps/breacher_receiver_lite_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }

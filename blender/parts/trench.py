@@ -782,3 +782,136 @@ def trench_carrier_3(b):
       desc="Full-length side saddle with six spare shells. More on hand, more weight on the left.")
 def trench_carrier_6(b):
     carrier(b, 6)
+
+
+# ============================================================================ second receiver: heavy long-range pump
+@part(id="trench_receiver_slug", name="Hollis Vane HS-12 Stalker Receiver", slot="receiver",
+      base={"damage": 17, "fireRate": 65, "recoil": 3.5, "spread": 1.8, "adsTime": 0.31, "mobility": 0.86,
+            "range": 28, "velocity": 450, "loudness": 1.35, "modes": ["semi"], "caliber": "12 GA MAG",
+            "class": "shotgun", "action": "pump", "cycleTime": 0.58, "pellets": 6, "feed": "tube", "adsSpread": 0.5},
+      props=dict(platform="TRENCH", boltTravel=TRAVEL),
+      desc="Heavy flat-backed magnum pump receiver with bolted steel bolsters, a long rail, a hooded aperture and a tang "
+           "safety: six heavy pellets in a tight pattern that carry twice as far.")
+def trench_receiver_slug(b):
+    xs = RX_W / 2
+    FT0, FT1 = -0.190, -0.044                  # the long flat top
+    body = side(b, 'body', [(0.0, RX_FRONT_TOP, 0.0), (-0.026, RX_FRONT_TOP + 0.0005, 0.008), (FT1, HUMP, 0.010),
+                            (FT0, HUMP, 0.014), (-0.225, RX_REAR_TOP, 0.012), (-0.225, RX_BOT, 0.003),
+                            (0.0, RX_BOT, 0.0)], RX_W, r=0.003, mat='primary', round=0.0050, n=4)
+    # ejection port: machined surround, then the pocket (right side)
+    cut_each(b, body, [b.profile('port_sur', rrect(-0.1040, -0.0360, -0.0150, 0.0175, 0.0045), 0.010, loc=(xs + 0.005 - 0.0012, 0, 0))])
+    cut_each(b, body, [b.profile('port_cut', rrect(-0.1000, -0.0400, -0.0110, 0.0140, 0.0028), 0.030, loc=(0.019, 0, 0))])
+    # loading port underneath (pocket with a chamfered mouth)
+    cut_each(b, body, [b.stadium('lport', 0.0900, 0.0235, 0.060, loc=(0, -0.0830, RX_BOT - 0.0005), long='Y', deep='Z')])
+    cut_each(b, body, [b.stadium('lport_ch', 0.0960, 0.0285, 0.006, loc=(0, -0.0830, RX_BOT - 0.0020), long='Y', deep='Z')])
+    # seam along the flat-top section and a trigger-plate seam low down
+    cut_each(b, body, [mslot(b, 'top_gr', [(0.1300, 0.0014, 0.0016, (sx * xs, -0.1170, 0.0245)) for sx in (1, -1)])])
+    cut_each(b, body, [mslot(b, 'low_gr', [(0.0700, 0.0014, 0.0016, (sx * xs, -0.0660, -0.0420)) for sx in (1, -1)])])
+    # heavy barrel collar round the front, with clamp screws
+    fz, fh = (RX_FRONT_TOP + RX_BOT) / 2, RX_FRONT_TOP - RX_BOT
+    b.loft('f_collar', [L(-0.0185, RX_W + 0.0004, fh + 0.0004, fz, rt=0.0060, rb=0.0050),
+                        L(-0.0165, RX_W + 0.0032, fh + 0.0030, fz, rt=0.0070, rb=0.0060),
+                        L(-0.0020, RX_W + 0.0032, fh + 0.0030, fz, rt=0.0070, rb=0.0060),
+                        L(-0.0005, RX_W + 0.0004, fh + 0.0004, fz, rt=0.0060, rb=0.0050)], mat='metal', bevel=0.0004, interp=0)
+    cut_each(b, b.objs[-1], [mslot(b, 'fc_split', [(0.0220, 0.0013, 0.0030, (sx * (xs + 0.0016), -0.0093, -0.0160)) for sx in (1, -1)])])
+    for sx in (1, -1):
+        for zz in (0.0085, -0.0400):
+            b.screw('fc_sc%d_%d' % (sx, int(zz * 1e4 + 500)), (sx * (xs + 0.0015), -0.0093, zz), axis='X' if sx > 0 else '-X',
+                    r=0.0022, height=0.0009, kind='hex')
+    # bolted steel bolsters over the rear half (both sides), each with a milled fuller
+    BP = [(-0.2140, -0.0440), (-0.2140, 0.0020), (-0.2000, 0.0160), (-0.1180, 0.0160), (-0.1100, 0.0080), (-0.1100, -0.0440)]
+    FX = xs + 0.0018                           # outer face of the bolsters
+    for sx in (1, -1):
+        pl = b.profile('bolster%d' % sx, dedupe(fillet(BP, 0.0040)), 0.0030, loc=(sx * (xs + 0.0003), 0, 0), mat='metal',
+                       bevel=0.0, round=0.0010)
+        cut_each(b, pl, [b.stadium('fuller%d' % sx, 0.0640, 0.0070, 0.0034, loc=(sx * FX, -0.1600, 0.0060), long='Y', deep='X')])
+        for (yy, zz) in ((-0.2085, -0.0050), (-0.1975, 0.0095), (-0.1160, 0.0090), (-0.1160, -0.0385), (-0.2085, -0.0385)):
+            b.screw('bs%d_%d_%d' % (sx, int(-yy * 1e4), int(zz * 1e4 + 500)), (sx * FX, yy, zz), axis='X' if sx > 0 else '-X',
+                    r=0.0021, height=0.0009, kind='torx')
+    # recoil cross-bolts through the flat-top section (domed heads both sides)
+    for yy in (-0.0580, -0.1320):
+        mcyl(b, 'xb_boss%d' % int(-yy * 1000), [(0.0054, RX_W + 0.0010, (0, yy, 0.0245))], mat='metal', segs=24, bevel=0.0005)
+        b.lathe('xb_r%d' % int(-yy * 1000), [(0.0, 0.0038), (0.0008, 0.0038), (0.0015, 0.0028), (0.0019, 0.0001)],
+                loc=(xs + 0.0005, yy, 0.0245), axis='X', mat='bare', segs=20)
+        b.lathe('xb_l%d' % int(-yy * 1000), [(0.0, 0.0001), (0.0004, 0.0028), (0.0011, 0.0038), (0.0019, 0.0038)],
+                loc=(-xs - 0.0024, yy, 0.0245), axis='X', mat='bare', segs=20)
+    # trigger-group pins through the bolsters
+    PINS = [(-0.1450, -0.0340), (-0.1850, -0.0340)]
+    mcyl(b, 'pins', [(0.0022, 2 * FX + 0.0010, (0, y, z)) for (y, z) in PINS], mat='bare', segs=14)
+    # rear tang flare where the stock meets the receiver
+    b.loft('tang', [L(-0.2235, RX_W + 0.0008, RX_REAR_TOP - RX_BOT + 0.0006, STOCK_Z, rt=0.0080, rb=0.0050),
+                    L(-0.2250, RX_W + 0.0008, RX_REAR_TOP - RX_BOT + 0.0006, STOCK_Z, rt=0.0080, rb=0.0050)],
+           mat='metal', bevel=0.0004, interp=0)
+    # tang safety on the rear slope: track plate, ribbed slider, red dot
+    th = math.degrees(math.atan2(HUMP - RX_REAR_TOP, FT0 + 0.225))
+    al = Vector((0, math.cos(math.radians(th)), math.sin(math.radians(th))))
+    nr = Vector((0, -math.sin(math.radians(th)), math.cos(math.radians(th))))
+    mid = Vector((0, -0.2070, HUMP - (FT0 + 0.2070) * math.tan(math.radians(th))))
+    b.box('saf_track', (0.0120, 0.0210, 0.0016), tuple(mid + nr * 0.0003), rot=(th, 0, 0), mat='metal', bevel=0.0004)
+    b.box('saf_slide', (0.0085, 0.0080, 0.0036), tuple(mid - al * 0.0035 + nr * 0.0022), rot=(th, 0, 0), mat='metal', bevel=0.0008)
+    mbox(b, 'saf_ribs', [((0.0070, 0.0008, 0.0008), tuple(mid - al * (0.0035 + k * 0.0020) + nr * 0.0042), (th, 0, 0)) for k in (-1, 0, 1)],
+         mat='metal', bevel=0.0002)
+    b.box('saf_dot', (0.0034, 0.0034, 0.0006), tuple(mid + al * 0.0060 + nr * 0.0012), rot=(th, 0, 0), mat='accent', bevel=0.0)
+    # carrier mount screws (hidden under a carrier, visible without one)
+    b.screw('car_sc_f', (-xs, CAR_Y + 0.022, CAR_Z), axis='-X', r=0.0019, height=0.0008, kind='torx')
+    b.screw('car_sc_r', (-FX, CAR_Y - 0.022, CAR_Z), axis='-X', r=0.0019, height=0.0008, kind='torx')
+    # front: barrel-ring face and mag-tube ring
+    b.tube('mag_ring', 0.0140, 0.0116, 0.0015, (0, 0.00075, TUBE_Z), mat='metal', segs=28)
+    b.lathe('bbl_ring', [(0.0, 0.0158), (0.0010, 0.0162), (0.0015, 0.0150)], loc=(0, 0.0, 0), mat='metal', segs=32)
+    # long top rail on the flat top, rail screws
+    b.rail('rail', 0.100, (0, -0.153, HUMP))
+    for yy in (-0.1432, -0.0632):
+        b.screw('rsc%d' % int(-yy * 1000), (0.0, yy, HUMP + 0.0055), axis='Z', r=0.0016, height=0.0006, kind='hex')
+    # hooded aperture rear sight: base, windowed hood, aperture ring on a post, windage drum
+    gy = GR_Y
+    b.loft('gr_base', [L(gy - 0.0100, 0.0260, 0.0066, HUMP + 0.0031, r=0.0018), L(gy + 0.0085, 0.0260, 0.0066, HUMP + 0.0031, r=0.0018)],
+           mat='metal', bevel=0.0004, interp=0)
+    hood = b.tube('gr_hood', 0.0118, 0.0100, 0.0150, (0, gy, GR_Z), mat='metal', segs=32, bevel=0.0004)
+    cut_each(b, hood, [b.stadium('hood_w', 0.0085, 0.0055, 0.04, loc=(0, gy, GR_Z + 0.0010), long='Y', deep='X')])
+    b.box('gr_post', (0.0040, 0.0040, 0.0064), (0, gy, GR_Z - 0.0086), mat='metal', bevel=0.0005)
+    b.tube('gr_ring', 0.0058, 0.0028, 0.0040, (0, gy, GR_Z), mat='metal', segs=28, bevel=0.0004)
+    b.lathe('gr_wind', [(0.0, 0.0020), (0.0005, 0.0036), (0.0035, 0.0036), (0.0040, 0.0026)], loc=(0.0112, gy + 0.0045, GR_Z - 0.0075),
+            axis='X', mat='bare', segs=18)
+    b.screw('gr_elev', (-0.0130, gy - 0.001, HUMP + 0.0034), axis='-X', r=0.0016, height=0.0007, kind='slot')
+    # interior wall seen through the open port, then the bolt (animated)
+    b.box('port_wall', (0.0008, 0.064, 0.024), (0.0044, -0.0700, 0.0015), mat='metal', bevel=0.0)
+    bolt = b.box('bolt', (0.0120, 0.0680, 0.0210), (0.0035, -0.0690, 0.0015), mat='bare', bevel=0.0010, node='anim_bolt')
+    cut_each(b, bolt, [mslot(b, 'bolt_gr', [(0.040, 0.0030, 0.0030, (0.0095, -0.0760, 0.0070)),
+                                            (0.018, 0.0024, 0.0030, (0.0095, -0.0460, -0.0045))])])
+    b.box('extractor', (0.0016, 0.0130, 0.0036), (0.0098, -0.0405, 0.0050), mat='metal', bevel=0.0003, node='anim_bolt')
+    b.cyl('ext_pin', 0.0011, 0.0022, (0.0100, -0.0455, 0.0050), axis='X', mat='bare', segs=8, node='anim_bolt')
+    b.box('lock_blk', (0.0016, 0.0120, 0.0130), (0.0098, -0.0920, 0.0015), mat='metal', bevel=0.0004, node='anim_bolt')
+    b.cyl('bolt_head', 0.0085, 0.0080, (0.0010, -0.0350, 0.0015), mat='bare', segs=24, bevel=0.0005, node='anim_bolt')
+    # shell lifter + latches inside the loading port
+    lift = b.box('lifter', (0.0200, 0.0700, 0.0016), (0, -0.0880, -0.0210), mat='metal', bevel=0.0003)
+    cut_each(b, lift, [b.stadium('lift_sl', 0.040, 0.0070, 0.01, loc=(0, -0.0950, -0.0210), long='Y', deep='Z')])
+    mbox(b, 'latches', [((0.0020, 0.0090, 0.0050), (sx * 0.0108, -0.0440, -0.0260)) for sx in (1, -1)], mat='bare')
+    # deep rounded steel trigger bow, wide steel trigger, push-button action release in the bow's front root
+    GC = (-0.1760, RX_BOT + 0.0010)
+    def bow(a, bz, n=22):
+        return [(GC[0] + a * math.cos(-math.pi * k / n), GC[1] + bz * math.sin(-math.pi * k / n)) for k in range(n + 1)]
+    guard = b.profile('guard', [(GC[0] + 0.0360, RX_BOT + 0.0040)] + bow(0.0360, 0.0300) + [(GC[0] - 0.0360, RX_BOT + 0.0040)],
+                      0.0140, mat='metal', round=0.0022, bevel=0.0)
+    cut_each(b, guard, [b.profile('guard_in', [(GC[0] + 0.0297, GC[1] + 0.0021)] + bow(0.0297, 0.0243, 18) + [(GC[0] - 0.0297, GC[1] + 0.0021)], 0.04)])
+    side(b, 'trigger', [(-0.1740, -0.0510), (-0.1752, -0.0590), (-0.1740, -0.0660), (-0.1715, -0.0700, 0.0008),
+                        (-0.1760, -0.0712, 0.0008), (-0.1802, -0.0670), (-0.1810, -0.0590), (-0.1800, -0.0510)],
+         0.0080, r=0.0012, mat='bare', round=0.0013, n=2)
+    b.cyl('act_rel', 0.0034, 0.0200, (0, -0.1441, -0.0580), axis='X', mat='bare', segs=18, bevel=0.0005)
+    # QD sling cup at the rear (left), on the bolster
+    b.cyl('qd', 0.0056, 0.0030, (-FX, -0.2030, -0.0200), axis='X', mat='metal', segs=20, bevel=0.0004)
+    b.cyl('qd_in', 0.0027, 0.0034, (-FX - 0.0003, -0.2030, -0.0200), axis='X', mat='secondary', segs=12)
+    # markings
+    b.text('t_model', 'HOLLIS VANE', 0.0030, (-FX, -0.1580, -0.0090), side='left')
+    b.text('t_name', 'HS-12 STALKER', 0.0026, (-FX, -0.1580, -0.0170), side='left')
+    b.text('t_cal', '12 GA 76 mm MAG', 0.0020, (-FX, -0.1580, -0.0240), side='left')
+    b.text('t_r', 'HS-12', 0.0042, (FX, -0.1620, -0.0110), side='right')
+    b.text('t_serial', 'HV 51206', 0.0020, (FX, -0.1620, -0.0210), side='right')
+    # ---------------------------------------------------------------- sockets / fx (identical to trench_receiver)
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['trench'], default='trench_barrel_185')
+    b.socket('magazine', (0, 0, TUBE_Z), slot='magazine', tags=['trench'], rot=(90, 0, 0), default='trench_mag_5')
+    b.socket('handguard', (0, FE_Y, 0), slot='handguard', tags=['trench'], default='trench_fe_grooved', label='Forend')
+    b.socket('stock', (0, -RX_LEN, STOCK_Z), slot='stock', tags=['trench'], default='trench_stock_thumbhole')
+    b.socket('optic', (0, OPTIC_Y, RAIL_TOP), slot='optic', tags=['pic'], default=None)
+    b.socket('side', (-xs, CAR_Y, CAR_Z), slot='carrier', tags=['trench'], default='trench_carrier_3', label='Shell Carrier')
+    b.fx('eject', (0.0170, -0.0700, 0.0015))
+    b.fx('sight', (0, GR_Y, GR_Z))

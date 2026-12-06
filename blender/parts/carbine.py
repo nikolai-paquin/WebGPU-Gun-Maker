@@ -190,6 +190,7 @@ def carbine_receiver(b):
     b.socket('optic', (0, -0.215, RAIL_TOP), slot='optic', tags=['pic'], default='opt_tube_dot')
     b.socket('rail_left', (-0.0273, -0.095, -0.011), slot='rail', rot=(0, -90, 0), tags=['mlok', 'side'])
     b.socket('rail_right', (0.0273, -0.095, -0.011), slot='rail', rot=(0, 90, 0), tags=['mlok', 'side'])
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['carbine'], default='carbine_hg_cap')
     b.fx('eject', (0.024, -0.170, 0.012))
     b.fx('sight', (0, -0.376, RAIL_TOP + 0.0165))
     b.fx('hand_l', (0, -0.070, -0.054))
@@ -488,3 +489,245 @@ def carbine_ub_rail(b):
     screws(b, 'ad_s', [(0.0200, y, ZC + 0.012) for y in (-0.060, 0.050)], axis='X')
     screws(b, 'ad_sl', [(-0.0200, y, ZC + 0.012) for y in (-0.060, 0.050)], axis='-X')
     b.socket('rail_bottom', (0, 0.000, ZC - 0.019), slot='rail', rot=(0, 180, 0), tags=['mlok', 'bottom'])
+
+
+# ============================================================================ handguards (shroud extensions)
+# Origin = bore axis at the shroud's front face (same point as the barrel socket). The receiver already shrouds the
+# barrel, so these bolt onto its nose and run forward. Envelope shared by all three:
+#   outer 54 mm wide (flush with the receiver's side plates), top z = +0.0365 (a rail on it is level with the receiver
+#   rail), bottom z = -0.0228 (clears every under-barrel module, whose tops sit at or below z = -0.0236 here)
+#   cavity 47 mm wide, z [-0.020, +0.0245]: clears the barrels and every muzzle device a short barrel leaves inside
+HG_W, HG_BOT, HG_TOPZ = 0.054, -0.0228, 0.0365
+HG_H, HG_ZC = HG_TOPZ - HG_BOT, (HG_TOPZ + HG_BOT) / 2
+
+
+def hg_cavity(b, y0, y1):
+    return b.loft('cav', [S(y0, 0.047, 0.0447, 0.012, 0.00215), S(y1, 0.047, 0.0447, 0.012, 0.00215)], bevel=0, interp=0)
+
+
+def hg_collar(b, mat='metal'):
+    """Clamp ring that swallows the last 5 mm of the receiver's nose."""
+    ring = b.loft('collar', [S(-0.005, 0.056, 0.0603, 0.006, 0.00735, rt=0.011), S(0.007, 0.056, 0.0603, 0.006, 0.00735, rt=0.011)],
+                  mat=mat, bevel=0.0008, interp=0)
+    cut_each(b, ring, [b.cyl('collar_bore', 0.0168, 0.03, (0, 0, 0), axis='Y', segs=24, bevel=0)])
+    screws(b, 'col_s', [(0.0280, 0.001, z) for z in (0.022, -0.010)], axis='X', r=0.0024)
+    screws(b, 'col_sl', [(-0.0280, 0.001, z) for z in (0.022, -0.010)], axis='-X', r=0.0024)
+    return ring
+
+
+def hg_bezel(b, L, mat='metal', depth=0.006):
+    ring = b.loft('bezel', [S(L - depth + 0.002, 0.056, HG_H + 0.001, 0.006, HG_ZC + 0.0005, rt=0.011),
+                            S(L + 0.002, 0.055, HG_H, 0.007, HG_ZC, rt=0.012)], mat=mat, bevel=0.0008, interp=0)
+    cut_each(b, ring, [hg_cavity(b, L - 0.02, L + 0.02)])
+    return ring
+
+
+def hg_rails(b, y_side, z_side, y_bot):
+    b.socket('rail_bottom', (0, y_bot, HG_BOT), slot='rail', rot=(0, 180, 0), tags=['mlok', 'bottom'])
+    b.socket('rail_left', (-HG_W / 2, y_side, z_side), slot='rail', rot=(0, -90, 0), tags=['mlok', 'side'])
+    b.socket('rail_right', (HG_W / 2, y_side, z_side), slot='rail', rot=(0, 90, 0), tags=['mlok', 'side'])
+
+
+@part(id="carbine_hg_cap", name="Nose Cap", slot="handguard", fits=["carbine"], mods={},
+      desc="Short polymer cap that closes off the shroud's nose. The baseline.")
+def carbine_hg_cap(b):
+    body = b.loft('body', [S(-0.005, 0.055, HG_H - 0.002, 0.007, HG_ZC - 0.001, rt=0.014), S(0.016, 0.055, HG_H - 0.002, 0.007, HG_ZC - 0.001, rt=0.014),
+                           S(0.029, 0.050, 0.053, 0.009, 0.0055, rt=0.016), S(0.035, 0.044, 0.046, 0.010, 0.0045, rt=0.016)],
+                  mat='secondary', bevel=0.0008, interp=1)
+    cut_each(b, body, [b.cyl('bore', 0.0172, 0.06, (0, 0.010, 0), axis='Y', segs=24, bevel=0),
+                       b.cyl('cbore', 0.0196, 0.02, (0, 0.036, 0), axis='Y', segs=24, bevel=0, r2=0.0205)])
+    b.tube('liner', 0.0196, 0.0172, 0.008, (0, 0.0325, 0), axis='Y', mat='metal', segs=28, bevel=0.0005)
+    for sx in (-1, 1):
+        mbox(b, 'ribs%d' % sx, [((0.0020, 0.0032, 0.026), (sx * 0.0272, 0.0055 + i * 0.0050, 0.006)) for i in range(3)],
+             mat='rubber', bevel=0.0007)
+        screws(b, 'cap_s%d' % sx, [(sx * 0.0274, 0.0005, z) for z in (0.025, -0.013)], axis='X' if sx > 0 else '-X', r=0.0024)
+    # top index rib and a sling loop under the chin's left corner
+    b.box('index', (0.012, 0.016, 0.003), (0, 0.006, HG_TOPZ - 0.0025), mat='metal', bevel=0.001)
+    b.tube('sling', 0.0060, 0.0036, 0.004, (-0.0285, 0.022, -0.006), axis='X', mat='bare', segs=16, bevel=0.0008)
+    b.box('sling_lug', (0.004, 0.010, 0.010), (-0.0262, 0.019, -0.006), mat='metal', bevel=0.0015)
+    b.text('t', 'ARC', 0.0034, (0.0276, 0.011, -0.014), side='right', mat='secondary')
+
+
+@part(id="carbine_hg_vent", name="Vented Shroud Extension", slot="handguard", fits=["carbine"],
+      mods=dict(recoil=-0.04, spread=-0.03, mobility=-0.02, adsTime=0.03),
+      desc="Slotted alloy extension that carries the top rail forward and adds three accessory faces.")
+def carbine_hg_vent(b):
+    L = 0.125
+    body = b.loft('body', [S(0.000, HG_W, HG_H, 0.007, HG_ZC, rt=0.013), S(0.100, HG_W, HG_H, 0.007, HG_ZC, rt=0.013),
+                           S(L, HG_W, HG_H - 0.006, 0.008, HG_ZC + 0.003, rt=0.014)], mat='primary', bevel=0.0008, interp=0)
+    cut_each(b, body, [hg_cavity(b, 0.006, L + 0.02), b.cyl('bore', 0.0168, 0.03, (0, 0, 0), axis='Y', segs=24, bevel=0)])
+    cut_each(b, body, [b.stadium('su%d' % i, 0.022, 0.0070, 0.08, (0, 0.023 + i * 0.027, 0.0165), long='Y', deep='X') for i in range(4)])
+    cut_each(b, body, [b.stadium('sl%d' % i, 0.022, 0.0070, 0.08, (0, 0.0365 + i * 0.027, -0.0100), long='Y', deep='X') for i in range(3)])
+    cut_each(b, body, [b.stadium('sb%d' % i, 0.026, 0.0070, 0.010, (0, 0.040 + i * 0.036, HG_BOT), long='Y', deep='Z') for i in range(3)])
+    hg_collar(b)
+    # slanted front lip: a thin steel frame around the mouth
+    lip = b.loft('lip', [S(L - 0.003, HG_W + 0.001, HG_H - 0.005, 0.008, HG_ZC + 0.003, rt=0.014), S(L + 0.003, HG_W - 0.002, HG_H - 0.008, 0.008, HG_ZC + 0.003, rt=0.014)],
+                 mat='metal', bevel=0.0008, interp=0)
+    cut_each(b, lip, [hg_cavity(b, L - 0.02, L + 0.02)])
+    b.rail('top_rail', 0.120, (0, 0.003, HG_TOPZ))
+    for sx in (-1, 1):
+        mbox(b, 'strake%d' % sx, [((0.0016, 0.094, 0.0030), (sx * 0.0272, 0.060, 0.0035))], mat='metal', bevel=0.0006)
+        screws(b, 'fr_s%d' % sx, [(sx * 0.0270, 0.114, z) for z in (0.026, -0.004)], axis='X' if sx > 0 else '-X', r=0.0020)
+    b.text('t', 'ARC-V', 0.0028, (0.0271, 0.108, -0.0165), side='right')
+    hg_rails(b, 0.062, 0.0035, 0.076)
+    b.socket('optic_front', (0, 0.063, RAIL_TOP), slot='optic', tags=['pic'], label='Front Sight')
+
+
+@part(id="carbine_hg_shield", name="Perforated Heat Shield", slot="handguard", fits=["carbine"],
+      mods=dict(recoil=-0.08, spread=-0.04, mobility=-0.05, adsTime=0.06),
+      desc="Long box-section heat shield, drilled all over. Front-heavy and steady.")
+def carbine_hg_shield(b):
+    L = 0.150
+    body = b.loft('body', [S(0.000, HG_W, HG_H, 0.0035, HG_ZC, rt=0.006), S(L, HG_W, HG_H, 0.0035, HG_ZC, rt=0.006)],
+                  mat='primary', bevel=0.0008, interp=0)
+    cut_each(b, body, [hg_cavity(b, 0.006, L + 0.02), b.cyl('bore', 0.0168, 0.03, (0, 0, 0), axis='Y', segs=24, bevel=0)])
+    # one long window per flank, closed by a thin drilled steel sheet
+    cut_each(b, body, [b.box('win', (0.08, 0.124, 0.036), (0, 0.076, 0.0070), bevel=0)])
+    for sx in (-1, 1):
+        sheet = b.box('sheet%d' % sx, (0.0016, 0.128, 0.040), (sx * 0.0252, 0.076, 0.0070), mat='metal', bevel=0)
+        holes = []
+        for r, z in enumerate((0.0180, 0.0070, -0.0040)):
+            for i in range(9 if r == 1 else 10):
+                holes.append(b.cyl('h%d_%d_%d' % (sx, r, i), 0.0036, 0.01, (sx * 0.0252, 0.0200 + i * 0.0125 + (0.00625 if r == 1 else 0.0), z),
+                                   axis='X', segs=10, bevel=0))
+        cut_each(b, sheet, holes)
+    cut_each(b, body, [b.stadium('tv%d' % i, 0.030, 0.0060, 0.03, (0, 0.022 + i * 0.014, 0.036), long='X', deep='Z') for i in range(9)])
+    cut_each(b, body, [b.stadium('sb%d' % i, 0.028, 0.0070, 0.010, (0, 0.060 + i * 0.050, HG_BOT), long='Y', deep='Z') for i in range(2)])
+    hg_collar(b)
+    hg_bezel(b, L, depth=0.010)
+    for sx in (-1, 1):
+        mbox(b, 'edge%d' % sx, [((0.0018, 0.126, 0.0045), (sx * 0.0271, 0.075, 0.0300)), ((0.0018, 0.126, 0.0045), (sx * 0.0271, 0.075, -0.0165))],
+             mat='metal', bevel=0.0007)
+        screws(b, 'ed_s%d' % sx, [(sx * 0.0280, y, z) for y in (0.018, 0.132) for z in (0.0300, -0.0165)], axis='X' if sx > 0 else '-X', r=0.0018)
+    b.box('warn', (0.0008, 0.012, 0.0030), (0.0281, 0.122, -0.0165), mat='accent', bevel=0)
+    b.text('t', 'HS-150', 0.0026, (0.0281, 0.100, -0.0165), side='right')
+    hg_rails(b, 0.075, 0.0070, 0.085)
+
+
+# ============================================================================ second receiver: ARC-7H "Bastion"
+def arc_lower(b):
+    """The ARC-7 lower (grip seat, canted magwell, trigger group): same interfaces as carbine_receiver's, own detailing."""
+    lower = b.profile('lower', [(-0.400, -0.018), (-0.400, -0.060), (-0.252, -0.060), (-0.246, -0.094), (-0.153, -0.094),
+                                (-0.163, -0.050), (-0.148, -0.030), (-0.148, -0.018)], 0.036, round=0.004, bevel=0.0008)
+    ax = Vector((0, math.sin(math.radians(CANT)), -math.cos(math.radians(CANT))))
+    wc = Vector((0, -0.205, -0.052)) + ax * 0.022
+    cut_each(b, lower, [b.box('well', (0.0285, 0.0650, 0.090), tuple(wc), rot=(CANT, 0, 0), bevel=0)])
+    mouth = b.loft('mouth', [S(0.000, 0.040, 0.076, 0.005), S(0.010, 0.043, 0.080, 0.006)],
+                   loc=tuple(Vector((0, -0.205, -0.052)) + ax * 0.034), rot=(-90 + CANT, 0, 0), mat='metal', bevel=0.0008, interp=0)
+    cut_each(b, mouth, [b.box('well2', (0.0285, 0.0650, 0.090), tuple(wc), rot=(CANT, 0, 0), bevel=0)])
+    for sx in (-1, 1):
+        # grooved side panel over the trigger group, and four broad ribs on the magwell
+        mbox(b, 'lw_grooves%d' % sx, [((0.0020, 0.110, 0.0032), (sx * 0.0186, -0.330, -0.029 - i * 0.0085)) for i in range(3)],
+             mat='primary', bevel=0.0007)
+        mbox(b, 'well_ribs%d' % sx, [((0.0022, 0.0075, 0.026), (sx * 0.0186, -0.226 + i * 0.0165, -0.074), (CANT, 0, 0))
+                                      for i in range(4)], mat='primary', bevel=0.0008)
+    b.profile('guard', [(-0.332, -0.060), (-0.332, -0.096), (-0.326, -0.101), (-0.262, -0.101), (-0.247, -0.082), (-0.252, -0.078),
+                        (-0.265, -0.095), (-0.322, -0.095), (-0.326, -0.091), (-0.326, -0.060)], 0.015, mat='primary', bevel=0.0012)
+    b.profile('trigger', [(-0.296, -0.060), (-0.290, -0.060), (-0.287, -0.074), (-0.283, -0.086), (-0.287, -0.087), (-0.292, -0.076)],
+              0.006, mat='bare', bevel=0.0010)
+    for sx in (-1, 1):
+        b.cyl('sel_hub%d' % sx, 0.0062, 0.004, (sx * 0.0198, -0.318, -0.036), axis='X', mat='metal', segs=20, bevel=0.0008)
+        b.box('sel_lever%d' % sx, (0.003, 0.022, 0.006), (sx * 0.0218, -0.328, -0.033), rot=(-22, 0, 0), mat='bare', bevel=0.0012)
+        b.cyl('pin_a%d' % sx, 0.0030, 0.003, (sx * 0.0190, -0.272, -0.030), axis='X', mat='bare', segs=14, bevel=0.0005)
+        b.cyl('pin_b%d' % sx, 0.0030, 0.003, (sx * 0.0190, -0.170, -0.026), axis='X', mat='bare', segs=14, bevel=0.0005)
+    b.box('sel_mark_s', (0.0008, 0.0026, 0.0026), (0.0183, -0.338, -0.024), mat='mark', bevel=0)
+    b.box('sel_mark_f', (0.0008, 0.0026, 0.0026), (0.0183, -0.302, -0.024), mat='accent', bevel=0)
+    b.box('rel_fence', (0.0030, 0.024, 0.018), (0.0190, -0.256, -0.046), mat='primary', bevel=0.0012)
+    b.box('rel_paddle', (0.0030, 0.014, 0.011), (0.0212, -0.256, -0.046), mat='metal', bevel=0.0014)
+    b.box('bolt_catch', (0.0030, 0.012, 0.022), (-0.0192, -0.250, -0.040), mat='metal', bevel=0.0012)
+    cut_each(b, lower, [b.cyl('qd', 0.0055, 0.012, (0.018, -0.386, -0.040), axis='X', segs=16, bevel=0)])
+    return lower
+
+
+@part(id="carbine_receiver_bastion", name="Cinder ARC-7H Bastion Receiver", slot="receiver",
+      base=dict(damage=35, fireRate=600, recoil=0.85, spread=1.0, adsTime=0.30, mobility=0.88, range=68,
+                velocity=860, loudness=1.05, modes=["auto", "semi"], caliber="6.8 CL",
+                **{'class': 'rifle', 'action': 'auto', 'feed': 'mag'}),
+      props=dict(platform="CARBINE", boltTravel=0.035),
+      desc="Support variant with a finned heat-sink shroud and a closed, side-charged action: slower, steadier fire.")
+def carbine_receiver_bastion(b):
+    # ---- upper: square-shouldered rear half and a slab-sided shroud (same envelope and nose as the ARC-7)
+    rear = b.loft('upper', [S(-0.400, 0.042, 0.054, 0.004, 0.010, rt=0.008), S(-0.385, 0.044, 0.058, 0.004, 0.008, rt=0.008),
+                            S(-0.172, 0.044, 0.058, 0.004, 0.008, rt=0.008)], bevel=0.0008, interp=0)
+    shroud = b.loft('shroud', [S(-0.178, 0.050, 0.064, 0.004, 0.006, rt=0.008), S(-0.046, 0.050, 0.064, 0.004, 0.006, rt=0.008),
+                               S(-0.036, 0.050, 0.064, 0.005, 0.006, rt=0.013), S(-0.012, 0.046, 0.058, 0.006, 0.006, rt=0.014),
+                               S(0.000, 0.040, 0.050, 0.008, 0.006, rt=0.014)], mat='metal', bevel=0.0008, interp=0)
+    cut_each(b, shroud, [b.cyl('bore', 0.0165, 0.21, (0, -0.075, 0.0), axis='Y', segs=24, bevel=0)])
+    # heat-sink fins down both flanks, tied together by a spine bar
+    for sx in (-1, 1):
+        mbox(b, 'fins%d' % sx, [((0.0050, 0.0090, 0.0260), (sx * 0.0262, -0.160 + i * 0.0170, 0.0150)) for i in range(7)],
+             mat='metal', bevel=0.0009)
+        b.box('fin_spine%d' % sx, (0.0030, 0.120, 0.0050), (sx * 0.0258, -0.109, 0.0150), mat='bare', bevel=0.0008)
+        # accessory flat below the fins (carries rail_left / rail_right)
+        b.profile('sh_plate%d' % sx, [(-0.172, -0.0215), (-0.172, -0.0010), (-0.048, -0.0010), (-0.042, -0.0080), (-0.042, -0.0215)],
+                  0.0030, loc=(sx * 0.0258, 0, 0), mat='primary', bevel=0.0007)
+        b.box('nose_block%d' % sx, (0.006, 0.026, 0.024), (sx * 0.0225, -0.022, 0.012), mat='bare', bevel=0.002)
+    # steel trunnion ring where the shroud necks down to the nose
+    ring = b.loft('nose_ring', [S(-0.048, 0.053, 0.0640, 0.005, 0.0062, rt=0.009), S(-0.036, 0.053, 0.0640, 0.005, 0.0062, rt=0.009)],
+                  mat='primary', bevel=0.0008, interp=0)
+    screws(b, 'ring_s', [(0.0265, -0.042, z) for z in (0.024, 0.004)], axis='X', r=0.0022, kind='hex')
+    screws(b, 'ring_sl', [(-0.0265, -0.042, z) for z in (0.024, 0.004)], axis='-X', r=0.0022, kind='hex')
+
+    # ---- closed action: a compact ejection port, a steel carrier and a side charging handle in its own track
+    cut_each(b, rear, [b.box('port', (0.030, 0.056, 0.022), (0.016, -0.213, 0.009), bevel=0),
+                       b.box('track', (0.012, 0.052, 0.0075), (0.020, -0.265, 0.009), bevel=0)])
+    mbox(b, 'port_rim', [((0.0026, 0.062, 0.0030), (0.0222, -0.213, 0.0215)), ((0.0026, 0.062, 0.0030), (0.0222, -0.213, -0.0035)),
+                         ((0.0026, 0.0030, 0.028), (0.0222, -0.1835, 0.009))], mat='bare', bevel=0.0006)
+    b.cyl('carrier', 0.0105, 0.064, (0.006, -0.218, 0.009), axis='Y', mat='bare', segs=28, bevel=0.0012, node='anim_bolt')
+    for i in range(2):
+        b.tube('carrier_ring%d' % i, 0.0112, 0.0100, 0.005, (0.006, -0.228 + i * 0.022, 0.009), axis='Y', mat='metal', segs=28,
+               bevel=0.0004, node='anim_bolt')
+    b.box('extractor', (0.004, 0.016, 0.005), (0.0150, -0.197, 0.009), mat='metal', bevel=0.0008, node='anim_bolt')
+    b.box('ch_stem', (0.014, 0.008, 0.0055), (0.0215, -0.245, 0.009), mat='metal', bevel=0.0012, node='anim_bolt')
+    b.cyl('ch_knob', 0.0058, 0.014, (0.0335, -0.245, 0.009), axis='X', mat='metal', segs=20, bevel=0.0012, node='anim_bolt')
+    # dust cover hinged open below the port
+    b.box('dust_cover', (0.0018, 0.056, 0.0150), (0.0240, -0.213, -0.0120), rot=(0, -10, 0), mat='primary', bevel=0.0006)
+    b.cyl('dust_hinge', 0.0020, 0.060, (0.0226, -0.213, -0.0048), axis='Y', mat='bare', segs=12, bevel=0.0005)
+
+    # ---- top rail, hooded front post and a guarded rear aperture
+    b.rail('top_rail', 0.384, (0, -0.392, RAIL_TOP - 0.0095))
+    for tag, y in (('rs', -0.376), ('fs', -0.028)):
+        b.loft(tag + '_base', [S(y - 0.014, 0.026, 0.008, 0.002, RAIL_TOP + 0.004), S(y + 0.014, 0.026, 0.008, 0.002, RAIL_TOP + 0.004)],
+               mat='metal', bevel=0.0006, interp=0)
+        screws(b, tag + '_s', [(0.0131, y, RAIL_TOP + 0.004)], axis='X', r=0.0022)
+    b.profile('rs_wing_l', [(-0.388, RAIL_TOP + 0.007), (-0.384, RAIL_TOP + 0.024), (-0.368, RAIL_TOP + 0.024), (-0.364, RAIL_TOP + 0.007)],
+              0.0036, loc=(-0.0100, 0, 0), mat='metal', bevel=0.001)
+    b.profile('rs_wing_r', [(-0.388, RAIL_TOP + 0.007), (-0.384, RAIL_TOP + 0.024), (-0.368, RAIL_TOP + 0.024), (-0.364, RAIL_TOP + 0.007)],
+              0.0036, loc=(0.0100, 0, 0), mat='metal', bevel=0.001)
+    ap = b.box('rs_ap', (0.017, 0.004, 0.014), (0, -0.376, RAIL_TOP + 0.0145), mat='metal', bevel=0.0008)
+    cut_each(b, ap, [b.cyl('rs_hole', 0.0022, 0.02, (0, -0.376, RAIL_TOP + 0.0165), axis='Y', segs=12, bevel=0)])
+    b.tube('fs_hood', 0.0110, 0.0092, 0.016, (0, -0.028, RAIL_TOP + 0.0165), axis='Y', mat='metal', segs=14, bevel=0.0006)
+    b.box('fs_post', (0.0024, 0.0024, 0.012), (0, -0.028, RAIL_TOP + 0.0120), mat='bare', bevel=0.0004)
+
+    # ---- reinforcing band, bolt-on plates, rear cap
+    b.loft('band', [S(-0.302, 0.047, 0.0605, 0.004, 0.00775, rt=0.008), S(-0.292, 0.047, 0.0605, 0.004, 0.00775, rt=0.008)],
+           mat='metal', bevel=0.0008, interp=0)
+    for sx in (-1, 1):
+        b.profile('plate%d' % sx, [(-0.392, -0.014), (-0.392, 0.026), (-0.386, 0.030), (-0.312, 0.030), (-0.306, 0.024), (-0.306, -0.014)],
+                  0.0030, loc=(sx * 0.0228, 0, 0), mat='primary', bevel=0.0007)
+        screws(b, 'pl%d' % sx, [(sx * 0.0243, y, z) for y, z in ((-0.385, 0.022), (-0.313, -0.008))], axis='X' if sx > 0 else '-X')
+        screws(b, 'band_s%d' % sx, [(sx * 0.0235, -0.297, z) for z in (0.026,)], axis='X' if sx > 0 else '-X', r=0.0020, kind='hex')
+    # left flank: a long stiffening rib where the ARC-7 has its armour plate, and a bolt-hold button
+    b.box('rib_l', (0.0026, 0.104, 0.0090), (-0.0226, -0.236, 0.009), mat='primary', bevel=0.0012)
+    b.cyl('hold_btn', 0.0050, 0.004, (-0.0232, -0.200, -0.008), axis='X', mat='bare', segs=16, bevel=0.001)
+    b.box('badge', (0.0012, 0.026, 0.010), (0.0249, -0.350, -0.004), mat='bare', bevel=0.0004)
+    b.loft('rear_cap', [S(-0.406, 0.036, 0.046, 0.008, 0.010), S(-0.399, 0.042, 0.054, 0.008, 0.010)], mat='metal', bevel=0.0008, interp=0)
+
+    arc_lower(b)
+
+    # ---- markings (fictional)
+    b.text('t_name', 'ARC-7H', 0.0062, (-0.0244, -0.349, 0.010), side='left')
+    b.text('t_sh', 'BASTION', 0.0034, (0.0274, -0.110, -0.0170), side='right')
+
+    b.socket('barrel', (0, 0, 0), slot='barrel', tags=['carbine'], default='carbine_barrel_short')
+    b.socket('stock', (0, -0.400, 0), slot='stock', tags=['carbine'], default='carbine_stock_thumbhole')
+    b.socket('magazine', (0, -0.205, -0.052), slot='magazine', rot=(CANT, 0, 0), tags=['carbine'], default='carbine_mag_30')
+    b.socket('underbarrel', (0, -0.070, -0.026), slot='underbarrel', tags=['carbine'], default='carbine_ub_launcher',
+             label='Under-barrel')
+    b.socket('optic', (0, -0.215, RAIL_TOP), slot='optic', tags=['pic'], default='opt_tube_dot')
+    b.socket('rail_left', (-0.0273, -0.095, -0.011), slot='rail', rot=(0, -90, 0), tags=['mlok', 'side'])
+    b.socket('rail_right', (0.0273, -0.095, -0.011), slot='rail', rot=(0, 90, 0), tags=['mlok', 'side'])
+    b.socket('handguard', (0, 0, 0), slot='handguard', tags=['carbine'], default='carbine_hg_cap')
+    b.fx('eject', (0.024, -0.205, 0.010))
+    b.fx('sight', (0, -0.376, RAIL_TOP + 0.0165))
+    b.fx('hand_l', (0, -0.070, -0.054))

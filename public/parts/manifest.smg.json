@@ -1125,6 +1125,159 @@
     "ao": "parts/maps/smg_hg_poly_ao.webp",
     "size": 1024
    }
+  },
+  {
+   "id": "smg_receiver_hornet",
+   "name": "Strix 9R Hornet Receiver",
+   "slot": "receiver",
+   "group": "smg",
+   "fits": [],
+   "mods": {},
+   "props": {},
+   "base": {
+    "damage": 22,
+    "fireRate": 1150,
+    "recoil": 0.92,
+    "spread": 1.9,
+    "adsTime": 0.18,
+    "mobility": 1.06,
+    "range": 26,
+    "velocity": 370,
+    "loudness": 1.05,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "9mm"
+   },
+   "desc": "Lightweight tube receiver with a bridged rail, vented jacket and a light bolt on a polymer grip frame: a very high rate of fire that is harder to hold on target.",
+   "file": "parts/smg_receiver_hornet.glb",
+   "thumb": "parts/thumbs/smg_receiver_hornet.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_hg_mlok",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.034,
+      0.15
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "smg"
+     ],
+     "default": "smg_mag_32",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.026,
+      0.056
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.019,
+      0.004,
+      0.062
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.17
+     ]
+    }
+   ],
+   "nodes": [
+    "smg_receiver_hornet_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0338,
+     -0.067,
+     -0.0
+    ],
+    "max": [
+     0.02,
+     0.036,
+     0.25
+    ]
+   },
+   "tris": 19684,
+   "maps": {
+    "ao": "parts/maps/smg_receiver_hornet_ao.webp",
+    "size": 1024
+   }
   }
  ]
 }
