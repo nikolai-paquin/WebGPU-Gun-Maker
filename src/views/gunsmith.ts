@@ -198,7 +198,8 @@ export function mountGunsmith(shell: Shell): () => void {
     if (!v.socket) {
       gPart.summary.textContent = 'Receiver';
       gPart.body.replaceChildren(h('h2', {}, v.def!.name), h('p', { class: 'note' }, v.def!.desc || 'The core of the weapon. Every other part mounts to it.'),
-        h('div', { class: 'choices', role: 'radiogroup' }, receivers().map(r => choice(r.id === v.def!.id, r.thumb, r.name,
+        // only this platform's own receivers: changing platform is the list's job, not a part swap
+        h('div', { class: 'choices', role: 'radiogroup' }, receivers().filter(r => platformLabel(r) === platformLabel(v.def!)).map(r => choice(r.id === v.def!.id, r.thumb, r.name,
           h('div', { class: 'tags' }, h('span', {}, r.base?.caliber ?? ''), h('span', {}, `${r.base?.fireRate ?? ''} rpm`)), { onclick: () => selectReceiver(r.id) }))));
       return;
     }
