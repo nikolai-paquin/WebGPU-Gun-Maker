@@ -1,0 +1,635 @@
+{
+ "group": "double",
+ "parts": [
+  {
+   "id": "double_receiver",
+   "name": "Haldane & Rook No. 2 Castlegate Action",
+   "slot": "receiver",
+   "group": "double",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "DOUBLE",
+    "boltTravel": 0.006
+   },
+   "base": {
+    "class": "shotgun",
+    "feed": "mag",
+    "damage": 15,
+    "pellets": 9,
+    "fireRate": 320,
+    "recoil": 4.2,
+    "spread": 4.0,
+    "adsSpread": 0.8,
+    "adsTime": 0.22,
+    "mobility": 1.0,
+    "range": 13,
+    "velocity": 390,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "12 GA"
+   },
+   "desc": "Bar-action sidelock for a side-by-side twelve bore: twin rebounding hammers, a top lever, two triggers and nothing to cycle, so both barrels go as fast as the fingers can find the second blade.",
+   "file": "parts/double_receiver.glb",
+   "thumb": "parts/thumbs/double_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "double"
+     ],
+     "default": "double_barrel_std",
+     "label": "Barrels",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "double"
+     ],
+     "default": "double_shells_buck",
+     "label": "Chamber Load",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "double"
+     ],
+     "default": "double_fe_splinter",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.06
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "double"
+     ],
+     "default": "double_stock_english",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.015,
+      0.055
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.03,
+      0.004,
+      -0.004
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.018,
+      0.004
+     ]
+    }
+   ],
+   "nodes": [
+    "double_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0688,
+     -0.0598
+    ],
+    "max": [
+     0.0377,
+     0.0352,
+     0.114
+    ]
+   },
+   "tris": 17440,
+   "maps": {
+    "ao": "parts/maps/double_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_barrel_sawn",
+   "name": "250 mm Sawn-Off Barrels",
+   "slot": "barrel",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "spread": 0.35,
+    "range": -0.3,
+    "velocity": -0.08,
+    "recoil": 0.12,
+    "loudness": 0.12,
+    "mobility": 0.1,
+    "adsTime": -0.14
+   },
+   "props": {},
+   "base": null,
+   "desc": "Both tubes hacksawed off just ahead of the forend: a door-wide pattern and a gun that swings like a pistol, at the cost of reach, velocity and your wrists.",
+   "file": "parts/double_barrel_sawn.glb",
+   "thumb": "parts/thumbs/double_barrel_sawn.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.25
+     ]
+    }
+   ],
+   "nodes": [
+    "double_barrel_sawn_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.027,
+     -0.0142,
+     -0.2502
+    ],
+    "max": [
+     0.027,
+     0.0142,
+     0.0
+    ]
+   },
+   "tris": 5268,
+   "maps": {
+    "ao": "parts/maps/double_barrel_sawn_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_barrel_std",
+   "name": "500 mm Game Barrels",
+   "slot": "barrel",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Twenty-inch chopper-lump tubes under a swamped game rib with a brass bead: the all-round length.",
+   "file": "parts/double_barrel_std.glb",
+   "thumb": "parts/thumbs/double_barrel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.5
+     ]
+    }
+   ],
+   "nodes": [
+    "double_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.027,
+     -0.0248,
+     -0.5
+    ],
+    "max": [
+     0.027,
+     0.0142,
+     0.0
+    ]
+   },
+   "tris": 4884,
+   "maps": {
+    "ao": "parts/maps/double_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_barrel_long",
+   "name": "710 mm Fowling Barrels, Vent Rib",
+   "slot": "barrel",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "spread": -0.22,
+    "range": 0.3,
+    "velocity": 0.06,
+    "recoil": -0.08,
+    "mobility": -0.09,
+    "adsTime": 0.12,
+    "loudness": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Twenty-eight-inch tubes under a raised ventilated rib with a short accessory rail at the breech: tight patterns a long way out, slow through doorways.",
+   "file": "parts/double_barrel_long.glb",
+   "thumb": "parts/thumbs/double_barrel_long.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Rib Optic",
+     "pos": [
+      0.0,
+      0.0213,
+      -0.052
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.71
+     ]
+    }
+   ],
+   "nodes": [
+    "double_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.027,
+     -0.0244,
+     -0.71
+    ],
+    "max": [
+     0.027,
+     0.0225,
+     0.0
+    ]
+   },
+   "tris": 6480,
+   "maps": {
+    "ao": "parts/maps/double_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_shells_buck",
+   "name": "Two 00 Buckshot Shells",
+   "slot": "magazine",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 2,
+    "reloadTime": 2.3,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "A pair of red paper-hull 00 buck shells, nine pellets apiece, dropped straight into the chambers.",
+   "file": "parts/double_shells_buck.glb",
+   "thumb": "parts/thumbs/double_shells_buck.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.07,
+     -0.0101
+    ],
+    "max": [
+     0.0229,
+     0.0004,
+     0.0101
+    ]
+   },
+   "tris": 2976,
+   "maps": null
+  },
+  {
+   "id": "double_shells_slug",
+   "name": "Two Cupped Long-Range Shells",
+   "slot": "magazine",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "spread": -0.45,
+    "range": 0.45,
+    "velocity": 0.1,
+    "recoil": 0.14,
+    "loudness": 0.05,
+    "adsTime": 0.03
+   },
+   "props": {
+    "magSize": 2,
+    "reloadTime": 2.5,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "High-brass magnum loads with the shot held in a slug-like cup: the pattern stays tight far past normal buckshot range, and the gun kicks accordingly.",
+   "file": "parts/double_shells_slug.glb",
+   "thumb": "parts/thumbs/double_shells_slug.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.0698,
+     -0.0101
+    ],
+    "max": [
+     0.0229,
+     0.0004,
+     0.0101
+    ]
+   },
+   "tris": 3400,
+   "maps": null
+  },
+  {
+   "id": "double_fe_splinter",
+   "name": "Walnut Splinter Forend",
+   "slot": "handguard",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Slim English splinter of oiled walnut with a push-rod latch at the tip: just enough wood to keep fingers off hot steel.",
+   "file": "parts/double_fe_splinter.glb",
+   "thumb": "parts/thumbs/double_fe_splinter.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.029,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "double_fe_splinter_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0243,
+     -0.0345,
+     -0.179
+    ],
+    "max": [
+     0.0243,
+     -0.0095,
+     0.007
+    ]
+   },
+   "tris": 6904,
+   "maps": {
+    "ao": "parts/maps/double_fe_splinter_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_fe_beaver",
+   "name": "Walnut Beavertail Forend",
+   "slot": "handguard",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "spread": -0.04,
+    "mobility": -0.03,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Wide beavertail that wraps up both tubes and fills the hand, with a lever latch in the belly: steadier on the second barrel, bulkier to carry.",
+   "file": "parts/double_fe_beaver.glb",
+   "thumb": "parts/thumbs/double_fe_beaver.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.036,
+      -0.088
+     ]
+    }
+   ],
+   "nodes": [
+    "double_fe_beaver_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0321,
+     -0.0385,
+     -0.182
+    ],
+    "max": [
+     0.0321,
+     -0.0039,
+     0.007
+    ]
+   },
+   "tris": 9760,
+   "maps": {
+    "ao": "parts/maps/double_fe_beaver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_stock_english",
+   "name": "Straight English Walnut Stock",
+   "slot": "stock",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Straight-hand walnut stock with a checkered wrist and a thin horn butt plate, built to slide the hand between two triggers.",
+   "file": "parts/double_stock_english.glb",
+   "thumb": "parts/thumbs/double_stock_english.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.008,
+      0.074
+     ]
+    }
+   ],
+   "nodes": [
+    "double_stock_english_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.132,
+     -0.0
+    ],
+    "max": [
+     0.025,
+     0.0205,
+     0.3708
+    ]
+   },
+   "tris": 7676,
+   "maps": {
+    "ao": "parts/maps/double_stock_english_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_stock_pistol",
+   "name": "Pistol-Grip Walnut Stock, Recoil Pad",
+   "slot": "stock",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.05,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full pistol-grip stock with a raised comb, a steel grip cap and a thick ventilated rubber pad that takes the sting out of two quick barrels.",
+   "file": "parts/double_stock_pistol.glb",
+   "thumb": "parts/thumbs/double_stock_pistol.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.05401,
+      0.10038
+     ]
+    }
+   ],
+   "nodes": [
+    "double_stock_pistol_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0265,
+     -0.1221,
+     -0.0
+    ],
+    "max": [
+     0.025,
+     0.0205,
+     0.366
+    ]
+   },
+   "tris": 9360,
+   "maps": {
+    "ao": "parts/maps/double_stock_pistol_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "double_stock_birdshead",
+   "name": "Sawn Bird's-Head Grip",
+   "slot": "stock",
+   "group": "double",
+   "fits": [
+    "double"
+   ],
+   "mods": {
+    "recoil": 0.35,
+    "spread": 0.25,
+    "mobility": 0.12,
+    "adsTime": -0.15
+   },
+   "props": {},
+   "base": null,
+   "desc": "The stock cut off behind the wrist and rasped into a bird's-head knob: hides under a coat, and every shot tries to leave your hand.",
+   "file": "parts/double_stock_birdshead.glb",
+   "thumb": "parts/thumbs/double_stock_birdshead.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.038,
+      0.095
+     ]
+    }
+   ],
+   "nodes": [
+    "double_stock_birdshead_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.1185,
+     -0.0
+    ],
+    "max": [
+     0.025,
+     0.0205,
+     0.144
+    ]
+   },
+   "tris": 10112,
+   "maps": {
+    "ao": "parts/maps/double_stock_birdshead_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

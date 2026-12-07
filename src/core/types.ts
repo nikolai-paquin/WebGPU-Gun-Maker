@@ -49,5 +49,7 @@ export interface Stats {
   suppressed: boolean; flash: number;
   canFire: boolean; notes: string[];
   weaponClass: string; action: string; cycleTime: number; pellets: number; feed: string; adsSpread: number;
+  /** v4: a visible projectile ('' = instant hit), its drop and blast radius; a beam colour; trigger-hold times. */
+  projectile: string; gravity: number; blast: number; beam: string; charge: number; spinUp: number;
   partCount: number;
 }

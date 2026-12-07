@@ -249,7 +249,8 @@ export function mountGunsmith(shell: Shell): () => void {
     shell.label.replaceChildren(
       h('div', { class: 'title' }, h('h1', {}, rdef.name), h('span', {}, platformName(rdef))),
       h('dl', { class: 'stats' },
-        stat('Magazine', `${t.magSize} rds`), stat('Reload', `${t.reloadTime.toFixed(1)} s`), stat('Fire', t.modes.join(' / ')),
+        ...(t.weaponClass === 'melee' ? [stat('Reach', `${t.range.toFixed(1)} m`), stat('Swings', `${t.fireRate} / min`)]
+          : [stat('Magazine', `${t.magSize} rds`), stat('Reload', `${t.reloadTime.toFixed(1)} s`), stat('Fire', t.modes.join(' / '))]),
         stat('Sight', t.zoom > 1 ? `${t.zoom}× optic` : t.reticle === 'irons' ? 'irons' : '1× optic'),
         t.suppressed ? stat('Muzzle', 'suppressed') : null,
         t.notes.map(n => h('div', { class: 'warn' }, n))),

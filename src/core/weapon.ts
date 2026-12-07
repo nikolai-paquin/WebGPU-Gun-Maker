@@ -12,6 +12,8 @@ export interface MountedPart {
   sockets: Map<string, THREE.Object3D>;
   fx: Map<string, THREE.Object3D>;
   bolts: THREE.Object3D[];     // anim_bolt nodes
+  levers: THREE.Object3D[];    // anim_lever nodes: swing about props.leverPivot
+  spins: THREE.Object3D[];     // anim_spin nodes: turn about the part's bore axis
   rounds: THREE.Object3D[];    // round_N nodes, top first
   depth: number;
 }
@@ -31,7 +33,7 @@ const EXPLODE: Record<string, [number, number, number]> = {
   grip: [0, -0.06, 0.01], magazine: [0, -0.10, 0], optic: [0, 0.07, 0], rail: [0, 0.035, 0],
   accessory: [0, 0.045, 0], slide: [0, 0.055, 0],
   choke: [0, 0, -0.06], muzzle_heavy: [0, 0, -0.09], underbarrel: [0, -0.08, -0.02], jaw: [0.09, 0, 0], carrier: [-0.06, 0, 0],
-  piggyback: [0, 0.05, 0], cover: [0, -0.05, 0], offset: [0.06, 0.03, 0],
+  piggyback: [0, 0.05, 0], cover: [0, -0.05, 0], offset: [0.06, 0.03, 0], blade: [0, 0, -0.12], guard: [0, 0.05, 0], pommel: [0, 0, 0.06],
 };
 
 export class Weapon {
@@ -52,11 +54,13 @@ export class Weapon {
       const holder = new THREE.Group();
       holder.name = 'holder:' + v.key;
       holder.add(obj);
-      const mp: MountedPart = { key: v.key, def: v.def, root: obj, holder, meshes: [], sockets: new Map(), fx: new Map(), bolts: [], rounds: [], depth: v.depth };
+      const mp: MountedPart = { key: v.key, def: v.def, root: obj, holder, meshes: [], sockets: new Map(), fx: new Map(), bolts: [], levers: [], spins: [], rounds: [], depth: v.depth };
       obj.traverse(o => {
         if (o.name.startsWith('socket_')) mp.sockets.set(o.name.slice(7), o);
         else if (o.name.startsWith('fx_')) mp.fx.set(o.name.slice(3), o);
         else if (o.name.startsWith('anim_bolt')) mp.bolts.push(o);
+        else if (o.name.startsWith('anim_lever')) mp.levers.push(o);
+        else if (o.name.startsWith('anim_spin')) mp.spins.push(o);
         else if (/^round_\d+/.test(o.name)) mp.rounds.push(o);
         const m = o as THREE.Mesh;
         if (m.isMesh) {
@@ -172,6 +176,36 @@ export class Weapon {
   }
 
   /** Slide / bolt reciprocation. t: 0 = in battery, 1 = fully back. */
+  /** Turn a node about an axis through a point of its part (all in the part's own space), from its rest pose. */
+  private static turn(o: THREE.Object3D, part: THREE.Object3D, pivot: THREE.Vector3, axis: THREE.Vector3, angle: number): void {
+    if (!o.userData.rest) o.userData.rest = { p: o.position.clone(), q: o.quaternion.clone() };
+    const rest = o.userData.rest as { p: THREE.Vector3; q: THREE.Quaternion };
+    o.position.copy(rest.p); o.quaternion.copy(rest.q);
+    if (!angle || !o.parent) return;
+    part.updateWorldMatrix(true, false); o.parent.updateWorldMatrix(true, false);
+    const c = o.parent.worldToLocal(part.localToWorld(pivot.clone()));
+    const a = o.parent.worldToLocal(part.localToWorld(pivot.clone().add(axis))).sub(c).normalize();
+    const q = new THREE.Quaternion().setFromAxisAngle(a, angle);
+    o.position.sub(c).applyQuaternion(q).add(c);
+    o.quaternion.premultiply(q);
+  }
+
+  /** Lever actions: 0 = closed, 1 = swung fully open (props.leverAngle degrees about props.leverPivot, given in Blender part space). */
+  setLever(t: number): void {
+    for (const p of this.parts.values()) {
+      if (!p.levers.length) continue;
+      const lp = (p.def.props.leverPivot as number[] | undefined) ?? [0, 0, 0];
+      const pivot = new THREE.Vector3(lp[0], lp[2], -lp[1]);   // Blender (x, y, z) -> three (x, z, -y)
+      const angle = THREE.MathUtils.degToRad((p.def.props.leverAngle as number | undefined) ?? 55) * t;
+      for (const o of p.levers) Weapon.turn(o, p.root, pivot, new THREE.Vector3(1, 0, 0), angle);
+    }
+  }
+
+  /** Rotary barrels: turn every anim_spin node about its part's bore axis. */
+  setSpin(angle: number): void {
+    for (const p of this.parts.values()) for (const o of p.spins) Weapon.turn(o, p.root, new THREE.Vector3(), new THREE.Vector3(0, 0, 1), angle);
+  }
+
   setBolt(t: number): void {
     for (const p of this.parts.values()) {
       const travel = p.def.props.boltTravel ?? p.def.props.travel ?? 0.04;

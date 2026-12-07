@@ -31,8 +31,10 @@ The full rules are in [harness/CONTRACT.md](harness/CONTRACT.md).
 
 ## Platforms
 
-Fourteen platforms with two receivers each, 271 parts: SMG, PDW, rifle, carbine, battle rifle, marksman rifle, pistol, revolver, pump shotgun, trench
-and breaching shotguns, bolt-action sniper rifle, anti-materiel rifle and belt-fed LMG, plus shared attachments. A platform is one group file in `blender/parts/`; its receiver's `base` block
+Thirty-one platforms, 453 parts. Firearms: pistol, magnum pistol, machine pistol, revolver, PDW, SMG, carbine, rifle,
+bullpup, battle rifle, lever-action, marksman, scout and sniper rifles, anti-materiel rifle, LMG, HMG, minigun, and five
+shotguns (pump, trench, breacher, double-barrel, automatic). Launchers: revolving grenade launcher and rocket launcher.
+Energy: laser rifle, plasma rifle, railgun. Also a flamethrower, a crossbow and modular blades, plus shared attachments. A platform is one group file in `blender/parts/`; its receiver's `base` block
 declares how it behaves (`class`, `action`, `pellets`, `feed`, `cycleTime`), and the range reads that to drive pump and
 bolt cycling, round-by-round loading, cylinder rotation, sound and recoil scale. See "New weapon classes (v3)" in
 [harness/CONTRACT.md](harness/CONTRACT.md). To add another, write `harness/tasks/model-<group>.md` and run it.

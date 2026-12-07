@@ -1,0 +1,702 @@
+{
+ "group": "scout",
+ "parts": [
+  {
+   "id": "scout_receiver",
+   "name": "Tarn TS-6 Kestrel Action",
+   "slot": "receiver",
+   "group": "scout",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "SCOUT",
+    "boltTravel": 0.072
+   },
+   "base": {
+    "class": "sniper",
+    "action": "bolt",
+    "cycleTime": 0.7,
+    "damage": 72,
+    "fireRate": 70,
+    "recoil": 2.6,
+    "spread": 2.0,
+    "adsSpread": 0.02,
+    "adsTime": 0.27,
+    "mobility": 1.02,
+    "range": 200,
+    "velocity": 800,
+    "loudness": 1.3,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "6.8x47 Tarn"
+   },
+   "desc": "Compact short-throw bolt action with a short optic rail over the bridge, steel bottom metal with a paddle magazine release, and a barrel seat that takes forward-railed scout barrels.",
+   "file": "parts/scout_receiver.glb",
+   "thumb": "parts/thumbs/scout_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "scout"
+     ],
+     "default": "scout_barrel_18",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "scout"
+     ],
+     "default": "scout_stock_synth",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.172
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "scout"
+     ],
+     "default": "scout_mag_5",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.012,
+      0.074
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.03,
+      0.086
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.0175,
+      0.005,
+      0.074
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.03,
+      0.086
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0181,
+     -0.081,
+     -0.0
+    ],
+    "max": [
+     0.056,
+     0.03,
+     0.204
+    ]
+   },
+   "tris": 16380,
+   "maps": {
+    "ao": "parts/maps/scout_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_barrel_16",
+   "name": "16\" Pencil Barrel",
+   "slot": "barrel",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.06,
+    "velocity": -0.05,
+    "range": -0.1,
+    "recoil": 0.08,
+    "loudness": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "406 mm featherweight contour with a short clamp-on scout rail: the handiest barrel, but it kicks harder and gives up velocity.",
+   "file": "parts/scout_barrel_16.glb",
+   "thumb": "parts/thumbs/scout_barrel_16.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.406
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_prism_3x",
+     "label": "Scout Optic",
+     "pos": [
+      0.0,
+      0.03,
+      -0.086
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.406
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_barrel_16_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.0152,
+     -0.406
+    ],
+    "max": [
+     0.0152,
+     0.03,
+     0.0
+    ]
+   },
+   "tris": 5476,
+   "maps": {
+    "ao": "parts/maps/scout_barrel_16_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_barrel_18",
+   "name": "18\" Fluted Barrel",
+   "slot": "barrel",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "457 mm medium contour with six flutes and a clamp-on scout rail: the balanced standard barrel.",
+   "file": "parts/scout_barrel_18.glb",
+   "thumb": "parts/thumbs/scout_barrel_18.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_prism_3x",
+     "label": "Scout Optic",
+     "pos": [
+      0.0,
+      0.03,
+      -0.092
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_barrel_18_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.0152,
+     -0.457
+    ],
+    "max": [
+     0.0152,
+     0.03,
+     0.0
+    ]
+   },
+   "tris": 5780,
+   "maps": {
+    "ao": "parts/maps/scout_barrel_18_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_barrel_20",
+   "name": "20\" Rib-Rail Barrel",
+   "slot": "barrel",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "range": 0.1,
+    "velocity": 0.05,
+    "recoil": -0.06,
+    "spread": -0.05,
+    "mobility": -0.05,
+    "adsTime": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "508 mm heavy barrel with a long vented rib machined in one piece with the forward optic rail: more reach and a steadier muzzle, slower to bring up.",
+   "file": "parts/scout_barrel_20.glb",
+   "thumb": "parts/thumbs/scout_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_prism_3x",
+     "label": "Scout Optic",
+     "pos": [
+      0.0,
+      0.03,
+      -0.111
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0136,
+     -0.0136,
+     -0.508
+    ],
+    "max": [
+     0.0136,
+     0.03,
+     0.0
+    ]
+   },
+   "tris": 6484,
+   "maps": {
+    "ao": "parts/maps/scout_barrel_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_stock_synth",
+   "name": "Kestrel Polymer Stock with Bipod",
+   "slot": "stock",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "One-piece polymer stock with a raised comb and two bipod legs that fold flush into the forend, shown stowed.",
+   "file": "parts/scout_stock_synth.glb",
+   "thumb": "parts/thumbs/scout_stock_synth.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.064,
+      0.058
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.045,
+      -0.267
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_stock_synth_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.033,
+     -0.128,
+     -0.406
+    ],
+    "max": [
+     0.033,
+     0.0074,
+     0.35
+    ]
+   },
+   "tris": 11698,
+   "maps": {
+    "ao": "parts/maps/scout_stock_synth_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_stock_walnut",
+   "name": "Walnut Sporter Stock",
+   "slot": "stock",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": -0.03,
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Oiled walnut sporter stock with a slim wrist, chequered grip and forend and a steel tip cap: heavier, and it soaks up more of the kick.",
+   "file": "parts/scout_stock_walnut.glb",
+   "thumb": "parts/thumbs/scout_stock_walnut.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.06,
+      0.056
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.044,
+      -0.262
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_stock_walnut_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0239,
+     -0.1363,
+     -0.406
+    ],
+    "max": [
+     0.0239,
+     -0.0039,
+     0.346
+    ]
+   },
+   "tris": 10228,
+   "maps": {
+    "ao": "parts/maps/scout_stock_walnut_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_stock_chassis",
+   "name": "Skeleton Alloy Chassis",
+   "slot": "stock",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "adsTime": -0.05,
+    "spread": -0.05,
+    "recoil": 0.05,
+    "mobility": -0.03,
+    "loudness": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy chassis with a slotted forend, vertical grip, skeleton butt and an accessory slot under the forend: rigid and quick to the eye, but the bare metal passes on more recoil.",
+   "file": "parts/scout_stock_chassis.glb",
+   "thumb": "parts/thumbs/scout_stock_chassis.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.04,
+      -0.292
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.09478,
+      0.04287
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.04,
+      -0.272
+     ]
+    }
+   ],
+   "nodes": [
+    "scout_stock_chassis_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.023,
+     -0.1463,
+     -0.412
+    ],
+    "max": [
+     0.023,
+     0.0104,
+     0.328
+    ]
+   },
+   "tris": 10008,
+   "maps": {
+    "ao": "parts/maps/scout_stock_chassis_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "scout_mag_3",
+   "name": "3-Round Flush Magazine",
+   "slot": "magazine",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 3,
+    "reloadTime": 1.7,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Steel three-round box that sits flush with the bottom metal: nothing to snag, and very little to shoot.",
+   "file": "parts/scout_mag_3.glb",
+   "thumb": "parts/thumbs/scout_mag_3.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "scout_mag_3_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0145,
+     -0.0425,
+     -0.036
+    ],
+    "max": [
+     0.0145,
+     0.0002,
+     0.036
+    ]
+   },
+   "tris": 2452,
+   "maps": {
+    "ao": "parts/maps/scout_mag_3_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "scout_mag_5",
+   "name": "5-Round Magazine",
+   "slot": "magazine",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 5,
+    "reloadTime": 1.9,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Standard steel five-round box with pressed ribs and a removable floor plate.",
+   "file": "parts/scout_mag_5.glb",
+   "thumb": "parts/thumbs/scout_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "scout_mag_5_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0142,
+     -0.0655,
+     -0.0358
+    ],
+    "max": [
+     0.0142,
+     0.0002,
+     0.0358
+    ]
+   },
+   "tris": 3032,
+   "maps": {
+    "ao": "parts/maps/scout_mag_5_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "scout_mag_10",
+   "name": "10-Round Polymer Magazine",
+   "slot": "magazine",
+   "group": "scout",
+   "fits": [
+    "scout"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.05
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.2,
+    "visibleRounds": 3
+   },
+   "base": null,
+   "desc": "Long ten-round polymer box with a round-count window: twice the shots, slower to swap and it hangs low under the rifle.",
+   "file": "parts/scout_mag_10.glb",
+   "thumb": "parts/thumbs/scout_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "scout_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.1154,
+     -0.0375
+    ],
+    "max": [
+     0.0152,
+     0.0002,
+     0.0375
+    ]
+   },
+   "tris": 3368,
+   "maps": {
+    "ao": "parts/maps/scout_mag_10_ao.webp",
+    "size": 512
+   }
+  }
+ ]
+}

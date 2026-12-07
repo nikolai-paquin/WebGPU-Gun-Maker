@@ -1,0 +1,784 @@
+{
+ "group": "autoshot",
+ "parts": [
+  {
+   "id": "autoshot_receiver",
+   "name": "Vosk SG-20 Mastiff Receiver",
+   "slot": "receiver",
+   "group": "autoshot",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "AUTOSHOT",
+    "boltTravel": 0.075
+   },
+   "base": {
+    "class": "shotgun",
+    "feed": "mag",
+    "damage": 11,
+    "pellets": 8,
+    "fireRate": 300,
+    "recoil": 3.4,
+    "spread": 3.8,
+    "adsSpread": 0.75,
+    "adsTime": 0.3,
+    "mobility": 0.85,
+    "range": 14,
+    "velocity": 380,
+    "loudness": 1.35,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "12 GA"
+   },
+   "desc": "Chunky gas-operated 12-gauge receiver with a deep flared magwell, a right-side charging handle on the bolt, a long ejection port and a full-length top rail; fires 300 rpm from box or drum magazines.",
+   "file": "parts/autoshot_receiver.glb",
+   "thumb": "parts/thumbs/autoshot_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "autoshot"
+     ],
+     "default": "autoshot_barrel_18",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "autoshot"
+     ],
+     "default": "autoshot_hg_poly",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "autoshot"
+     ],
+     "default": "autoshot_mag_10",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.016,
+      0.08
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "autoshot"
+     ],
+     "default": "autoshot_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.008,
+      0.26
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.042,
+      0.196
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.12
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.023,
+      0.002,
+      0.083
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.036,
+      0.12
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.077,
+     -0.0
+    ],
+    "max": [
+     0.043,
+     0.036,
+     0.26
+    ]
+   },
+   "tris": 19676,
+   "maps": {
+    "ao": "parts/maps/autoshot_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_barrel_12",
+   "name": "SG-20 12\" Entry Barrel",
+   "slot": "barrel",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "range": -0.22,
+    "spread": 0.18,
+    "velocity": -0.06,
+    "recoil": 0.07,
+    "loudness": 0.1,
+    "mobility": 0.07,
+    "adsTime": -0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "305 mm barrel with a ringed heavy muzzle section: quick through doorways, wide pattern, sharp blast.",
+   "file": "parts/autoshot_barrel_12.glb",
+   "thumb": "parts/thumbs/autoshot_barrel_12.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "autoshot"
+     ],
+     "default": "shotgun_choke_breacher",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.305
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.305
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_barrel_12_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0166,
+     -0.0166,
+     -0.305
+    ],
+    "max": [
+     0.0166,
+     0.0205,
+     0.014
+    ]
+   },
+   "tris": 3128,
+   "maps": {
+    "ao": "parts/maps/autoshot_barrel_12_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_barrel_18",
+   "name": "SG-20 18\" Service Barrel",
+   "slot": "barrel",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "457 mm service barrel with a sling band and a bead on a ramp; the balanced default.",
+   "file": "parts/autoshot_barrel_18.glb",
+   "thumb": "parts/thumbs/autoshot_barrel_18.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "autoshot"
+     ],
+     "default": "shotgun_choke_cyl",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.457
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_barrel_18_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0166,
+     -0.0347,
+     -0.457
+    ],
+    "max": [
+     0.0166,
+     0.021,
+     0.014
+    ]
+   },
+   "tris": 3956,
+   "maps": {
+    "ao": "parts/maps/autoshot_barrel_18_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_barrel_22",
+   "name": "SG-20 22\" Shielded Barrel",
+   "slot": "barrel",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "range": 0.22,
+    "spread": -0.14,
+    "velocity": 0.05,
+    "recoil": -0.06,
+    "mobility": -0.08,
+    "adsTime": 0.09
+   },
+   "props": {},
+   "base": null,
+   "desc": "559 mm barrel under a perforated heat shield with a blade front sight: tighter and further, slow to swing.",
+   "file": "parts/autoshot_barrel_22.glb",
+   "thumb": "parts/thumbs/autoshot_barrel_22.png",
+   "sockets": [
+    {
+     "name": "choke",
+     "slot": "choke",
+     "tags": [
+      "shotgun",
+      "autoshot"
+     ],
+     "default": "shotgun_choke_ported",
+     "label": "Choke",
+     "pos": [
+      0.0,
+      0.0,
+      -0.559
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.559
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_barrel_22_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0192,
+     -0.02,
+     -0.559
+    ],
+    "max": [
+     0.0192,
+     0.0215,
+     0.014
+    ]
+   },
+   "tris": 7676,
+   "maps": {
+    "ao": "parts/maps/autoshot_barrel_22_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_hg_poly",
+   "name": "SG-20 Polymer Handguard",
+   "slot": "handguard",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Deep-bellied polymer handguard over a steel heat shield, with grip grooves and one accessory slot per face.",
+   "file": "parts/autoshot_hg_poly.glb",
+   "thumb": "parts/thumbs/autoshot_hg_poly.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.13
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.024,
+      0.003,
+      -0.13
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.024,
+      0.003,
+      -0.13
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_hg_poly_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0426,
+     -0.26
+    ],
+    "max": [
+     0.025,
+     0.0265,
+     -0.0005
+    ]
+   },
+   "tris": 7460,
+   "maps": {
+    "ao": "parts/maps/autoshot_hg_poly_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_hg_alloy",
+   "name": "SG-20 Alloy M-LOK Handguard",
+   "slot": "handguard",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.03,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long extruded alloy handguard with M-LOK slots on three faces and a full top rail; adds weight out front.",
+   "file": "parts/autoshot_hg_alloy.glb",
+   "thumb": "parts/thumbs/autoshot_hg_alloy.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.032,
+      -0.142
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0225,
+      -0.003,
+      -0.142
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0225,
+      -0.003,
+      -0.142
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.036,
+      -0.24
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.032,
+      -0.142
+     ]
+    }
+   ],
+   "nodes": [
+    "autoshot_hg_alloy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0344,
+     -0.29
+    ],
+    "max": [
+     0.0246,
+     0.036,
+     -0.0005
+    ]
+   },
+   "tris": 8224,
+   "maps": {
+    "ao": "parts/maps/autoshot_hg_alloy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_mag_5",
+   "name": "SG-20 5-Round Box Magazine",
+   "slot": "magazine",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.04
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 1.9,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Short straight five-round box that barely clears the magwell: handy and quick to swap, empty in a second.",
+   "file": "parts/autoshot_mag_5.glb",
+   "thumb": "parts/thumbs/autoshot_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "autoshot_mag_5_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0187,
+     -0.1403,
+     -0.0447
+    ],
+    "max": [
+     0.0187,
+     0.0006,
+     0.0447
+    ]
+   },
+   "tris": 4692,
+   "maps": {
+    "ao": "parts/maps/autoshot_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_mag_10",
+   "name": "SG-20 10-Round Box Magazine",
+   "slot": "magazine",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 10,
+    "reloadTime": 2.3,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Long ten-round box with a forward sweep to stack the rimmed shells; the standard load.",
+   "file": "parts/autoshot_mag_10.glb",
+   "thumb": "parts/thumbs/autoshot_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "autoshot_mag_10_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0187,
+     -0.2283,
+     -0.0622
+    ],
+    "max": [
+     0.0187,
+     0.0006,
+     0.0416
+    ]
+   },
+   "tris": 6128,
+   "maps": {
+    "ao": "parts/maps/autoshot_mag_10_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_mag_drum20",
+   "name": "SG-20 20-Round Drum",
+   "slot": "magazine",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "mobility": -0.1,
+    "adsTime": 0.12,
+    "recoil": -0.05
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 3.4,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Twenty-round clockwork drum on a box tower: four seconds of automatic fire, heavy, wide and slow to change.",
+   "file": "parts/autoshot_mag_drum20.glb",
+   "thumb": "parts/thumbs/autoshot_mag_drum20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "autoshot_mag_drum20_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0834,
+     -0.2334,
+     -0.0615
+    ],
+    "max": [
+     0.0834,
+     0.0006,
+     0.047
+    ]
+   },
+   "tris": 11674,
+   "maps": {
+    "ao": "parts/maps/autoshot_mag_drum20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_stock_fixed",
+   "name": "SG-20 Fixed Polymer Stock",
+   "slot": "stock",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Solid fixed polymer stock with a raised cheek rest, sling slot and a thick recoil pad.",
+   "file": "parts/autoshot_stock_fixed.glb",
+   "thumb": "parts/thumbs/autoshot_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "autoshot_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0233,
+     -0.0957,
+     -0.0
+    ],
+    "max": [
+     0.0233,
+     0.0357,
+     0.234
+    ]
+   },
+   "tris": 5600,
+   "maps": {
+    "ao": "parts/maps/autoshot_stock_fixed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "autoshot_stock_fold",
+   "name": "SG-20 Folding Skeleton Stock",
+   "slot": "stock",
+   "group": "autoshot",
+   "fits": [
+    "autoshot"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.05,
+    "recoil": 0.1,
+    "spread": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Side-folding steel skeleton stock on a hinge block, shown locked open: lighter and handier, kicks harder.",
+   "file": "parts/autoshot_stock_fold.glb",
+   "thumb": "parts/thumbs/autoshot_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "autoshot_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0253,
+     -0.104,
+     -0.0
+    ],
+    "max": [
+     0.024,
+     0.0352,
+     0.234
+    ]
+   },
+   "tris": 4990,
+   "maps": {
+    "ao": "parts/maps/autoshot_stock_fold_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

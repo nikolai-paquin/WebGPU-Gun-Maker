@@ -138,7 +138,8 @@ function buildSleeve(): THREE.Mesh {
 export interface Hands {
   right: THREE.Group;
   left: THREE.Group;
-  setVisible(v: boolean): void;
+  /** Show or hide the hands; `left = false` keeps the support hand away (a one-handed blade). */
+  setVisible(v: boolean, left?: boolean): void;
   /** Relaxes the support hand's fingers (0 gripping .. 1 open), used while it travels between holds. */
   setLeftOpen(k: number): void;
   /** Call after both hand transforms are set; bends the wrists and points the sleeves at the (camera-space) elbows. */
@@ -163,7 +164,7 @@ export function createHands(scene: THREE.Scene, rightShape: HandShape, leftShape
 
   return {
     right: R.group, left: L.group,
-    setVisible(vis) { R.group.visible = L.group.visible = armR.visible = armL.visible = vis; },
+    setVisible(vis, left = true) { R.group.visible = armR.visible = vis; L.group.visible = armL.visible = vis && left; },
     setLeftOpen(k) { L.setOpen(k); },
     updateArms() { aim(armR, R, elbowR); aim(armL, L, elbowL); },
   };

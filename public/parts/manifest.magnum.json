@@ -1,0 +1,674 @@
+{
+ "group": "magnum",
+ "parts": [
+  {
+   "id": "magnum_frame",
+   "name": "Korvus Talon M50 Frame",
+   "slot": "receiver",
+   "group": "magnum",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "MAGNUM",
+    "boltTravel": 0.045
+   },
+   "base": {
+    "class": "pistol",
+    "damage": 62,
+    "fireRate": 240,
+    "recoil": 3.6,
+    "spread": 1.7,
+    "adsTime": 0.2,
+    "mobility": 0.96,
+    "range": 45,
+    "velocity": 450,
+    "loudness": 1.5,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".50 KM"
+   },
+   "desc": "Massive gas-operated magnum frame with a long single-stack grip, squared trigger guard, exposed hammer and a dust-cover rail.",
+   "file": "parts/magnum_frame.glb",
+   "thumb": "parts/thumbs/magnum_frame.png",
+   "sockets": [
+    {
+     "name": "slide",
+     "slot": "slide",
+     "tags": [
+      "magnum"
+     ],
+     "default": "magnum_slide_std",
+     "label": "Slide",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "magnum"
+     ],
+     "default": "magnum_barrel_6",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      0.137
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "magnum"
+     ],
+     "default": "magnum_mag_7",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.022,
+      0.162
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "magnum"
+     ],
+     "default": "magnum_grip_rubber",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.022,
+      0.162
+     ]
+    },
+    {
+     "name": "accessory",
+     "slot": "accessory",
+     "tags": [
+      "pistol_rail"
+     ],
+     "default": "acc_light_compact",
+     "label": "Accessory",
+     "pos": [
+      0.0,
+      -0.049,
+      0.04
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.008,
+      0.159
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.025,
+      0.10875
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.1014,
+      0.18638
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.11187,
+      0.15502
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_frame_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0191,
+     -0.1589,
+     -0.0
+    ],
+    "max": [
+     0.0191,
+     0.0107,
+     0.2467
+    ]
+   },
+   "tris": 17034,
+   "maps": {
+    "ao": "parts/maps/magnum_frame_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_slide_std",
+   "name": "Talon Heavy Slide",
+   "slot": "slide",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {},
+   "props": {
+    "reciprocates": true,
+    "travel": 0.045
+   },
+   "base": null,
+   "desc": "Full-weight steel slide with an optic cut, deep cocking serrations and a rotary bolt.",
+   "file": "parts/magnum_slide_std.glb",
+   "thumb": "parts/thumbs/magnum_slide_std.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": "opt_micro_dot",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0165,
+      0.196
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.025,
+      0.10875
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_slide_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0163,
+     -0.021,
+     -0.0003
+    ],
+    "max": [
+     0.0163,
+     0.0263,
+     0.2268
+    ]
+   },
+   "tris": 7156,
+   "maps": {
+    "ao": "parts/maps/magnum_slide_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_slide_light",
+   "name": "Talon Vented Slide",
+   "slot": "slide",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "fireRate": 0.08,
+    "adsTime": -0.06,
+    "mobility": 0.02,
+    "recoil": 0.07,
+    "spread": 0.05
+   },
+   "props": {
+    "reciprocates": true,
+    "travel": 0.045
+   },
+   "base": null,
+   "desc": "Lightened slide with top ports, flank windows and a serrated rib: cycles faster, kicks harder.",
+   "file": "parts/magnum_slide_light.glb",
+   "thumb": "parts/thumbs/magnum_slide_light.png",
+   "sockets": [
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "micro"
+     ],
+     "default": null,
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0215,
+      0.196
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.025,
+      0.10875
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_slide_light_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0163,
+     -0.021,
+     -0.0003
+    ],
+    "max": [
+     0.016,
+     0.0263,
+     0.2268
+    ]
+   },
+   "tris": 8112,
+   "maps": {
+    "ao": "parts/maps/magnum_slide_light_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_barrel_6",
+   "name": "6\" Talon Barrel",
+   "slot": "barrel",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Standard six-inch fixed barrel with the triangular Talon profile and a ramped front sight.",
+   "file": "parts/magnum_barrel_6.glb",
+   "thumb": "parts/thumbs/magnum_barrel_6.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.152
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_barrel_6_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.0207,
+     -0.152
+    ],
+    "max": [
+     0.0156,
+     0.0263,
+     -0.0
+    ]
+   },
+   "tris": 3508,
+   "maps": {
+    "ao": "parts/maps/magnum_barrel_6_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_barrel_8",
+   "name": "8\" Long Barrel",
+   "slot": "barrel",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "range": 0.12,
+    "velocity": 0.06,
+    "spread": -0.08,
+    "recoil": -0.03,
+    "adsTime": 0.09,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fluted eight-inch barrel with an extended gas block: more reach, slower to bring up.",
+   "file": "parts/magnum_barrel_8.glb",
+   "thumb": "parts/thumbs/magnum_barrel_8.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.203
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_barrel_8_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.0207,
+     -0.203
+    ],
+    "max": [
+     0.0156,
+     0.0263,
+     -0.0
+    ]
+   },
+   "tris": 5724,
+   "maps": {
+    "ao": "parts/maps/magnum_barrel_8_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_barrel_10",
+   "name": "10\" Hunter Barrel",
+   "slot": "barrel",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "range": 0.24,
+    "velocity": 0.1,
+    "spread": -0.14,
+    "recoil": -0.08,
+    "adsTime": 0.17,
+    "mobility": -0.07,
+    "loudness": 0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ten-inch hunting barrel with an integral scope rail and a ported muzzle: carbine reach, nose-heavy.",
+   "file": "parts/magnum_barrel_10.glb",
+   "thumb": "parts/thumbs/magnum_barrel_10.png",
+   "sockets": [
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.0275,
+      -0.115
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.254
+     ]
+    }
+   ],
+   "nodes": [
+    "magnum_barrel_10_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0156,
+     -0.0207,
+     -0.254
+    ],
+    "max": [
+     0.0156,
+     0.0275,
+     -0.0
+    ]
+   },
+   "tris": 6856,
+   "maps": {
+    "ao": "parts/maps/magnum_barrel_10_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_mag_7",
+   "name": "7rd Magazine",
+   "slot": "magazine",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 7,
+    "reloadTime": 1.7,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Flush single-stack steel magazine holding seven .50 KM rounds.",
+   "file": "parts/magnum_mag_7.glb",
+   "thumb": "parts/thumbs/magnum_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "magnum_mag_7_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.1423,
+     -0.0325
+    ],
+    "max": [
+     0.0134,
+     0.0042,
+     0.0345
+    ]
+   },
+   "tris": 3104,
+   "maps": {
+    "ao": "parts/maps/magnum_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_mag_9",
+   "name": "9rd Extended Magazine",
+   "slot": "magazine",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "adsTime": 0.04,
+    "mobility": -0.02
+   },
+   "props": {
+    "magSize": 9,
+    "reloadTime": 1.85,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Nine-round magazine with a grooved polymer extension that lengthens the grip.",
+   "file": "parts/magnum_mag_9.glb",
+   "thumb": "parts/thumbs/magnum_mag_9.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "magnum_mag_9_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0152,
+     -0.1723,
+     -0.0332
+    ],
+    "max": [
+     0.0152,
+     0.0042,
+     0.0362
+    ]
+   },
+   "tris": 4500,
+   "maps": {
+    "ao": "parts/maps/magnum_mag_9_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "magnum_grip_rubber",
+   "name": "Finger-Groove Rubber Grip",
+   "slot": "grip",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Wrap-around rubber grip with finger grooves and a ribbed palm swell; the factory fit.",
+   "file": "parts/magnum_grip_rubber.glb",
+   "thumb": "parts/thumbs/magnum_grip_rubber.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "magnum_grip_rubber_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0194,
+     -0.1305,
+     -0.0312
+    ],
+    "max": [
+     0.0194,
+     -0.0385,
+     0.0362
+    ]
+   },
+   "tris": 5144,
+   "maps": {
+    "ao": "parts/maps/magnum_grip_rubber_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "magnum_grip_walnut",
+   "name": "Checkered Walnut Panels",
+   "slot": "grip",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "adsTime": -0.03,
+    "mobility": 0.01,
+    "recoil": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim oiled-walnut panels with hand-cut checkering: quick in the hand, harder on it.",
+   "file": "parts/magnum_grip_walnut.glb",
+   "thumb": "parts/thumbs/magnum_grip_walnut.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "magnum_grip_walnut_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0181,
+     -0.1285,
+     -0.0196
+    ],
+    "max": [
+     0.0181,
+     -0.0291,
+     0.0246
+    ]
+   },
+   "tris": 13638,
+   "maps": {
+    "ao": "parts/maps/magnum_grip_walnut_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "magnum_grip_g10",
+   "name": "Machined Alloy Panels",
+   "slot": "grip",
+   "group": "magnum",
+   "fits": [
+    "magnum"
+   ],
+   "mods": {
+    "spread": -0.04,
+    "recoil": -0.02,
+    "adsTime": 0.03,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Thick machined-alloy panels with a crosshatch texture and thumb scallops: a locked-in, heavier hold.",
+   "file": "parts/magnum_grip_g10.glb",
+   "thumb": "parts/thumbs/magnum_grip_g10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "magnum_grip_g10_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0189,
+     -0.1285,
+     -0.0196
+    ],
+    "max": [
+     0.0189,
+     -0.0291,
+     0.0246
+    ]
+   },
+   "tris": 11506,
+   "maps": {
+    "ao": "parts/maps/magnum_grip_g10_ao.webp",
+    "size": 512
+   }
+  }
+ ]
+}

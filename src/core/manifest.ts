@@ -4,7 +4,7 @@ export const SLOT_LABEL: Record<string, string> = {
   receiver: 'Receiver', slide: 'Slide', barrel: 'Barrel', muzzle: 'Muzzle', handguard: 'Handguard',
   stock: 'Stock', grip: 'Grip', magazine: 'Magazine', optic: 'Optic', rail: 'Rail', accessory: 'Accessory',
   choke: 'Choke', muzzle_heavy: 'Muzzle', underbarrel: 'Under-barrel', jaw: 'Jaw', carrier: 'Shell carrier',
-  piggyback: 'Top sight', cover: 'Suppressor cover', offset: 'Side sight',
+  piggyback: 'Top sight', cover: 'Suppressor cover', offset: 'Side sight', blade: 'Blade', guard: 'Guard', pommel: 'Pommel',
 };
 
 /** Where the site is served from: './' in a build, so it also works under a sub-path such as GitHub Pages. */
@@ -160,6 +160,7 @@ export function computeStats(root: BuildNode): Stats {
     zoom: 1, reticle: 'irons', eyeRelief: 0.16, thermal: false, suppressed: false, flash: 1, canFire: true, notes: [], partCount: 0,
     weaponClass: b.class ?? (rdef.sockets.some(x => x.slot === 'slide') ? 'pistol' : rdef.id.startsWith('rifle') ? 'rifle' : 'smg'),
     action: b.action ?? 'auto', cycleTime: b.cycleTime ?? 0.6, pellets: b.pellets ?? 1, feed: b.feed ?? 'mag', adsSpread: b.adsSpread ?? 0.1,
+    projectile: (b as any).projectile ?? '', gravity: (b as any).gravity ?? 1, blast: (b as any).blast ?? 0, beam: (b as any).beam ?? '', charge: (b as any).charge ?? 0, spinUp: (b as any).spinUp ?? 0,
   };
   const mult: Record<string, number> = {};
   for (const k of MOD_KEYS) mult[k] = 1;
@@ -195,7 +196,7 @@ export function computeStats(root: BuildNode): Stats {
       if (typeof d.props.flash === 'number') s.flash = d.props.flash;
     }
   });
-  if (!hasMag) s.notes.push('No magazine: single shot');
+  if (!hasMag && s.weaponClass !== 'melee') s.notes.push('No magazine: single shot');
   for (const k of MOD_KEYS) (s as any)[k] = Math.max(0.01, (s as any)[k] * mult[k]);
   s.fireRate = Math.round(s.fireRate);
   return s;

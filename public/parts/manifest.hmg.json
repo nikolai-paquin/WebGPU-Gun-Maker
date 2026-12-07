@@ -1,0 +1,736 @@
+{
+ "group": "hmg",
+ "parts": [
+  {
+   "id": "hmg_receiver",
+   "name": "Korvath KH-50 Anvil Receiver",
+   "slot": "receiver",
+   "group": "hmg",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "HMG",
+    "boltTravel": 0.07
+   },
+   "base": {
+    "class": "lmg",
+    "action": "auto",
+    "feed": "belt",
+    "damage": 46,
+    "fireRate": 550,
+    "recoil": 1.7,
+    "spread": 2.6,
+    "adsSpread": 0.14,
+    "adsTime": 0.55,
+    "mobility": 0.6,
+    "range": 140,
+    "velocity": 890,
+    "loudness": 1.4,
+    "modes": [
+     "auto"
+    ],
+    "caliber": "13.2x92"
+   },
+   "desc": "Riveted heavy machine gun receiver with a hinged top feed cover, left-hand belt feed and a side charging handle: slow, loud and very hard to stop.",
+   "file": "parts/hmg_receiver.glb",
+   "thumb": "parts/thumbs/hmg_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "hmg"
+     ],
+     "default": "hmg_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "hmg"
+     ],
+     "default": "hmg_hg_shroud",
+     "label": "Shroud",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "hmg"
+     ],
+     "default": "hmg_belt_100",
+     "label": "Belt",
+     "pos": [
+      0.0,
+      -0.044,
+      0.19
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "hmg"
+     ],
+     "default": "hmg_stock_tube",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.46
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.06,
+      0.385
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_irons",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0715,
+      0.21
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.035,
+      -0.024,
+      0.19
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0715,
+      0.21
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.05,
+     -0.1004,
+     -0.0
+    ],
+    "max": [
+     0.077,
+     0.0715,
+     0.46
+    ]
+   },
+   "tris": 19544,
+   "maps": {
+    "ao": "parts/maps/hmg_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_barrel_std",
+   "name": "KH-50 Heavy Fluted Barrel 600",
+   "slot": "barrel",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "600 mm heavy-profile barrel with eight deep flutes and a large four-prong flash hider.",
+   "file": "parts/hmg_barrel_std.glb",
+   "thumb": "parts/thumbs/hmg_barrel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.677
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0258,
+     -0.0258,
+     -0.677
+    ],
+    "max": [
+     0.0258,
+     0.0258,
+     0.0
+    ]
+   },
+   "tris": 2788,
+   "maps": {
+    "ao": "parts/maps/hmg_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_barrel_long",
+   "name": "KH-50 Finned Long Barrel 740",
+   "slot": "barrel",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "range": 0.16,
+    "velocity": 0.07,
+    "recoil": -0.07,
+    "adsTime": 0.1,
+    "mobility": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "740 mm sustained-fire barrel with radial cooling fins and a three-chamber slab brake: reaches further and climbs less, but swings like a fence post.",
+   "file": "parts/hmg_barrel_long.glb",
+   "thumb": "parts/thumbs/hmg_barrel_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.834
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0329,
+     -0.0258,
+     -0.834
+    ],
+    "max": [
+     0.0329,
+     0.0258,
+     0.0
+    ]
+   },
+   "tris": 11296,
+   "maps": {
+    "ao": "parts/maps/hmg_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_barrel_short",
+   "name": "KH-50 Assault Barrel 430",
+   "slot": "barrel",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "adsTime": -0.08,
+    "mobility": 0.05,
+    "range": -0.16,
+    "velocity": -0.07,
+    "recoil": 0.08,
+    "loudness": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "430 mm plain heavy barrel with a flared cone flash hider: handier in a doorway, louder and with less reach.",
+   "file": "parts/hmg_barrel_short.glb",
+   "thumb": "parts/thumbs/hmg_barrel_short.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.496
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.037,
+     -0.037,
+     -0.496
+    ],
+    "max": [
+     0.037,
+     0.037,
+     0.0
+    ]
+   },
+   "tris": 2996,
+   "maps": {
+    "ao": "parts/maps/hmg_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_hg_shroud",
+   "name": "KH-50 Perforated Shroud with Carry Handle",
+   "slot": "handguard",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Full-length perforated steel barrel shroud with a fixed top carry handle and a bipod rail under the nose.",
+   "file": "parts/hmg_hg_shroud.glb",
+   "thumb": "parts/thumbs/hmg_hg_shroud.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_long>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.038,
+      -0.22
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      0.0,
+      -0.15
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      0.0,
+      -0.15
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.034,
+      -0.095
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_hg_shroud_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0372,
+     -0.038,
+     -0.3001
+    ],
+    "max": [
+     0.0372,
+     0.0922,
+     -0.0
+    ]
+   },
+   "tris": 14056,
+   "maps": {
+    "ao": "parts/maps/hmg_hg_shroud_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_hg_shield",
+   "name": "KH-50 Short Heat Shield",
+   "slot": "handguard",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.05,
+    "recoil": 0.05,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short slotted top shield over a polymer hand rest with a bipod lug at the nose: lighter and quicker, with less weight out front to hold the muzzle down.",
+   "file": "parts/hmg_hg_shield.glb",
+   "thumb": "parts/thumbs/hmg_hg_shield.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": "rail_short>acc_bipod",
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.052,
+      -0.142
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      0.002,
+      -0.085
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      0.002,
+      -0.085
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.049,
+      -0.065
+     ]
+    }
+   ],
+   "nodes": [
+    "hmg_hg_shield_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0372,
+     -0.052,
+     -0.17
+    ],
+    "max": [
+     0.0372,
+     0.037,
+     -0.0
+    ]
+   },
+   "tris": 8036,
+   "maps": {
+    "ao": "parts/maps/hmg_hg_shield_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_stock_tube",
+   "name": "KH-50 Tubular Buffer Stock",
+   "slot": "stock",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Fixed stock on a fat recoil-buffer tube with a steel brace and a butt plate whose top horn hooks over the shoulder.",
+   "file": "parts/hmg_stock_tube.glb",
+   "thumb": "parts/thumbs/hmg_stock_tube.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "hmg_stock_tube_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.035,
+     -0.1075,
+     -0.0
+    ],
+    "max": [
+     0.035,
+     0.0657,
+     0.301
+    ]
+   },
+   "tris": 7352,
+   "maps": {
+    "ao": "parts/maps/hmg_stock_tube_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_stock_skeleton",
+   "name": "KH-50 Skeleton Stock, Hinged Plate",
+   "slot": "stock",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "mobility": 0.04,
+    "adsTime": -0.05,
+    "recoil": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open alloy skeleton stock with a flip-up hinged shoulder plate: sheds weight, soaks up less of the hammering.",
+   "file": "parts/hmg_stock_skeleton.glb",
+   "thumb": "parts/thumbs/hmg_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "hmg_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.035,
+     -0.1165,
+     -0.0
+    ],
+    "max": [
+     0.035,
+     0.0698,
+     0.3052
+    ]
+   },
+   "tris": 6488,
+   "maps": {
+    "ao": "parts/maps/hmg_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_belt_100",
+   "name": "KH-50 100-Round Assault Box",
+   "slot": "magazine",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 100,
+    "reloadTime": 5.2,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Ribbed polymer belt box that clips under the receiver, with a count window: the standard carried load.",
+   "file": "parts/hmg_belt_100.glb",
+   "thumb": "parts/thumbs/hmg_belt_100.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "hmg_belt_100_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.09,
+     -0.15,
+     -0.0805
+    ],
+    "max": [
+     0.0288,
+     0.0792,
+     0.074
+    ]
+   },
+   "tris": 8408,
+   "maps": {
+    "ao": "parts/maps/hmg_belt_100_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_belt_200",
+   "name": "KH-50 200-Round Steel Can",
+   "slot": "magazine",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "mobility": -0.08,
+    "adsTime": 0.07
+   },
+   "props": {
+    "magSize": 200,
+    "reloadTime": 6.2,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Stamped steel ammunition can on a hanger bracket with a bail handle: twice the belt and a lot more to carry.",
+   "file": "parts/hmg_belt_200.glb",
+   "thumb": "parts/thumbs/hmg_belt_200.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "hmg_belt_200_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.108,
+     -0.197,
+     -0.0838
+    ],
+    "max": [
+     0.0575,
+     0.0792,
+     0.078
+    ]
+   },
+   "tris": 9416,
+   "maps": {
+    "ao": "parts/maps/hmg_belt_200_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "hmg_belt_chute",
+   "name": "KH-50 300-Round Backpack Feed Chute",
+   "slot": "magazine",
+   "group": "hmg",
+   "fits": [
+    "hmg"
+   ],
+   "mods": {
+    "mobility": -0.14,
+    "adsTime": 0.1,
+    "recoil": -0.03
+   },
+   "props": {
+    "magSize": 300,
+    "reloadTime": 7.0,
+    "visibleRounds": 10
+   },
+   "base": null,
+   "desc": "Articulated steel feed chute from a 300-round backpack frame, clamped under the receiver: no box to swap for a long time, and a long time to re-thread when it finally runs dry.",
+   "file": "parts/hmg_belt_chute.glb",
+   "thumb": "parts/thumbs/hmg_belt_chute.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "hmg_belt_chute_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9"
+   ],
+   "bbox": {
+    "min": [
+     -0.1438,
+     -0.1128,
+     -0.0805
+    ],
+    "max": [
+     0.02,
+     0.0808,
+     0.076
+    ]
+   },
+   "tris": 10264,
+   "maps": {
+    "ao": "parts/maps/hmg_belt_chute_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

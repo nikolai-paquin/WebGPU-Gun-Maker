@@ -1,0 +1,699 @@
+{
+ "group": "blade",
+ "parts": [
+  {
+   "id": "blade_hilt",
+   "name": "Corvane MK4 Field Hilt",
+   "slot": "receiver",
+   "group": "blade",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BLADE"
+   },
+   "base": {
+    "recoil": 0.1,
+    "spread": 0.1,
+    "adsTime": 0.1,
+    "velocity": 1,
+    "loudness": 0.1,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "EDGED",
+    "class": "melee",
+    "damage": 80,
+    "fireRate": 100,
+    "range": 1.7,
+    "mobility": 1.15
+   },
+   "desc": "One-hand full-tang hilt with checkered polymer scales and a locking steel ferrule that takes any MK4 blade, guard and pommel.",
+   "file": "parts/blade_hilt.glb",
+   "thumb": "parts/thumbs/blade_hilt.png",
+   "sockets": [
+    {
+     "name": "blade",
+     "slot": "blade",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_knife",
+     "label": "Blade",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "guard",
+     "slot": "guard",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_guard_cross",
+     "label": "Guard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "pommel",
+     "slot": "pommel",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_pommel_cap",
+     "label": "Pommel",
+     "pos": [
+      0.0,
+      0.0,
+      0.115
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      0.0,
+      0.07
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.016,
+      0.045
+     ]
+    },
+    {
+     "name": "eject",
+     "pos": [
+      0.013,
+      0.0,
+      0.06
+     ]
+    }
+   ],
+   "nodes": [
+    "blade_hilt_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0149,
+     -0.0194,
+     -0.0004
+    ],
+    "max": [
+     0.0149,
+     0.0172,
+     0.1153
+    ]
+   },
+   "tris": 12628,
+   "maps": {
+    "ao": "parts/maps/blade_hilt_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_hilt_long",
+   "name": "Corvane MK4 Long Hilt",
+   "slot": "receiver",
+   "group": "blade",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BLADE"
+   },
+   "base": {
+    "recoil": 0.1,
+    "spread": 0.1,
+    "adsTime": 0.1,
+    "velocity": 1,
+    "loudness": 0.1,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "EDGED",
+    "class": "melee",
+    "damage": 95,
+    "fireRate": 80,
+    "range": 2.0,
+    "mobility": 1.08
+   },
+   "desc": "Hand-and-a-half hilt with a cross-laid cord wrap over a coated core: room for a second hand behind the longer blades.",
+   "file": "parts/blade_hilt_long.glb",
+   "thumb": "parts/thumbs/blade_hilt_long.png",
+   "sockets": [
+    {
+     "name": "blade",
+     "slot": "blade",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_sword",
+     "label": "Blade",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "guard",
+     "slot": "guard",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_guard_cross",
+     "label": "Guard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "pommel",
+     "slot": "pommel",
+     "tags": [
+      "blade"
+     ],
+     "default": "blade_pommel_cap",
+     "label": "Pommel",
+     "pos": [
+      0.0,
+      0.0,
+      0.19
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.017,
+      0.045
+     ]
+    },
+    {
+     "name": "eject",
+     "pos": [
+      0.013,
+      0.0,
+      0.08
+     ]
+    }
+   ],
+   "nodes": [
+    "blade_hilt_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0149,
+     -0.0194,
+     -0.0004
+    ],
+    "max": [
+     0.0149,
+     0.0175,
+     0.19
+    ]
+   },
+   "tris": 8860,
+   "maps": {
+    "ao": "parts/maps/blade_hilt_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_knife",
+   "name": "Corvane K17 Clip-Point Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "fireRate": 0.06,
+    "mobility": 0.03,
+    "damage": -0.08,
+    "range": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "170 mm clip-point combat blade with a fuller and a sharpened swedge: fast and handy, short on reach.",
+   "file": "parts/blade_knife.glb",
+   "thumb": "parts/thumbs/blade_knife.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_knife_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.017,
+     -0.17
+    ],
+    "max": [
+     0.0085,
+     0.017,
+     -0.0
+    ]
+   },
+   "tris": 2196,
+   "maps": {
+    "ao": "parts/maps/blade_knife_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_tanto",
+   "name": "Corvane T20 Tanto Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.05,
+    "fireRate": -0.03,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "200 mm angular tanto with a reinforced point and three lightening slots: punches hard, a little slower to recover.",
+   "file": "parts/blade_tanto.glb",
+   "thumb": "parts/thumbs/blade_tanto.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_tanto_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.018,
+     -0.2
+    ],
+    "max": [
+     0.0085,
+     0.018,
+     -0.0
+    ]
+   },
+   "tris": 2563,
+   "maps": {
+    "ao": "parts/maps/blade_tanto_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_karambit",
+   "name": "Corvane C14 Hawkbill Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "fireRate": 0.1,
+    "mobility": 0.05,
+    "damage": -0.04,
+    "range": -0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "140 mm hawkbill claw sharpened on the inside curve with a swedged back: the quickest cutter, and the shortest.",
+   "file": "parts/blade_karambit.glb",
+   "thumb": "parts/thumbs/blade_karambit.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_karambit_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.06,
+     -0.119
+    ],
+    "max": [
+     0.0085,
+     0.0172,
+     -0.0
+    ]
+   },
+   "tris": 2436,
+   "maps": {
+    "ao": "parts/maps/blade_karambit_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_machete",
+   "name": "Corvane M38 Brush Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.22,
+    "range": 0.1,
+    "fireRate": -0.08,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "380 mm broad chopper, weight-forward with a saw back and drilled spine: heavy cuts at the cost of speed.",
+   "file": "parts/blade_machete.glb",
+   "thumb": "parts/thumbs/blade_machete.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_machete_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.0378,
+     -0.38
+    ],
+    "max": [
+     0.0085,
+     0.021,
+     -0.0
+    ]
+   },
+   "tris": 3876,
+   "maps": {
+    "ao": "parts/maps/blade_machete_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_sword",
+   "name": "Corvane S56 Short Sword Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.35,
+    "range": 0.2,
+    "fireRate": -0.11,
+    "mobility": -0.08
+   },
+   "props": {},
+   "base": null,
+   "desc": "560 mm straight double-edged blade with a long central fuller: real reach and authority, slow in a one-hand grip.",
+   "file": "parts/blade_sword.glb",
+   "thumb": "parts/thumbs/blade_sword.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_sword_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.022,
+     -0.56
+    ],
+    "max": [
+     0.0085,
+     0.022,
+     -0.0
+    ]
+   },
+   "tris": 2876,
+   "maps": {
+    "ao": "parts/maps/blade_sword_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_katana",
+   "name": "Corvane K68 Long Sabre Blade",
+   "slot": "blade",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.45,
+    "range": 0.28,
+    "fireRate": -0.13,
+    "mobility": -0.11
+   },
+   "props": {},
+   "base": null,
+   "desc": "680 mm single-edged curved blade with a wide polished grind and a brass collar: the longest reach, the slowest swing.",
+   "file": "parts/blade_katana.glb",
+   "thumb": "parts/thumbs/blade_katana.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_katana_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0085,
+     -0.017,
+     -0.68
+    ],
+    "max": [
+     0.0085,
+     0.0506,
+     -0.0
+    ]
+   },
+   "tris": 2468,
+   "maps": {
+    "ao": "parts/maps/blade_katana_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "blade_guard_cross",
+   "name": "Corvane Straight Crossguard",
+   "slot": "guard",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.03,
+    "fireRate": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Straight steel crossguard with a longer lower quillon: stops a hand sliding onto the edge, adds a little weight up front.",
+   "file": "parts/blade_guard_cross.glb",
+   "thumb": "parts/thumbs/blade_guard_cross.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_guard_cross_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0136,
+     -0.05,
+     0.0002
+    ],
+    "max": [
+     0.0136,
+     0.043,
+     0.0098
+    ]
+   },
+   "tris": 2560,
+   "maps": {
+    "ao": "parts/maps/blade_guard_cross_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_guard_disc",
+   "name": "Corvane Disc Guard",
+   "slot": "guard",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "fireRate": 0.02,
+    "damage": -0.02,
+    "mobility": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Round pierced disc guard with a raised rim: covers the whole hand from any angle and balances the blade back toward the grip.",
+   "file": "parts/blade_guard_disc.glb",
+   "thumb": "parts/thumbs/blade_guard_disc.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_guard_disc_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0348,
+     -0.0348,
+     0.0008
+    ],
+    "max": [
+     0.0348,
+     0.0348,
+     0.0092
+    ]
+   },
+   "tris": 3148,
+   "maps": {
+    "ao": "parts/maps/blade_guard_disc_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_guard_knuckle",
+   "name": "Corvane Knuckle Bow",
+   "slot": "guard",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.06,
+    "fireRate": -0.03,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Studded D-shaped knuckle bow that closes back to the butt of the field hilt; on the long hilt it guards the leading hand only.",
+   "file": "parts/blade_guard_knuckle.glb",
+   "thumb": "parts/thumbs/blade_guard_knuckle.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_guard_knuckle_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0136,
+     -0.0591,
+     0.0002
+    ],
+    "max": [
+     0.0136,
+     0.0262,
+     0.115
+    ]
+   },
+   "tris": 4612,
+   "maps": {
+    "ao": "parts/maps/blade_guard_knuckle_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_pommel_cap",
+   "name": "Corvane Flat Butt Cap",
+   "slot": "pommel",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "mobility": 0.02,
+    "damage": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Low steel butt cap with a lanyard hole: keeps the hilt short and light in the hand.",
+   "file": "parts/blade_pommel_cap.glb",
+   "thumb": "parts/thumbs/blade_pommel_cap.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_pommel_cap_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.0169,
+     -0.0
+    ],
+    "max": [
+     0.0133,
+     0.0169,
+     0.0166
+    ]
+   },
+   "tris": 1388,
+   "maps": {
+    "ao": "parts/maps/blade_pommel_cap_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "blade_pommel_spike",
+   "name": "Corvane Breaker Spike",
+   "slot": "pommel",
+   "group": "blade",
+   "fits": [
+    "blade"
+   ],
+   "mods": {
+    "damage": 0.04,
+    "mobility": -0.02,
+    "fireRate": -0.01
+   },
+   "props": {},
+   "base": null,
+   "desc": "Hardened glass-breaker point on a knurled steel collar: a second striking end that adds weight behind the hand.",
+   "file": "parts/blade_pommel_spike.glb",
+   "thumb": "parts/thumbs/blade_pommel_spike.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "blade_pommel_spike_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0131,
+     -0.017,
+     -0.0
+    ],
+    "max": [
+     0.0131,
+     0.017,
+     0.044
+    ]
+   },
+   "tris": 2412,
+   "maps": {
+    "ao": "parts/maps/blade_pommel_spike_ao.webp",
+    "size": 512
+   }
+  }
+ ]
+}

@@ -193,3 +193,51 @@ A whole textured gun (one GLB, e.g. from Tripo) can be split into normal contrac
 Such parts keep the model's own UVs and use material `scan`. They are not bevelled or baked; the manifest lists their
 shared textures as `maps.color` and `maps.orm` (roughness / metalness ESTIMATED from the colour map). Finish, furniture and
 wear settings do not affect them. Only pieces that are already separate in the source can become separate parts.
+
+## New platforms (v4): more firearms, launchers, energy weapons, rotary, flame, bow, melee
+
+Everything above still applies. Each platform is one new group file with ONE receiver and its own parts, using a tag equal
+to the group name. Use the existing slot names wherever a part plays that role, so the shared attachments keep working.
+
+### Receiver `base` extras added for v4 (all optional)
+
+| key | values | meaning |
+|---|---|---|
+| `action` | adds `lever` | cycled by the shooter after every shot like `pump` / `bolt` (uses `cycleTime`) |
+| `projectile` | `grenade`, `rocket`, `bolt`, `plasma`, `flame` | the shot is a visible projectile instead of an instant hit. `velocity` is its launch speed in m/s |
+| `gravity` | multiplier, default 1 | how much the projectile drops (grenade 1, crossbow bolt 0.6, rocket 0.05, plasma 0, flame 0.1) |
+| `blast` | metres, default 0 | explosion radius on impact; `damage` is the damage at the centre (grenade 5, rocket 7, plasma 1.2) |
+| `beam` | CSS colour, e.g. `"#ff3030"` | instant-hit weapon that draws a beam of this colour instead of a tracer; no cases are ejected |
+| `charge` | seconds | the trigger must be held this long before the shot releases (railgun 0.9) |
+| `spinUp` | seconds | rotary gun: the barrels must spin up this long before it fires |
+| `class` | adds `launcher`, `energy`, `minigun`, `flame`, `bow`, `melee` | `launcher` is carried on the shoulder; `melee` has no ammunition and swings on the trigger |
+
+Reference stats. Grenade launcher: 150 dmg, blast 5, velocity 75, 6-shot cylinder (`action "revolver"`, `feed "cylinder"`), fireRate 140.
+Rocket launcher: 320 dmg, blast 7, velocity 115, single shot, reloadTime ~3.6 s, mobility 0.7. Crossbow: 120 dmg, velocity 95,
+loudness 0.1, single shot, reloadTime ~1.9 s. Laser rifle: 26 dmg, 520 rpm, recoil 0.15, spread 0.4, range 220, loudness 0.5.
+Plasma rifle: 60 dmg, blast 1.2, 300 rpm, velocity 160. Railgun: 260 dmg, charge 0.9, recoil 4, range 800, 4 shots.
+Minigun: 22 dmg, 2400 rpm, spinUp 0.7, recoil 0.5, spread 2.6, mobility 0.6, belt of 300-500. Flamethrower: 6 dmg per tick,
+fireRate 900, velocity 28, range 20 (reach), tank of 150-300. Melee: damage 60-140, fireRate = swings per minute (70-110),
+range = reach in metres (1.6-2.6).
+
+### Moving parts the app animates (v4)
+
+- **Lever**: the receiver has a mesh node `anim_lever` (the lever loop and its link) plus `props.leverPivot = [x, y, z]` (part
+  space, metres: the hinge pin) and `props.leverAngle` (degrees, about 55). Each cycle the app swings that node down and
+  forward about the X axis through the pivot and back. `anim_bolt` is still required and slides back as usual.
+- **Rotary barrels**: every mesh node named `anim_spin` turns about the Y axis THROUGH ITS PART'S ORIGIN while the gun spins
+  (so put it in a barrel-slot part, whose origin is on the bore, and centre the barrel cluster on x = 0, z = 0).
+- **Projectile weapons** still need `fx muzzle` (where the projectile appears) and `fx eject` (unused but required).
+
+### Magazines without cartridges
+
+Energy cells, fuel tanks and belts hidden in a box set `props.visibleRounds = 0` and need no `round_N` nodes. A magazine
+whose rounds ARE the visible ammunition (a loaded rocket, a crossbow bolt, grenades in a cylinder) uses `round_N` as usual.
+
+### Melee (`class "melee"`, group `blade`)
+
+The receiver is the grip / hilt: slot `receiver`, with `fx hand_r` (required), `fx sight` and `fx eject` (both unused but
+required: put them on the grip), NO barrel or magazine socket, and sockets `blade` (slot `blade`), `guard` (slot `guard`),
+`pommel` (slot `pommel`), each tagged `["blade"]`. The weapon points along +Y like a gun: the blade extends +Y from the
+receiver's front face at y = 0, the grip extends -Y. Origins: blade = centre of its base (tang shoulder) at the receiver
+front face; guard = centre, at the same face; pommel = centre of its front face on the grip's rear end.

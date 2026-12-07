@@ -1,0 +1,740 @@
+{
+ "group": "laser",
+ "parts": [
+  {
+   "id": "laser_receiver",
+   "name": "Helion LR-4 Generator Housing",
+   "slot": "receiver",
+   "group": "laser",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LASER",
+    "boltTravel": 0.02
+   },
+   "base": {
+    "class": "energy",
+    "beam": "#ff3030",
+    "damage": 26,
+    "fireRate": 520,
+    "recoil": 0.15,
+    "spread": 0.4,
+    "adsSpread": 0.05,
+    "adsTime": 0.26,
+    "mobility": 0.98,
+    "range": 220,
+    "velocity": 900,
+    "loudness": 0.5,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "MW-2 CELL"
+   },
+   "desc": "Beam-generator housing with twin capacitor banks, a finned heat exchanger and a sliding vent shutter, fed from a power cell ahead of the trigger guard.",
+   "file": "parts/laser_receiver.glb",
+   "thumb": "parts/thumbs/laser_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "laser"
+     ],
+     "default": "laser_emitter_twin",
+     "label": "Emitter",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "laser"
+     ],
+     "default": "laser_shroud_vent",
+     "label": "Shroud",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "laser"
+     ],
+     "default": "laser_cell_50",
+     "label": "Power Cell",
+     "pos": [
+      0.0,
+      -0.021,
+      0.105
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "laser"
+     ],
+     "default": "laser_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.3
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.04,
+      0.22
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.036,
+      0.15
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.0225,
+      0.003,
+      0.168
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.05,
+      0.25
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.031,
+      0.03
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0262,
+     -0.067,
+     -0.0002
+    ],
+    "max": [
+     0.0275,
+     0.036,
+     0.3
+    ]
+   },
+   "tris": 17852,
+   "maps": {
+    "ao": "parts/maps/laser_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_emitter_compact",
+   "name": "LR-4 Compact Single-Lens Emitter",
+   "slot": "barrel",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "range": -0.25,
+    "spread": 0.15,
+    "adsTime": -0.08,
+    "mobility": 0.04,
+    "damage": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short finned beam tube with one fixed lens: handy and quick to the eye, but the beam spreads sooner.",
+   "file": "parts/laser_emitter_compact.glb",
+   "thumb": "parts/thumbs/laser_emitter_compact.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.172
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_emitter_compact_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0232,
+     -0.0218,
+     -0.172
+    ],
+    "max": [
+     0.0232,
+     0.0267,
+     0.0
+    ]
+   },
+   "tris": 6740,
+   "maps": {
+    "ao": "parts/maps/laser_emitter_compact_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_emitter_twin",
+   "name": "LR-4 Twin-Rail Focusing Emitter",
+   "slot": "barrel",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Service emitter: two focusing stages ride a pair of ground steel rails ahead of the lens block.",
+   "file": "parts/laser_emitter_twin.glb",
+   "thumb": "parts/thumbs/laser_emitter_twin.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.3
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_emitter_twin_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0198,
+     -0.0253,
+     -0.303
+    ],
+    "max": [
+     0.0198,
+     0.0291,
+     0.0
+    ]
+   },
+   "tris": 6308,
+   "maps": {
+    "ao": "parts/maps/laser_emitter_twin_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_emitter_long",
+   "name": "LR-4 Long Collimator",
+   "slot": "barrel",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "range": 0.3,
+    "damage": 0.06,
+    "spread": -0.2,
+    "adsTime": 0.12,
+    "mobility": -0.06,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long finned beam tube opening into a 56 mm collimating lens: a tighter, harder-hitting beam on a front-heavy rifle.",
+   "file": "parts/laser_emitter_long.glb",
+   "thumb": "parts/thumbs/laser_emitter_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.43
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_emitter_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0348,
+     -0.0348,
+     -0.43
+    ],
+    "max": [
+     0.0348,
+     0.0348,
+     0.0
+    ]
+   },
+   "tris": 7564,
+   "maps": {
+    "ao": "parts/maps/laser_emitter_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_shroud_vent",
+   "name": "LR-4 Vented Radiator Shroud",
+   "slot": "handguard",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Alloy radiator shroud with slanted vents over the emitter, accessory slots on three faces and a top rail.",
+   "file": "parts/laser_shroud_vent.glb",
+   "thumb": "parts/thumbs/laser_shroud_vent.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0675
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      -0.015,
+      -0.0675
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      -0.015,
+      -0.0675
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Front Sight",
+     "pos": [
+      0.0,
+      0.036,
+      -0.095
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0675
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_shroud_vent_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0242,
+     -0.0304,
+     -0.137
+    ],
+    "max": [
+     0.0242,
+     0.036,
+     -0.0004
+    ]
+   },
+   "tris": 6668,
+   "maps": {
+    "ao": "parts/maps/laser_shroud_vent_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_shroud_cage",
+   "name": "LR-4 Skeleton Cage",
+   "slot": "handguard",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.04,
+    "recoil": 0.06,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open frame of two rings and four bars with a carry-strap bar on the left: light and cool-running, but no top rail and less to hold on to.",
+   "file": "parts/laser_shroud_cage.glb",
+   "thumb": "parts/thumbs/laser_shroud_cage.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0675
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.023,
+      -0.015,
+      -0.0675
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.023,
+      -0.015,
+      -0.0675
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.03,
+      -0.0675
+     ]
+    }
+   ],
+   "nodes": [
+    "laser_shroud_cage_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.033,
+     -0.03,
+     -0.135
+    ],
+    "max": [
+     0.0242,
+     0.0265,
+     -0.0004
+    ]
+   },
+   "tris": 4008,
+   "maps": {
+    "ao": "parts/maps/laser_shroud_cage_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_cell_30",
+   "name": "MW-2 Compact Cell (30)",
+   "slot": "magazine",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 30,
+    "reloadTime": 1.5,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Stubby 30-shot cell that barely clears the well: light and fast to swap, empty in three and a half seconds.",
+   "file": "parts/laser_cell_30.glb",
+   "thumb": "parts/thumbs/laser_cell_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "laser_cell_30_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0188,
+     -0.068,
+     -0.0398
+    ],
+    "max": [
+     0.0188,
+     0.001,
+     0.0398
+    ]
+   },
+   "tris": 1824,
+   "maps": {
+    "ao": "parts/maps/laser_cell_30_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "laser_cell_50",
+   "name": "MW-2 Service Cell (50)",
+   "slot": "magazine",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 50,
+    "reloadTime": 1.8,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Standard-issue 50-shot cell with a five-bar charge window on each side.",
+   "file": "parts/laser_cell_50.glb",
+   "thumb": "parts/thumbs/laser_cell_50.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "laser_cell_50_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.019,
+     -0.102,
+     -0.0398
+    ],
+    "max": [
+     0.019,
+     0.001,
+     0.0398
+    ]
+   },
+   "tris": 3456,
+   "maps": {
+    "ao": "parts/maps/laser_cell_50_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "laser_cell_90",
+   "name": "MW-2 High-Capacity Cell (90)",
+   "slot": "magazine",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "mobility": -0.05,
+    "adsTime": 0.06,
+    "recoil": -0.03
+   },
+   "props": {
+    "magSize": 90,
+    "reloadTime": 2.5,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Long 90-shot cell with a ribbed cooling jacket: over ten seconds of beam, heavy under the rifle and slow to seat.",
+   "file": "parts/laser_cell_90.glb",
+   "thumb": "parts/thumbs/laser_cell_90.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "laser_cell_90_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.142,
+     -0.0432
+    ],
+    "max": [
+     0.0222,
+     0.001,
+     0.0432
+    ]
+   },
+   "tris": 3712,
+   "maps": {
+    "ao": "parts/maps/laser_cell_90_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_stock_fixed",
+   "name": "LR-4 Fixed Stock with Coolant Tank",
+   "slot": "stock",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.1,
+    "adsTime": 0.05,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Rigid polymer stock carrying a coolant reservoir under the comb: steadier on target, more weight behind the grip.",
+   "file": "parts/laser_stock_fixed.glb",
+   "thumb": "parts/thumbs/laser_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "laser_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0231,
+     -0.093,
+     -0.0
+    ],
+    "max": [
+     0.0231,
+     0.0265,
+     0.245
+    ]
+   },
+   "tris": 4820,
+   "maps": {
+    "ao": "parts/maps/laser_stock_fixed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "laser_stock_fold",
+   "name": "LR-4 Folding Skeleton Stock",
+   "slot": "stock",
+   "group": "laser",
+   "fits": [
+    "laser"
+   ],
+   "mods": {
+    "recoil": 0.1,
+    "spread": 0.08,
+    "adsTime": -0.05,
+    "mobility": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Side-folding steel tube stock with a small cheek saddle: light and compact, less steady when the beam is held.",
+   "file": "parts/laser_stock_fold.glb",
+   "thumb": "parts/thumbs/laser_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "laser_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0245,
+     -0.093,
+     -0.0
+    ],
+    "max": [
+     0.0262,
+     0.0265,
+     0.238
+    ]
+   },
+   "tris": 3776,
+   "maps": {
+    "ao": "parts/maps/laser_stock_fold_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

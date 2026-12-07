@@ -21,6 +21,14 @@ export function aoPass(scene: THREE.Scene, camera: THREE.Camera, radius: number,
   p.updateGtaoMaterial({ radius, distanceExponent: 1.2, thickness: 1.2, scale: 1.15, samples: 12, distanceFallOff: 1 });
   p.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 8 });
   p.blendIntensity = intensity;
+  // The pass draws every object with a normal material to find occlusion. Sprites (smoke, fire, blasts) have no surface:
+  // drawn that way they come out as dark squares against the sky, so hide them for that draw like points and lines are.
+  const hide = p.overrideVisibility.bind(p);
+  p.overrideVisibility = () => {
+    hide();
+    const cache = (p as unknown as { _visibilityCache: Map<THREE.Object3D, boolean> })._visibilityCache;
+    scene.traverse(o => { if ((o as THREE.Sprite).isSprite) { cache.set(o, o.visible); o.visible = false; } });
+  };
   return p;
 }
 

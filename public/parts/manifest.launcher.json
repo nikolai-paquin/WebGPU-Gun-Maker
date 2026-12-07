@@ -1,0 +1,629 @@
+{
+ "group": "launcher",
+ "parts": [
+  {
+   "id": "launcher_receiver",
+   "name": "Torval RL6 Drumfire Frame",
+   "slot": "receiver",
+   "group": "launcher",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LAUNCHER",
+    "boltTravel": 0.012
+   },
+   "base": {
+    "class": "launcher",
+    "action": "revolver",
+    "feed": "cylinder",
+    "projectile": "grenade",
+    "blast": 5,
+    "gravity": 1,
+    "damage": 150,
+    "fireRate": 140,
+    "recoil": 3.4,
+    "spread": 1.2,
+    "adsTime": 0.34,
+    "mobility": 0.82,
+    "range": 150,
+    "velocity": 75,
+    "loudness": 0.9,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "40 MM"
+   },
+   "desc": "Six-shot revolving launcher frame: a spring-wound cylinder hangs under a bridging top strap between the barrel block and the fire-control housing, with a full-length top rail.",
+   "file": "parts/launcher_receiver.glb",
+   "thumb": "parts/thumbs/launcher_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "launcher"
+     ],
+     "default": "launcher_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "launcher"
+     ],
+     "default": "launcher_cyl_steel",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.045,
+      0.0865
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "launcher"
+     ],
+     "default": "launcher_fg_vertical",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "launcher"
+     ],
+     "default": "launcher_stock_fold",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.29
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.06,
+      0.222
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0495,
+      0.215
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.073,
+      -0.045,
+      0.0865
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0635,
+      0.215
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.064,
+      -0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0665,
+     -0.1115,
+     -0.0
+    ],
+    "max": [
+     0.0665,
+     0.0495,
+     0.2905
+    ]
+   },
+   "tris": 15768,
+   "maps": {
+    "ao": "parts/maps/launcher_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_barrel_stub",
+   "name": "RL6 Stub Barrel 4\"",
+   "slot": "barrel",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "velocity": -0.1,
+    "range": -0.2,
+    "spread": 0.16,
+    "adsTime": -0.08,
+    "mobility": 0.04,
+    "loudness": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby smooth-walled tube with a reinforced muzzle ring: handy and quick, but the grenade leaves slower and scatters wider.",
+   "file": "parts/launcher_barrel_stub.glb",
+   "thumb": "parts/thumbs/launcher_barrel_stub.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.105
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_barrel_stub_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0292,
+     -0.0292,
+     -0.105
+    ],
+    "max": [
+     0.0292,
+     0.0386,
+     0.0
+    ]
+   },
+   "tris": 3166,
+   "maps": {
+    "ao": "parts/maps/launcher_barrel_stub_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "launcher_barrel_std",
+   "name": "RL6 Rifled Barrel 7\"",
+   "slot": "barrel",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Standard rifled tube with a flared, bell-mouth muzzle and a blade front sight.",
+   "file": "parts/launcher_barrel_std.glb",
+   "thumb": "parts/thumbs/launcher_barrel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.185
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0338,
+     -0.0338,
+     -0.185
+    ],
+    "max": [
+     0.0338,
+     0.0424,
+     0.0
+    ]
+   },
+   "tris": 6103,
+   "maps": {
+    "ao": "parts/maps/launcher_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_barrel_long",
+   "name": "RL6 Long Barrel 10\" Heat Sleeve",
+   "slot": "barrel",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "velocity": 0.1,
+    "range": 0.22,
+    "spread": -0.14,
+    "recoil": -0.05,
+    "adsTime": 0.1,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long rifled tube under a perforated heat sleeve: flatter, tighter shots at the price of a nose-heavy swing.",
+   "file": "parts/launcher_barrel_long.glb",
+   "thumb": "parts/thumbs/launcher_barrel_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.265
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0332,
+     -0.0332,
+     -0.265
+    ],
+    "max": [
+     0.0332,
+     0.044,
+     0.0
+    ]
+   },
+   "tris": 9903,
+   "maps": {
+    "ao": "parts/maps/launcher_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_cyl_steel",
+   "name": "RL6 Fluted Steel Cylinder",
+   "slot": "magazine",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 6,
+    "reloadTime": 4.5,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Six-chamber fluted steel cylinder: heavy, and it soaks up the launcher's shove. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/launcher_cyl_steel.glb",
+   "thumb": "parts/thumbs/launcher_cyl_steel.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "launcher_cyl_steel_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.069,
+     -0.069,
+     -0.0525
+    ],
+    "max": [
+     0.0693,
+     0.069,
+     0.0525
+    ]
+   },
+   "tris": 14080,
+   "maps": {
+    "ao": "parts/maps/launcher_cyl_steel_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_cyl_alloy",
+   "name": "RL6 Windowed Alloy Cylinder",
+   "slot": "magazine",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.06,
+    "recoil": 0.08,
+    "spread": 0.04
+   },
+   "props": {
+    "magSize": 6,
+    "reloadTime": 4.1,
+    "visibleRounds": 6,
+    "cylinder": true
+   },
+   "base": null,
+   "desc": "Lightened alloy cylinder with witness windows over every chamber: quicker to swing and reload, kicks harder. Origin on the cylinder axis; the app indexes it one chamber per shot.",
+   "file": "parts/launcher_cyl_alloy.glb",
+   "thumb": "parts/thumbs/launcher_cyl_alloy.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "launcher_cyl_alloy_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5"
+   ],
+   "bbox": {
+    "min": [
+     -0.069,
+     -0.069,
+     -0.0525
+    ],
+    "max": [
+     0.069,
+     0.069,
+     0.0525
+    ]
+   },
+   "tris": 14561,
+   "maps": {
+    "ao": "parts/maps/launcher_cyl_alloy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_fg_vertical",
+   "name": "RL6 Vertical Foregrip Block",
+   "slot": "handguard",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.06,
+    "adsTime": 0.05,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Clamp-on forend block with a ribbed vertical foregrip: the firmest hold on the launcher, a little slower to bring up.",
+   "file": "parts/launcher_fg_vertical.glb",
+   "thumb": "parts/thumbs/launcher_fg_vertical.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.105,
+      -0.048
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_fg_vertical_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0304,
+     -0.1535,
+     -0.096
+    ],
+    "max": [
+     0.0304,
+     0.0302,
+     -0.0
+    ]
+   },
+   "tris": 5928,
+   "maps": {
+    "ao": "parts/maps/launcher_fg_vertical_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_fg_handstop",
+   "name": "RL6 Angled Hand Stop",
+   "slot": "handguard",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "adsTime": -0.05,
+    "mobility": 0.02,
+    "recoil": 0.04,
+    "spread": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim forend with a raked hand stop and an accessory slot underneath: fast to point, less leverage against the kick.",
+   "file": "parts/launcher_fg_handstop.glb",
+   "thumb": "parts/thumbs/launcher_fg_handstop.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.056,
+      -0.08
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.056,
+      -0.06
+     ]
+    }
+   ],
+   "nodes": [
+    "launcher_fg_handstop_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0304,
+     -0.09,
+     -0.11
+    ],
+    "max": [
+     0.0304,
+     0.0302,
+     -0.0
+    ]
+   },
+   "tris": 4892,
+   "maps": {
+    "ao": "parts/maps/launcher_fg_handstop_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_stock_fold",
+   "name": "RL6 Folding Skeleton Stock",
+   "slot": "stock",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "adsTime": -0.06,
+    "mobility": 0.04,
+    "recoil": 0.08,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Side-folding skeleton stock on a steel hinge with a thin rubber butt: light and compact, it passes more of the kick to the shoulder.",
+   "file": "parts/launcher_stock_fold.glb",
+   "thumb": "parts/thumbs/launcher_stock_fold.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "launcher_stock_fold_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0299,
+     -0.1053,
+     -0.0
+    ],
+    "max": [
+     0.027,
+     0.0384,
+     0.262
+    ]
+   },
+   "tris": 2988,
+   "maps": {
+    "ao": "parts/maps/launcher_stock_fold_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "launcher_stock_fixed",
+   "name": "RL6 Fixed Padded Stock",
+   "slot": "stock",
+   "group": "launcher",
+   "fits": [
+    "launcher"
+   ],
+   "mods": {
+    "recoil": -0.14,
+    "spread": -0.05,
+    "adsTime": 0.08,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Solid polymer stock with a raised cheek rest and a thick ribbed recoil pad: the softest shoulder the RL6 offers, and the bulkiest.",
+   "file": "parts/launcher_stock_fixed.glb",
+   "thumb": "parts/thumbs/launcher_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "launcher_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.024,
+     -0.102,
+     -0.0
+    ],
+    "max": [
+     0.024,
+     0.049,
+     0.28
+    ]
+   },
+   "tris": 4264,
+   "maps": {
+    "ao": "parts/maps/launcher_stock_fixed_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

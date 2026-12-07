@@ -228,6 +228,9 @@ body.immersed .list, body.immersed .inspector, body.immersed .label { display: n
 .cross .l, .cross .r { width: 7px; height: 1.5px; top: -0.75px; }
 .cross .u, .cross .d { width: 1.5px; height: 7px; left: -0.75px; }
 .cross .c { width: 2px; height: 2px; left: -1px; top: -1px; border-radius: 50%; }
+/* (how far a held trigger has charged the shot or spun the barrels) */
+.chargebar { position: absolute; left: 50%; top: calc(50% + 28px); width: 72px; height: 2px; margin-left: -36px; border-radius: 1px; background: rgba(255, 255, 255, 0.25); opacity: 0; transition: opacity 0.15s; }
+.chargebar i { display: block; width: 0; height: 100%; border-radius: 1px; background: var(--accent); }
 .hitmark { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: 0; }
 .hitmark::before, .hitmark::after { content: ''; position: absolute; left: 10px; top: -1px; width: 2px; height: 24px; background: #fff; }
 .hitmark::before { transform: rotate(45deg); clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%, 0 70%, 100% 70%, 100% 100%, 0 100%); }

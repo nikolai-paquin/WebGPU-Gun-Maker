@@ -1,0 +1,755 @@
+{
+ "group": "lever",
+ "parts": [
+  {
+   "id": "lever_receiver",
+   "name": "Harlan & Voss Model 9 Drover Receiver",
+   "slot": "receiver",
+   "group": "lever",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "LEVER",
+    "boltTravel": 0.045,
+    "leverPivot": [
+     0.0,
+     -0.042,
+     -0.0495
+    ],
+    "leverAngle": 55
+   },
+   "base": {
+    "class": "rifle",
+    "action": "lever",
+    "cycleTime": 0.45,
+    "feed": "tube",
+    "damage": 68,
+    "fireRate": 110,
+    "recoil": 2.4,
+    "spread": 1.6,
+    "adsSpread": 0.06,
+    "adsTime": 0.26,
+    "mobility": 0.98,
+    "range": 110,
+    "velocity": 620,
+    "loudness": 1.25,
+    "modes": [
+     "semi"
+    ],
+    "caliber": ".475 H&V"
+   },
+   "desc": "Flat-sided steel lever action with side ejection, an exposed hammer, a loading gate and a short scout rail; the big loop under the wrist cycles a round bolt out of the rear.",
+   "file": "parts/lever_receiver.glb",
+   "thumb": "parts/thumbs/lever_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "lever"
+     ],
+     "default": "lever_barrel_20",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "lever"
+     ],
+     "default": "lever_mag_7",
+     "label": "Magazine Tube",
+     "pos": [
+      0.0,
+      -0.0235,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "lever"
+     ],
+     "default": "lever_fe_slim",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "lever"
+     ],
+     "default": "lever_stock_straight",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.027,
+      0.16
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_irons",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0318,
+      0.051
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.017,
+      0.004,
+      0.06
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0458,
+      0.1
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.03425,
+      0.21
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_receiver_body",
+    "anim_bolt",
+    "anim_lever"
+   ],
+   "bbox": {
+    "min": [
+     -0.0227,
+     -0.1081,
+     -0.0145
+    ],
+    "max": [
+     0.0185,
+     0.0318,
+     0.256
+    ]
+   },
+   "tris": 19492,
+   "maps": {
+    "ao": "parts/maps/lever_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_barrel_20",
+   "name": "20\" Round Rifle Barrel",
+   "slot": "barrel",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "508 mm tapered round barrel with a ramp front sight and an 18 mm threaded muzzle. The balanced default.",
+   "file": "parts/lever_barrel_20.glb",
+   "thumb": "parts/thumbs/lever_barrel_20.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.508
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_barrel_20_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.012,
+     -0.0349,
+     -0.508
+    ],
+    "max": [
+     0.012,
+     0.0248,
+     0.02
+    ]
+   },
+   "tris": 3152,
+   "maps": {
+    "ao": "parts/maps/lever_barrel_20_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_barrel_16",
+   "name": "16\" Carbine Barrel",
+   "slot": "barrel",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.07,
+    "range": -0.15,
+    "velocity": -0.07,
+    "loudness": 0.08,
+    "recoil": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "406 mm saddle-carbine barrel with a full barrel band and a plain crowned muzzle: quick in the hands, louder and shorter-ranged.",
+   "file": "parts/lever_barrel_16.glb",
+   "thumb": "parts/thumbs/lever_barrel_16.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.406
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_barrel_16_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0124,
+     -0.0347,
+     -0.406
+    ],
+    "max": [
+     0.0124,
+     0.0243,
+     0.02
+    ]
+   },
+   "tris": 2604,
+   "maps": {
+    "ao": "parts/maps/lever_barrel_16_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_barrel_24",
+   "name": "24\" Octagonal Heavy Barrel",
+   "slot": "barrel",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "range": 0.18,
+    "velocity": 0.07,
+    "recoil": -0.1,
+    "spread": -0.1,
+    "mobility": -0.07,
+    "adsTime": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "610 mm full-octagon heavy barrel turned down to an 18 mm threaded muzzle: flatter and steadier, long and nose-heavy.",
+   "file": "parts/lever_barrel_24.glb",
+   "thumb": "parts/thumbs/lever_barrel_24.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": null,
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_barrel_24_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0122,
+     -0.0349,
+     -0.61
+    ],
+    "max": [
+     0.0122,
+     0.0265,
+     0.02
+    ]
+   },
+   "tris": 3956,
+   "maps": {
+    "ao": "parts/maps/lever_barrel_24_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_mag_7",
+   "name": "7-Round Rifle Tube",
+   "slot": "magazine",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 7,
+    "reloadTime": 0.55,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Seven-round tube that stops just short of a 20-inch muzzle, with one witness slot near the cap.",
+   "file": "parts/lever_mag_7.glb",
+   "thumb": "parts/thumbs/lever_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lever_mag_7_body",
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.0102,
+     -0.4795,
+     -0.0098
+    ],
+    "max": [
+     0.0102,
+     0.01,
+     0.0244
+    ]
+   },
+   "tris": 2544,
+   "maps": {
+    "ao": "parts/maps/lever_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_mag_5",
+   "name": "5-Round Carbine Tube",
+   "slot": "magazine",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 0.52,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Short five-round tube sized for the carbine barrel: light at the muzzle, empties quickly.",
+   "file": "parts/lever_mag_5.glb",
+   "thumb": "parts/thumbs/lever_mag_5.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lever_mag_5_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0102,
+     -0.3795,
+     -0.0098
+    ],
+    "max": [
+     0.0102,
+     0.01,
+     0.0244
+    ]
+   },
+   "tris": 1756,
+   "maps": {
+    "ao": "parts/maps/lever_mag_5_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_mag_10",
+   "name": "10-Round Full-Length Tube",
+   "slot": "magazine",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.05,
+    "recoil": -0.03
+   },
+   "props": {
+    "magSize": 10,
+    "reloadTime": 0.58,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Ten-round tube the length of a 24-inch barrel with four witness slots: a lot of rounds, a lot of weight out front.",
+   "file": "parts/lever_mag_10.glb",
+   "thumb": "parts/thumbs/lever_mag_10.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lever_mag_10_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.0102,
+     -0.5995,
+     -0.0098
+    ],
+    "max": [
+     0.0102,
+     0.01,
+     0.0244
+    ]
+   },
+   "tris": 4536,
+   "maps": {
+    "ao": "parts/maps/lever_mag_10_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_fe_slim",
+   "name": "Slim Walnut Forend",
+   "slot": "handguard",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Slender oiled-walnut forend around the tube, finished with a blued steel nose cap.",
+   "file": "parts/lever_fe_slim.glb",
+   "thumb": "parts/thumbs/lever_fe_slim.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0445,
+      -0.11
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_fe_slim_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0187,
+     -0.0446,
+     -0.231
+    ],
+    "max": [
+     0.0187,
+     0.0037,
+     -0.0
+    ]
+   },
+   "tris": 2968,
+   "maps": {
+    "ao": "parts/maps/lever_fe_slim_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_fe_beaver",
+   "name": "Beavertail Walnut Forend",
+   "slot": "handguard",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "spread": -0.04,
+    "adsTime": 0.03,
+    "mobility": -0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Broad flat-bottomed walnut forend clamped by a steel barrel band: fills the hand and steadies the muzzle at the cost of some bulk.",
+   "file": "parts/lever_fe_beaver.glb",
+   "thumb": "parts/thumbs/lever_fe_beaver.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0475,
+      -0.105
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_fe_beaver_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0255,
+     -0.0646,
+     -0.235
+    ],
+    "max": [
+     0.0255,
+     0.015,
+     -0.0
+    ]
+   },
+   "tris": 3892,
+   "maps": {
+    "ao": "parts/maps/lever_fe_beaver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_fe_mlok",
+   "name": "Alloy M-LOK Forend",
+   "slot": "handguard",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "mobility": -0.03,
+    "adsTime": 0.04,
+    "recoil": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Machined alloy sleeve around barrel and tube with M-LOK slots on three faces for lights, lasers and grips; stiffer and heavier than walnut.",
+   "file": "parts/lever_fe_mlok.glb",
+   "thumb": "parts/thumbs/lever_fe_mlok.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.04,
+      -0.135
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.02,
+      -0.0125,
+      -0.135
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.02,
+      -0.0125,
+      -0.135
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.04,
+      -0.1
+     ]
+    }
+   ],
+   "nodes": [
+    "lever_fe_mlok_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0204,
+     -0.042,
+     -0.27
+    ],
+    "max": [
+     0.0204,
+     0.0153,
+     -0.0
+    ]
+   },
+   "tris": 7744,
+   "maps": {
+    "ao": "parts/maps/lever_fe_mlok_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_stock_straight",
+   "name": "Straight-Grip Walnut Stock",
+   "slot": "stock",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Classic straight-wrist walnut buttstock with a curved steel butt plate and an inlaid maker's disc.",
+   "file": "parts/lever_stock_straight.glb",
+   "thumb": "parts/thumbs/lever_stock_straight.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lever_stock_straight_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0213,
+     -0.1417,
+     -0.0
+    ],
+    "max": [
+     0.0213,
+     0.017,
+     0.3094
+    ]
+   },
+   "tris": 3956,
+   "maps": {
+    "ao": "parts/maps/lever_stock_straight_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "lever_stock_pistol",
+   "name": "Pistol-Grip Walnut Stock with Cheek Piece",
+   "slot": "stock",
+   "group": "lever",
+   "fits": [
+    "lever"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.05,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Walnut stock with a capped pistol grip behind the loop, a raised cheek piece and a rubber recoil pad: steadier on target, slower to shoulder.",
+   "file": "parts/lever_stock_pistol.glb",
+   "thumb": "parts/thumbs/lever_stock_pistol.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "lever_stock_pistol_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0229,
+     -0.1408,
+     -0.0
+    ],
+    "max": [
+     0.0229,
+     0.017,
+     0.3198
+    ]
+   },
+   "tris": 5800,
+   "maps": {
+    "ao": "parts/maps/lever_stock_pistol_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

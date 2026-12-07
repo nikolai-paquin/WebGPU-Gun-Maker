@@ -75,6 +75,28 @@ export class Sfx {
     this.burst({ gain: 0.16 * L * big, decay: 0.7 * big, type: 'lowpass', f0: 1500, f1: 250, delay: 0.03 }); // tail
   }
 
+  /** v4 weapons that are not a gunshot. */
+  special(kind: string, loudness = 1): void {
+    const L = Math.max(0.15, Math.min(1.4, loudness));
+    if (kind === 'launcher') { this.tone({ gain: 0.9 * L, decay: 0.22, f0: 150, f1: 48 }); this.burst({ gain: 0.5 * L, decay: 0.18, type: 'lowpass', f0: 1400, f1: 300 }); }
+    else if (kind === 'rocket') { this.burst({ gain: 0.9 * L, decay: 0.9, type: 'bandpass', f0: 2200, f1: 500, q: 0.6 }); this.tone({ gain: 0.7 * L, decay: 0.35, f0: 120, f1: 40 }); }
+    else if (kind === 'energy') { this.tone({ gain: 0.45 * L, decay: 0.16, f0: 1900, f1: 320, type: 'sawtooth' }); this.burst({ gain: 0.2 * L, decay: 0.08, type: 'highpass', f0: 4000 }); }
+    else if (kind === 'plasma') { this.tone({ gain: 0.5 * L, decay: 0.3, f0: 620, f1: 110, type: 'square' }); this.burst({ gain: 0.3 * L, decay: 0.25, type: 'bandpass', f0: 900, f1: 300, q: 2 }); }
+    else if (kind === 'rail') { this.tone({ gain: 0.9 * L, decay: 0.5, f0: 2600, f1: 60, type: 'sawtooth' }); this.burst({ gain: 0.9 * L, decay: 0.35, type: 'highpass', f0: 2500 }); this.tone({ gain: 1.0 * L, decay: 0.4, f0: 110, f1: 30 }); }
+    else if (kind === 'bow') { this.tone({ gain: 0.35, decay: 0.12, f0: 240, f1: 120, type: 'triangle' }); this.burst({ gain: 0.25, decay: 0.06, type: 'bandpass', f0: 1800, q: 2 }); }
+    else if (kind === 'flame') { this.burst({ gain: 0.22 * L, decay: 0.16, type: 'bandpass', f0: 700, f1: 400, q: 0.5 }); }
+    else if (kind === 'swing') { this.burst({ gain: 0.3, decay: 0.2, type: 'bandpass', f0: 500, f1: 1600, q: 1.2 }); }
+  }
+  /** A rising whine while a weapon charges or spins up. */
+  charge(seconds: number): void { this.tone({ gain: 0.18, decay: seconds + 0.1, f0: 180, f1: 1400, type: 'sawtooth' }); }
+  /** An explosion `dist` metres away. */
+  boom(size: number, dist: number): void {
+    const d = Math.min(1.2, dist / 343), g = Math.max(0.25, Math.min(1.3, 1.4 - dist / 120)) * size;
+    this.tone({ gain: 1.0 * g, decay: 0.55, f0: 110, f1: 28, delay: d });
+    this.burst({ gain: 1.0 * g, decay: 0.3, type: 'lowpass', f0: 5000, f1: 300, delay: d });
+    this.burst({ gain: 0.35 * g, decay: 1.6, type: 'lowpass', f0: 900, f1: 120, delay: d + 0.06 });
+  }
+
   ding(size = 1): void {
     const f = 1900 / size;
     this.tone({ gain: 0.22, decay: 0.9, f0: f });

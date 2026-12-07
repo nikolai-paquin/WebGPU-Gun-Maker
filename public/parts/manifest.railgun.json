@@ -1,0 +1,699 @@
+{
+ "group": "railgun",
+ "parts": [
+  {
+   "id": "railgun_receiver",
+   "name": "Kessler-Voss MR-8 Lance Receiver",
+   "slot": "receiver",
+   "group": "railgun",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "RAILGUN",
+    "boltTravel": 0.06
+   },
+   "base": {
+    "class": "energy",
+    "beam": "#7fd0ff",
+    "charge": 0.9,
+    "damage": 260,
+    "fireRate": 40,
+    "recoil": 4.0,
+    "spread": 2.4,
+    "adsSpread": 0.005,
+    "adsTime": 0.5,
+    "mobility": 0.72,
+    "range": 800,
+    "velocity": 2500,
+    "loudness": 1.4,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "8 MM SABOT"
+   },
+   "desc": "Armoured breech and capacitor housing of an 8 mm electromagnetic rifle: four capacitors, copper bus bars and a sliding slug loader. Hold the trigger to charge, then one devastating shot.",
+   "file": "parts/railgun_receiver.glb",
+   "thumb": "parts/thumbs/railgun_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "railgun"
+     ],
+     "default": "railgun_rail_std",
+     "label": "Rail Assembly",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "railgun"
+     ],
+     "default": "railgun_fe_shroud",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "railgun"
+     ],
+     "default": "railgun_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.42
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.058,
+      0.262
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "railgun"
+     ],
+     "default": "railgun_mag_4",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.04,
+      0.125
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_scope_8x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0495,
+      0.3
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.034,
+      0.002,
+      0.15
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.0495,
+      0.3
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0507,
+     -0.0888,
+     -0.0
+    ],
+    "max": [
+     0.0665,
+     0.0495,
+     0.4205
+    ]
+   },
+   "tris": 20260,
+   "maps": {
+    "ao": "parts/maps/railgun_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_rail_short",
+   "name": "400 mm Carbine Rails",
+   "slot": "barrel",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {
+    "range": -0.18,
+    "velocity": -0.1,
+    "damage": -0.05,
+    "mobility": 0.08,
+    "adsTime": -0.08,
+    "spread": 0.06,
+    "loudness": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short 400 mm rail pair. Much handier, but the slug leaves early: less velocity and reach, more arc flash.",
+   "file": "parts/railgun_rail_short.glb",
+   "thumb": "parts/thumbs/railgun_rail_short.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.406
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_rail_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0434,
+     -0.0374,
+     -0.406
+    ],
+    "max": [
+     0.0434,
+     0.0374,
+     -0.0005
+    ]
+   },
+   "tris": 5312,
+   "maps": {
+    "ao": "parts/maps/railgun_rail_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_rail_std",
+   "name": "560 mm Braced Rails",
+   "slot": "barrel",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Standard 560 mm rail pair held against the firing load by steel bracing rings and four tie rods.",
+   "file": "parts/railgun_rail_std.glb",
+   "thumb": "parts/thumbs/railgun_rail_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.566
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_rail_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0434,
+     -0.0374,
+     -0.566
+    ],
+    "max": [
+     0.0434,
+     0.0374,
+     -0.0005
+    ]
+   },
+   "tris": 8260,
+   "maps": {
+    "ao": "parts/maps/railgun_rail_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_rail_long",
+   "name": "740 mm Reach Rails + Arc Cage",
+   "slot": "barrel",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {
+    "range": 0.15,
+    "velocity": 0.08,
+    "spread": -0.08,
+    "loudness": -0.14,
+    "mobility": -0.1,
+    "adsTime": 0.1,
+    "recoil": 0.04
+   },
+   "props": {
+    "flash": 0.4
+   },
+   "base": null,
+   "desc": "Long 740 mm rails ending in a caged arc suppressor that quenches the muzzle arc. Faster, flatter, quieter, and a great deal of weight out front.",
+   "file": "parts/railgun_rail_long.glb",
+   "thumb": "parts/thumbs/railgun_rail_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.848
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_rail_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0434,
+     -0.0374,
+     -0.848
+    ],
+    "max": [
+     0.0434,
+     0.0374,
+     -0.0005
+    ]
+   },
+   "tris": 11568,
+   "maps": {
+    "ao": "parts/maps/railgun_rail_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_fe_shroud",
+   "name": "Armoured Lower Shroud",
+   "slot": "handguard",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "300 mm armoured trough under the rails with applique plates, cooling vents, M-LOK flanks and a bipod rail at the nose.",
+   "file": "parts/railgun_fe_shroud.glb",
+   "thumb": "parts/thumbs/railgun_fe_shroud.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.064,
+      -0.105
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.037,
+      -0.049,
+      -0.105
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.037,
+      -0.049,
+      -0.105
+     ]
+    },
+    {
+     "name": "bipod",
+     "slot": "accessory",
+     "tags": [
+      "bottom",
+      "pic"
+     ],
+     "default": "acc_bipod",
+     "label": "Bipod Rail",
+     "pos": [
+      0.0,
+      -0.0765,
+      -0.198
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.064,
+      -0.12
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_fe_shroud_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0415,
+     -0.0765,
+     -0.303
+    ],
+    "max": [
+     0.0415,
+     -0.0095,
+     -0.0005
+    ]
+   },
+   "tris": 6544,
+   "maps": {
+    "ao": "parts/maps/railgun_fe_shroud_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_fe_brace",
+   "name": "Skeletal Brace Forend",
+   "slot": "handguard",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.06,
+    "recoil": 0.05,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open truss brace with a hand stop. Sheds most of the shroud's weight and all of its armour; no bipod rail.",
+   "file": "parts/railgun_fe_brace.glb",
+   "thumb": "parts/thumbs/railgun_fe_brace.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.064,
+      -0.075
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.037,
+      -0.0585,
+      -0.09
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.037,
+      -0.0585,
+      -0.09
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.064,
+      -0.105
+     ]
+    }
+   ],
+   "nodes": [
+    "railgun_fe_brace_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0404,
+     -0.096,
+     -0.225
+    ],
+    "max": [
+     0.0404,
+     -0.0082,
+     -0.0005
+    ]
+   },
+   "tris": 4780,
+   "maps": {
+    "ao": "parts/maps/railgun_fe_brace_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_mag_4",
+   "name": "4-Slug Magazine",
+   "slot": "magazine",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 4,
+    "reloadTime": 3.0,
+    "visibleRounds": 4
+   },
+   "base": null,
+   "desc": "Short steel box holding four 8 mm sabot slugs in a single column.",
+   "file": "parts/railgun_mag_4.glb",
+   "thumb": "parts/thumbs/railgun_mag_4.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "railgun_mag_4_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.1058,
+     -0.048
+    ],
+    "max": [
+     0.018,
+     -0.0006,
+     0.046
+    ]
+   },
+   "tris": 9612,
+   "maps": {
+    "ao": "parts/maps/railgun_mag_4_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "railgun_mag_7",
+   "name": "7-Slug Magazine",
+   "slot": "magazine",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {
+    "magSize": 7,
+    "reloadTime": 3.5,
+    "visibleRounds": 7
+   },
+   "base": null,
+   "desc": "Long seven-slug box. Three more shots between reloads; hangs low and is slower to seat.",
+   "file": "parts/railgun_mag_7.glb",
+   "thumb": "parts/thumbs/railgun_mag_7.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "railgun_mag_7_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6"
+   ],
+   "bbox": {
+    "min": [
+     -0.018,
+     -0.1618,
+     -0.048
+    ],
+    "max": [
+     0.018,
+     -0.0006,
+     0.046
+    ]
+   },
+   "tris": 10508,
+   "maps": {
+    "ao": "parts/maps/railgun_mag_7_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_stock_fixed",
+   "name": "Fixed Stock with Power Cell",
+   "slot": "stock",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Fixed stock carrying the main power cell under the comb, with an adjustable cheek riser and rear monopod.",
+   "file": "parts/railgun_stock_fixed.glb",
+   "thumb": "parts/thumbs/railgun_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "railgun_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.19,
+     -0.0
+    ],
+    "max": [
+     0.0365,
+     0.0743,
+     0.289
+    ]
+   },
+   "tris": 9782,
+   "maps": {
+    "ao": "parts/maps/railgun_stock_fixed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "railgun_stock_skeleton",
+   "name": "Skeleton Stock with Recoil Dampers",
+   "slot": "stock",
+   "group": "railgun",
+   "fits": [
+    "railgun"
+   ],
+   "mods": {
+    "recoil": -0.14,
+    "mobility": 0.03,
+    "spread": 0.06,
+    "adsTime": 0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open butt frame riding on twin sprung hydraulic dampers. Soaks up the launch impulse; the moving butt makes a less steady rest.",
+   "file": "parts/railgun_stock_skeleton.glb",
+   "thumb": "parts/thumbs/railgun_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "railgun_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1307,
+     -0.0
+    ],
+    "max": [
+     0.0314,
+     0.0712,
+     0.277
+    ]
+   },
+   "tris": 10486,
+   "maps": {
+    "ao": "parts/maps/railgun_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

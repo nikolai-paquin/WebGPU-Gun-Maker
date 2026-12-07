@@ -1,0 +1,579 @@
+{
+ "group": "rocket",
+ "parts": [
+  {
+   "id": "rocket_receiver",
+   "name": "Kestrel RL-84 Longbow Receiver",
+   "slot": "receiver",
+   "group": "rocket",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "ROCKET",
+    "boltTravel": 0.015
+   },
+   "base": {
+    "class": "launcher",
+    "projectile": "rocket",
+    "blast": 7,
+    "gravity": 0.05,
+    "damage": 320,
+    "fireRate": 40,
+    "recoil": 2.2,
+    "spread": 0.8,
+    "adsTime": 0.55,
+    "mobility": 0.7,
+    "range": 300,
+    "velocity": 115,
+    "loudness": 1.5,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "84 MM"
+   },
+   "desc": "Centre section of a reloadable 84 mm shoulder launcher: firing grip and trigger group under the tube, shoulder rest behind it, an offset sight rail and a side-mounted fire-control box.",
+   "file": "parts/rocket_receiver.glb",
+   "thumb": "parts/thumbs/rocket_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "rocket"
+     ],
+     "default": "rocket_tube_short",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "rocket"
+     ],
+     "default": "rocket_venturi_steel",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.0,
+      0.38
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "rocket"
+     ],
+     "default": "rocket_heat",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "rocket"
+     ],
+     "default": "rocket_grip_vertical",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.04
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      -0.032,
+      0.074,
+      0.14
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "sight",
+     "pos": [
+      -0.032,
+      0.074,
+      0.14
+     ]
+    },
+    {
+     "name": "eject",
+     "pos": [
+      0.088,
+      0.014,
+      0.23
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.13313,
+      0.15624
+     ]
+    }
+   ],
+   "nodes": [
+    "rocket_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0805,
+     -0.1923,
+     -0.0
+    ],
+    "max": [
+     0.0915,
+     0.074,
+     0.38
+    ]
+   },
+   "tris": 21016,
+   "maps": {
+    "ao": "parts/maps/rocket_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_tube_short",
+   "name": "Short Tube, Blast Shield",
+   "slot": "barrel",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "adsTime": -0.08,
+    "mobility": 0.05,
+    "velocity": -0.06,
+    "range": -0.12,
+    "spread": 0.12
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby 220 mm front tube with a perforated blast-shield ring; quick to swing, but the rocket leaves slower and less settled.",
+   "file": "parts/rocket_tube_short.glb",
+   "thumb": "parts/thumbs/rocket_tube_short.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.22
+     ]
+    }
+   ],
+   "nodes": [
+    "rocket_tube_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0915,
+     -0.0915,
+     -0.2215
+    ],
+    "max": [
+     0.0915,
+     0.0915,
+     -0.0
+    ]
+   },
+   "tris": 7404,
+   "maps": {
+    "ao": "parts/maps/rocket_tube_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_tube_long",
+   "name": "Long Tube, Carry Handle",
+   "slot": "barrel",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "velocity": 0.08,
+    "range": 0.15,
+    "spread": -0.15,
+    "adsTime": 0.1,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "340 mm front tube with a flared muzzle and a top carry handle; steadier launch and more reach for extra bulk on the shoulder.",
+   "file": "parts/rocket_tube_long.glb",
+   "thumb": "parts/thumbs/rocket_tube_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.34
+     ]
+    }
+   ],
+   "nodes": [
+    "rocket_tube_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0754,
+     -0.0754,
+     -0.34
+    ],
+    "max": [
+     0.0754,
+     0.11,
+     -0.0
+    ]
+   },
+   "tris": 10064,
+   "maps": {
+    "ao": "parts/maps/rocket_tube_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_venturi_steel",
+   "name": "Steel Venturi",
+   "slot": "stock",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed steel venturi with a hinged breech lock; its mass and long expansion cone soak up launch kick.",
+   "file": "parts/rocket_venturi_steel.glb",
+   "thumb": "parts/thumbs/rocket_venturi_steel.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rocket_venturi_steel_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0945,
+     -0.0945,
+     -0.0
+    ],
+    "max": [
+     0.0945,
+     0.0945,
+     0.304
+    ]
+   },
+   "tris": 6288,
+   "maps": {
+    "ao": "parts/maps/rocket_venturi_steel_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_cone_composite",
+   "name": "Composite Blast Cone",
+   "slot": "stock",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "mobility": 0.05,
+    "adsTime": -0.06,
+    "recoil": 0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Filament-wound composite cone with a rubber bumper ring; much lighter on the shoulder, but it damps less of the launch.",
+   "file": "parts/rocket_cone_composite.glb",
+   "thumb": "parts/thumbs/rocket_cone_composite.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rocket_cone_composite_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0973,
+     -0.0973,
+     -0.0
+    ],
+    "max": [
+     0.0973,
+     0.0973,
+     0.3445
+    ]
+   },
+   "tris": 7440,
+   "maps": {
+    "ao": "parts/maps/rocket_cone_composite_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_heat",
+   "name": "84 mm HEAT Rocket",
+   "slot": "magazine",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 1,
+    "reloadTime": 3.6,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Shaped-charge anti-armour round with a stand-off probe: the all-round baseline.",
+   "file": "parts/rocket_heat.glb",
+   "thumb": "parts/thumbs/rocket_heat.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rocket_heat_body",
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.374,
+     -0.044
+    ],
+    "max": [
+     0.044,
+     0.1326,
+     0.044
+    ]
+   },
+   "tris": 6048,
+   "maps": {
+    "ao": "parts/maps/rocket_heat_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_he",
+   "name": "84 mm HE Rocket",
+   "slot": "magazine",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "damage": -0.14,
+    "velocity": 0.12,
+    "range": 0.1
+   },
+   "props": {
+    "magSize": 1,
+    "reloadTime": 3.4,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Blunt-nosed high-explosive round: lighter, faster and quicker to load, with less punch at the centre.",
+   "file": "parts/rocket_he.glb",
+   "thumb": "parts/thumbs/rocket_he.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rocket_he_body",
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.359,
+     -0.044
+    ],
+    "max": [
+     0.044,
+     0.1326,
+     0.044
+    ]
+   },
+   "tris": 5916,
+   "maps": {
+    "ao": "parts/maps/rocket_he_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_tandem",
+   "name": "84 mm Tandem Rocket",
+   "slot": "magazine",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "damage": 0.2,
+    "velocity": -0.12,
+    "range": -0.1,
+    "mobility": -0.04
+   },
+   "props": {
+    "magSize": 1,
+    "reloadTime": 4.0,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Tandem-charge round with a long precursor nose: hits hardest, but it is heavy, slow and awkward to load.",
+   "file": "parts/rocket_tandem.glb",
+   "thumb": "parts/thumbs/rocket_tandem.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "rocket_tandem_body",
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.044,
+     -0.421,
+     -0.044
+    ],
+    "max": [
+     0.044,
+     0.1326,
+     0.044
+    ]
+   },
+   "tris": 7068,
+   "maps": {
+    "ao": "parts/maps/rocket_tandem_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_grip_vertical",
+   "name": "Vertical Forward Grip",
+   "slot": "handguard",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "recoil": -0.06,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Clamp-on vertical grip under the front tube: a firm second hold for a little extra weight up front.",
+   "file": "parts/rocket_grip_vertical.glb",
+   "thumb": "parts/thumbs/rocket_grip_vertical.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.13,
+      -0.03
+     ]
+    }
+   ],
+   "nodes": [
+    "rocket_grip_vertical_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0605,
+     -0.1841,
+     -0.06
+    ],
+    "max": [
+     0.0605,
+     0.067,
+     0.0
+    ]
+   },
+   "tris": 2968,
+   "maps": {
+    "ao": "parts/maps/rocket_grip_vertical_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "rocket_grip_monopod",
+   "name": "Folding Monopod Grip",
+   "slot": "handguard",
+   "group": "rocket",
+   "fits": [
+    "rocket"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.15,
+    "adsTime": 0.08,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Forward grip on a folding knuckle with a spring-out monopod leg: steadier aim when braced, slower to bring up.",
+   "file": "parts/rocket_grip_monopod.glb",
+   "thumb": "parts/thumbs/rocket_grip_monopod.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.14,
+      -0.03
+     ]
+    }
+   ],
+   "nodes": [
+    "rocket_grip_monopod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0605,
+     -0.264,
+     -0.06
+    ],
+    "max": [
+     0.0605,
+     0.067,
+     0.0
+    ]
+   },
+   "tris": 4704,
+   "maps": {
+    "ao": "parts/maps/rocket_grip_monopod_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

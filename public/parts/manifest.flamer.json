@@ -1,0 +1,577 @@
+{
+ "group": "flamer",
+ "parts": [
+  {
+   "id": "flamer_receiver",
+   "name": "Kessler FT-9 Salamander Valve Body",
+   "slot": "receiver",
+   "group": "flamer",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "FLAMER",
+    "boltTravel": 0.012
+   },
+   "base": {
+    "class": "flame",
+    "action": "auto",
+    "projectile": "flame",
+    "gravity": 0.1,
+    "damage": 6,
+    "fireRate": 900,
+    "recoil": 0.12,
+    "spread": 3.0,
+    "adsSpread": 0.8,
+    "adsTime": 0.3,
+    "mobility": 0.82,
+    "range": 20,
+    "velocity": 28,
+    "loudness": 0.6,
+    "modes": [
+     "auto"
+    ],
+    "caliber": "GELLED FUEL"
+   },
+   "desc": "Valve body of a hand-held flame projector: trigger-operated main valve with a quarter-turn shut-off, pressure regulator and gauge, twin hose fittings behind the grip and a railed carry rib.",
+   "file": "parts/flamer_receiver.glb",
+   "thumb": "parts/thumbs/flamer_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "flamer"
+     ],
+     "default": "flamer_lance_std",
+     "label": "Lance",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "flamer"
+     ],
+     "default": "flamer_hg_vert",
+     "label": "Forward Grip",
+     "pos": [
+      0.0,
+      0.0,
+      -0.03
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "flamer"
+     ],
+     "default": "flamer_tank_twin",
+     "label": "Fuel Tank",
+     "pos": [
+      0.0,
+      -0.05,
+      0.286
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "flamer"
+     ],
+     "default": "flamer_stock_tube",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.01,
+      0.3
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_irons",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.066,
+      0.155
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.026,
+      0.037,
+      0.112
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.08,
+      0.2
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.07628,
+      0.19203
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.1407,
+     -0.0
+    ],
+    "max": [
+     0.0428,
+     0.066,
+     0.3
+    ]
+   },
+   "tris": 19846,
+   "maps": {
+    "ao": "parts/maps/flamer_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_lance_short",
+   "name": "FT-9 Fan-Spray Stub Lance",
+   "slot": "barrel",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "range": -0.28,
+    "spread": 0.35,
+    "damage": 0.1,
+    "mobility": 0.05,
+    "adsTime": -0.08,
+    "velocity": -0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short lance ending in a wide bell nozzle that throws a broad, hot fan of fuel over a much shorter reach.",
+   "file": "parts/flamer_lance_short.glb",
+   "thumb": "parts/thumbs/flamer_lance_short.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.31
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_lance_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.035,
+     -0.035,
+     -0.338
+    ],
+    "max": [
+     0.035,
+     0.0441,
+     0.0
+    ]
+   },
+   "tris": 4928,
+   "maps": {
+    "ao": "parts/maps/flamer_lance_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_lance_std",
+   "name": "FT-9 Service Lance",
+   "slot": "barrel",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Standard 450 mm lance: a steel pipe with a stepped jet nozzle and the pilot igniter inside a vented shroud.",
+   "file": "parts/flamer_lance_std.glb",
+   "thumb": "parts/thumbs/flamer_lance_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.45
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_lance_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0286,
+     -0.0274,
+     -0.4505
+    ],
+    "max": [
+     0.0286,
+     0.0274,
+     0.0
+    ]
+   },
+   "tris": 8336,
+   "maps": {
+    "ao": "parts/maps/flamer_lance_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_lance_long",
+   "name": "FT-9 Reach Lance",
+   "slot": "barrel",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "range": 0.26,
+    "velocity": 0.14,
+    "spread": -0.22,
+    "mobility": -0.07,
+    "adsTime": 0.12
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long lance with a narrow rod-jet nozzle and a perforated heat shield: more reach and a tighter stream, clumsy in close quarters.",
+   "file": "parts/flamer_lance_long.glb",
+   "thumb": "parts/thumbs/flamer_lance_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.61
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_lance_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0238,
+     -0.0238,
+     -0.617
+    ],
+    "max": [
+     0.0238,
+     0.0238,
+     0.0
+    ]
+   },
+   "tris": 9464,
+   "maps": {
+    "ao": "parts/maps/flamer_lance_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_hg_vert",
+   "name": "FT-9 Post Grip with Heat Shield",
+   "slot": "handguard",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "spread": -0.1,
+    "recoil": -0.06,
+    "adsTime": 0.05,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vertical post grip clamped to the lance jacket behind a dished steel plate that keeps radiant heat off the support hand.",
+   "file": "parts/flamer_hg_vert.glb",
+   "thumb": "parts/thumbs/flamer_hg_vert.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.08,
+      -0.068
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_hg_vert_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0505,
+     -0.136,
+     -0.131
+    ],
+    "max": [
+     0.0505,
+     0.0245,
+     -0.036
+    ]
+   },
+   "tris": 7456,
+   "maps": {
+    "ao": "parts/maps/flamer_hg_vert_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_hg_sleeve",
+   "name": "FT-9 Insulated Grip Sleeve",
+   "slot": "handguard",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.04,
+    "spread": 0.07,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Ribbed insulating sleeve wrapped round the lance jacket with a hand-stop flange at the hot end: light and quick, less leverage on the lance.",
+   "file": "parts/flamer_hg_sleeve.glb",
+   "thumb": "parts/thumbs/flamer_hg_sleeve.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.027,
+      -0.082
+     ]
+    }
+   ],
+   "nodes": [
+    "flamer_hg_sleeve_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0415,
+     -0.0415,
+     -0.168
+    ],
+    "max": [
+     0.0415,
+     0.0415,
+     -0.0005
+    ]
+   },
+   "tris": 9502,
+   "maps": {
+    "ao": "parts/maps/flamer_hg_sleeve_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_tank_twin",
+   "name": "FT-9 Twin 150 Tank Set",
+   "slot": "magazine",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 150,
+    "reloadTime": 4.2,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Two slim fuel tanks side by side with a small propellant bottle in the valley between them: about ten seconds of fire, and the quicker of the two sets to swap.",
+   "file": "parts/flamer_tank_twin.glb",
+   "thumb": "parts/thumbs/flamer_tank_twin.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "flamer_tank_twin_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0765,
+     -0.1049,
+     -0.0319
+    ],
+    "max": [
+     0.0765,
+     0.0,
+     0.293
+    ]
+   },
+   "tris": 13012,
+   "maps": {
+    "ao": "parts/maps/flamer_tank_twin_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_tank_single",
+   "name": "FT-9 Single 300 Tank with Bottle",
+   "slot": "magazine",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "mobility": -0.08,
+    "adsTime": 0.1,
+    "recoil": -0.04
+   },
+   "props": {
+    "magSize": 300,
+    "reloadTime": 5.6,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "One large fuel tank with a separate red propellant bottle strapped to its side: twice the burn time, heavy on the wrist and slow to change.",
+   "file": "parts/flamer_tank_single.glb",
+   "thumb": "parts/thumbs/flamer_tank_single.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "flamer_tank_single_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0515,
+     -0.1105,
+     -0.0319
+    ],
+    "max": [
+     0.0818,
+     0.0,
+     0.3085
+    ]
+   },
+   "tris": 10680,
+   "maps": {
+    "ao": "parts/maps/flamer_tank_single_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_stock_tube",
+   "name": "FT-9 Tubular Shoulder Stock",
+   "slot": "stock",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Single steel tube with a braced butt plate and a rubber cheek sleeve; clears either tank set.",
+   "file": "parts/flamer_stock_tube.glb",
+   "thumb": "parts/thumbs/flamer_stock_tube.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "flamer_stock_tube_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0221,
+     -0.0977,
+     -0.0
+    ],
+    "max": [
+     0.0221,
+     0.0525,
+     0.3514
+    ]
+   },
+   "tris": 5620,
+   "maps": {
+    "ao": "parts/maps/flamer_stock_tube_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "flamer_stock_frame",
+   "name": "FT-9 Skeleton Frame with Tank Cradle",
+   "slot": "stock",
+   "group": "flamer",
+   "fits": [
+    "flamer"
+   ],
+   "mods": {
+    "spread": -0.08,
+    "recoil": -0.06,
+    "mobility": -0.04,
+    "adsTime": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Pierced plate frame with a webbing cradle that hangs under it and takes the weight of the tanks onto the shoulder: steadier stream, more to swing.",
+   "file": "parts/flamer_stock_frame.glb",
+   "thumb": "parts/thumbs/flamer_stock_frame.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "flamer_stock_frame_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0763,
+     -0.1745,
+     -0.0
+    ],
+    "max": [
+     0.082,
+     0.0485,
+     0.3497
+    ]
+   },
+   "tris": 8600,
+   "maps": {
+    "ao": "parts/maps/flamer_stock_frame_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

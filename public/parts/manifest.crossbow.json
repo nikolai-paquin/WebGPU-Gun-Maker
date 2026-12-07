@@ -1,0 +1,643 @@
+{
+ "group": "crossbow",
+ "parts": [
+  {
+   "id": "crossbow_receiver",
+   "name": "Arden Strix-4 Trigger Frame",
+   "slot": "receiver",
+   "group": "crossbow",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "CROSSBOW",
+    "boltTravel": 0.01
+   },
+   "base": {
+    "class": "bow",
+    "projectile": "bolt",
+    "gravity": 0.6,
+    "damage": 120,
+    "fireRate": 60,
+    "recoil": 0.6,
+    "spread": 0.5,
+    "adsSpread": 0.05,
+    "adsTime": 0.3,
+    "mobility": 0.95,
+    "range": 60,
+    "velocity": 95,
+    "loudness": 0.1,
+    "modes": [
+     "semi"
+    ],
+    "caliber": "20 IN BOLT"
+   },
+   "desc": "Trigger box with an anti-dry-fire latch, integral pistol grip, a grooved flight rail and a scope bridge cantilevered over the string.",
+   "file": "parts/crossbow_receiver.glb",
+   "thumb": "parts/thumbs/crossbow_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "crossbow"
+     ],
+     "default": "crossbow_limbs_compound",
+     "label": "Limbs",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "crossbow"
+     ],
+     "default": "crossbow_bolt_broadhead",
+     "label": "Bolt",
+     "pos": [
+      0.0,
+      0.0,
+      0.398
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "crossbow"
+     ],
+     "default": "crossbow_stock_skeleton",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.012,
+      0.5125
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "crossbow"
+     ],
+     "default": "crossbow_forend_wing",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      0.3
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_prism_3x",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.044,
+      0.4
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.02,
+      0.004,
+      0.4
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.058,
+      0.44
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.09743,
+      0.49426
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0249,
+     -0.1495,
+     -0.0
+    ],
+    "max": [
+     0.0249,
+     0.044,
+     0.5301
+    ]
+   },
+   "tris": 17364,
+   "maps": {
+    "ao": "parts/maps/crossbow_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_limbs_recurve",
+   "name": "Strix Compact Recurve Prod",
+   "slot": "barrel",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "velocity": -0.12,
+    "damage": -0.08,
+    "range": -0.12,
+    "mobility": 0.06,
+    "adsTime": -0.08,
+    "recoil": -0.1
+   },
+   "props": {},
+   "base": null,
+   "desc": "Short one-piece recurve limbs with no cams or cables: light, quick to shoulder and simple, but slower bolts.",
+   "file": "parts/crossbow_limbs_recurve.glb",
+   "thumb": "parts/thumbs/crossbow_limbs_recurve.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.046
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_limbs_recurve_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.2415,
+     -0.05,
+     -0.122
+    ],
+    "max": [
+     0.2415,
+     0.0244,
+     0.3997
+    ]
+   },
+   "tris": 6144,
+   "maps": {
+    "ao": "parts/maps/crossbow_limbs_recurve_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_limbs_compound",
+   "name": "Strix Compound Limb Set",
+   "slot": "barrel",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Split-limb compound assembly with eccentric cams and crossing cables: the balanced standard draw.",
+   "file": "parts/crossbow_limbs_compound.glb",
+   "thumb": "parts/thumbs/crossbow_limbs_compound.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_limbs_compound_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.222,
+     -0.05,
+     -0.1345
+    ],
+    "max": [
+     0.222,
+     0.0314,
+     0.3996
+    ]
+   },
+   "tris": 9128,
+   "maps": {
+    "ao": "parts/maps/crossbow_limbs_compound_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_limbs_heavy",
+   "name": "Strix Magnum Wide Compound",
+   "slot": "barrel",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "velocity": 0.15,
+    "damage": 0.14,
+    "range": 0.22,
+    "mobility": -0.09,
+    "adsTime": 0.14,
+    "recoil": 0.18,
+    "loudness": 0.25
+   },
+   "props": {},
+   "base": null,
+   "desc": "Wide heavy-draw compound limbs with big cams, a treaded foot stirrup and string dampers: hits hardest, handles like a gate.",
+   "file": "parts/crossbow_limbs_heavy.glb",
+   "thumb": "parts/thumbs/crossbow_limbs_heavy.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.056
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_limbs_heavy_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.304,
+     -0.05,
+     -0.1582
+    ],
+    "max": [
+     0.304,
+     0.0344,
+     0.4001
+    ]
+   },
+   "tris": 10448,
+   "maps": {
+    "ao": "parts/maps/crossbow_limbs_heavy_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_bolt_broadhead",
+   "name": "Arden Reaver Broadhead Bolt",
+   "slot": "magazine",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "damage": 0.12,
+    "velocity": -0.06,
+    "range": -0.1
+   },
+   "props": {
+    "magSize": 1,
+    "reloadTime": 1.9,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Single carbon bolt with a fixed three-blade broadhead: the hardest hit, a little slower and shorter-ranged.",
+   "file": "parts/crossbow_bolt_broadhead.glb",
+   "thumb": "parts/thumbs/crossbow_bolt_broadhead.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.0121,
+     -0.0132,
+     -0.508
+    ],
+    "max": [
+     0.0121,
+     0.0138,
+     0.003
+    ]
+   },
+   "tris": 1316,
+   "maps": null
+  },
+  {
+   "id": "crossbow_bolt_field",
+   "name": "Arden Dart Field-Point Bolt",
+   "slot": "magazine",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "damage": -0.08,
+    "velocity": 0.08,
+    "range": 0.12
+   },
+   "props": {
+    "magSize": 1,
+    "reloadTime": 1.7,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Single lighter bolt with a streamlined field point: flies faster and flatter and nocks quicker, for less damage.",
+   "file": "parts/crossbow_bolt_field.glb",
+   "thumb": "parts/thumbs/crossbow_bolt_field.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "round_0"
+   ],
+   "bbox": {
+    "min": [
+     -0.0117,
+     -0.0132,
+     -0.508
+    ],
+    "max": [
+     0.0117,
+     0.0071,
+     0.003
+    ]
+   },
+   "tris": 1540,
+   "maps": null
+  },
+  {
+   "id": "crossbow_mag_repeater",
+   "name": "Strix R5 Repeating Magazine",
+   "slot": "magazine",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "damage": -0.06,
+    "velocity": -0.04,
+    "mobility": -0.07,
+    "adsTime": 0.1
+   },
+   "props": {
+    "magSize": 5,
+    "reloadTime": 2.6,
+    "visibleRounds": 1
+   },
+   "base": null,
+   "desc": "Top-mounted gravity-fed box holding five field-point bolts above the rail: no reload between shots, at the cost of weight over the bow and slightly softer bolts.",
+   "file": "parts/crossbow_mag_repeater.glb",
+   "thumb": "parts/thumbs/crossbow_mag_repeater.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "round_0",
+    "crossbow_mag_repeater_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0222,
+     -0.03,
+     -0.508
+    ],
+    "max": [
+     0.0222,
+     0.069,
+     0.003
+    ]
+   },
+   "tris": 4000,
+   "maps": {
+    "ao": "parts/maps/crossbow_mag_repeater_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_stock_skeleton",
+   "name": "Strix Skeleton Alloy Stock",
+   "slot": "stock",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.05,
+    "recoil": 0.06,
+    "spread": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Open alloy frame with a thin rubber butt plate: light and fast to the shoulder, less planted.",
+   "file": "parts/crossbow_stock_skeleton.glb",
+   "thumb": "parts/thumbs/crossbow_stock_skeleton.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "crossbow_stock_skeleton_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0202,
+     -0.1088,
+     -0.0
+    ],
+    "max": [
+     0.0202,
+     0.0455,
+     0.288
+    ]
+   },
+   "tris": 6472,
+   "maps": {
+    "ao": "parts/maps/crossbow_stock_skeleton_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_stock_padded",
+   "name": "Strix Padded Polymer Stock",
+   "slot": "stock",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "recoil": -0.12,
+    "spread": -0.08,
+    "adsTime": 0.06,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Full polymer thumbhole stock with a raised cheek rest and a thick recoil pad: steadier, heavier, slower up.",
+   "file": "parts/crossbow_stock_padded.glb",
+   "thumb": "parts/thumbs/crossbow_stock_padded.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "crossbow_stock_padded_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0215,
+     -0.1046,
+     -0.0
+    ],
+    "max": [
+     0.0215,
+     0.0575,
+     0.29
+    ]
+   },
+   "tris": 5472,
+   "maps": {
+    "ao": "parts/maps/crossbow_stock_padded_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_forend_wing",
+   "name": "Strix Slim Wing Forend",
+   "slot": "handguard",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "adsTime": -0.04,
+    "mobility": 0.02,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Slim forend with flared wing guards that keep fingers below the string, and one accessory slot underneath.",
+   "file": "parts/crossbow_forend_wing.glb",
+   "thumb": "parts/thumbs/crossbow_forend_wing.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.058,
+      -0.085
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.058,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_forend_wing_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.05,
+     -0.0589,
+     -0.17
+    ],
+    "max": [
+     0.05,
+     -0.0155,
+     -0.0
+    ]
+   },
+   "tris": 5728,
+   "maps": {
+    "ao": "parts/maps/crossbow_forend_wing_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "crossbow_forend_grip",
+   "name": "Strix Vertical Grip Forend with Quiver",
+   "slot": "handguard",
+   "group": "crossbow",
+   "fits": [
+    "crossbow"
+   ],
+   "mods": {
+    "recoil": -0.1,
+    "spread": -0.08,
+    "adsTime": 0.07,
+    "mobility": -0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Vertical foregrip under a finger shelf, with a side quiver bracket carrying three spare bolts: steadier hold, more weight and bulk.",
+   "file": "parts/crossbow_forend_grip.glb",
+   "thumb": "parts/thumbs/crossbow_forend_grip.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.101,
+      -0.062
+     ]
+    }
+   ],
+   "nodes": [
+    "crossbow_forend_grip_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0654,
+     -0.1525,
+     -0.452
+    ],
+    "max": [
+     0.0422,
+     -0.0168,
+     0.063
+    ]
+   },
+   "tris": 7684,
+   "maps": {
+    "ao": "parts/maps/crossbow_forend_grip_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "group": "plasma",
+ "parts": [
+  {
+   "id": "plasma_receiver",
+   "name": "Helion PX-9 Kiln Receiver",
+   "slot": "receiver",
+   "group": "plasma",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "PLASMA",
+    "boltTravel": 0.025
+   },
+   "base": {
+    "class": "energy",
+    "action": "auto",
+    "projectile": "plasma",
+    "blast": 1.2,
+    "gravity": 0,
+    "damage": 60,
+    "fireRate": 300,
+    "recoil": 1.6,
+    "spread": 1.0,
+    "adsTime": 0.32,
+    "mobility": 0.86,
+    "range": 120,
+    "velocity": 160,
+    "loudness": 0.9,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "PLASMA CANISTER"
+   },
+   "desc": "Armoured plasma chamber housing with louvred heat vents, a glowing chamber window, coolant lines and a sliding injector block; the fuel canister screws in from below ahead of the trigger guard.",
+   "file": "parts/plasma_receiver.glb",
+   "thumb": "parts/thumbs/plasma_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "plasma"
+     ],
+     "default": "plasma_accel_std",
+     "label": "Accelerator",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "plasma"
+     ],
+     "default": "plasma_fore_guard",
+     "label": "Forend",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "plasma"
+     ],
+     "default": "plasma_can_24",
+     "label": "Canister",
+     "pos": [
+      0.0,
+      -0.037,
+      0.085
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "plasma"
+     ],
+     "default": "plasma_stock_fixed",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      0.005,
+      0.3
+     ]
+    },
+    {
+     "name": "grip",
+     "slot": "grip",
+     "tags": [
+      "ar_grip"
+     ],
+     "default": "grip_std",
+     "label": "Grip",
+     "pos": [
+      0.0,
+      -0.05,
+      0.212
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_reflex",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.0495,
+      0.17
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.028,
+      0.012,
+      0.165
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.066,
+      0.27
+     ]
+    },
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.072,
+      -0.055
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.037,
+     -0.089,
+     -0.0
+    ],
+    "max": [
+     0.037,
+     0.0495,
+     0.3
+    ]
+   },
+   "tris": 18678,
+   "maps": {
+    "ao": "parts/maps/plasma_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_accel_std",
+   "name": "PX Tri-Coil Accelerator",
+   "slot": "barrel",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Standard 190 mm accelerator: three coil packs around a 32 mm open bore with a four-prong emitter crown.",
+   "file": "parts/plasma_accel_std.glb",
+   "thumb": "parts/thumbs/plasma_accel_std.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.19
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_accel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0362,
+     -0.0362,
+     -0.19
+    ],
+    "max": [
+     0.0362,
+     0.0399,
+     0.0
+    ]
+   },
+   "tris": 8200,
+   "maps": {
+    "ao": "parts/maps/plasma_accel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_accel_short",
+   "name": "PX Scattermouth Accelerator",
+   "slot": "barrel",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "spread": 0.28,
+    "range": -0.28,
+    "velocity": -0.14,
+    "adsTime": -0.09,
+    "mobility": 0.05,
+    "recoil": 0.06
+   },
+   "props": {},
+   "base": null,
+   "desc": "Stubby two-coil accelerator with a 42 mm bore and a castellated bell mouth: quick to point, sloppy at range.",
+   "file": "parts/plasma_accel_short.glb",
+   "thumb": "parts/thumbs/plasma_accel_short.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.13
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_accel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0368,
+     -0.0368,
+     -0.13
+    ],
+    "max": [
+     0.0368,
+     0.0427,
+     0.0
+    ]
+   },
+   "tris": 6966,
+   "maps": {
+    "ao": "parts/maps/plasma_accel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_accel_long",
+   "name": "PX Lance Focused Accelerator",
+   "slot": "barrel",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "range": 0.32,
+    "velocity": 0.22,
+    "spread": -0.26,
+    "adsTime": 0.13,
+    "mobility": -0.07,
+    "recoil": 0.05
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long 280 mm accelerator that squeezes the bolt through a narrow finned throat and a stand-off containment ring: flat, fast and tight, and noticeably nose-heavy.",
+   "file": "parts/plasma_accel_long.glb",
+   "thumb": "parts/thumbs/plasma_accel_long.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.28
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_accel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0408,
+     -0.0408,
+     -0.276
+    ],
+    "max": [
+     0.0408,
+     0.0408,
+     0.0
+    ]
+   },
+   "tris": 13368,
+   "maps": {
+    "ao": "parts/maps/plasma_accel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_fore_guard",
+   "name": "PX Ribbed Heat Guard",
+   "slot": "handguard",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "recoil": -0.05,
+    "adsTime": 0.02
+   },
+   "props": {},
+   "base": null,
+   "desc": "Insulated cradle under the accelerator with deep grip ribs and a hooked hand stop to pull the gun in.",
+   "file": "parts/plasma_fore_guard.glb",
+   "thumb": "parts/thumbs/plasma_fore_guard.png",
+   "sockets": [],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.072,
+      -0.05
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_fore_guard_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0352,
+     -0.0982,
+     -0.13
+    ],
+    "max": [
+     0.0352,
+     -0.0245,
+     -0.0
+    ]
+   },
+   "tris": 4116,
+   "maps": {
+    "ao": "parts/maps/plasma_fore_guard_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_fore_rail",
+   "name": "PX Slotted Accessory Forend",
+   "slot": "handguard",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "mobility": -0.02,
+    "adsTime": 0.03,
+    "spread": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Square alloy cradle with slotted flats underneath and on both sides for rails and accessories.",
+   "file": "parts/plasma_fore_rail.glb",
+   "thumb": "parts/thumbs/plasma_fore_rail.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.072,
+      -0.051
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.033,
+      -0.05,
+      -0.051
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.033,
+      -0.05,
+      -0.051
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.072,
+      -0.055
+     ]
+    }
+   ],
+   "nodes": [
+    "plasma_fore_rail_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0358,
+     -0.0729,
+     -0.132
+    ],
+    "max": [
+     0.0358,
+     -0.0245,
+     -0.0
+    ]
+   },
+   "tris": 3864,
+   "maps": {
+    "ao": "parts/maps/plasma_fore_rail_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_can_24",
+   "name": "PX 24-Shot Fuel Canister",
+   "slot": "magazine",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 24,
+    "reloadTime": 2.4,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Standard twist-lock canister of pressurised plasma fuel, good for 24 bolts, with a level window each side.",
+   "file": "parts/plasma_can_24.glb",
+   "thumb": "parts/thumbs/plasma_can_24.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "plasma_can_24_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.1365,
+     -0.0314
+    ],
+    "max": [
+     0.0314,
+     0.0,
+     0.0314
+    ]
+   },
+   "tris": 5482,
+   "maps": {
+    "ao": "parts/maps/plasma_can_24_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_can_40",
+   "name": "PX 40-Shot Pressure Canister",
+   "slot": "magazine",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "mobility": -0.06,
+    "adsTime": 0.07,
+    "recoil": -0.03
+   },
+   "props": {
+    "magSize": 40,
+    "reloadTime": 3.1,
+    "visibleRounds": 0
+   },
+   "base": null,
+   "desc": "Fat high-pressure canister with a gauge and a guard cage: 40 bolts, heavier to swing and slower to swap.",
+   "file": "parts/plasma_can_40.glb",
+   "thumb": "parts/thumbs/plasma_can_40.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "plasma_can_40_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0354,
+     -0.1585,
+     -0.0357
+    ],
+    "max": [
+     0.0458,
+     0.0,
+     0.0357
+    ]
+   },
+   "tris": 6734,
+   "maps": {
+    "ao": "parts/maps/plasma_can_40_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_stock_fixed",
+   "name": "PX Armoured Buffer Stock",
+   "slot": "stock",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "recoil": -0.18,
+    "spread": -0.08,
+    "adsTime": 0.06,
+    "mobility": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Fixed armoured butt riding on a sprung recoil buffer: soaks up the kick of each bolt at the cost of bulk.",
+   "file": "parts/plasma_stock_fixed.glb",
+   "thumb": "parts/thumbs/plasma_stock_fixed.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "plasma_stock_fixed_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0264,
+     -0.093,
+     -0.0
+    ],
+    "max": [
+     0.0264,
+     0.0439,
+     0.2537
+    ]
+   },
+   "tris": 7564,
+   "maps": {
+    "ao": "parts/maps/plasma_stock_fixed_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "plasma_stock_rod",
+   "name": "PX Twin-Rod Collapsing Stock",
+   "slot": "stock",
+   "group": "plasma",
+   "fits": [
+    "plasma"
+   ],
+   "mods": {
+    "recoil": -0.07,
+    "spread": 0.04,
+    "mobility": 0.03,
+    "adsTime": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Two steel rods and a padded shoulder block, shown extended: lighter and handier, with less to brace against.",
+   "file": "parts/plasma_stock_rod.glb",
+   "thumb": "parts/thumbs/plasma_stock_rod.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "plasma_stock_rod_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0255,
+     -0.079,
+     -0.0
+    ],
+    "max": [
+     0.0255,
+     0.0387,
+     0.2146
+    ]
+   },
+   "tris": 4964,
+   "maps": {
+    "ao": "parts/maps/plasma_stock_rod_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

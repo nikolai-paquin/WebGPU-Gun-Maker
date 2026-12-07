@@ -1,0 +1,918 @@
+{
+ "group": "bullpup",
+ "parts": [
+  {
+   "id": "bullpup_receiver",
+   "name": "Ostrander OB-6 Lynx Receiver",
+   "slot": "receiver",
+   "group": "bullpup",
+   "fits": [],
+   "mods": {},
+   "props": {
+    "platform": "BULLPUP",
+    "boltTravel": 0.045
+   },
+   "base": {
+    "class": "rifle",
+    "action": "auto",
+    "damage": 33,
+    "fireRate": 760,
+    "recoil": 1.05,
+    "spread": 1.1,
+    "adsTime": 0.24,
+    "mobility": 1.02,
+    "range": 75,
+    "velocity": 900,
+    "loudness": 1.0,
+    "modes": [
+     "auto",
+     "semi"
+    ],
+    "caliber": "5.9x41"
+   },
+   "desc": "Bullpup rifle body with the action and magazine behind an integral pistol grip, a full-length top rail and a swappable butt module: rifle ballistics in a carbine-length package.",
+   "file": "parts/bullpup_receiver.glb",
+   "thumb": "parts/thumbs/bullpup_receiver.png",
+   "sockets": [
+    {
+     "name": "barrel",
+     "slot": "barrel",
+     "tags": [
+      "bullpup"
+     ],
+     "default": "bullpup_barrel_std",
+     "label": "Barrel",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "handguard",
+     "slot": "handguard",
+     "tags": [
+      "bullpup"
+     ],
+     "default": "bullpup_hg_std",
+     "label": "Handguard",
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "name": "magazine",
+     "slot": "magazine",
+     "tags": [
+      "bullpup"
+     ],
+     "default": "bullpup_mag_30",
+     "label": "Magazine",
+     "pos": [
+      0.0,
+      -0.022,
+      0.235
+     ]
+    },
+    {
+     "name": "stock",
+     "slot": "stock",
+     "tags": [
+      "bullpup"
+     ],
+     "default": "bullpup_butt_slim",
+     "label": "Stock",
+     "pos": [
+      0.0,
+      -0.02775,
+      0.395
+     ]
+    },
+    {
+     "name": "optic",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": "opt_holo",
+     "label": "Optic",
+     "pos": [
+      0.0,
+      0.04,
+      0.12
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "eject",
+     "pos": [
+      0.024,
+      0.009,
+      0.235
+     ]
+    },
+    {
+     "name": "sight",
+     "pos": [
+      0.0,
+      0.052,
+      0.2
+     ]
+    },
+    {
+     "name": "hand_r",
+     "pos": [
+      0.0,
+      -0.08423,
+      0.12146
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_receiver_body",
+    "anim_bolt"
+   ],
+   "bbox": {
+    "min": [
+     -0.0335,
+     -0.1385,
+     -0.0
+    ],
+    "max": [
+     0.0282,
+     0.04,
+     0.3955
+    ]
+   },
+   "tris": 17804,
+   "maps": {
+    "ao": "parts/maps/bullpup_receiver_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_barrel_short",
+   "name": "OB-6 390 mm Carbine Barrel",
+   "slot": "barrel",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "range": -0.14,
+    "velocity": -0.06,
+    "recoil": 0.05,
+    "loudness": 0.07,
+    "mobility": 0.04,
+    "adsTime": -0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "Cut-down barrel that barely clears the forend: very handy indoors, louder and softer-hitting at range.",
+   "file": "parts/bullpup_barrel_short.glb",
+   "thumb": "parts/thumbs/bullpup_barrel_short.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_compensator",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.2
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_barrel_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0154,
+     -0.0154,
+     -0.2
+    ],
+    "max": [
+     0.0154,
+     0.0168,
+     0.002
+    ]
+   },
+   "tris": 4188,
+   "maps": {
+    "ao": "parts/maps/bullpup_barrel_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_barrel_std",
+   "name": "OB-6 470 mm Service Barrel",
+   "slot": "barrel",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Full rifle-length chrome-lined barrel with a short-stroke gas block: the balanced default.",
+   "file": "parts/bullpup_barrel_std.glb",
+   "thumb": "parts/thumbs/bullpup_barrel_std.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_flash_hider",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.28
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.28
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_barrel_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0154,
+     -0.0154,
+     -0.28
+    ],
+    "max": [
+     0.0154,
+     0.0168,
+     0.002
+    ]
+   },
+   "tris": 4520,
+   "maps": {
+    "ao": "parts/maps/bullpup_barrel_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_barrel_long",
+   "name": "OB-6 555 mm Fluted Heavy Barrel",
+   "slot": "barrel",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "range": 0.18,
+    "velocity": 0.06,
+    "spread": -0.1,
+    "recoil": -0.05,
+    "mobility": -0.06,
+    "adsTime": 0.07
+   },
+   "props": {},
+   "base": null,
+   "desc": "Long fluted heavy-profile barrel for the marksman role: flatter and steadier, noticeably nose-heavy.",
+   "file": "parts/bullpup_barrel_long.glb",
+   "thumb": "parts/thumbs/bullpup_barrel_long.png",
+   "sockets": [
+    {
+     "name": "muzzle",
+     "slot": "muzzle",
+     "tags": [
+      "thread"
+     ],
+     "default": "mz_brake",
+     "label": "Muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.365
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "muzzle",
+     "pos": [
+      0.0,
+      0.0,
+      -0.365
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_barrel_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0157,
+     -0.0164,
+     -0.365
+    ],
+    "max": [
+     0.0157,
+     0.0168,
+     0.002
+    ]
+   },
+   "tris": 5068,
+   "maps": {
+    "ao": "parts/maps/bullpup_barrel_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_hg_std",
+   "name": "OB-6 Slotted Alloy Forend",
+   "slot": "handguard",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "185 mm alloy forend with accessory slots on three faces and a top rail level with the receiver's.",
+   "file": "parts/bullpup_hg_std.glb",
+   "thumb": "parts/thumbs/bullpup_hg_std.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0365,
+      -0.088
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0237,
+      -0.019,
+      -0.088
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0237,
+      -0.019,
+      -0.088
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.04,
+      -0.12
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0365,
+      -0.085
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_hg_std_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.026,
+     -0.0369,
+     -0.185
+    ],
+    "max": [
+     0.0249,
+     0.04,
+     -0.0003
+    ]
+   },
+   "tris": 5904,
+   "maps": {
+    "ao": "parts/maps/bullpup_hg_std_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_hg_short",
+   "name": "OB-6 Compact Polymer Forend",
+   "slot": "handguard",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "mobility": 0.03,
+    "adsTime": -0.03,
+    "recoil": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "130 mm moulded forend with a hand-stop lip under a slashed steel heat shield: light and fast, with less to hold onto.",
+   "file": "parts/bullpup_hg_short.glb",
+   "thumb": "parts/thumbs/bullpup_hg_short.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0385,
+      -0.052
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.0242,
+      -0.015,
+      -0.052
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.0242,
+      -0.015,
+      -0.052
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.04,
+      -0.07
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0385,
+      -0.058
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_hg_short_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.025,
+     -0.0528,
+     -0.13
+    ],
+    "max": [
+     0.025,
+     0.04,
+     -0.0003
+    ]
+   },
+   "tris": 5404,
+   "maps": {
+    "ao": "parts/maps/bullpup_hg_short_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_hg_long",
+   "name": "OB-6 Extended Vented Forend",
+   "slot": "handguard",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "recoil": -0.04,
+    "spread": -0.04,
+    "mobility": -0.04,
+    "adsTime": 0.04
+   },
+   "props": {},
+   "base": null,
+   "desc": "250 mm stepped forend that necks down to a vented tube: a longer support grip and sight base, more weight out front.",
+   "file": "parts/bullpup_hg_long.glb",
+   "thumb": "parts/thumbs/bullpup_hg_long.png",
+   "sockets": [
+    {
+     "name": "rail_bottom",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "bottom"
+     ],
+     "default": null,
+     "label": "Rail Bottom",
+     "pos": [
+      0.0,
+      -0.0275,
+      -0.154
+     ]
+    },
+    {
+     "name": "rail_left",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Left",
+     "pos": [
+      -0.022,
+      -0.004,
+      -0.154
+     ]
+    },
+    {
+     "name": "rail_right",
+     "slot": "rail",
+     "tags": [
+      "mlok",
+      "side"
+     ],
+     "default": null,
+     "label": "Rail Right",
+     "pos": [
+      0.022,
+      -0.004,
+      -0.154
+     ]
+    },
+    {
+     "name": "optic_front",
+     "slot": "optic",
+     "tags": [
+      "pic"
+     ],
+     "default": null,
+     "label": "Optic Front",
+     "pos": [
+      0.0,
+      0.04,
+      -0.19
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "name": "hand_l",
+     "pos": [
+      0.0,
+      -0.0275,
+      -0.14
+     ]
+    }
+   ],
+   "nodes": [
+    "bullpup_hg_long_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0249,
+     -0.0369,
+     -0.25
+    ],
+    "max": [
+     0.0249,
+     0.04,
+     -0.0003
+    ]
+   },
+   "tris": 7988,
+   "maps": {
+    "ao": "parts/maps/bullpup_hg_long_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_butt_slim",
+   "name": "OB-6 Slim Butt Pad",
+   "slot": "stock",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {},
+   "props": {},
+   "base": null,
+   "desc": "Thin ribbed rubber pad on a flat plate: keeps the rifle as short as it can be.",
+   "file": "parts/bullpup_butt_slim.glb",
+   "thumb": "parts/thumbs/bullpup_butt_slim.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "bullpup_butt_slim_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0247,
+     -0.0595,
+     -0.0
+    ],
+    "max": [
+     0.0247,
+     0.0595,
+     0.016
+    ]
+   },
+   "tris": 1584,
+   "maps": {
+    "ao": "parts/maps/bullpup_butt_slim_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "bullpup_butt_riser",
+   "name": "OB-6 Adjustable Cheek Riser Butt",
+   "slot": "stock",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "recoil": -0.08,
+    "spread": -0.05,
+    "adsTime": 0.04,
+    "mobility": -0.03
+   },
+   "props": {},
+   "base": null,
+   "desc": "Thick recoil pad with a hooked toe and a height-adjustable cheek riser over the action: locks the rifle into the shoulder for magnified optics, at the cost of length and weight.",
+   "file": "parts/bullpup_butt_riser.glb",
+   "thumb": "parts/thumbs/bullpup_butt_riser.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "bullpup_butt_riser_body"
+   ],
+   "bbox": {
+    "min": [
+     -0.0308,
+     -0.0697,
+     -0.12
+    ],
+    "max": [
+     0.0308,
+     0.0809,
+     0.045
+    ]
+   },
+   "tris": 5620,
+   "maps": {
+    "ao": "parts/maps/bullpup_butt_riser_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_mag_20",
+   "name": "OB-6 20-Round Steel Magazine",
+   "slot": "magazine",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "adsTime": -0.03,
+    "mobility": 0.02
+   },
+   "props": {
+    "magSize": 20,
+    "reloadTime": 2.2,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Short straight pressed-steel box that barely clears the magwell: nothing to snag when shouldered or prone.",
+   "file": "parts/bullpup_mag_20.glb",
+   "thumb": "parts/thumbs/bullpup_mag_20.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "bullpup_mag_20_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.114,
+     -0.0345
+    ],
+    "max": [
+     0.0132,
+     0.0035,
+     0.0335
+    ]
+   },
+   "tris": 7460,
+   "maps": {
+    "ao": "parts/maps/bullpup_mag_20_ao.webp",
+    "size": 512
+   }
+  },
+  {
+   "id": "bullpup_mag_30",
+   "name": "OB-6 30-Round Polymer Magazine",
+   "slot": "magazine",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {},
+   "props": {
+    "magSize": 30,
+    "reloadTime": 2.5,
+    "visibleRounds": 2
+   },
+   "base": null,
+   "desc": "Curved ribbed polymer 30-rounder, the standard load.",
+   "file": "parts/bullpup_mag_30.glb",
+   "thumb": "parts/thumbs/bullpup_mag_30.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "bullpup_mag_30_body",
+    "round_0",
+    "round_1"
+   ],
+   "bbox": {
+    "min": [
+     -0.0133,
+     -0.1871,
+     -0.0532
+    ],
+    "max": [
+     0.0132,
+     0.0035,
+     0.0313
+    ]
+   },
+   "tris": 13200,
+   "maps": {
+    "ao": "parts/maps/bullpup_mag_30_ao.webp",
+    "size": 1024
+   }
+  },
+  {
+   "id": "bullpup_mag_45",
+   "name": "OB-6 45-Round Window Magazine",
+   "slot": "magazine",
+   "group": "bullpup",
+   "fits": [
+    "bullpup"
+   ],
+   "mods": {
+    "mobility": -0.04,
+    "adsTime": 0.05,
+    "recoil": -0.02
+   },
+   "props": {
+    "magSize": 45,
+    "reloadTime": 2.9,
+    "visibleRounds": 24
+   },
+   "base": null,
+   "desc": "Long curved 45-rounder with a smoked window down the rear: half again the fire, awkward under the arm and slower to change.",
+   "file": "parts/bullpup_mag_45.glb",
+   "thumb": "parts/thumbs/bullpup_mag_45.png",
+   "sockets": [],
+   "fx": [],
+   "nodes": [
+    "bullpup_mag_45_body",
+    "round_0",
+    "round_1",
+    "round_2",
+    "round_3",
+    "round_4",
+    "round_5",
+    "round_6",
+    "round_7",
+    "round_8",
+    "round_9",
+    "round_10",
+    "round_11",
+    "round_12",
+    "round_13",
+    "round_14",
+    "round_15",
+    "round_16",
+    "round_17",
+    "round_18",
+    "round_19",
+    "round_20",
+    "round_21",
+    "round_22",
+    "round_23"
+   ],
+   "bbox": {
+    "min": [
+     -0.0132,
+     -0.2561,
+     -0.0726
+    ],
+    "max": [
+     0.0132,
+     0.0035,
+     0.0313
+    ]
+   },
+   "tris": 18136,
+   "maps": {
+    "ao": "parts/maps/bullpup_mag_45_ao.webp",
+    "size": 1024
+   }
+  }
+ ]
+}

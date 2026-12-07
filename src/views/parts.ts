@@ -28,14 +28,14 @@ export function validateParts(): Map<string, string[]> {
     switch (p.slot) {
       case 'receiver':
         need(!!p.base, 'missing base stats'); need(fx.has('eject'), 'missing fx eject'); need(fx.has('sight'), 'missing fx sight');
-        need(sock.has('barrel'), 'missing barrel socket'); need(sock.has('magazine'), 'missing magazine socket');
+        if (p.base?.class !== 'melee') { need(sock.has('barrel'), 'missing barrel socket'); need(sock.has('magazine'), 'missing magazine socket'); }
         break;
       case 'barrel': need(fx.has('muzzle'), 'missing fx muzzle'); break;
       case 'muzzle': need(fx.has('muzzle'), 'missing fx muzzle'); break;
       case 'optic': need(fx.has('sight'), 'missing fx sight'); need(!!p.props.reticle, 'missing props.reticle'); break;
       case 'magazine':
         need(typeof p.props.magSize === 'number', 'missing props.magSize');
-        need(p.nodes.some(n => n.startsWith('round_')), 'no visible round_N nodes');
+        if (p.props.visibleRounds !== 0) need(p.nodes.some(n => n.startsWith('round_')), 'no visible round_N nodes');
         break;
       case 'rail': need(sock.has('mount'), 'missing mount socket'); break;
       // (rails on a handguard are optional: wooden forends, nose caps and top covers have no flat for one)
